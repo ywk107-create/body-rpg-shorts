@@ -1,0 +1,172 @@
+"""칩튠 합성기: 사각파(리드/화음) + 삼각파(베이스) + 노이즈(드럼). 모든 곡/효과음 자체 제작 → 저작권 100% 소유
+python synth.py  → audio/bgm/*.wav, audio/sfx/*.wav 생성"""
+import numpy as np, wave, os, random
+
+SR = 44100
+OUT = os.path.dirname(os.path.abspath(__file__))
+
+def midi(n): return 440.0 * 2 ** ((n - 69) / 12)
+
+def pulse(f, n, duty=0.5):
+    ph = (np.arange(n) * f / SR) % 1.0
+    return np.where(ph < duty, 1.0, -1.0)
+
+def tri(f, n):
+    ph = (np.arange(n) * f / SR) % 1.0
+    return 4 * np.abs(ph - 0.5) - 1
+
+def noise(n, seed=0, step=1):
+    r = np.random.default_rng(seed).uniform(-1, 1, n // step + 1)
+    return np.repeat(r, step)[:n]
+
+def env(n, a=0.005, d=0.08, s=0.6, r=0.03):
+    e = np.ones(n) * s
+    A, D, R = int(a * SR), int(d * SR), int(r * SR)
+    A = min(A, n); e[:A] = np.linspace(0, 1, A)
+    D2 = min(D, max(0, n - A)); e[A:A + D2] = np.linspace(1, s, D2)
+    if R < n: e[-R:] *= np.linspace(1, 0, R)
+    return e
+
+SCALES = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10], "phryg": [0, 1, 3, 5, 7, 8, 10]}
+
+def chord(root, scale, deg):
+    sc = SCALES[scale]
+    return [root + sc[(deg + k) % 7] + 12 * ((deg + k) // 7) for k in (0, 2, 4)]
+
+def scale_notes(root, scale, lo, hi):
+    out = []
+    for o in range(-3, 4):
+        for s in SCALES[scale]:
+            n = root + s + 12 * o
+            if lo <= n <= hi: out.append(n)
+    return sorted(out)
+
+def place(buf, sig, start):
+    end = min(len(buf), start + len(sig))
+    if start < len(buf): buf[start:end] += sig[:end - start]
+
+def kick(n=int(0.12 * SR)):
+    f = np.linspace(150, 45, n); ph = np.cumsum(f) / SR
+    return np.sin(2 * np.pi * ph) * np.linspace(1, 0, n) ** 2
+
+def snare(seed): n = int(0.11 * SR); return noise(n, seed, 3) * np.linspace(1, 0, n) ** 2 * 0.7
+def hat(seed): n = int(0.03 * SR); x = noise(n, seed); return np.diff(x, prepend=0) * np.linspace(1, 0, n) * 0.35
+
+def track(bpm, root, scale, prog, bars=8, seed=1, lead_rhythm=(2, 2, 4, 2, 2, 4), lead_oct=12, duty=0.25,
+          arp=True, arp_rate=2, bass="root8", drums="basic", lead_on=True, pad=False, vol=(0.22, 0.09, 0.30, 0.5)):
+    rnd = random.Random(seed)
+    step = 60 / bpm / 4; spb = int(step * SR * 16)
+    N = spb * bars
+    L, A, B, D = (np.zeros(N) for _ in range(4))
+    pool = scale_notes(root + lead_oct, scale, root + lead_oct - 3, root + lead_oct + 14)
+    motif = None
+    for bar in range(bars):
+        ch = chord(root, scale, prog[bar % len(prog)]); b0 = bar * spb
+        # --- lead: 2마디 모티프 반복 + 변주
+        if lead_on:
+            if bar % 4 == 0 or motif is None:
+                motif = []; cur = rnd.choice([n for n in pool if (n - root) % 12 in [(c - root) % 12 for c in ch]] or pool)
+                pos = 0
+                for ln in lead_rhythm:
+                    motif.append((pos, ln, cur)); pos += ln
+                    i = pool.index(cur) if cur in pool else 0
+                    cur = pool[max(0, min(len(pool) - 1, i + rnd.choice([-2, -1, 1, 1, 2, 0])))]
+            shift = 0 if bar % 2 == 0 else rnd.choice([0, 0, 2, -1])
+            for pos, ln, n in motif:
+                if pos >= 16: break
+                if bar % 4 == 3 and pos >= 8:
+                    n = ch[0] + lead_oct
+                idx = pool.index(n) if n in pool else 0
+                n = pool[max(0, min(len(pool) - 1, idx + shift))]
+                ns = int(ln * step * SR)
+                place(L, pulse(midi(n), ns, duty) * env(ns, d=0.1, s=0.5), b0 + int(pos * step * SR))
+        # --- arp / pad
+        if pad:
+            ns = spb
+            sig = sum(tri(midi(c + 12), ns) for c in ch) / 3 * env(ns, a=0.15, d=0.3, s=0.8, r=0.2)
+            place(A, sig * 1.6, b0)
+        if arp:
+            for k in range(0, 16, arp_rate):
+                n = ch[k // arp_rate % 3] + 12; ns = int(arp_rate * step * SR)
+                place(A, pulse(midi(n), ns, 0.125) * env(ns, d=0.05, s=0.3), b0 + int(k * step * SR))
+        # --- bass
+        for k in range(16):
+            n = ch[0] - 12; play = False; ln = 2
+            if bass == "root8": play = k % 2 == 0
+            elif bass == "walk": play = k % 4 == 0; ln = 4; n = (ch[0] - 12) + [0, 3, 5, 7][k // 4] * (1 if scale == "major" else 1)
+            elif bass == "oct": play = k % 2 == 0; n = ch[0] - 12 + (12 if k % 4 == 2 else 0)
+            elif bass == "long": play = k == 0; ln = 16
+            if play:
+                ns = int(ln * step * SR); place(B, tri(midi(n), ns) * env(ns, d=0.1, s=0.8), b0 + int(k * step * SR))
+        # --- drums
+        for k in range(16):
+            t0 = b0 + int(k * step * SR)
+            if drums == "basic":
+                if k in (0, 8): place(D, kick(), t0)
+                if k in (4, 12): place(D, snare(k + bar), t0)
+                if k % 2 == 0: place(D, hat(k), t0)
+            elif drums == "drive":
+                if k % 4 == 0 or k == 10: place(D, kick(), t0)
+                if k in (4, 12): place(D, snare(k + bar), t0)
+                place(D, hat(k + bar) * (1 if k % 2 == 0 else 0.5), t0)
+            elif drums == "hats":
+                if k % 4 == 2: place(D, hat(k), t0)
+                if k == 0 and bar % 2 == 0: place(D, kick() * 0.6, t0)
+            elif drums == "heavy":
+                if k % 2 == 0: place(D, kick(), t0)
+                if k in (4, 12): place(D, snare(k), t0)
+    mix = L * vol[0] + A * vol[1] + B * vol[2] + D * vol[3]
+    return mix
+
+def stinger(notes, durs, duty=0.25, hold_chord=None, hold=0.8):
+    parts = []
+    for n, dsec in zip(notes, durs):
+        ns = int(dsec * SR); parts.append(pulse(midi(n), ns, duty) * env(ns, d=0.06, s=0.6) * 0.35)
+    sig = np.concatenate(parts)
+    if hold_chord:
+        ns = int(hold * SR)
+        h = sum(pulse(midi(n), ns, 0.25) for n in hold_chord) / len(hold_chord) * env(ns, a=0.01, d=0.2, s=0.7, r=0.4) * 0.35
+        h += tri(midi(hold_chord[0] - 12), ns) * env(ns, r=0.4) * 0.3
+        sig = np.concatenate([sig, h])
+    return sig
+
+BGM = {
+    "daily":   lambda: track(110, 60, "major", [0, 4, 5, 3], seed=3, drums="basic", bass="root8"),
+    "warning": lambda: track(140, 62, "phryg", [0, 1, 0, 1], seed=7, lead_rhythm=(1, 1, 2, 1, 1, 2, 4, 4), duty=0.5, drums="drive", bass="root8"),
+    "stealth": lambda: track(96, 57, "minor", [0, 3, 0, 4], seed=11, lead_rhythm=(4, 2, 6, 4), arp=False, bass="walk", drums="hats", vol=(0.16, 0.09, 0.34, 0.5)),
+    "battle":  lambda: track(160, 64, "minor", [0, 5, 6, 0], seed=5, lead_rhythm=(2, 2, 2, 2, 4, 2, 2), arp_rate=1, drums="drive", bass="oct"),
+    "boss":    lambda: track(150, 48, "phryg", [0, 1, 0, 4], seed=9, lead_rhythm=(4, 4, 2, 2, 4), lead_oct=24, duty=0.5, drums="heavy", bass="oct", vol=(0.2, 0.08, 0.36, 0.55)),
+    "heal":    lambda: track(72, 65, "major", [0, 2, 3, 0], seed=13, lead_rhythm=(8, 4, 4), arp_rate=4, pad=True, bass="long", drums="none", vol=(0.12, 0.08, 0.22, 0)),
+    "clear":   lambda: stinger([60, 64, 67, 72, 67, 72], [0.1, 0.1, 0.1, 0.25, 0.1, 0.15], hold_chord=[72, 76, 79], hold=1.1),
+    "levelup": lambda: stinger([72, 76, 79, 84], [0.07, 0.07, 0.07, 0.07], hold_chord=[84, 88], hold=0.5),
+}
+
+def sweep(f0, f1, dur, duty=0.5, kind="pulse"):
+    n = int(dur * SR); f = np.geomspace(f0, f1, n); ph = np.cumsum(f) / SR % 1
+    return np.where(ph < duty, 1.0, -1.0) if kind == "pulse" else 4 * np.abs(ph - 0.5) - 1
+
+SFX = {
+    "whoosh_rise": lambda: noise(int(0.5 * SR), 1, 1) * np.linspace(0, 1, int(0.5 * SR)) ** 2 * 0.4 + sweep(200, 1200, 0.5, 0.5) * np.linspace(0, 0.15, int(0.5 * SR)),
+    "zap":        lambda: sweep(1800, 200, 0.18, 0.25) * np.linspace(0.4, 0, int(0.18 * SR)),
+    "hit_crunch": lambda: np.concatenate([kick(int(0.15 * SR)) * 0.8]) + np.pad(noise(int(0.08 * SR), 4, 4) * np.linspace(0.6, 0, int(0.08 * SR)), (0, int(0.07 * SR))),
+    "pop_8bit":   lambda: sweep(300, 1400, 0.09, 0.5) * np.linspace(0.4, 0, int(0.09 * SR)),
+    "jingle_up":  lambda: stinger([76, 79, 84], [0.08, 0.08, 0.2]),
+    "buzz_down":  lambda: sweep(500, 90, 0.45, 0.5) * np.linspace(0.35, 0, int(0.45 * SR)),
+    "coin_get":   lambda: stinger([83, 88], [0.07, 0.25], duty=0.5),
+    "alarm_2tone": lambda: np.concatenate([pulse(midi(n), int(0.15 * SR), 0.5) * 0.3 for n in (81, 76, 81, 76)]),
+    "blip":       lambda: pulse(midi(84), int(0.025 * SR), 0.5) * 0.15,
+    "fanfare_short": lambda: stinger([67, 72, 76, 79], [0.06, 0.06, 0.06, 0.3]),
+}
+
+def save(sig, path):
+    sig = np.tanh(sig * 1.2)
+    sig = sig / max(1e-6, np.abs(sig).max()) * 0.85
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((sig * 32767).astype(np.int16).tobytes())
+
+if __name__ == "__main__":
+    os.makedirs(f"{OUT}/bgm", exist_ok=True); os.makedirs(f"{OUT}/sfx", exist_ok=True)
+    for k, f in BGM.items(): save(f(), f"{OUT}/bgm/{k}.wav")
+    for k, f in SFX.items(): save(f(), f"{OUT}/sfx/{k}.wav")
+    print("done")

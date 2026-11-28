@@ -1,0 +1,326 @@
+[
+ {
+  "id": "E01",
+  "category": "illness",
+  "title_ko": "감기 걸리면 몸속에서 생기는 일",
+  "title_en": "Your body vs a cold",
+  "struct": [
+   "tube"
+  ],
+  "events": [
+   "invade",
+   "heal"
+  ],
+  "cuts": [
+   {
+    "role": "hook",
+    "time": "DAY 0"
+   },
+   {
+    "change": "place",
+    "role": "entry",
+    "time": "DAY 1",
+    "log": [
+     "[ENEMY] INVADE CELL X2",
+     "VIRUS COPIES +40"
+    ]
+   },
+   {
+    "change": "time_skip",
+    "role": "conflict",
+    "time": "DAY 3",
+    "log": [
+     "[ALLY] ENGULF X3",
+     "FEVER: COPY RATE DOWN"
+    ]
+   },
+   {
+    "change": "result",
+    "role": "result",
+    "time": "DAY 7"
+   }
+  ],
+  "stat_delta": {
+   "IMM": 2,
+   "VIT": -1
+  },
+  "sfx": [
+   "warning",
+   "entry",
+   "damage",
+   "ko",
+   "levelup"
+  ],
+  "reality_note": "리노바이러스는 코 점막 세포에서 증식하며, 증상 대부분은 면역 반응에서 옵니다.",
+  "sources": [
+   "CDC Common Cold",
+   "StatPearls: Rhinovirus"
+  ],
+  "hero": "virus",
+  "hook": {
+   "banner": "ENEMY RAID",
+   "q1": "CAN P1",
+   "q2": "SURVIVE",
+   "q3": "7 DAYS?",
+   "dmg": 15,
+   "count": 8
+  }
+ },
+ {
+  "id": "E02",
+  "category": "exercise",
+  "title_ko": "스쿼트하면 근육에 생기는 일",
+  "title_en": "What squats do to your muscle",
+  "struct": [
+   "tissue",
+   "cell"
+  ],
+  "events": [
+   "growth",
+   "damage"
+  ],
+  "cuts": [
+   {
+    "role": "hook",
+    "time": "SET 1"
+   },
+   {
+    "change": "place",
+    "role": "entry",
+    "time": "SET 3"
+   },
+   {
+    "change": "time_skip",
+    "role": "recovery",
+    "time": "+48H",
+    "log": [
+     "[REPAIR] PROTEIN IN",
+     "FIBER SIZE UP"
+    ]
+   },
+   {
+    "change": "result",
+    "role": "result",
+    "time": "WEEK 8"
+   }
+  ],
+  "compare": [
+   "단백질 섭취",
+   "미섭취"
+  ],
+  "stat_delta": {
+   "STR": 2,
+   "END": 1
+  },
+  "sfx": [
+   "entry",
+   "damage",
+   "levelup"
+  ],
+  "reality_note": "근비대는 운동 자극 뒤 회복 과정에서 단백질 합성이 늘며 일어납니다.",
+  "sources": [
+   "Schoenfeld 2010 (J Strength Cond Res)"
+  ],
+  "hero": "none",
+  "hook": {
+   "banner": "NEW QUEST",
+   "q1": "10 SQUATS",
+   "q2": "WHAT",
+   "q3": "HAPPENS?",
+   "pop": "+STR"
+  }
+ },
+ {
+  "id": "E03",
+  "category": "supplement",
+  "title_ko": "마그네슘 먹으면 잠이 잘 올까?",
+  "title_en": "Does magnesium help you sleep?",
+  "struct": [
+   "system",
+   "tube"
+  ],
+  "events": [
+   "absorb",
+   "sleep"
+  ],
+  "cuts": [
+   {
+    "role": "hook",
+    "time": "9PM"
+   },
+   {
+    "change": "place",
+    "role": "entry",
+    "time": "10PM"
+   },
+   {
+    "change": "result",
+    "role": "recovery",
+    "time": "2AM",
+    "log": [
+     "EFFECT: WEAK EVIDENCE",
+     "PROOF GRADE C"
+    ]
+   }
+  ],
+  "item": {
+   "name": "마그네슘",
+   "en": "MAGNESIUM",
+   "evidence": "C",
+   "effects": [
+    [
+     "REC +1 IF DEFICIENT",
+     1
+    ],
+    [
+     "GI UPSET HIGH DOSE",
+     -1
+    ]
+   ],
+   "time": "8H"
+  },
+  "stat_delta": {
+   "REC": 1
+  },
+  "sfx": [
+   "item",
+   "entry"
+  ],
+  "reality_note": "결핍이 없는 사람에게 수면 개선 효과는 근거가 약하고 연구마다 엇갈립니다.",
+  "sources": [
+   "NIH ODS: Magnesium Fact Sheet"
+  ],
+  "hero": "pill",
+  "hook": {
+   "banner": "ITEM FOUND",
+   "q1": "MAGNESIUM",
+   "q2": "BETTER",
+   "q3": "SLEEP?",
+   "pop": "+ITEM",
+   "count": 3
+  }
+ },
+ {
+  "id": "E04",
+  "category": "injury",
+  "title_ko": "발목을 접질리면 생기는 일",
+  "title_en": "What happens when you sprain your ankle",
+  "series": {
+   "part": 1,
+   "of": 2
+  },
+  "struct": [
+   "joint"
+  ],
+  "events": [
+   "damage"
+  ],
+  "cuts": [
+   {
+    "role": "hook",
+    "time": "0 SEC"
+   },
+   {
+    "role": "entry",
+    "change": "place"
+   },
+   {
+    "role": "conflict",
+    "change": "place",
+    "time": "+1 MIN",
+    "log": [
+     "[DAMAGE] LIGAMENT TORN",
+     "SWELLING STARTS"
+    ]
+   },
+   {
+    "role": "cliff",
+    "change": "stage"
+   }
+  ],
+  "stat_delta": {
+   "END": -2
+  },
+  "sfx": [
+   "warning",
+   "damage",
+   "debuff"
+  ],
+  "reality_note": "염좌는 인대가 늘어나거나 부분/완전 파열된 상태로 1~3도로 나눕니다.",
+  "sources": [
+   "AAOS OrthoInfo: Sprained Ankle"
+  ],
+  "hero": "none",
+  "hook": {
+   "banner": "DANGER",
+   "q1": "ONE BAD STEP",
+   "q2": "ANKLE",
+   "q3": "SPRAIN!",
+   "dmg": 25,
+   "count": 0
+  },
+  "status": "SPRAIN",
+  "next_en": "LIGAMENT REPAIR"
+ },
+ {
+  "id": "E05",
+  "category": "wound",
+  "title_ko": "종이에 베이면 회복되는 과정",
+  "title_en": "How a paper cut heals",
+  "struct": [
+   "gap",
+   "layer"
+  ],
+  "events": [
+   "damage",
+   "heal"
+  ],
+  "cuts": [
+   {
+    "role": "hook",
+    "time": "0 SEC"
+   },
+   {
+    "change": "place",
+    "role": "entry",
+    "time": "+1 MIN"
+   },
+   {
+    "change": "time_skip",
+    "role": "recovery",
+    "time": "DAY 2",
+    "log": [
+     "[REPAIR] NEW CELLS",
+     "WOUND CLOSING"
+    ]
+   },
+   {
+    "change": "result",
+    "role": "result",
+    "time": "DAY 10"
+   }
+  ],
+  "stat_delta": {
+   "REC": 1
+  },
+  "sfx": [
+   "damage",
+   "entry",
+   "clear"
+  ],
+  "reality_note": "상처 회복은 지혈-염증-증식-재형성 4단계로 진행됩니다.",
+  "sources": [
+   "StatPearls: Wound Healing Phases"
+  ],
+  "hero": "cluster",
+  "hook": {
+   "banner": "PAPER CUT",
+   "q1": "TINY CUT",
+   "q2": "HOW IT",
+   "q3": "HEALS?",
+   "dmg": 5,
+   "count": 3
+  },
+  "status": "BLEED"
+ }
+]
