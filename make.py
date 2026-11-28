@@ -95,7 +95,7 @@ def render(spec, plan, before, after):
             else: frame = overlay(fn(lt), spec, b, lt, prev_hp, lt)
             if first is None: first = frame.copy()
             if last and k >= n - loopn: frame = X.loop_tail(frame, first, (k - (n - loopn)) / loopn)
-            if k == min(n - 1, tn + int(1.4 * FPS)): thumbs.append(frame.copy())
+            if k == n - int(0.5 * FPS): thumbs.append(frame.copy())  # 자막 다 나온 뒤
             pr.stdin.write(frame.resize((W * S, H * S), Image.NEAREST).tobytes())
         pr.stdin.close()
         if pr.wait() != 0: raise SystemExit(f"ffmpeg 실패: 비트 {i}")
@@ -116,12 +116,12 @@ def render(spec, plan, before, after):
     for k, im in enumerate(thumbs): sh.paste(im, (10 + (k % cols) * 190, 10 + (k // cols) * 330))
     sh.save(f"{od}/contact.png")
     cat = CATEGORIES[spec["category"]]
-    tags = " ".join(["#몸속RPG", "#" + cat["ko"], "#인체과학", "#픽셀아트", "#shorts"] + spec.get("tags", []))
     script = "\n".join(f"{k+1}. {b.get('say','')}" for k, b in enumerate(beats))
+    pinned_en = f"📌 {spec['title_en']}\nThe real science: {spec.get('reality_note_en', '')}\nSources: {' / '.join(spec['sources'])}\nFor education only - not medical advice."
     open(f"{od}/upload.txt", "w").write(
-        f"[제목 KO] {plan['title']}\n[제목 EN] {spec['title_en']}\n\n[캡션 KO]\n{spec['title_ko']} 🎮\n{tags}\n\n"
-        f"[Caption EN]\n{spec['title_en']} 🎮 #bodyRPG #science #pixelart #shorts\n\n[고정댓글]\n{plan['pinned']}\n\n"
-        f"[자막 스크립트]\n{script}\n\n[메타] 진입={plan['entry']} 길이={t0:.1f}s 커버색={cat['color']}\n")
+        f"[Title] {spec['title_en']}\n\n[Caption]\n{spec['title_en']} 🎮 #bodyRPG #science #pixelart #health #{cat['en']} #shorts\n\n"
+        f"[Pinned comment]\n{pinned_en}\n\n[Script]\n{script}\n\n"
+        f"[KO 참고] {plan['title']}\n{plan['pinned']}\n\n[meta] entry={plan['entry']} length={t0:.1f}s cover={cat['color']}\n")
     return f"{od}/{spec['id']}.mp4", t0
 
 if __name__ == "__main__":

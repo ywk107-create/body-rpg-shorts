@@ -23,13 +23,13 @@ TRANSITIONS = {
 
 # 카테고리 = 커버 색 + 기본 진입 성향
 CATEGORIES = {
-    "exercise":   dict(ko="운동",     color="#5FAE5A", prefer=["mag_zoom", "scan"]),
-    "diet":       dict(ko="식단",     color="#E8A23A", prefer=["body_map", "tunnel"]),
-    "supplement": dict(ko="영양제",   color="#C9A227", prefer=["body_map", "tunnel"]),
-    "sleep":      dict(ko="숙면",     color="#3E4C8A", prefer=["eeg_rail", "mag_zoom"]),
-    "injury":     dict(ko="부상",     color="#D64A3A", prefer=["impact", "scan", "layer_drop"]),
-    "wound":      dict(ko="상처",     color="#B8336A", prefer=["canyon", "layer_drop"]),
-    "illness":    dict(ko="질병",     color="#7A8F4E", prefer=["tunnel", "mag_zoom"]),
+    "exercise":   dict(ko="운동", en="exercise",     color="#5FAE5A", prefer=["mag_zoom", "scan"]),
+    "diet":       dict(ko="식단", en="diet",     color="#E8A23A", prefer=["body_map", "tunnel"]),
+    "supplement": dict(ko="영양제", en="supplements",   color="#C9A227", prefer=["body_map", "tunnel"]),
+    "sleep":      dict(ko="숙면", en="sleep",     color="#3E4C8A", prefer=["eeg_rail", "mag_zoom"]),
+    "injury":     dict(ko="부상", en="injury",     color="#D64A3A", prefer=["impact", "scan", "layer_drop"]),
+    "wound":      dict(ko="상처", en="wound",     color="#B8336A", prefer=["canyon", "layer_drop"]),
+    "illness":    dict(ko="질병", en="illness",     color="#7A8F4E", prefer=["tunnel", "mag_zoom"]),
 }
 
 # 연출/이벤트별 칩튠 효과음 세트 (코드 합성 예정)

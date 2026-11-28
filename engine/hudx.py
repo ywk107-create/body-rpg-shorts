@@ -63,7 +63,7 @@ def caption(img, s, lt, hl=None):
     lines = wrap(s)[:MAX_LINES]
     h = 8 + LINE_H * len(lines)
     box(d, CAP_X, CAP_Y, CAP_W, h, (28, 32, 22), CREAM)
-    n = int(lt * 22)  # 타자 속도(자/초) — 읽기 시간은 별도로 확보
+    n = int(lt * 30)  # 타자 속도(자/초) — 읽기 시간은 별도로 확보
     shown = 0
     for i, ln in enumerate(lines):
         part = ln[:max(0, n - shown)]; shown += len(ln)
@@ -77,8 +77,12 @@ def caption(img, s, lt, hl=None):
             d.text((x, y), part, font=FONT, fill=CREAM, fontmode="1")
     return img
 
+READ_WPS = 3.2  # 영어 읽기 속도(단어/초) — 정보 전달용이라 느리게
 def read_time(s):
-    return 0 if not s else 1.0 + len(s.replace(" ", "")) / READ_CPS
+    if not s: return 0
+    if sum(ord(c) > 0x3000 for c in s) > len(s) * 0.3:  # 한글 위주
+        return 1.0 + len(s.replace(" ", "")) / READ_CPS
+    return 1.0 + len(s.split()) / READ_WPS
 
 def status_fx(img, statuses, hp, lt):
     """상태이상 화면 효과: 피로=채도↓, 저HP=붉은 맥박 테두리"""

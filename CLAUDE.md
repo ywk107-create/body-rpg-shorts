@@ -17,7 +17,7 @@
 ## 제작 명령
 - `python check.py specs.json` 검수만 / `python make.py specs.json [E06 E07]` 검수 후 렌더 (오류 있으면 렌더 안 함)
 - 업로드 확정 후 `--commit` 붙여 다시 실행 → 이력·P1 시트 반영
-- 결과: `out/<ID>/<ID>.mp4`, `contact.png`(확인은 이것 1장만), `upload.txt`(제목·캡션·고정댓글·자막 스크립트), `check.txt`
+- 결과: `out/<ID>/<ID>.mp4`, `contact.png`(확인은 이것 1장만), `upload.txt`(영어 제목·캡션·고정댓글·스크립트 + 한국어 참고), `check.txt`
 - 예시: `specs.json` (E01 감기, E02 스쿼트, E04 발목 1/2, E06 4시간 수면)
 
 ## 폴더
@@ -28,10 +28,10 @@
 - `state_*.json` 업로드 이력·P1 능력치 (지우지 말 것)
 
 ## 명세서 규칙 (비트 구조)
-- 필수: id, category, region(leg|arm|ankle|nose|brain|skin…), hero(virus|rod|cluster|none), title_ko, title_en, struct, events, stat_delta, beats[], reality_note, sources
-- beats[]: {scene, say(한글 설명 ≤3줄), hl(강조어), hp, status[], time}
+- 필수: id, category, region(leg|arm|ankle|nose|brain|skin…), hero(virus|rod|cluster|none), title_ko, title_en, struct, events, stat_delta, beats[], reality_note, reality_note_en, sources
+- **대상: 영어권.** beats[]: {scene, say(영어 설명 ≤3줄), hl(강조어), hp, status[], time} + 선택 say_ko/hl_ko(한국어 참고용)
   - 첫 비트 = 도입(hook_*), 두 번째 = "entry"(진입 연출 자동 선택), 마지막 = sheet 또는 cliff
-  - say는 "무엇이 → 왜 → 그래서" 인과 설명. 길이는 읽기 시간(8자/초)으로 자동 계산
+  - say는 "무엇이 → 왜 → 그래서" 인과 설명. 길이는 읽기 시간(영어 3.2단어/초)으로 자동 계산
   - hp가 깎이면 반드시 status 표시 (SORE, FATIGUE, INFECTED, FEVER, SPRAIN, SWELL, FOCUS-, REGEN, PUMP)
 - 장면 목록: `engine/scenes.py`의 SCENES 마지막 블록만 본다 (장면별 허용 부위 포함)
 - 선택: banner, compare[A,B], series{part,of}, next_en, item{...}, regen_base(tissue|fascicle|leg)
