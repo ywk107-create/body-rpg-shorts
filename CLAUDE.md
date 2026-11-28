@@ -1,7 +1,8 @@
 # 픽셀 밀리터리 쇼츠 제작 시스템 (구 몸속 RPG)
 
 > **2026-11 방향 전환: 한국인 대상 군사 채널.** 신규 작업은 `mil/` 기준. 인체(몸속 RPG) 엔진은 참고용으로만 유지.
-> - `mil/assets_bpy.py`: Blender(bpy, `/tmp/bvenv` 등 bpy 설치된 파이썬)로 장비 3D 샷 렌더 → `out/shots/<샷>/` + anchors.json
+> - `mil/assets_bpy.py`: Blender(bpy)로 장비 3D 샷 렌더 → `out/shots/<샷>/` + anchors.json
+>   - 집 PC: `pip install bpy` 된 파이썬으로 실행. 그래픽카드 쓰려면 `MIL_GPU=OPTIX`(엔비디아 RTX) / `CUDA` / `HIP`(AMD) / `METAL`(맥). 빠른 미리보기는 `MIL_ENGINE=WORKBENCH`
 > - `mil/ui.py`: 270x480 픽셀 그래픽(고정 팔레트 픽셀화, 지도, 궤적, 콜아웃, 게이지, 챕터 카드, 한글 자막) → 4배 출력
 > - `mil/episodes.py`: 예시 M01(미사일 방어 시뮬레이션), W01(K9 해부). `python mil/episodes.py all`
 > - 시리즈: 병기 해부 / 방어망 시뮬레이션 / 그날의 기록(실제 사건, 추모 톤·게임요소 금지) / 최전방 지도
