@@ -156,6 +156,12 @@ SFX = {
     "alarm_2tone": lambda: np.concatenate([pulse(midi(n), int(0.15 * SR), 0.5) * 0.3 for n in (81, 76, 81, 76)]),
     "blip":       lambda: pulse(midi(84), int(0.025 * SR), 0.5) * 0.15,
     "fanfare_short": lambda: stinger([67, 72, 76, 79], [0.06, 0.06, 0.06, 0.3]),
+    # 군사 채널용
+    "boom": lambda: (lambda n: (np.sin(2 * np.pi * np.cumsum(np.geomspace(90, 30, n)) / SR) * 0.9 + noise(n, 7, 6) * 0.7) * np.exp(-np.linspace(0, 6, n)))(int(0.9 * SR)),
+    "launch_roar": lambda: (lambda n: noise(n, 9, 3) * np.concatenate([np.linspace(0, 1, n // 5), np.ones(n - n // 5 - n // 3), np.linspace(1, 0, n // 3)]) * 0.6
+                            + sweep(80, 220, n / SR, 0.5) * 0.15)(int(1.6 * SR)),
+    "radar_ping": lambda: tri(midi(93), int(0.35 * SR)) * np.exp(-np.linspace(0, 7, int(0.35 * SR))) * 0.5,
+    "lock_beep": lambda: np.concatenate([pulse(midi(88), int(0.06 * SR), 0.5) * 0.3, np.zeros(int(0.03 * SR))] * 3 + [pulse(midi(95), int(0.25 * SR), 0.5) * 0.3]),
 }
 
 def save(sig, path):
