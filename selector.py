@@ -1,6 +1,6 @@
 """에피소드 명세서 → 연출 자동 선택 + P1 시트 누적 + 업로드 텍스트 생성"""
 import json, sys, os
-from library import ENTRIES, TRANSITIONS, CATEGORIES, SFX, EVIDENCE, STATS
+from library import ENTRIES, TRANSITIONS, CATEGORIES, SFX, EVIDENCE, STATS, ENTRY_REGIONS
 
 HIST = os.path.join(os.path.dirname(__file__), "state_history.json")
 SHEET = os.path.join(os.path.dirname(__file__), "state_p1_sheet.json")
@@ -17,6 +17,8 @@ def pick_entry(spec, history):
         s += 3 * len(e["struct"] & set(spec["struct"]))
         s += 2 * len(e["event"] & set(spec["events"]))
         s += (3 if k == cat["prefer"][0] else 2) if k in cat["prefer"] else 0
+        need = ENTRY_REGIONS.get(k)
+        if spec.get("region") and need is not None: s += 4 if spec["region"] in need else -20  # 부위 안 맞으면 사실상 제외
         s -= 4 if k in recent else 0          # 최근 3편 중복 감점
         s -= 6 if history and history[-1]["entry"] == k else 0  # 직전 편과 동일 금지급
         scores[k] = s

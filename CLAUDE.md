@@ -15,24 +15,28 @@
 | (선택) 한/영 캡션 번역, 해시태그 | Haiku |
 
 ## 제작 명령
-- `python make.py specs.json` 전체 렌더 / `python make.py specs.json E06 E07` 일부만
-- 업로드 확정 후 `--commit` 붙여 다시 실행 → 이력·P1 시트 반영 (렌더만 할 땐 붙이지 않음)
-- 결과: `out/<ID>/<ID>.mp4`, `contact.png`(확인은 이것 1장만), `upload.txt`(제목·캡션·해시태그·고정댓글)
-- 명세서 예시는 `specs_sample.json` (E01 감기, E02 스쿼트, E03 마그네슘, E04 발목 1/2, E05 종이베임)
+- `python check.py specs.json` 검수만 / `python make.py specs.json [E06 E07]` 검수 후 렌더 (오류 있으면 렌더 안 함)
+- 업로드 확정 후 `--commit` 붙여 다시 실행 → 이력·P1 시트 반영
+- 결과: `out/<ID>/<ID>.mp4`, `contact.png`(확인은 이것 1장만), `upload.txt`(제목·캡션·고정댓글·자막 스크립트), `check.txt`
+- 예시: `specs.json` (E01 감기, E02 스쿼트, E04 발목 1/2, E06 4시간 수면)
 
 ## 폴더
 - `library.py` 연출·카테고리·BGM·효과음 태그 (데이터만)
 - `selector.py` 명세서 → 진입 연출/전환/BGM 자동 선택, P1 시트 누적, 고정댓글 생성
-- `engine/` 그림: `lib`(폰트·UI), `anim`(감기 장면·전환), `entry`(터널 3경로), `entries2`(진입 7종), `extras`(비교분할·아이템카드·P1시트·2부작엔딩·루프)
+- `engine/` 그림: `scenes`(도입·본문 장면), `hudx`(HP·상태이상·한글 자막, Galmuri 폰트 OFL), `lib`(폰트·UI), `anim`(감기 장면·전환), `entry`(터널 3경로), `entries2`(진입 7종), `extras`(비교분할·아이템카드·P1시트·2부작엔딩·루프)
 - `audio/synth.py` 칩튠 BGM 8곡·효과음 10종 합성 (자체 저작권) / `audio/mix.py` 교차페이드·덕킹
 - `state_*.json` 업로드 이력·P1 능력치 (지우지 말 것)
 
-## 명세서 규칙
-- 필수: id, hero(virus|rod|cluster|pill|none), hook{banner,q1,q2,q3,dmg|pop,count}, category, title_ko, title_en, struct, events, cuts[{role, change}], stat_delta, sfx, reality_note, sources
-- role: hook / entry / conflict / recovery / result / cliff — **BGM은 role로 자동 결정, 직접 지정 금지**
-- 컷 선택 필드: time("DAY 3"), log([영문 1줄, 영문 2줄])
-- 선택: status, next_en(2부작 다음편), item{name, en, evidence S|A|B|C, effects[[문구, ±1]], time}, compare[A, B], series{part, of}
-- 화면 UI 텍스트는 영어(비트맵 폰트), 한국어는 캡션·고정댓글로
+## 명세서 규칙 (비트 구조)
+- 필수: id, category, region(leg|arm|ankle|nose|brain|skin…), hero(virus|rod|cluster|none), title_ko, title_en, struct, events, stat_delta, beats[], reality_note, sources
+- beats[]: {scene, say(한글 설명 ≤3줄), hl(강조어), hp, status[], time}
+  - 첫 비트 = 도입(hook_*), 두 번째 = "entry"(진입 연출 자동 선택), 마지막 = sheet 또는 cliff
+  - say는 "무엇이 → 왜 → 그래서" 인과 설명. 길이는 읽기 시간(8자/초)으로 자동 계산
+  - hp가 깎이면 반드시 status 표시 (SORE, FATIGUE, INFECTED, FEVER, SPRAIN, SWELL, FOCUS-, REGEN, PUMP)
+- 장면 목록: `engine/scenes.py`의 SCENES 마지막 블록만 본다 (장면별 허용 부위 포함)
+- 선택: banner, compare[A,B], series{part,of}, next_en, item{...}, regen_base(tissue|fascicle|leg)
+- BGM·효과음·전환은 자동. 직접 지정 금지
+- 검수기가 막는 것: 제목 키워드↔부위 불일치(스쿼트인데 팔 등), 장면↔부위 불일치, 20~30초 밖, 자막 3줄 초과, 출처 없음
 - reality_note·sources는 사람이 검수한 뒤에만 렌더
 
 ## 금지

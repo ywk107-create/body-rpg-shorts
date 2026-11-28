@@ -144,7 +144,7 @@ def logbox(d, l1, l2, t, speed=28):
 VIR_PATHS = [(-20, 60, 30, 104), (-30, 120, 44, 88), (-10, 220, 18, 140), (-40, 90, 60, 120),
              (-25, 170, 34, 160), (-50, 140, 24, 80), (-35, 200, 50, 146), (-60, 110, 38, 126)]
 
-def scene0(t):
+def scene0(t, panel=True):
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); tiles(d)
     mode = 'ah' if t < 1.7 else 'sneeze'
     lean = -3 if 1.1 < t < 1.7 else (2 if 1.7 <= t < 1.9 else 0)
@@ -174,7 +174,7 @@ def scene0(t):
         text(d, bx + 34, 70 - 0, "ENEMY RAID!", CREAM) if False else None
         text(d, bx + 40, 70, "ENEMY RAID", CREAM)
     # hook panel
-    if t > 0.25:
+    if panel and t > 0.25:
         sc = eout(clamp((t - 0.25) / 0.2))
         off = int((1 - sc) * 20)
         box(d, 4, 184 + off, 150, 56, (60, 20, 22), WARN)

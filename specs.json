@@ -1,0 +1,322 @@
+[
+ {
+  "id": "E01",
+  "category": "illness",
+  "region": "nose",
+  "hero": "virus",
+  "title_ko": "감기 걸리면 몸속에서 생기는 일",
+  "title_en": "Your body vs a cold",
+  "struct": [
+   "tube"
+  ],
+  "events": [
+   "invade",
+   "heal"
+  ],
+  "stat_delta": {
+   "IMM": 2,
+   "VIT": -1
+  },
+  "banner": "CLEARED!",
+  "regen_base": "tissue",
+  "beats": [
+   {
+    "scene": "hook_sneeze",
+    "say": "에취! 감기 바이러스가 몸에 들어왔다",
+    "hp": 100,
+    "time": "DAY 0"
+   },
+   {
+    "scene": "entry",
+    "say": "바이러스는 콧속 점막으로 침투해요",
+    "hl": "콧속 점막",
+    "hp": 85,
+    "status": [
+     "INFECTED"
+    ],
+    "time": "DAY 0"
+   },
+   {
+    "scene": "invade",
+    "say": "점막 세포 안에 들어가 자기 복제를 시작해요",
+    "hl": "자기 복제",
+    "hp": 75,
+    "status": [
+     "INFECTED"
+    ],
+    "time": "DAY 1"
+   },
+   {
+    "scene": "battle",
+    "say": "면역세포 출동! 콧물·기침·열은 이 싸움의 흔적이에요",
+    "hl": "싸움의 흔적",
+    "hp": 60,
+    "status": [
+     "INFECTED",
+     "FEVER"
+    ],
+    "time": "DAY 3"
+   },
+   {
+    "scene": "regen",
+    "say": "대부분 7~10일이면 바이러스를 이겨내요",
+    "hp": 90,
+    "status": [
+     "REGEN"
+    ],
+    "time": "DAY 7"
+   },
+   {
+    "scene": "result",
+    "say": "감기 바이러스는 200종이 넘어서 또 걸릴 수 있어요",
+    "hl": "200종",
+    "hp": 100,
+    "time": "DAY 10"
+   },
+   {
+    "scene": "sheet",
+    "say": "면역 +2. 손 씻기가 최고의 방어구!"
+   }
+  ],
+  "reality_note": "감기는 리노바이러스 등 200종 이상의 바이러스가 원인이며, 콧물·기침 같은 증상 상당 부분은 면역 반응에서 옵니다. 대개 7~10일 안에 회복합니다.",
+  "sources": [
+   "CDC: About Common Cold",
+   "StatPearls: Common Cold"
+  ]
+ },
+ {
+  "id": "E02",
+  "category": "exercise",
+  "region": "leg",
+  "hero": "none",
+  "title_ko": "스쿼트하면 허벅지에 생기는 일",
+  "title_en": "What squats do to your thighs",
+  "struct": [
+   "tissue",
+   "cell"
+  ],
+  "events": [
+   "growth",
+   "damage"
+  ],
+  "stat_delta": {
+   "STR": 2,
+   "END": 1
+  },
+  "banner": "LEVEL UP!",
+  "compare": [
+   "PROTEIN OK",
+   "LOW PROTEIN"
+  ],
+  "beats": [
+   {
+    "scene": "hook_gym_squat",
+    "say": "스쿼트 10회! 이때 허벅지 속에선 무슨 일이 생길까?",
+    "hp": 100,
+    "time": "SET 1"
+   },
+   {
+    "scene": "entry",
+    "say": "허벅지 앞쪽 근육, 대퇴사두근으로 들어가 볼게요",
+    "hl": "대퇴사두근",
+    "hp": 100,
+    "time": "SET 1"
+   },
+   {
+    "scene": "microtear",
+    "say": "무게를 버티면 근섬유에 아주 작은 손상이 생겨요",
+    "hl": "작은 손상",
+    "hp": 80,
+    "status": [
+     "SORE"
+    ],
+    "time": "SET 3"
+   },
+   {
+    "scene": "rebuild",
+    "say": "쉬는 동안 몸이 단백질을 만들어 섬유를 수리해요",
+    "hl": "단백질",
+    "hp": 90,
+    "status": [
+     "REGEN"
+    ],
+    "time": "+48H"
+   },
+   {
+    "scene": "compare",
+    "say": "먹는 단백질이 충분하면 수리 재료도 넉넉해요",
+    "hp": 90,
+    "status": [
+     "REGEN"
+    ],
+    "time": "+48H"
+   },
+   {
+    "scene": "result",
+    "say": "몇 주간 반복되면 근섬유가 굵어져요",
+    "hl": "굵어져요",
+    "hp": 100,
+    "status": [
+     "PUMP"
+    ],
+    "time": "WEEK 8"
+   },
+   {
+    "scene": "sheet",
+    "say": "근력 +2. 휴식도 훈련의 일부!"
+   }
+  ],
+  "reality_note": "저항운동 후 회복 기간에 근단백질 합성이 증가하며, 이것이 수 주에 걸쳐 누적되면 근비대가 나타납니다. 근육통(DOMS)의 정확한 원인은 아직 연구 중입니다.",
+  "sources": [
+   "Schoenfeld 2010, J Strength Cond Res",
+   "Jäger et al. 2017, ISSN Position Stand: Protein and Exercise"
+  ]
+ },
+ {
+  "id": "E04",
+  "category": "injury",
+  "region": "ankle",
+  "hero": "none",
+  "title_ko": "발목을 접질리면 생기는 일",
+  "title_en": "What happens when you sprain your ankle",
+  "series": {
+   "part": 1,
+   "of": 2
+  },
+  "next_en": "LIGAMENT REPAIR",
+  "struct": [
+   "joint"
+  ],
+  "events": [
+   "damage"
+  ],
+  "stat_delta": {
+   "END": -2
+  },
+  "beats": [
+   {
+    "scene": "hook_ankle_trip",
+    "say": "계단에서 발을 헛디뎌 발목을 접질렸다!",
+    "hp": 100,
+    "time": "0 SEC"
+   },
+   {
+    "scene": "entry",
+    "say": "발이 안쪽으로 꺾이면 바깥쪽 인대가 확 늘어나요",
+    "hl": "바깥쪽 인대",
+    "hp": 75,
+    "status": [
+     "SPRAIN"
+    ],
+    "time": "0 SEC"
+   },
+   {
+    "scene": "scan_ankle",
+    "say": "가장 흔히 다치는 곳은 발목 바깥쪽 앞 인대예요",
+    "hl": "바깥쪽 앞 인대",
+    "hp": 75,
+    "status": [
+     "SPRAIN"
+    ],
+    "time": "+1 MIN"
+   },
+   {
+    "scene": "inflame",
+    "say": "붓고 아픈 건 혈액과 면역세포가 몰려와 수리를 시작한 신호예요",
+    "hl": "수리를 시작",
+    "hp": 65,
+    "status": [
+     "SPRAIN",
+     "SWELL"
+    ],
+    "time": "+1H"
+   },
+   {
+    "scene": "cliff",
+    "say": "늘어난 인대는 어떻게 다시 붙을까? 회복 과정은 2편에서!"
+   }
+  ],
+  "reality_note": "발목 염좌는 대부분 발이 안쪽으로 꺾이는 내번 손상이며, 전거비인대(ATFL)가 가장 흔히 손상됩니다. 심한 통증·체중 부하 불가 시 진료가 필요합니다.",
+  "sources": [
+   "AAOS OrthoInfo: Sprained Ankle",
+   "StatPearls: Ankle Sprain"
+  ]
+ },
+ {
+  "id": "E06",
+  "category": "sleep",
+  "region": "brain",
+  "hero": "none",
+  "title_ko": "4시간만 자면 몸에 생기는 일",
+  "title_en": "What 4 hours of sleep does to you",
+  "struct": [
+   "brain"
+  ],
+  "events": [
+   "sleep"
+  ],
+  "stat_delta": {
+   "FOC": -2,
+   "REC": -1
+  },
+  "beats": [
+   {
+    "scene": "hook_bed_night",
+    "say": "새벽 3시, 아직 못 잤다. 알람은 7시…",
+    "hp": 90,
+    "time": "3AM",
+    "status": [
+     "FATIGUE"
+    ]
+   },
+   {
+    "scene": "entry",
+    "say": "잠들면 뇌파가 점점 느려지며 깊은 잠으로 들어가요",
+    "hl": "깊은 잠",
+    "hp": 90,
+    "time": "3AM"
+   },
+   {
+    "scene": "hypnogram",
+    "say": "4시간 만에 알람! 렘수면은 후반에 몰려 있어서 크게 줄어요",
+    "hl": "렘수면",
+    "hp": 70,
+    "status": [
+     "FATIGUE"
+    ],
+    "time": "7AM"
+   },
+   {
+    "scene": "tired_day",
+    "say": "잠이 모자라면 집중력·반응 속도가 떨어지고 배고픔도 커지기 쉬워요",
+    "hl": "집중력",
+    "hp": 40,
+    "status": [
+     "FATIGUE",
+     "FOCUS-"
+    ],
+    "time": "2PM"
+   },
+   {
+    "scene": "brain_clean",
+    "say": "푹 자면 뇌 노폐물 청소가 활발해진다는 동물 연구도 있어요",
+    "hl": "동물 연구",
+    "hp": 75,
+    "status": [
+     "REGEN"
+    ],
+    "time": "NIGHT 2"
+   },
+   {
+    "scene": "sheet",
+    "say": "하루 부족은 회복되지만, 쌓이면 디버프가 길어져요"
+   }
+  ],
+  "reality_note": "수면 후반부에 렘수면 비중이 커서 일찍 깨면 렘수면이 특히 줄어듭니다. 수면 부족은 주의력·반응속도 저하와 연관되며, 식욕 호르몬 변화는 연구마다 차이가 있습니다. 뇌 노폐물 청소(글림프 시스템)는 주로 동물 연구 결과입니다.",
+  "sources": [
+   "CDC: About Sleep",
+   "Xie et al. 2013, Science (mice)",
+   "Spiegel et al. 2004, Ann Intern Med"
+  ]
+ }
+]

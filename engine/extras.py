@@ -44,11 +44,11 @@ def item_card(img, t, name, effects, duration, grade, icon_col=(250, 200, 80)):
 def stat_sheet(t, before, after, ep_title="EPISODE CLEAR"):
     """P1 캐릭터 시트 카드 (엔딩). before/after: {STAT: int}"""
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); tiles(d)
-    box(d, 8, 66, 150, 170, (34, 38, 26), CREAM)
+    box(d, 8, 66, 150, 124, (34, 38, 26), CREAM)
     text(d, 16, 72, "P1 CHARACTER", GOLD); text(d, 16, 82, ep_title[:22], CREAM)
     d.line([14, 93, 150, 93], fill=(90, 96, 70))
     for i, s in enumerate(STATS):
-        y = 100 + i * 21; b, a = before.get(s, 10), after.get(s, 10)
+        y = 99 + i * 15; b, a = before.get(s, 10), after.get(s, 10)
         q = eout(clamp((t - 0.3 - i * 0.12) / 0.4))
         v = b + (a - b) * q
         text(d, 16, y, s, CREAM)

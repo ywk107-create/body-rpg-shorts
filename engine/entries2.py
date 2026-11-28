@@ -118,6 +118,15 @@ def _lvl_arm(d, t):
     d.polygon([(112, 150), (140, 90), (158, 96), (130, 160)], fill=SKIN)
     d.ellipse([136, 72, 162, 100], fill=SKIN_D)
     return (75, 150)
+def _lvl_leg(d, t):  # 허벅지 측면 — 대퇴사두근(앞쪽) 타겟
+    tiles(d)
+    d.polygon([(40, 60), (100, 60), (112, 200), (104, 270), (70, 270), (56, 200)], fill=SKIN)  # 허벅지~무릎
+    d.line([(100, 60), (112, 200), (104, 270)], fill=SKIN_D, width=2)
+    pump = 0.5 + 0.5 * math.sin(t * 6)
+    d.ellipse([86 - int(3 * pump), 90, 118 + int(3 * pump), 200], fill=SKIN)  # 앞쪽 불룩(대퇴사두)
+    d.ellipse([80, 236, 106, 262], fill=SKIN_D)  # 무릎
+    text(d, 120, 140, "QUAD", GOLD)
+    return (100, 145)
 def _lvl_muscle(d, t):
     d.rectangle([0, 0, W, H], fill=(236, 196, 170))
     d.ellipse([10, 90, 170, 230], fill=(150, 34, 46)); d.ellipse([14, 94, 166, 226], fill=(206, 66, 76))
@@ -146,10 +155,12 @@ def _lvl_sarcomere(d, t):
             d.rectangle([zz + 18 - int(c * 4), row - 2, zz + 50 + int(c * 4), row + 2], fill=(200, 60, 80))  # myosin
     return (90, 180)
 MAG_LEVELS = [(_lvl_arm, "X1", "ARM"), (_lvl_muscle, "X10", "MUSCLE"), (_lvl_fascicle, "X100", "FIBER"), (_lvl_sarcomere, "X1000", "SARCOMERE")]
-def mag_zoom(t, hero=None):
+def mag_zoom(t, hero=None, region="arm"):
     seg = 0.8
+    levels = list(MAG_LEVELS)
+    if region == "leg": levels[0] = (_lvl_leg, "X1", "THIGH")
     i = min(3, int(t // seg)); lt = t - i * seg
-    fn, mag, name = MAG_LEVELS[i]
+    fn, mag, name = levels[i]
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); tx, ty = fn(d, t)
     if i < 3 and lt > 0.3:
         q = clamp((lt - 0.3) / 0.35)
@@ -159,7 +170,7 @@ def mag_zoom(t, hero=None):
         else:
             im = zoom(im, tx, ty, 1 + 10 * ein((q - 0.4) / 0.6))
             if q > 0.9:
-                nxt = Image.new("RGB", (W, H)); MAG_LEVELS[i + 1][0](ImageDraw.Draw(nxt), t)
+                nxt = Image.new("RGB", (W, H)); levels[i + 1][0](ImageDraw.Draw(nxt), t)
                 im = dither(im, nxt, (q - 0.9) * 10)
     d = ImageDraw.Draw(im)
     box(d, 4, 66, 80, 26, INK, GOLD); text(d, 10, 70, "MAG", CREAM); text(d, 34, 70, mag, GOLD, 1)
@@ -180,7 +191,7 @@ def _leg(d, inside):
         d.polygon([(70, 228), (140, 248), (144, 262), (66, 258)], fill=(240, 230, 204))
         d.line([(104, 214), (124, 238)], fill=(210, 220, 230), width=3)  # 인대
         d.line([(76, 214), (70, 236)], fill=(210, 220, 230), width=3)
-def scan(t, hero=None, hotspot=(114, 226), hot_label="LIGAMENT"):
+def scan(t, hero=None, hotspot=(114, 226), hot_label="LIGAMENT", label=True):
     im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); tiles(d); _leg(d, False)
     inner = Image.new("RGB", (W, H)); di = ImageDraw.Draw(inner); tiles(di)
     for y in range(0, H, 2): di.line([0, y, W, y], fill=(52, 62, 40))
@@ -192,7 +203,7 @@ def scan(t, hero=None, hotspot=(114, 226), hot_label="LIGAMENT"):
         for k, a in ((0, CREAM), (1, GOLD), (2, lerpc(GOLD, INK, 0.4))):
             d.line([0, sy - k, W, sy - k], fill=a)
         for x in range(0, W, 12): d.point((x + int(t * 60) % 12, sy - 4), fill=GOLD)
-    box(d, 4, 66, 84, 14); text(d, 8, 70, "SCAN %d%%" % int(p * 100), GOLD)
+    if label: box(d, 4, 66, 84, 14); text(d, 8, 70, "SCAN %d%%" % int(p * 100), GOLD)
     if p >= 1:
         hx, hy = hotspot
         if int(t * 8) % 2 == 0: d.ellipse([hx - 9, hy - 9, hx + 9, hy + 9], outline=WARN, width=2)

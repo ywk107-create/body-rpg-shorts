@@ -53,3 +53,7 @@ BGM = {
     "clear":   dict(ko="클리어",       bpm=0,   mood="2초 팡파레",                   loop=False),
     "levelup": dict(ko="레벨업/아이템", bpm=0,   mood="1초 상승 징글",                loop=False),
 }
+
+# 진입 연출별 사용 가능한 부위 (None = 무관)
+ENTRY_REGIONS = {"mag_zoom": {"leg", "arm"}, "scan": {"ankle", "leg"}, "impact": {"ankle", "leg"},
+                 "tunnel": {"nose", "mouth"}, "eeg_rail": {"brain"}, "canyon": {"skin"}, "layer_drop": {"skin"}, "body_map": None}
