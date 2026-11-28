@@ -4,7 +4,7 @@ import sys, os, json, math, random, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, f"{ROOT}/mil", f"{ROOT}/audio"]
 from PIL import Image, ImageDraw
-import ui
+import ui, fx as FX
 from ui import W, H, S, INK, CREAM, GOLD, RED, HUD, CYAN
 from mix import mix
 
@@ -17,9 +17,10 @@ class Shot:
     def __init__(self, name):
         d = f"{SHOTS}/{name}"; self.files = sorted(f for f in os.listdir(d) if f.endswith(".png"))
         self.anch = json.load(open(f"{d}/anchors.json")); self.d = d; self.cache = {}
+        self.pal = None  # 포스터라이즈 모드 (ui.shot_palette 로 고정 팔레트 모드 전환 가능)
     def at(self, t):
         i = min(len(self.files) - 1, int(t * 15))  # 3D는 15fps → 픽셀아트 리듬
-        if i not in self.cache: self.cache[i] = ui.pixelize(Image.open(f"{self.d}/{self.files[i]}").convert("RGBA"))
+        if i not in self.cache: self.cache[i] = ui.pixelize(Image.open(f"{self.d}/{self.files[i]}").convert("RGBA"), pal=self.pal)
         return self.cache[i], self.anch[i]
 
 def comp(bg, shot_img, dy=0):
@@ -150,12 +151,17 @@ def m_sum(t):
 
 M01 = dict(id="M01", series="방어망 시뮬레이션", sub="탄도미사일 요격", title="북한 미사일이 날아오면 몇 분 안에 무슨 일이?",
     beats=[
-        (m_hook, 3.4, "북한이 탄도미사일을 쐈다. 떨어지기까지 남은 시간은 단 몇 분.", "몇 분", "warning", [(2.2, "launch_roar"), (0.0, "alarm_2tone")], "flash"),
+        (m_hook, 3.4, "북한이 탄도미사일을 쐈다. 떨어지기까지 남은 시간은 단 몇 분.", "몇 분", "warning", [(2.2, "launch_roar"), (0.0, "alarm_2tone")], "flash",
+         lambda: dict(grade="night", camera=dict(dolly=(1.0, 1.08), dolly_t=3.4, punch=[(2.2, 0.15)], shake=[(2.2, 4)], center=(120, 230)),
+                      particles=[dict(type="dust", at=2.2, xy=(SH["tel"].anch[33]["tail"][0], 300), n=26), dict(type="embers", at=2.3, xy=(SH["tel"].anch[33]["tail"][0], 280), n=14)])),
         (m_map, 0, "발사 순간, 위성과 조기경보 레이더가 불꽃의 열과 궤적을 잡아내요.", "조기경보 레이더", "stealth", [(0.3, "radar_ping"), (1.3, "radar_ping"), (2.3, "radar_ping")], "push"),
         (m_side, 0, "미사일은 높이 솟았다가 포물선을 그리며 떨어져요. 노리는 건 마지막 종말 단계.", "종말 단계", "stealth", [(0.2, "whoosh_rise")], "dither"),
         (m_calc, 0, "컴퓨터가 떨어질 곳을 계산하고, 요격할 무기를 고릅니다.", "계산", "battle", [(0.4, "blip"), (0.9, "blip"), (1.6, "lock_beep")], "push"),
-        (m_vls, 3.0, "천궁-II는 발사통에서 먼저 튀어나온 뒤, 공중에서 점화해요.", "공중에서 점화", "battle", [(0.8, "zap"), (1.4, "launch_roar")], "flash"),
-        (m_hit, 0, "그리고 날아오는 미사일에 직접 부딪쳐 파괴. 직격 방식이에요.", "직격", "battle", [(1.8, "boom")], "dither"),
+        (m_vls, 3.0, "천궁-II는 발사통에서 먼저 튀어나온 뒤, 공중에서 점화해요.", "공중에서 점화", "battle", [(0.8, "zap"), (1.4, "launch_roar")], "flash",
+         dict(grade="night", weather="snow", slowmo=(1.25, 1.75, 0.25), camera=dict(punch=[(1.4, 0.1)]))),
+        (m_hit, 0, "그리고 날아오는 미사일에 직접 부딪쳐 파괴. 직격 방식이에요.", "직격", "battle", [(1.8, "boom")], "dither",
+         dict(slowmo=(1.6, 2.2, 0.25), camera=dict(punch=[(1.8, 0.22)], center=(150, 175)),
+              particles=[dict(type="shockring", at=1.8, xy=(150, 170)), dict(type="sparks", at=1.8, xy=(150, 170), n=50), dict(type="debris", at=1.85, xy=(150, 170), n=24)])),
         (m_sum, 0, "발사부터 요격까지, 이 모든 게 단 몇 분 안에 벌어집니다.", "단 몇 분", "clear", [(0.3, "blip"), (0.75, "blip"), (1.2, "blip"), (1.65, "blip"), (2.1, "jingle_up")], "iris"),
     ],
     sources=["국방부 국방백서(한국형미사일방어 KAMD)", "방위사업청·LIG넥스원 천궁-II(M-SAM) 공개 자료", "국방일보"],
@@ -270,12 +276,22 @@ def k_spec(t):
 
 W01 = dict(id="W01", series="병기 해부", sub="K9 자주포", title="K9 자주포는 어떻게 15초에 3발을 쏠까?",
     beats=[
-        (k_hook, 3.4, "K9 자주포는 15초 만에 3발을 쏜다. 어떻게 가능할까?", "15초", "battle", [(1.3, "boom"), (2.0, "boom"), (2.7, "boom")], "flash"),
-        (k_cut, 3.0, "비밀은 포탑 안. 포탄을 자동으로 옮기는 장전 장치가 있어요.", "장전 장치", "stealth", [(0.2, "whoosh_rise"), (0.8, "blip"), (1.2, "blip"), (1.6, "blip"), (2.0, "blip")], "dither"),
+        (k_hook, 3.4, "K9 자주포는 15초 만에 3발을 쏜다. 어떻게 가능할까?", "15초", "battle", [(1.3, "boom"), (2.0, "boom"), (2.7, "boom")], "flash",
+         lambda: dict(grade="dawn", slowmo=(2.65, 3.1, 0.25),
+                      camera=dict(punch=[(f, 0.1) for f in FIRE], center=(150, 200)),
+                      particles=[p for f in FIRE for p in (dict(type="shockring", at=f, xy=(SH["k9_hook"].anch[int(f * 15)]["muzzle"][0], SH["k9_hook"].anch[int(f * 15)]["muzzle"][1] - 90)),
+                                                           dict(type="dust", at=f, xy=(SH["k9_hook"].anch[int(f * 15)]["turret"][0] + 20, 300), n=12))])),
+        (k_cut, 3.0, "비밀은 포탑 안. 포탄을 자동으로 옮기는 장전 장치가 있어요.", "장전 장치", "stealth", [(0.2, "whoosh_rise"), (0.8, "blip"), (1.2, "blip"), (1.6, "blip"), (2.0, "blip")], "dither",
+         dict(camera=dict(dolly=(1.0, 1.06), dolly_t=4.0))),
         (k_load, 3.0, "포탄은 기계가 밀어 넣고, 장약은 승무원이 넣는 반자동 방식이에요.", "반자동", "stealth", [(1.9, "hit_crunch"), (2.1, "lock_beep")], "push"),
-        (k_fcs, 0, "사격통제장치가 위치와 각도를 계산해, 멈춘 뒤 30초 안에 첫 발을 쏴요.", "30초 안에", "battle", [(0.3, "blip"), (0.75, "blip"), (1.2, "blip"), (1.65, "blip"), (2.1, "lock_beep")], "flash"),
-        (k_mrsi, 3.4, "각도를 바꿔 쏘면 3발이 같은 순간에 떨어지게 할 수도 있어요.", "같은 순간", "battle", [(0.2, "boom"), (1.0, "boom"), (1.8, "boom"), (3.0, "boom")], "push"),
-        (k_scoot, 3.0, "쏘고 바로 자리를 옮겨서, 적의 반격 사격을 피해요.", "자리를 옮겨", "battle", [(0.1, "whoosh_rise"), (2.2, "boom")], "dither"),
+        (k_fcs, 0, "사격통제장치가 위치와 각도를 계산해, 멈춘 뒤 30초 안에 첫 발을 쏴요.", "30초 안에", "battle", [(0.3, "blip"), (0.75, "blip"), (1.2, "blip"), (1.65, "blip"), (2.1, "lock_beep")], "flash",
+         dict(grade="crt")),
+        (k_mrsi, 3.4, "각도를 바꿔 쏘면 3발이 같은 순간에 떨어지게 할 수도 있어요.", "같은 순간", "battle", [(0.2, "boom"), (1.0, "boom"), (1.8, "boom"), (3.0, "boom")], "push",
+         dict(weather="fog", camera=dict(punch=[(3.0, 0.2)], center=(200, 280)),
+              particles=[dict(type="shockring", at=3.0, xy=(238, 298)), dict(type="debris", at=3.0, xy=(238, 296), n=30), dict(type="dust", at=3.0, xy=(238, 300), n=20)])),
+        (k_scoot, 3.0, "쏘고 바로 자리를 옮겨서, 적의 반격 사격을 피해요.", "자리를 옮겨", "battle", [(0.1, "whoosh_rise"), (2.2, "boom")], "dither",
+         lambda: dict(grade="dawn", camera=dict(dolly=(1.0, 1.08), dolly_t=4.0),
+                      particles=[dict(type="dust", at=0.0, xy=(SH["k9_scoot"].anch[0]["turret"][0] - 20, 240), n=24), dict(type="debris", at=2.2, xy=(SH["k9_scoot"].anch[0]["turret"][0], SH["k9_scoot"].anch[0]["turret"][1] - 60), n=20)])),
         (k_spec, 0, "여러 나라가 도입한 K-방산 대표 무기, K9 자주포.", "K-방산", "levelup", [(0.3, "blip"), (0.55, "blip"), (0.8, "blip"), (1.05, "blip"), (1.3, "jingle_up")], "iris"),
     ],
     sources=["한화에어로스페이스 K9 자주포 제품 소개", "방위사업청 공개 자료", "국방일보"],
@@ -303,28 +319,39 @@ def overlay(im, ep, beat, lt):
     d = ImageDraw.Draw(im); ui.series_tag(d, ep["series"], ep["sub"])
     return ui.caption(im, beat[2], lt, beat[3])
 
+def inv_map(a, sm):
+    if not sm or a < sm[0]: return a
+    if a < sm[1]: return sm[0] + (a - sm[0]) / sm[2]
+    return a + FX.slowmo_extra(sm)
+
 def render(ep):
     od = f"{ROOT}/out/{ep['id']}"; os.makedirs(od, exist_ok=True)
-    durs = [max(b[1], ui.read_time(b[2]) + 0.3) for b in ep["beats"]]
+    fxs = [(b[7]() if callable(b[7]) else b[7]) if len(b) > 7 else {} for b in ep["beats"]]
+    base = [max(b[1], ui.read_time(b[2]) + 0.3) for b in ep["beats"]]
+    durs = [base[i] + FX.slowmo_extra(fxs[i].get("slowmo")) for i in range(len(base))]
+    def frame(i, lt):
+        b = ep["beats"][i]; f = fxs[i]; st = FX.slowmo_map(lt, f.get("slowmo"))
+        ui.DEFER["on"] = True; ui.DEFER["last"] = None
+        im = b[0](st); ui.DEFER["on"] = False
+        im = ui.vignette(FX.apply(im, f, lt, st), 0.35)
+        if ui.DEFER["last"]: im = ui.title_card(im, *ui.DEFER["last"])
+        return overlay(im, ep, b, lt)
     TR = 0.35; files, segs, fx, t0, thumbs = [], [], [], 0.0, []
     for i, b in enumerate(ep["beats"]):
-        fn, dur = b[0], durs[i]
-        tn = int(TR * FPS) if i else 0
-        if i:
-            pb = ep["beats"][i - 1]; A = overlay(pb[0](durs[i - 1] - 0.01), ep, pb, 99); B = fn(0)
+        dur = durs[i]; tn = int(TR * FPS) if i else 0
+        if i: A = frame(i - 1, durs[i - 1] - 0.01); B = FX.apply(b[0](0), fxs[i], 0, 0)
         path = f"{od}/b{i}.mp4"
         pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-f", "mp4", path + ".tmp"], stdin=subprocess.PIPE)
         n = tn + int(round(dur * FPS))
         for k in range(n):
-            if k < tn: fr = transition(b[6], A, B, k / tn)
-            else:
-                lt = (k - tn) / FPS; fr = overlay(ui.vignette(fn(lt), 0.35), ep, b, lt)
+            fr = transition(b[6], A, B, k / tn) if k < tn else frame(i, (k - tn) / FPS)
             if k == n - int(0.4 * FPS): thumbs.append(fr.copy())
             pr.stdin.write(fr.resize((W * S, H * S), Image.NEAREST).tobytes())
         pr.stdin.close(); assert pr.wait() == 0
         os.replace(path + ".tmp", path); files.append(path)
-        segs.append((t0, t0 + n / FPS, b[4])); fx += [(t0 + tn / FPS + a, s) for a, s in b[5]]; t0 += n / FPS
+        sm = fxs[i].get("slowmo")
+        segs.append((t0, t0 + n / FPS, b[4])); fx += [(t0 + tn / FPS + inv_map(a, sm), s) for a, s in b[5]]; t0 += n / FPS
     open(f"{od}/list.txt", "w").write("".join(f"file '{f}'\n" for f in files))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{od}/list.txt", "-c", "copy", f"{od}/silent.mp4"], check=True)
     mix(segs, fx, t0, f"{od}/audio.wav")

@@ -24,16 +24,31 @@ PALETTE = np.array([
     (110, 200, 230), (150, 230, 120),  # HUD
 ], np.float32)
 
-def quantize(rgb, strength=22):
+def quantize(rgb, strength=22, pal=None):
+    pal = PALETTE if pal is None else pal
     a = np.asarray(rgb).astype(np.float32)[..., :3]; h, w, _ = a.shape
     a = a + np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w][..., None] * strength
-    d = ((a[:, :, None, :] - PALETTE[None, None]) ** 2).sum(-1)
-    return PALETTE[d.argmin(-1)].astype(np.uint8)
+    d = ((a[:, :, None, :] - pal[None, None]) ** 2).sum(-1)
+    return pal[d.argmin(-1)].astype(np.uint8)
 
-def pixelize(rgba, contrast=1.3, bright=1.18):
+def shot_palette(rgba, n=40):
+    """샷 고유 팔레트: 한 샷 안에서는 고정(깜빡임 방지) + 기본 팔레트의 외곽선·하이라이트색 포함"""
+    a = np.asarray(rgba); m = a[..., 3] > 127
+    px = a[..., :3][m].reshape(-1, 1, 3)
+    if len(px) < 10: return PALETTE
+    q = Image.fromarray(px.astype(np.uint8)).quantize(colors=n, method=Image.Quantize.MEDIANCUT)
+    p = np.array(q.getpalette()[:n * 3]).reshape(-1, 3).astype(np.float32)
+    return np.vstack([p, PALETTE[[0, 1, 18, 20, 21]]])
+
+def pixelize(rgba, contrast=1.12, bright=1.0, pal=None, strength=14):
     a = np.asarray(rgba).astype(np.float32); alpha = a[..., 3] > 127
     rgb = ((a[..., :3] - 128) * contrast + 128) * bright
-    q = quantize(np.clip(rgb, 0, 255))
+    if pal is None or isinstance(pal, str):  # 채널 포스터라이즈 + 디더: 색상(위장무늬 등)을 살리는 기본 모드
+        lv = 9; h, w_ = alpha.shape
+        th = np.tile(BAYER, (h // 4 + 1, w_ // 4 + 1))[:h, :w_][..., None]
+        q = (np.round(np.clip(rgb, 0, 255) / 255 * lv + th) / lv * 255).clip(0, 255).astype(np.uint8)
+    else:
+        q = quantize(np.clip(rgb, 0, 255), strength, pal)
     out = np.zeros(a.shape, np.uint8); out[..., :3] = q; out[..., 3] = alpha * 255
     al = alpha.astype(np.uint8); grow = np.zeros_like(al)
     for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)): grow |= np.roll(np.roll(al, dy, 0), dx, 1)
@@ -151,8 +166,10 @@ def callout(d, anchor, label_xy, s, col=GOLD, num=None):
     if num:
         d.rectangle([bx, ly - 15, bx + 14, ly - 1], fill=col); d.text((bx + 4, ly - 14), str(num), font=FB11, fill=INK, fontmode="1")
 
+DEFER = {"on": False, "last": None}
 def title_card(im, num, s, p=1.0):
-    """챕터 카드: 번호 스텐실 + 굵은 한글 제목 (아래→위 슬라이드)"""
+    """챕터 카드: 번호 스텐실 + 굵은 한글 제목 (아래→위 슬라이드). DEFER 중엔 UI층에서 따로 그림(카메라 효과 미적용)"""
+    if DEFER["on"]: DEFER["last"] = (num, s, p); return im
     d = ImageDraw.Draw(im); tw_ = FB22.getlength(s); x = (W - tw_) / 2; y = 52 + (1 - p) * 20
     if p <= 0: return im
     d.rectangle([x - 12, y - 6, x + tw_ + 12, y + 30], fill=INK)
