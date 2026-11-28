@@ -121,7 +121,7 @@ def native_microtear(t):
 def title_card(im, num, s, sub=None):
     """챕터 제목 카드 (자체 디자인: 국방 HUD 스타일 — 모서리 브래킷 + 스텐실 번호)"""
     d = ImageDraw.Draw(im); W2 = im.width
-    k = 3; tw_ = tw(s, k); x = (W2 - tw_) // 2; y = 140
+    k = 3; tw_ = tw(s, k); x = (W2 - tw_) // 2; y = 160
     d.rectangle([x - 18, y - 14, x + tw_ + 18, y + 7 * k + 14], fill=(22, 26, 16))
     for (bx, by, sx, sy) in ((x - 18, y - 14, 1, 1), (x + tw_ + 18, y - 14, -1, 1), (x - 18, y + 7 * k + 14, 1, -1), (x + tw_ + 18, y + 7 * k + 14, -1, -1)):
         d.line([bx, by, bx + 14 * sx, by], fill=GOLD, width=3); d.line([bx, by, bx, by + 14 * sy], fill=GOLD, width=3)
