@@ -36,6 +36,7 @@ SCENES.update(kit_record.KIT)  # 그날의 기록용: 조수·시계·밤 해안
 import kit_science
 SCENES.update(kit_science.KIT)  # 원리 과학: 사출좌석·강선 전용 그림
 import kit_3_4; SCENES.update(kit_3_4.KIT)  # 3편 플레어·4편 공습경보
+import kit_9_10; SCENES.update(kit_9_10.KIT)  # 9편 발열팩·10편 인식표
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
