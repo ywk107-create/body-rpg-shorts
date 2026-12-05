@@ -38,6 +38,7 @@ SCENES.update(kit_science.KIT)  # 원리 과학: 사출좌석·강선 전용 그
 import kit_3_4; SCENES.update(kit_3_4.KIT)  # 3편 플레어·4편 공습경보
 import kit_9_10; SCENES.update(kit_9_10.KIT)  # 9편 발열팩·10편 인식표
 import kit_arms; SCENES.update(kit_arms.KIT)  # 병기 해부 범용: 3D 샷·현수장치·단계·제원
+import kit_15_16; SCENES.update(kit_15_16.KIT)  # 16편 제2연평해전 고속정
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
