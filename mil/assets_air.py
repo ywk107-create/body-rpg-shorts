@@ -221,8 +221,8 @@ def msl_launch(k, t):
         a = i * 2.4; g = max(0.0, t - IGN - i * 0.04) * 1.2
         s.location = (math.cos(a) * (0.6 + 2.2 * g), math.sin(a) * (0.6 + 2.2 * g), 0.4 + 0.5 * g); sc = 0.01 + min(1.5, 1.2 * g); s.scale = (sc,) * 3
     for i, s in enumerate(trail):  # 상승 궤적 연기
-        zz = 1.2 + i * max(z + 0.5, 0.1) / len(trail)
-        on = t > IGN and zz < z + 1.0; sc = (0.5 + 0.06 * (len(trail) - i)) if on else 0.01
+        zz = z + 1.6 - i * 0.75  # 미사일 바로 뒤부터 아래로 이어지는 연기 기둥 (멀수록 굵게)
+        on = t > IGN and zz > 0.8; sc = (0.35 + 0.07 * i) if on else 0.01
         s.location = (0.08 * math.sin(i), 0.08 * math.cos(i * 1.7), zz if on else -50); s.scale = (sc,) * 3
     return {"ign": t >= IGN}
 
@@ -276,7 +276,7 @@ SHOTS = {
     # 미사일 범용: 비행(연기 궤적) / 수직 발사(야간) / 분해도(탐색기·유도부·탄두·추진기관)
     "msl_fly": lambda out: run("msl_fly", out, 3.4, build_msl_fly, orbit((-2.0, 0, 0), 14, 2.4, -40, -95, 3.4, 30),
                                msl_fly, "day", gnd=None, keys=("nose", "tail")),
-    "msl_launch": lambda out: run("msl_launch", out, 3.4, build_msl_launch, lambda t: ((11, -13, 1.5), (0, 0, 4.0 + msl_rise(t) * 0.55), 26),
+    "msl_launch": lambda out: run("msl_launch", out, 3.4, build_msl_launch, lambda t: ((11, -13, 1.5), (0, 0, 4.0 + min(msl_rise(t), 16) * 0.55), 26),
                                   msl_launch, "night", keys=("tail", "nose")),
     "msl_cut": lambda out: run("msl_cut", out, 3.4, lambda: build_msl(cut=True, flame=False), lambda t: (lerp((1.2, -10.5, 2.8), (0.6, -9.2, 1.9), ease(t / 3.4)), (0.3, 0, 0), 30),
                                msl_cut, "studio", gnd=None, keys=("seeker", "guide", "warhead", "motor")),
