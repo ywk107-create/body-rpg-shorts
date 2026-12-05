@@ -193,7 +193,7 @@ def dashed(d, pts, col, on=4, off=3, width=1):
         n = max(1, int(math.dist(a, b)))
         for i in range(n):
             if (acc + i) % (on + off) < on:
-                x = a[0] + (b[0] - a[0]) * i / n; y = a[1] + (b[1] - a[1]) * i / n
+                x = round(a[0] + (b[0] - a[0]) * i / n); y = round(a[1] + (b[1] - a[1]) * i / n)
                 d.rectangle([x, y, x + width - 1, y + width - 1], fill=col)
         acc += n
 

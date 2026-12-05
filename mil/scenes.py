@@ -45,6 +45,7 @@ import kit_19_20; SCENES.update(kit_19_20.KIT)  # 19편 성형작약탄·20편 �
 import kit_21_22; SCENES.update(kit_21_22.KIT)  # 21편 긴급발진·22편 다층 방어
 import kit_25_26; SCENES.update(kit_25_26.KIT)  # 25편 K9 vs PzH2000·26편 수출 지도
 import kit_23_24; SCENES.update(kit_23_24.KIT)  # 23편 디지털 위장무늬·24편 음성문자
+import kit_27_28; SCENES.update(kit_27_28.KIT)  # 27편 판문점 JSA 건물·회의실·경계석
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
