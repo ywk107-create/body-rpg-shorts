@@ -1,0 +1,47 @@
+{
+ "id": "MD24", "series": "군대 공감 원리", "sub": "음성문자",
+ "title": "알파 브라보 찰리, 음성문자의 비밀",
+ "thumb": {"lines": ["B? D? P?", "무전에서", "안 헷갈리는 법"], "hl": "B? D? P?", "beat": 0, "t": 2.6},
+ "beats": [
+  {"scene": "radio", "dur": 4.8, "args": {"say": "B", "hear": ["D?", "P?", "B?", "T?"], "hear_t": 1.4, "noise": 0.7},
+   "caption": "무전으로 B라고 했는데 D로 들린다면?", "hl": "D로", "bgm": "daily",
+   "sfx": [[0.3, "radar_ping"], [1.4, "buzz_down"]]},
+  {"scene": "letters", "title": "같은 끝소리", "dur": 5.2, "trans": "push", "args": {"gap": 0.025, "groups": [
+    {"letters": "BCDEGPTV", "t": 1.4, "color": "gold", "label": "끝소리가 다 '이'"}]},
+   "caption": "비·디·피·티… 끝소리가 다 '이'", "hl": "'이'", "sfx": [[0.1, "blip"], [1.4, "pop_8bit"]]},
+  {"scene": "letters", "title": "이것도", "dur": 5.0, "args": {"gap": 0, "groups": [
+    {"letters": "BCDEGPTV", "t": 0, "color": "gold", "label": "비·디·피·티…"},
+    {"letters": "MN", "t": 1.0, "color": "cyan", "label": "엠·엔"},
+    {"letters": "FS", "t": 1.8, "color": "red", "label": "에프·에스"}]},
+   "caption": "엠·엔, 에프·에스도 헷갈리기 쉽다", "hl": "헷갈리기", "sfx": [[1.0, "blip"], [1.8, "blip"]]},
+  {"scene": "radio", "title": "잡음", "dur": 4.6, "args": {"say": "M", "hear": ["N?", "M?"], "hear_t": 1.2, "noise": 1.0},
+   "caption": "잡음이 끼면 짧은 소리는 묻혀 버린다", "hl": "묻혀", "sfx": [[0.2, "zap"], [1.2, "buzz_down"]]},
+  {"scene": "phonetic", "title": "단어로", "dur": 5.0, "trans": "push", "args": {"mode": "pair", "t0": 0.4, "gap": 0.7, "rows": [["B", "BRAVO"], ["D", "DELTA"], ["P", "PAPA"]]},
+   "caption": "그래서 글자 대신 단어를 말한다", "hl": "단어", "sfx": [[0.6, "blip"], [1.3, "blip"], [2.0, "blip"]]},
+  {"scene": "radio", "title": "또렷하게", "dur": 4.8, "args": {"say": "BRAVO", "ok": "BRAVO!", "ok_t": 1.4, "noise": 0.8},
+   "caption": "길고 서로 다른 단어는 잡음에도 들린다", "hl": "잡음에도", "sfx": [[0.3, "radar_ping"], [1.4, "coin_get"]]},
+  {"scene": "phonetic", "title": "26개 단어", "dur": 5.4, "trans": "push", "args": {"mode": "board", "start": 0.2, "gap": 0.07},
+   "caption": "A부터 Z까지 단어가 하나씩 정해져 있다", "hl": "하나씩", "sfx": [[0.2, "whoosh_rise"]]},
+  {"scene": "phonetic", "title": "1956년", "dur": 5.0, "args": {"mode": "pair", "t0": 0.3, "gap": 0.8, "strike": true, "left_color": "gray", "rows": [["ABLE", "ALFA"], ["BAKER", "BRAVO"]]},
+   "caption": "예전 ABLE·BAKER는 1956년 지금 단어로", "hl": "1956년", "sfx": [[0.6, "blip"], [1.4, "blip"]]},
+  {"scene": "phonetic", "title": "철자까지", "dur": 5.6, "trans": "push", "args": {"mode": "pair", "t0": 0.3, "gap": 1.0, "left_color": "gray", "rows": [["ALPHA", "ALFA"], ["JULIET", "JULIETT"]],
+    "note": ["PH를 F로 못 읽을까 봐", "끝 T가 묵음이 안 되게"]},
+   "caption": "다른 나라 사람도 읽게 철자까지 바꿨다", "hl": "철자까지", "sfx": [[0.6, "blip"], [1.6, "blip"]]},
+  {"scene": "phonetic", "title": "숫자도", "dur": 5.0, "args": {"mode": "pair", "t0": 0.3, "gap": 0.7, "rows": [["3", "TREE"], ["5", "FIFE"], ["9", "NINER"]]},
+   "caption": "숫자도 3은 트리, 9는 나이너", "hl": "나이너", "sfx": [[0.6, "blip"], [1.3, "blip"], [2.0, "pop_8bit"]]},
+  {"scene": "phonetic", "title": "해 보세요", "dur": 6.0, "trans": "dither", "args": {"mode": "spell", "word": "MILIDOT", "t0": 0.3, "gap": 0.45},
+   "caption": "당신 이름은 음성문자로 어떻게 될까요?", "hl": "당신 이름",
+   "labels": [{"text": "댓글로 적어 주세요", "at": [74, 330], "t": 3.6, "color": "gold"}],
+   "sfx": [[0.3, "blip"], [3.6, "jingle_up"]]}
+ ],
+ "sources": ["ICAO Annex 10 Vol.II·NATO 공개 음성문자(Radiotelephony spelling alphabet, 숫자 TREE·FIFE·NINER 발음)",
+             "Wikipedia NATO phonetic alphabet(1956년 시행, 이전 Able Baker 체계, ALFA·JULIETT 철자 이유)"],
+ "note": "국제 공개 표준(ICAO·NATO 음성문자)의 원리만 다룬 영상입니다. 특정 군의 통신 절차와는 관계없습니다.",
+ "tags": ["#밀리도트", "#음성문자", "#알파브라보찰리", "#무전", "#NATO", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "알파 브라보 찰리, 무전에서 글자 대신 단어를 쓰는 이유 #shorts",
+  "body": "무전으로 B라고 말했는데 상대가 D로 알아들으면 큰일이죠.\n\n영어 알파벳은 비·디·피·티처럼 끝소리가 같은 글자가 많고, 엠·엔이나 에프·에스도 잡음 속에선 구분이 어렵습니다. 그래서 글자 대신 BRAVO, DELTA, PAPA처럼 길고 서로 다른 단어를 말합니다.\n\n지금의 26개 단어는 1956년부터 쓰였습니다. 그전 미군은 ABLE, BAKER 같은 단어를 썼습니다. ALFA와 JULIETT은 다른 나라 사람도 제대로 읽도록 철자까지 바꾼 것이고, 숫자도 3은 TREE, 9는 NINER로 발음합니다.",
+  "insta": "알파 브라보 찰리, 왜 이렇게 말할까? 📻\n\nB? D? P? 무전에선 끝소리 '이'가 다 똑같이 들림\n→ 글자 대신 단어로: BRAVO · DELTA · PAPA\n→ 1956년부터 지금의 26단어\n→ ALFA·JULIETT은 철자까지 일부러 바꿈\n\n당신 이름을 음성문자로 적어 보세요!",
+  "question": "💬 당신 이름을 음성문자로 적어 주세요! (예: MIKE INDIA LIMA…)"
+ }
+}

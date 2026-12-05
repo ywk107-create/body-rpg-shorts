@@ -1,0 +1,50 @@
+{
+ "id": "MD23", "series": "군대 공감 원리", "sub": "위장무늬",
+ "title": "디지털 위장무늬는 왜 픽셀일까",
+ "thumb": {"lines": ["군복은", "왜 픽셀", "일까?"], "hl": "픽셀", "beat": 0, "t": 0.8},
+ "beats": [
+  {"scene": "camo", "dur": 4.8, "args": {"kind": "digital", "zoom": [[0.3, 0.22], [3.8, 1.0]], "focus": [540, 640]},
+   "caption": "군복을 가까이 보면 네모 점투성이", "hl": "네모 점",
+   "labels": [{"text": "왜 픽셀일까?", "at": [84, 300], "t": 3.0, "color": "gold"}],
+   "bgm": "daily", "sfx": [[0.2, "whoosh_rise"], [3.0, "pop_8bit"]]},
+  {"scene": "camo", "title": "한 색 옷", "dur": 4.8, "trans": "push", "args": {"kind": "flat", "zoom": [[0, 1.0], [2.6, 2.6]], "outline": [2.4, 4.8], "tag": "한 색"},
+   "caption": "한 색 옷은 사람 모양이 그대로 보인다", "hl": "사람 모양", "sfx": [[2.4, "blip"]]},
+  {"scene": "camo", "title": "얼룩무늬", "dur": 4.8, "args": {"kind": "blob", "zoom": [[0, 1.0], [2.6, 2.6]], "tag": "얼룩"},
+   "caption": "얼룩은 몸의 윤곽선을 잘게 쪼갠다", "hl": "윤곽선", "sfx": [[0.3, "blip"]]},
+  {"scene": "mixgrid", "title": "작은 무늬", "dur": 4.8, "trans": "push", "args": {"far_t": 1.4, "rows": [
+    {"kind": "small", "label": "작은 점만", "near": "잎처럼 자글자글", "far": "한 색으로 뭉개짐", "color": "cyan"}]},
+   "caption": "작은 무늬는 멀리서 한 색으로 섞인다", "hl": "한 색", "sfx": [[0.2, "blip"], [1.4, "whoosh_rise"]]},
+  {"scene": "mixgrid", "title": "큰 무늬", "dur": 4.8, "args": {"far_t": 1.4, "rows": [
+    {"kind": "small", "label": "작은 점만", "far": "한 색", "color": "cyan", "t": 0},
+    {"kind": "blob", "label": "큰 얼룩만", "near": "넓은 면", "far": "덩어리가 남음", "color": "cream", "t": 0.3}]},
+   "caption": "큰 얼룩은 멀리서도 덩어리가 남는다", "hl": "덩어리", "sfx": [[0.3, "blip"], [1.4, "whoosh_rise"]]},
+  {"scene": "mixgrid", "title": "픽셀 무늬", "dur": 5.6, "args": {"far_t": 1.8, "rows": [
+    {"kind": "small", "label": "작은 점만", "far": "한 색", "color": "cyan", "t": 0},
+    {"kind": "blob", "label": "큰 얼룩만", "far": "덩어리", "color": "cream", "t": 0},
+    {"kind": "digital", "label": "픽셀 무늬", "near": "점+얼룩", "far": "얼룩이 남음", "color": "gold", "t": 0.6}]},
+   "caption": "픽셀 무늬는 큰 얼룩을 작은 점으로 그린다", "hl": "작은 점", "sfx": [[0.6, "pop_8bit"], [1.8, "whoosh_rise"]]},
+  {"scene": "camo", "title": "거리마다", "dur": 5.4, "trans": "push", "args": {"kind": "digital", "zoom": [[0.2, 0.45], [4.4, 3.6]], "focus": [540, 640]},
+   "caption": "가까이선 작은 점, 멀리선 큰 얼룩이 숨긴다", "hl": "큰 얼룩", "sfx": [[0.2, "whoosh_rise"]]},
+  {"scene": "camo", "title": "덤불처럼", "dur": 4.8, "args": {"kind": "digital", "zoom": 1.6, "outline": [2.6, 4.8], "tag": "픽셀"},
+   "caption": "덤불도 큰 그늘과 작은 잎이 섞여 있다", "hl": "큰 그늘", "sfx": [[2.6, "blip"]]},
+  {"scene": "specs", "title": "언제부터", "dur": 5.8, "trans": "push", "args": {"title": "디지털 위장무늬 (공개 자료)", "gap": 0.6, "foot": "나라·군마다 무늬와 색은 다름", "rows": [
+    {"k": "1970년대", "v": "미군 연구 '듀얼텍스'"}, {"k": "2002년", "v": "캐나다군 CADPAT 보급"},
+    {"k": "2002년", "v": "미 해병대 MARPAT"}, {"k": "2011년", "v": "한국군 디지털 전투복", "hi": true}]},
+   "caption": "2000년대부터 여러 나라 군복이 픽셀로", "hl": "픽셀로", "sfx": [[0.3, "blip"], [0.9, "blip"], [1.5, "blip"], [2.1, "pop_8bit"]]},
+  {"scene": "camo", "title": "찾아보세요", "dur": 6.0, "trans": "dither", "args": {"kind": "digital", "zoom": 2.4, "shift": [170, -150], "outline": [3.6, 6.0]},
+   "caption": "숨은 사람, 몇 초 만에 찾았나요?", "hl": "몇 초",
+   "labels": [{"text": "댓글로 알려주세요", "at": [74, 318], "t": 3.6, "color": "gold"}],
+   "sfx": [[3.6, "jingle_up"]]}
+ ],
+ "sources": ["Wikipedia Military camouflage·Disruptive coloration(윤곽 쪼개기 원리, 1970년대 Timothy O'Neill 듀얼텍스)",
+             "Wikipedia CADPAT(캐나다, 2002년 보급)·MARPAT(미 해병대, 2002년)",
+             "국방부·국방일보 신형 디지털 전투복 보급 보도(2011년)"],
+ "note": "위장무늬의 일반 원리를 개념도로 설명한 영상입니다. 그림 속 무늬는 실제 군복 무늬가 아닌 예시입니다.",
+ "tags": ["#밀리도트", "#위장무늬", "#디지털위장", "#군복", "#전투복", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "군복 무늬는 왜 픽셀일까? #shorts",
+  "body": "군복을 가까이서 보면 네모난 점이 잔뜩 박혀 있습니다. 왜 하필 픽셀일까요?\n\n한 가지 색 옷은 숲에서 사람 모양이 그대로 드러납니다. 얼룩무늬는 몸의 윤곽선을 잘게 쪼개 사람처럼 안 보이게 합니다.\n\n그런데 작은 무늬는 멀리서 한 색으로 섞여 버리고, 큰 얼룩은 가까이선 넓은 면처럼 보입니다. 픽셀 무늬는 큰 얼룩을 작은 점으로 그려서, 가까이선 작은 점이, 멀리선 큰 얼룩이 일을 합니다. 덤불도 큰 그늘과 작은 잎이 섞여 있는 것과 같은 원리입니다.\n\n2000년대 초 캐나다군과 미 해병대를 시작으로 여러 나라가 픽셀 무늬를 썼고, 한국군도 2011년부터 디지털 무늬 전투복을 입고 있습니다.",
+  "insta": "군복 무늬는 왜 픽셀일까? 🟩🟫\n\n한 색 옷 → 사람 모양이 그대로\n얼룩 → 윤곽선을 쪼갬\n작은 점 → 멀리선 한 색으로 뭉개짐\n픽셀 → 가까이선 작은 점, 멀리선 큰 얼룩\n\n마지막 장면의 숨은 사람, 찾으셨나요?",
+  "question": "💬 마지막 장면의 숨은 사람, 몇 초 만에 찾으셨나요?"
+ }
+}

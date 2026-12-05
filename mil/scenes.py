@@ -43,6 +43,7 @@ import kit_15_16; SCENES.update(kit_15_16.KIT)  # 16편 제2연평해전 고속�
 import kit_17_18; SCENES.update(kit_17_18.KIT)  # 17편 K21 수상도하·18편 잠수함 밸러스트
 import kit_19_20; SCENES.update(kit_19_20.KIT)  # 19편 성형작약탄·20편 탄도 vs 순항 원리 그림
 import kit_21_22; SCENES.update(kit_21_22.KIT)  # 21편 긴급발진·22편 다층 방어
+import kit_23_24; SCENES.update(kit_23_24.KIT)  # 23편 디지털 위장무늬·24편 음성문자
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
