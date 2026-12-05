@@ -1,0 +1,42 @@
+{
+ "id": "MD20", "series": "원리 과학", "sub": "탄도 vs 순항",
+ "title": "탄도미사일 vs 순항미사일, 뭐가 다를까",
+ "thumb": {"lines": ["던지느냐", "날아가느냐"], "hl": "날아가느냐", "beat": 1},
+ "beats": [
+  {"scene": "arms", "title": "미사일", "dur": 4.2, "args": {"shot": "msl_launch", "bg": "day", "dy": -150, "speed": 0.5},
+   "caption": "미사일은 다 똑같이 날아갈까?", "hl": "똑같이", "sfx": [[0.3, "launch_roar"]]},
+  {"scene": "trajs", "title": "두 가지 길", "dur": 5.4, "args": {"paths": [{"kind": "arc", "t0": 0.3, "t1": 3.6, "color": "red", "label": "탄도미사일", "label_at": [10, 140]}, {"kind": "low", "t0": 0.6, "t1": 4.8, "color": "cyan", "label": "순항미사일", "label_at": [10, 282]}], "foot": "개념도(실제 비율 아님)"},
+   "caption": "날아가는 길부터 완전히 다르다", "hl": "길", "sfx": [[0.3, "launch_roar"], [0.6, "whoosh_rise"]]},
+  {"scene": "trajs", "title": "탄도", "dur": 5.0, "args": {"paths": [{"kind": "arc", "t0": 0.3, "t1": 6.0, "color": "red", "burn": 0.2, "phases": [{"at": 0.1, "text": "로켓 켬", "dy": 6}, {"at": 0.22, "text": "엔진 끔", "dy": -4}]}]},
+   "caption": "탄도미사일은 처음에만 로켓을 켠다", "hl": "처음에만", "sfx": [[0.3, "launch_roar"], [1.8, "blip"]]},
+  {"scene": "trajs", "title": "포물선", "dur": 5.0, "args": {"paths": [{"kind": "arc", "t0": -2.6, "t1": 3.4, "color": "red", "burn": 0.2, "phases": [{"at": 0.2, "text": "상승"}, {"at": 0.5, "text": "중간"}, {"at": 0.8, "text": "종말"}]}]},
+   "caption": "그 뒤엔 던진 공처럼 떨어진다", "hl": "던진 공", "sfx": [[0.4, "blip"], [3.4, "boom"]]},
+  {"scene": "trajs", "title": "대기권 밖", "dur": 4.8, "args": {"space": "대기권 경계(개념)", "paths": [{"kind": "arc", "t0": 0.3, "t1": 4.2, "peak": 104, "color": "red", "burn": 0.18}], "foot": "개념도(실제 비율 아님)"},
+   "caption": "멀리 가는 건 대기권 밖까지 솟는다", "hl": "대기권 밖", "sfx": [[0.3, "launch_roar"]]},
+  {"scene": "arms", "title": "순항", "dur": 4.6, "args": {"shot": "msl_fly", "bg": "day", "dy": -50},
+   "caption": "순항미사일은 날개로 비행기처럼 난다", "hl": "비행기처럼", "sfx": [[0.3, "whoosh_rise"]]},
+  {"scene": "engines", "title": "엔진", "dur": 6.0, "args": {"top": {"kind": "rocket", "title": "로켓(탄도)", "color": "red", "parts": [{"at": "fuel", "text": "연료", "t": 0.5, "up": true}, {"at": "ox", "text": "산화제(산소)", "t": 1.0, "up": false, "color": "gold"}], "note": "공기 없이도 탄다", "note_t": 1.8}, "bottom": {"kind": "jet", "title": "제트(순항)", "color": "cyan", "parts": [{"at": "air", "text": "공기 흡입", "t": 2.6, "up": true, "color": "gold"}, {"at": "wing", "text": "날개", "t": 3.1, "up": false}], "note": "계속 켜고 감", "note_t": 3.6}},
+   "caption": "로켓은 산소를 싣고, 제트는 공기를 마신다", "hl": "공기", "sfx": [[0.5, "pop_8bit"], [1.0, "pop_8bit"], [2.6, "pop_8bit"], [3.1, "pop_8bit"]]},
+  {"scene": "trajs", "title": "낮게", "dur": 5.0, "args": {"paths": [{"kind": "low", "t0": 0.3, "t1": 4.8, "alt": 7, "color": "cyan", "phases": [{"at": 0.45, "text": "지형 따라 낮게"}]}]},
+   "caption": "순항미사일은 낮게 깔려 날아간다", "hl": "낮게", "sfx": [[0.3, "whoosh_rise"]]},
+  {"scene": "horizon", "title": "왜 낮게?", "dur": 6.0, "args": {"radar_text": "레이더", "hidden_text": "안 보이는 구역", "detect_text": "이제 발견", "low_text": "낮게", "high": true, "high_text": "높으면 일찍 보임", "t0": 0.4, "t1": 5.4, "foot": "곡률 과장된 개념도"},
+   "caption": "지구가 둥글어서 낮게 날면 늦게 보인다", "hl": "늦게", "sfx": [[0.4, "radar_ping"], [4.6, "lock_beep"]]},
+  {"scene": "specs", "title": "한눈에", "dur": 6.4, "args": {"title": "탄도 / 순항", "rows": [{"k": "엔진", "v": "로켓 / 제트"}, {"k": "비행", "v": "포물선 / 낮게 수평"}, {"k": "속도", "v": "매우 빠름 / 대체로 느림"}, {"k": "날개", "v": "거의 없음 / 있음"}, {"k": "경로", "v": "정해짐 / 바꿀 수 있음", "hi": true}], "foot": "일반적인 경우(예외 있음)", "gap": 0.5},
+   "caption": "탄도는 빠르고, 순항은 길을 바꿀 수 있다", "hl": "빠르고", "sfx": [[0.5, "blip"], [1.0, "blip"], [1.5, "blip"], [2.0, "blip"], [2.5, "blip"]]},
+  {"scene": "trajs", "title": "정리", "dur": 4.8, "args": {"paths": [{"kind": "arc", "t0": 0.2, "t1": 3.0, "color": "red", "label": "던지듯 높이", "label_at": [10, 140]}, {"kind": "low", "t0": 0.2, "t1": 4.4, "color": "cyan", "label": "비행기처럼 낮게", "label_at": [10, 282]}]},
+   "caption": "높이 던지느냐, 낮게 날아가느냐", "hl": "던지느냐", "sfx": [[0.2, "launch_roar"], [3.0, "boom"]]},
+  {"scene": "horizon", "title": "질문", "dur": 5.0, "args": {"radar_text": "레이더", "t0": 0.4, "t1": 6.0, "high": true},
+   "caption": "막는 쪽에선 어느 게 더 까다로울까요?", "hl": "까다로울까요",
+   "labels": [{"text": "댓글로 의견을 남겨주세요", "at": [56, 336], "t": 2.0, "color": "gold"}],
+   "sfx": [[0.4, "radar_ping"], [2.0, "blip"]]}
+ ],
+ "sources": ["위키백과 Ballistic missile(동력 비행 후 관성 비행·상승·중간·종말 단계)", "위키백과 Cruise missile(제트 엔진·날개·저고도 지형 추종 비행·대체로 아음속)", "위키백과 Rocket engine(산화제를 싣고 감)", "위키백과 Radar horizon(지구 곡률과 저고도 표적)"],
+ "note": "교과서 수준 개념도입니다. 궤적 높이·거리·지구 곡률은 실제 비율이 아니며, 표는 일반적인 경우입니다(초음속 순항미사일, 궤도를 바꾸는 탄도미사일 등 예외가 있습니다).",
+ "tags": ["#밀리도트", "#탄도미사일", "#순항미사일", "#미사일", "#원리과학", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "탄도미사일 vs 순항미사일, 뭐가 다를까 #shorts",
+  "body": "둘 다 미사일이지만 날아가는 방식이 완전히 다릅니다.\n\n탄도미사일은 처음에만 로켓을 켜서 높이 솟고 엔진이 꺼진 뒤에는 던진 공처럼 포물선을 그리며 떨어집니다. 상승·중간·종말 단계로 나누고 멀리 가는 것은 대기권 밖까지 올라갔다 내려옵니다. 로켓은 연료와 함께 산화제(산소)를 싣고 가서 공기가 없는 곳에서도 탑니다.\n\n순항미사일은 날개를 달고 제트 엔진으로 비행기처럼 날아갑니다. 공기를 마셔야 해서 대기 안에서만 날고 엔진을 계속 켠 채로 갑니다. 보통 땅과 바다에 바짝 붙어 낮게 나는데, 지구가 둥글어서 낮게 날면 레이더에 늦게 잡히기 때문입니다.\n\n정리하면 탄도미사일은 매우 빠르고 순항미사일은 대체로 느리지만 가는 길을 바꿀 수 있습니다. 일반적인 비교이고 예외도 있습니다.",
+  "insta": "탄도미사일과 순항미사일, 이름만 들으면 헷갈리죠? 🚀✈️\n\n🚀 탄도: 처음에만 로켓 → 던진 공처럼 포물선\n🌌 멀리 가는 건 대기권 밖까지 솟았다 내려옴\n✈️ 순항: 날개 + 제트 엔진, 비행기처럼 계속 날아감\n🌍 낮게 날면 지구 곡률 때문에 레이더에 늦게 보임\n⚖️ 탄도는 빠르고, 순항은 길을 바꿀 수 있음",
+  "question": "💬 막는 쪽에서 보면 둘 중 어느 쪽이 더 까다로울까요? 댓글로 의견 남겨주세요!"
+ }
+}
