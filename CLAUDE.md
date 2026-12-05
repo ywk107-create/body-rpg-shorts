@@ -1,4 +1,6 @@
-# 픽셀 밀리터리 쇼츠 제작 시스템 (구 몸속 RPG)
+# 픽셀 밀리터리 쇼츠 제작 시스템 — 채널명 "밀리도트" (구 몸속 RPG)
+
+> **새 세션은 `HANDOFF.md`부터 읽는다.** 1차 10편 장면 구성표: `planning/storyboards_01.md`. 목소리/TTS 없음, 자막 1줄.
 
 > **2026-11 방향 전환: 한국인 대상 군사 채널.** 신규 작업은 `mil/` 기준. 인체(몸속 RPG) 엔진은 참고용으로만 유지.
 > - `mil/assets_bpy.py`: Blender(bpy)로 장비 3D 샷 렌더 → `out/shots/<샷>/` + anchors.json
