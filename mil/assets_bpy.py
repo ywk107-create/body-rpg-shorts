@@ -50,7 +50,11 @@ def camo(name="camo", cols=((0.13, 0.21, 0.06), (0.20, 0.13, 0.06), (0.03, 0.03,
     cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.interpolation = "CONSTANT"
     el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = (*cols[0], 1); el[1].position = 0.52; el[1].color = (*cols[1], 1)
     e3 = el.new(0.62); e3.color = (*cols[2], 1)
-    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    # box()가 저장한 생성 시 좌표가 있으면 그걸, 없으면(원기둥 등) 물체 좌표를 쓴다
+    ac = nt.nodes.new("ShaderNodeAttribute"); ac.attribute_name = "camo_co"; ao = nt.nodes.new("ShaderNodeAttribute"); ao.attribute_name = "camo_on"
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "VECTOR"
+    nt.links.new(ao.outputs["Fac"], mx.inputs[0]); nt.links.new(tc.outputs["Object"], mx.inputs[4]); nt.links.new(ac.outputs["Vector"], mx.inputs[5])
+    nt.links.new(mx.outputs[1], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.75; _mats[name] = m
     return m
 
@@ -102,7 +106,10 @@ def add_rim(L, cam_loc, target):
 def box(name, loc, size, rgb, parent=None, rot=(0, 0, 0), bevel=0.03):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     o = bpy.context.object; o.name = name; o.scale = size; o.data.materials.append(rgb if isinstance(rgb, bpy.types.Material) else mat(rgb))
-    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)  # 크기만 적용 (기본값은 위치·회전까지 구워 중심점이 원점에 남음)
+    mw = o.matrix_basis.copy(); me = o.data  # 위장무늬가 예전처럼 장면 좌표 기준으로 이어지도록 만들 때의 위치를 저장 (camo()가 읽음)
+    me.attributes.new("camo_co", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", [c for v in me.vertices for c in (mw @ v.co)])
+    me.attributes.new("camo_on", "FLOAT", "POINT").data.foreach_set("value", [1.0] * len(me.vertices))
     if bevel:
         m = o.modifiers.new("b", "BEVEL"); m.width = min(bevel, min(size) * 0.3); m.segments = 2
     if parent: o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted()
