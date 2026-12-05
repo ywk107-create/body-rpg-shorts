@@ -120,6 +120,161 @@ def stamp(t, a):
         im.paste(st, (int(cx - sz / 2), int(cy - sz / 2)), st)
     return im
 
+# ---------------- 실제 해안선 지도 ----------------
+import json, os
+_LAND = None
+def land():
+    global _LAND
+    if _LAND is None:
+        d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "korea_land.json")))
+        _LAND = [(p, (min(x for x, _ in p), min(y for _, y in p), max(x for x, _ in p), max(y for _, y in p))) for p in d["polys"]]
+    return _LAND
+
+SEA_TOP, SEA_BOT = (16, 24, 40), (26, 42, 62)
+LAND_C, COAST_C, GRID_C = (62, 70, 40), (124, 136, 78), (30, 44, 66)
+
+def projector(view):
+    """view=[서경, 남위, 동경, 북위] → 본문 영역(가로 270, 세로 95~345)에 맞춤. 등장방형 + cos(위도) 보정"""
+    x0, y0, x1, y1 = view; k = math.cos(math.radians((y0 + y1) / 2))
+    s = min(250 / ((x1 - x0) * k), 230 / (y1 - y0)); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    return (lambda lon, lat: (135 + (lon - cx) * k * s, 220 - (lat - cy) * s)), s * k / 111.32  # px/km
+
+def lerp_view(a, b, p):
+    """줌 보간: 크기는 로그 공간에서 (일정한 속도감)"""
+    ca = ((a[0] + a[2]) / 2, (a[1] + a[3]) / 2); cb = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+    wa, wb = a[2] - a[0], b[2] - b[0]; ha, hb = a[3] - a[1], b[3] - b[1]
+    w = wa * (wb / wa) ** p; h = ha * (hb / ha) ** p; c = (ca[0] + (cb[0] - ca[0]) * p, ca[1] + (cb[1] - ca[1]) * p)
+    return [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2]
+
+def path_pts(pr, pts, prog):
+    """경위도 점 목록 → 화면 좌표, prog(0~1)만큼 잘라냄"""
+    xy = [pr(*p) for p in pts]; seg = [math.dist(xy[i], xy[i + 1]) for i in range(len(xy) - 1)]
+    L = sum(seg) * clamp(prog); out = [xy[0]]
+    for i, sl in enumerate(seg):
+        if L <= 0: break
+        u = min(1, L / sl) if sl else 1; a, b = xy[i], xy[i + 1]
+        out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); L -= sl
+    return out
+
+def dashed(d, pts, col, on=4, off=3, width=1):
+    acc = 0
+    for a, b in zip(pts, pts[1:]):
+        n = max(1, int(math.dist(a, b)))
+        for i in range(n):
+            if (acc + i) % (on + off) < on:
+                x = a[0] + (b[0] - a[0]) * i / n; y = a[1] + (b[1] - a[1]) * i / n
+                d.rectangle([x, y, x + width - 1, y + width - 1], fill=col)
+        acc += n
+
+def ship(d, x, y, c=CREAM):
+    d.polygon([(x - 6, y), (x + 6, y), (x + 4, y + 3), (x - 4, y + 3)], fill=c); d.rectangle([x - 2, y - 3, x + 2, y], fill=c)
+
+def geomap(t, a):
+    """args: view=[서,남,동,북], from=[...](줌 시작 화면), zoom=[t0,t1],
+       pins=[{at:[경,위], text, color, t}], places=[{at, text}](작은 지명),
+       routes=[{pts:[[경,위]...], t0, t1, color, ship:true, text}], rulers=[{a, b, text, t0, t1, color}],
+       lines=[{pts, text, at(라벨 위치), color, t0, t1}](점선 경계선 등), footnote"""
+    view = a["view"]
+    if a.get("from"):
+        z0, z1 = a.get("zoom", [0.2, 1.6]); view = lerp_view(a["from"], view, ease((t - z0) / (z1 - z0)))
+    pr, pxkm = projector(view)
+    im = ui.grad(SEA_TOP, SEA_BOT); d = ImageDraw.Draw(im)
+    g = 0.5 if view[2] - view[0] > 2 else 0.1  # 경위도 격자
+    lon = math.floor(view[0] / g) * g
+    while lon < view[2] + 2:
+        x = pr(lon, 0)[0]; d.line([x, 0, x, H], fill=GRID_C); lon += g
+    lat = math.floor(view[1] / g) * g
+    while lat < view[3] + 2:
+        y = pr(0, lat)[1]; d.line([0, y, W, y], fill=GRID_C); lat += g
+    vx0, vy0 = view[0] - (view[2] - view[0]), view[1] - (view[3] - view[1]); vx1, vy1 = view[2] + (view[2] - view[0]), view[3] + (view[3] - view[1])
+    for poly, (bx0, by0, bx1, by1) in land():
+        if bx1 < vx0 or bx0 > vx1 or by1 < vy0 or by0 > vy1: continue
+        xy = [pr(x, y) for x, y in poly]
+        if len(xy) > 2: d.polygon(xy, fill=LAND_C, outline=COAST_C)
+    for pl in a.get("places", []):
+        x, y = pr(*pl["at"]); ui.ktext(d, (x - F11.getlength(pl["text"]) / 2, y - 6), pl["text"], (152, 162, 100), F11)
+    for ln in a.get("lines", []):
+        p = clamp((t - ln.get("t0", 0)) / max(0.01, ln.get("t1", 0.01) - ln.get("t0", 0)))
+        if p <= 0: continue
+        c = col(ln.get("color", "red")); dashed(d, path_pts(pr, ln["pts"], p), c, 5, 3, 2)
+        if p >= 1 and ln.get("text"):
+            x, y = pr(*ln.get("at", ln["pts"][0])); ui.chip(d, (x, y), ln["text"], c)
+    for rt in a.get("routes", []):
+        p = ease((t - rt.get("t0", 0.3)) / max(0.01, rt.get("t1", 2.0) - rt.get("t0", 0.3)))
+        if p <= 0: continue
+        pts = path_pts(pr, rt["pts"], p); c = col(rt.get("color", "gold"))
+        dashed(d, pts, c, 2, 3, 2)
+        if rt.get("ship"): ship(d, *pts[-1], c)
+        if p >= 1 and rt.get("text"):
+            x, y = pr(*rt.get("at", rt["pts"][len(rt["pts"]) // 2])); ui.chip(d, (x, y), rt["text"], c)
+    for ru in a.get("rulers", []):
+        p = eout((t - ru.get("t0", 0.5)) / max(0.01, ru.get("t1", 1.5) - ru.get("t0", 0.5)))
+        if p <= 0: continue
+        (ax, ay), (bx, by) = pr(*ru["a"]), pr(*ru["b"]); ex, ey = ax + (bx - ax) * p, ay + (by - ay) * p
+        c = col(ru.get("color", "cyan")); nx, ny = -(by - ay), bx - ax; nl = math.hypot(nx, ny) or 1; nx, ny = nx / nl * 4, ny / nl * 4
+        d.line([ax, ay, ex, ey], fill=INK, width=4); d.line([ax, ay, ex, ey], fill=c, width=2)
+        for (px, py) in ((ax, ay), (ex, ey)): d.line([px - nx, py - ny, px + nx, py + ny], fill=c, width=2)
+        if p >= 1 and ru.get("text"):
+            off = ru.get("label_dx", 8); ui.chip(d, ((ax + bx) / 2 + off, (ay + by) / 2 - 8), ru["text"], c)
+    for pn in a.get("pins", []):
+        if t < pn.get("t", 0): continue
+        x, y = pr(*pn["at"]); c = col(pn.get("color", "red")); age = t - pn.get("t", 0)
+        r = 4 + (age * 10) % 8
+        if age < 2.5: d.ellipse([x - r, y - r, x + r, y + r], outline=c)
+        d.rectangle([x - 2, y - 2, x + 2, y + 2], fill=c); d.point((x, y), fill=CREAM)
+        if pn.get("text"):
+            dx = pn.get("dx", 8); ui.chip(d, (x + dx if dx >= 0 else x + dx - FB11.getlength(pn["text"]) - 12, y - 8), pn["text"], c)
+    if a.get("scale_km"):  # 축척 막대
+        L = a["scale_km"] * pxkm; d.line([14, 338, 14 + L, 338], fill=CREAM, width=2)
+        for x in (14, 14 + L): d.line([x, 334, x, 341], fill=CREAM)
+        ui.ktext(d, (18 + L, 332), f"{a['scale_km']}km", CREAM, F11)
+    if a.get("footnote"): ui.ktext(d, (W - 10 - F11.getlength(a["footnote"]), 336), a["footnote"], (152, 162, 100), F11)
+    return im
+
+# ---------------- 바다 풍경 ----------------
+def seascape(t, a):
+    """args: kind="horizon|cliffs|beach", fog=true(안개 걷힘), text(먼 산 라벨), time="day|dusk" """
+    kind = a.get("kind", "horizon"); dusk = a.get("time") == "dusk"
+    im = ui.grad((70, 66, 112), (210, 140, 110)) if dusk else ui.grad((40, 90, 150), (150, 196, 220)); d = ImageDraw.Draw(im)
+    hz = 250
+    if kind == "horizon":  # 수평선 너머 먼 능선
+        rnd = random.Random(7); pts = [(0, hz)]
+        for x in range(0, W + 6, 6): pts.append((x, hz - 10 - abs(math.sin(x / 33 + 1.3)) * 18 - rnd.randint(0, 4)))
+        pts.append((W, hz)); d.polygon(pts, fill=(96, 110, 128) if not dusk else (90, 80, 120))
+    d.rectangle([0, hz, W, H], fill=(28, 70, 110) if not dusk else (40, 44, 78))
+    for k in range(40):  # 물결 반짝임
+        r = random.Random(k); x = (r.uniform(0, W) + t * r.uniform(4, 10)) % W; y = r.uniform(hz + 4, 345)
+        if (k + int(t * 3)) % 3: d.line([x, y, x + r.randint(3, 8), y], fill=(110, 160, 200) if not dusk else (120, 96, 140))
+    if kind == "cliffs":  # 해식 기둥(두무진 같은 바위 절벽)
+        shade = [(196, 180, 140), (176, 160, 122), (138, 122, 92), (104, 90, 68), (74, 64, 50)]
+        for i, (cx, w, h) in enumerate(((-4, 70, 175), (58, 26, 120), (92, 38, 150), (134, 20, 85), (178, 46, 135), (236, 50, 165))):
+            r = random.Random(30 + i); top = hz + 40 - h; base = hz + 52
+            for y in range(int(top), base):  # 가로줄 단위로 쌓아 울퉁불퉁한 바위 기둥
+                u = (y - top) / h; ww = w * (0.55 + 0.45 * min(1, u * 1.6)) * (0.9 + 0.1 * math.sin(y / 5 + i))
+                jl = r.randint(-1, 1); x0 = cx + (w - ww) / 2 + jl; x1 = x0 + ww
+                if (y // 3 + i) % 4 == 0: x0 += 2; x1 -= 2  # 지층 홈
+                for x in range(int(x0), int(x1) + 1):
+                    v = (x - x0) / max(1, ww); k = 0 if v < 0.15 else 1 if v < 0.4 else 2 if v < 0.75 else 3
+                    if (y // 3) % 4 == 0: k = min(4, k + 1)
+                    d.point((x, y), fill=shade[k])
+            for k in range(int(w * 0.5)):  # 꼭대기 풀
+                gx = cx + w * 0.25 + r.uniform(0, w * 0.5); d.rectangle([gx, top - 1, gx + 1, top + r.randint(0, 2)], fill=(80, 90, 50))
+            d.line([cx - 2, base, cx + w + 2, base], fill=(232, 224, 196))  # 파도 거품
+    if kind == "beach":  # 넓고 단단한 모래 해변
+        d.polygon([(150, hz), (W, hz - 26), (W, hz)], fill=(62, 70, 40))  # 먼 곶
+        d.polygon([(0, 300), (W, 270), (W, H), (0, H)], fill=(200, 176, 120))
+        for k in range(0, W, 2):  # 밀려드는 거품
+            y = 300 - k * 30 / W + 3 * math.sin(k / 9 + t * 2.4)
+            if (k // 2 + int(t * 6)) % 5: d.point((k, y), fill=(232, 224, 196))
+        for k in range(30):
+            r = random.Random(100 + k); d.point((r.uniform(0, W), r.uniform(300, 345)), fill=(176, 160, 122))
+    if a.get("fog", kind == "horizon"):  # 안개가 걷히며 드러남
+        import numpy as np, fx as FX
+        y = np.arange(H)[:, None]; alpha = np.clip(1 - (t - 0.3) / 1.6, 0, 1) * np.clip(1 - abs(y - hz + 20) / 120, 0, 1) * np.ones((1, W))
+        im = FX.dither_blend(im, Image.new("RGB", (W, H), (200, 206, 210)), alpha); d = ImageDraw.Draw(im)
+    if a.get("text") and t > 1.9: ui.callout(d, (150, hz - 22), (180, 150), a["text"], GOLD)
+    return im
+
 # ---------------- 큰 숫자 카운터 ----------------
 def bignum(t, a):
     """args: value=548, start=0, unit="일", prefix="약 ", top="육군 18개월", sub="", color="gold", count=1.4(초), bg="grid|dark|sky" """
@@ -140,6 +295,8 @@ def bignum(t, a):
     return im
 
 KIT = {
+    "geomap": (geomap, [], set(), "실제 해안선 지도(Natural Earth). args: view, from+zoom(줌인), pins, places, routes(ship), rulers, lines(점선 경계), scale_km, footnote"),
+    "seascape": (seascape, [], set(), "바다 풍경. args: kind=horizon(먼 능선+안개 걷힘)|cliffs(바위 절벽)|beach(모래 해변), text, time=day|dusk"),
     "bignum": (bignum, [], set(), "큰 숫자 카운트업. args: value, start, unit, prefix, top, sub, color, count, bg"),
     "bars": (bars, [], set(), "가로 막대그래프. args: items[{label,value,color,hi,dim}], unit, max, sort, footnote"),
     "calendar": (calendar, [], set(), "막사 벽 달력 넘김 + 날짜 동그라미. args: flips, day, note, month_index"),

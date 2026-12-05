@@ -40,7 +40,7 @@
 
 ## 4. 다음 할 일 (순서대로)
 1. ~~밀리터리 명세서 파이프라인~~ **완료 (2026-12-05)**: `mil/make.py`, `mil/check.py`, `mil/scenes.py`(장면 등록부), 명세서는 `mil/specs/<ID>.json` (형식은 check.py 맨 위). 시험 명세서 `mil/specs/_T00.json` 렌더 확인. 검수 항목 5번(자막 1줄·출처·그날의 기록 게임 요소)도 이미 포함
-2. **장면 라이브러리** (진행 중): 범용 장면은 `mil/kit.py`(args로 내용 지정, beat의 `title`로 챕터 카드 자동). 완료: bars·calendar·stamp → **8편(복무기간) `mil/specs/MD08.json` 렌더 완료**. 명세서 ID는 MD01~MD10(장면 구성표 번호). 3D 샷은 `../milidot_out/shots`에서 `out/shots`로 복사해 둠(bpy 없이 사용 가능).
+2. **장면 라이브러리** (진행 중): 범용 장면은 `mil/kit.py`(args로 내용 지정, beat의 `title`로 챕터 카드 자동). 완료: bars·calendar·stamp·bignum·geomap(실제 해안선 `mil/data/korea_land.json`, Natural Earth)·seascape → **8편 MD08(복무기간), 7편 MD07(백령도, NLL 개략선) 렌더 완료**. 다음은 geomap 재사용하는 5편(인천)·6편(강릉). 명세서 ID는 MD01~MD10(장면 구성표 번호). 3D 샷은 `../milidot_out/shots`에서 `out/shots`로 복사해 둠(bpy 없이 사용 가능).
    새 장면 함수는 `mil/scenes.py`의 SCENES에 등록. 기존 예시 장면은 챕터 카드 문구·번호가 코드에 박혀 있으므로, 새 장면은 제목·번호를 명세서에서 받도록 만들 것. storyboards_01의 10편에 필요한 장면 함수 (사출좌석 단면, 강선 단면, 열화상 화면, 사이렌 파형 그래프, 서해 지도, 막대 그래프, 발열팩 단면, 인식표 클로즈업 등)
 3. 10편 명세서 JSON 작성 → 일괄 렌더 → 콘택트시트 PNG로 확인
 4. 채널 인트로 모션그래픽, 썸네일/커버 생성기
