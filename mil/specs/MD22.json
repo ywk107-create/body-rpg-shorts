@@ -1,0 +1,71 @@
+{
+ "id": "MD22", "series": "방어망 시뮬레이션", "sub": "다층 방어",
+ "title": "미사일 방어는 왜 여러 층일까",
+ "thumb": {"lines": ["미사일 방어", "왜 여러", "층일까?"], "hl": "여러", "beat": 8, "t": 4.0},
+ "beats": [
+  {"scene": "m_hook", "dur": 4.6, "bgm": "warning",
+   "caption": "한 번만 막으면 안 될까?", "hl": "한 번",
+   "sfx": [[0.3, "alarm_2tone"], [1.4, "launch_roar"]]},
+  {"scene": "layers", "title": "한 겹이라면", "dur": 5.0, "args": {
+     "bands": [{"y0": 202, "y1": 290, "name": "방어층 하나", "color": "cyan", "t": 0.2}],
+     "missile": {"t0": 0.4, "t1": 4.2}, "shots": [{"t": 3.1, "at": 0.71, "hit": false}]},
+   "caption": "한 겹뿐이면 놓치는 순간 끝이다", "hl": "한 겹",
+   "sfx": [[2.3, "whoosh_rise"], [3.1, "buzz_down"]]},
+  {"scene": "m_side", "dur": 5.0, "trans": "push",
+   "caption": "탄도미사일은 높이 솟았다 떨어진다", "hl": "높이",
+   "sfx": [[0.3, "whoosh_rise"]]},
+  {"scene": "layers", "title": "층 쌓기", "dur": 4.8, "args": {
+     "bands": [{"y0": 106, "y1": 198, "name": "위층", "alt": "먼저 만난다", "color": "gold", "t": 1.4},
+               {"y0": 202, "y1": 290, "name": "아래층", "alt": "마지막에 만난다", "color": "cyan", "t": 0.5}]},
+   "caption": "그래서 높이를 나눠 층을 쌓는다", "hl": "층",
+   "sfx": [[0.5, "pop_8bit"], [1.4, "pop_8bit"]]},
+  {"scene": "m_vls", "dur": 5.0, "trans": "push",
+   "caption": "천궁-Ⅱ는 튀어나온 뒤 공중에서 점화", "hl": "공중에서",
+   "sfx": [[0.8, "pop_8bit"], [1.8, "launch_roar"]]},
+  {"scene": "m_hit", "dur": 4.6,
+   "caption": "직접 부딪쳐 부수는 요격 방식", "hl": "직접",
+   "sfx": [[1.5, "boom"]]},
+  {"scene": "layers", "title": "아래층", "dur": 5.2, "trans": "push", "args": {
+     "bands": [{"y0": 106, "y1": 198, "name": "위층", "color": "gold", "state": "dim"},
+               {"y0": 202, "y1": 290, "name": "아래층", "alt": "약 40km 아래", "sys": "천궁-Ⅱ·패트리엇", "color": "cyan"}]},
+   "caption": "아래층은 대략 40km 아래를 맡는다", "hl": "40km 아래",
+   "sfx": [[0.3, "blip"]]},
+  {"scene": "layers", "title": "위층", "dur": 5.2, "args": {
+     "bands": [{"y0": 106, "y1": 198, "name": "위층", "alt": "대략 40km 위", "sys": "L-SAM·사드", "color": "gold"},
+               {"y0": 202, "y1": 290, "name": "아래층", "color": "cyan", "state": "dim"}]},
+   "caption": "더 높은 곳은 L-SAM과 사드의 몫", "hl": "L-SAM",
+   "sfx": [[0.3, "blip"]]},
+  {"scene": "layers", "title": "두 번의 기회", "dur": 5.6, "bgm": "battle", "args": {
+     "bands": [{"y0": 106, "y1": 198, "name": "위층", "sys": "1차 시도", "color": "gold"},
+               {"y0": 202, "y1": 290, "name": "아래층", "sys": "2차 시도", "color": "cyan"}],
+     "missile": {"t0": 0.3, "t1": 5.0, "stop": 0.74}, "shots": [{"t": 2.0, "at": 0.36, "hit": false}, {"t": 3.8, "at": 0.74, "hit": true}]},
+   "caption": "위에서 놓치면 아래에서 한 번 더", "hl": "한 번 더",
+   "sfx": [[1.2, "whoosh_rise"], [2.0, "buzz_down"], [3.0, "whoosh_rise"], [3.8, "boom"]]},
+  {"scene": "odds", "title": "숫자로 보면", "dur": 6.0, "trans": "push", "args": {"top": "가정: 100발, 층마다 80% 요격", "stages": [
+     {"label": "막기 전", "left": 100, "t": 0}, {"label": "한 층 통과 후", "left": 20, "t": 1.6}, {"label": "두 층 통과 후", "left": 4, "t": 3.4}]},
+   "caption": "가정해 보면 20발이 4발로 줄어든다", "hl": "4발",
+   "sfx": [[1.6, "blip"], [3.4, "blip"]]},
+  {"scene": "specs", "title": "정리", "dur": 5.4, "args": {"title": "여러 층을 두는 이유", "rows": [
+     {"k": "기회", "v": "한 번 더"}, {"k": "높이", "v": "층마다 다름"}, {"k": "빈틈", "v": "서로 보완"}, {"k": "한계", "v": "100%는 아님", "color": "red"}],
+     "foot": "개념 정리 · 고도는 공개 자료의 대략값", "gap": 0.6},
+   "caption": "층을 늘려도 100%는 장담 못 한다", "hl": "100%",
+   "sfx": [[0.3, "blip"], [0.9, "blip"], [1.5, "blip"], [2.1, "blip"]]},
+  {"scene": "layers", "title": "질문", "dur": 5.0, "trans": "iris", "bgm": "heal", "args": {
+     "bands": [{"y0": 106, "y1": 198, "name": "위층 ?", "color": "gold"}, {"y0": 202, "y1": 290, "name": "아래층 ?", "color": "cyan"}]},
+   "caption": "당신은 어느 층이 더 중요해 보여요?", "hl": "어느 층",
+   "labels": [{"text": "댓글로 알려주세요", "at": [150, 150], "t": 1.2, "color": "gold"}],
+   "sfx": [[0.3, "blip"], [1.2, "jingle_up"]]}
+ ],
+ "sources": ["국방부 발표 인용 보도 2026.8.3(천궁-Ⅱ 임무 시작, 다층방어) https://www.rfa.org/korean/in-focus/2026/08/03/cheongung-missile-pope-cardinal-defense/",
+             "YTN 2026.8.3(천궁-Ⅱ·패트리엇 고도 40km 미만 하층, L-SAM 상층) https://www.ytn.co.kr/_ln/0101_202608031705515684",
+             "데일리안(L-SAM 양산 단계, 최고 요격고도 약 60km) https://www.dailian.co.kr/news/view/1435231/",
+             "사드(THAAD) 요격고도 약 40~150km: 제조사·언론에 널리 공개된 수치"],
+ "note": "고도는 공개 자료의 대략적인 범위이며 자료마다 차이가 있습니다(천궁-Ⅱ는 15km 안팎으로 소개한 기사도 있음). L-SAM은 전력화가 진행 중인 체계입니다. 80%·100발은 이해를 돕는 가정값이며 실제 성능이 아닙니다. 그림은 개념도이고 배치 위치는 다루지 않습니다.",
+ "tags": ["#밀리도트", "#미사일방어", "#KAMD", "#천궁", "#LSAM", "#다층방어", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "미사일 방어는 왜 여러 층일까? #shorts",
+  "body": "날아오는 미사일을 한 번만 막으면 왜 안 될까요? 방어층이 하나뿐이면 놓치는 순간 다음 기회가 없기 때문입니다.\n\n그래서 높이를 나눠 층을 쌓습니다. 공개 자료 기준으로 대략 40km 아래는 천궁-Ⅱ와 패트리엇, 그 위는 L-SAM과 사드 같은 체계가 맡습니다. L-SAM은 전력화가 진행 중입니다.\n\n층마다 80%를 막는다고 가정하면 100발 중 한 층 뒤에는 20발, 두 층 뒤에는 4발이 남습니다. 실제 성능이 아니라 이해를 돕는 계산이고, 층을 늘려도 100%는 장담할 수 없습니다.",
+  "insta": "미사일 방어는 왜 여러 층일까? 🛡️\n\n1️⃣ 놓쳐도 한 번 더 기회\n2️⃣ 층마다 맡는 높이가 다름\n⬇️ 약 40km 아래: 천궁-Ⅱ·패트리엇\n⬆️ 그 위: L-SAM·사드\n⚠️ 그래도 100%는 아님",
+  "question": "💬 위층과 아래층, 어느 쪽이 더 중요해 보이나요? 이유도 댓글로 알려주세요!"
+ }
+}
