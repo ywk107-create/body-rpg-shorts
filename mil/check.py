@@ -26,7 +26,7 @@ import ui, fx as FX, scenes as SC
 FPS = 30; TR = 0.35
 DUR_MIN, DUR_MAX = 40.0, 80.0  # 2026-12-05 사용자 결정: 40~80초, 내용에 맞게 자연스럽게
 SERIES = ["병기 해부", "원리 과학", "그날의 기록", "군대 공감 원리", "방어망 시뮬레이션", "최전방 지도", "비교·랭킹"]
-BGM = {"daily", "warning", "stealth", "battle", "boss", "heal", "clear", "levelup"}
+BGM = {"siren", "daily", "warning", "stealth", "battle", "boss", "heal", "clear", "levelup"}
 SFX = {"whoosh_rise", "zap", "hit_crunch", "pop_8bit", "jingle_up", "buzz_down", "coin_get", "alarm_2tone", "blip",
        "fanfare_short", "boom", "launch_roar", "radar_ping", "lock_beep"}
 TRANS = {"flash", "push", "iris", "dither"}

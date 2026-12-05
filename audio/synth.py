@@ -130,7 +130,16 @@ def stinger(notes, durs, duty=0.25, hold_chord=None, hold=0.8):
         sig = np.concatenate([sig, h])
     return sig
 
+def siren_bgm():
+    """공습경보 파상음(5초 오름·3초 내림) ×2 = 16초 + 같은 길이(120bpm 8마디) 긴장 반주 → 끊김 없이 반복"""
+    n = 16 * SR; t = np.arange(n) / SR % 8
+    k = np.where(t < 5, t / 5, 1 - (t - 5) / 3); f = 300 + 380 * np.sin(k * np.pi / 2) ** 2
+    ph = np.cumsum(f) / SR % 1
+    wail = (4 * np.abs(ph - 0.5) - 1) * 0.7 + np.where(ph < 0.5, 1.0, -1.0) * 0.3
+    return wail * 0.32 + track(120, 50, "phryg", [0, 1, 0, 1], seed=7, lead_on=False, arp=False, drums="drive", bass="root8", vol=(0, 0, 0.30, 0.45))
+
 BGM = {
+    "siren":   siren_bgm,
     "daily":   lambda: track(110, 60, "major", [0, 4, 5, 3], seed=3, drums="basic", bass="root8"),
     "warning": lambda: track(140, 62, "phryg", [0, 1, 0, 1], seed=7, lead_rhythm=(1, 1, 2, 1, 1, 2, 4, 4), duty=0.5, drums="drive", bass="root8"),
     "stealth": lambda: track(96, 57, "minor", [0, 3, 0, 4], seed=11, lead_rhythm=(4, 2, 6, 4), arp=False, bass="walk", drums="hats", vol=(0.16, 0.09, 0.34, 0.5)),
