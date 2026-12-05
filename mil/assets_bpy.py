@@ -1,7 +1,11 @@
 """3D 장비 모델 + 샷 렌더 (Blender bpy로 실행)
 사용: <bpy python> assets_bpy.py <샷이름|all> <출력폴더>
 각 샷 → <출력>/<샷>/0000.png ... + anchors.json (프레임별 화면 좌표: 포구·포탑 등 2D 효과/라벨용)
-모든 모델은 공개된 외형 수준의 단순화 형상 (내부 실제 구조 아님)"""
+모든 모델은 공개된 외형 수준의 단순화 형상 (내부 실제 구조 아님)
+새 장비 추가법 (파일 전체를 읽지 말 것): 묶음 파일 하나 새로 → build_<장비>() + 샷 함수 → 파일 끝 SHOTS={이름: lambda out: run(...)}
+  → 아래 __main__에 import 한 줄. 예시는 assets_air.py의 build_surion(115행~)·surion_hover·SHOTS(258행~)만 보면 충분.
+  도우미: 여기 box/cyl/empty/mat/camo/reset/camera, assets_ground의 run/orbit/wheels, assets_sea의 mesh/sph/sea.
+  렌더 로그는 <출력폴더>/bpy.log, 화면엔 'shot done <샷>'만."""
 import sys, os, math, json, bpy
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -22,8 +26,8 @@ def use_gpu(sc):
         devs = [d for d in pr.devices if d.type == GPU]
         for d in pr.devices: d.use = d.type == GPU
         if devs: sc.cycles.device = "GPU"
-        else: print("MIL_GPU: 장치 없음 → CPU", flush=True)
-    except Exception as e: print("MIL_GPU 실패 → CPU:", e, flush=True)
+        else: print("MIL_GPU: 장치 없음 → CPU", file=sys.stderr, flush=True)
+    except Exception as e: print("MIL_GPU 실패 → CPU:", e, file=sys.stderr, flush=True)
 
 def _bsdf(m):
     m.use_nodes = True; return m.node_tree.nodes["Principled BSDF"]
@@ -378,6 +382,9 @@ if __name__ == "__main__":
     import assets_sea; SHOTS.update(assets_sea.SHOTS)  # 묶음 B 해상 장비
     import assets_air; SHOTS.update(assets_air.SHOTS)  # 묶음 C 항공·미사일
     which, out = sys.argv[1], os.path.abspath(sys.argv[2])  # 상대경로면 Blender가 드라이브 루트(C:\out)에 저장하므로 절대경로로
+    # 프레임마다 나오는 Blender 'Saved:' 로그는 out/<폴더>/bpy.log로 (화면엔 'shot done'만 → 세션 토큰 절약)
+    os.makedirs(out, exist_ok=True); con = os.fdopen(os.dup(1), "w", encoding="utf-8")
+    sys.stdout.flush(); os.dup2(os.open(f"{out}/bpy.log", os.O_WRONLY | os.O_CREAT | os.O_TRUNC), 1)
     for nm, fn in SHOTS.items():
         if which == "all" or any(nm == w or (w.endswith("*") and nm.startswith(w[:-1])) for w in which.split(",")):  # 예: k2_*,k21_ramp
-            os.makedirs(f"{out}/{nm}", exist_ok=True); fn(out); print("shot done", nm, flush=True)
+            os.makedirs(f"{out}/{nm}", exist_ok=True); fn(out); print("shot done", nm, file=con, flush=True)
