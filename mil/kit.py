@@ -60,7 +60,9 @@ def bars(t, a):
 
 # ---------------- 벽 달력 ----------------
 def calendar(t, a):
-    """args: flips=3(넘어가는 장 수), day=18(동그라미 칠 날), note="전역", month="11월" """
+    """args: flips=3(넘어가는 장 수), day=18(동그라미 칠 날), note="전역", month="11월"
+       또는 seq=[{month:"1950.9", day:15, first:5(1일 요일, 일=0), days:30, note:"9.15"}...], page_t=1.4 → 장마다 날짜 표시 후 넘김"""
+    if a.get("seq"): return calendar_seq(t, a)
     im = ui.grad((74, 64, 50), (48, 42, 34)); d = ImageDraw.Draw(im)
     for y in range(100, 350, 18): d.line([0, y, W, y], fill=(62, 54, 42))  # 막사 벽 판자
     cx0, cy0, cx1, cy1 = 45, 112, 225, 318
@@ -92,6 +94,35 @@ def calendar(t, a):
             ang = -math.pi / 2 + k / 28 * math.pi * 2.15; pts.append((x + math.cos(ang) * 12, y + math.sin(ang) * 10))
         if len(pts) > 1: d.line(pts, fill=RED, width=2)
         if p >= 1 and a.get("note"): ui.callout(d, (x + 12, y), (W - 6, cy0 - 26), a["note"], RED)
+    return im
+
+def calendar_seq(t, a):
+    """여러 달을 차례로: 각 장에서 날짜에 동그라미 → 위쪽 띠에 날짜 칩이 쌓임 → 다음 장으로 넘김"""
+    im = ui.grad((74, 64, 50), (48, 42, 34)); d = ImageDraw.Draw(im)
+    for y in range(100, 350, 18): d.line([0, y, W, y], fill=(62, 54, 42))
+    cx0, cy0, cx1, cy1 = 45, 130, 225, 330
+    seq = a["seq"]; pt = a.get("page_t", 1.4); i = min(len(seq) - 1, int(max(0, t - 0.2) / pt)); lt = max(0, t - 0.2) - i * pt
+    d.rectangle([cx0 + 3, cy0 + 4, cx1 + 3, cy1 + 4], fill=(30, 26, 20))
+    pg = seq[i]; first = pg.get("first", 0); nd = pg.get("days", 30); rows = (first + nd + 6) // 7; rh = 160 / rows
+    d.rectangle([cx0, cy0, cx1, cy1], fill=CREAM); d.rectangle([cx0, cy0, cx1, cy0 + 28], fill=RED)
+    ui.ktext(d, ((cx0 + cx1) / 2 - FB22.getlength(pg["month"]) / 2, cy0 + 3), pg["month"], CREAM, FB22)
+    for k, wd in enumerate("일월화수목금토"): ui.ktext(d, (cx0 + 10 + k * 24, cy0 + 30), wd, RED if k == 0 else (110, 116, 120), F11, None)
+    for n in range(1, nd + 1):
+        r_, c_ = divmod(first + n - 1, 7)
+        ui.ktext(d, (cx0 + 10 + c_ * 24, cy0 + 44 + r_ * rh), str(n), RED if c_ == 0 else INK, F11, None)
+    for x in (cx0 + 30, cx1 - 30): d.ellipse([x - 4, cy0 - 6, x + 4, cy0 + 2], fill=(110, 116, 120))
+    def mark(j, p):
+        r_, c_ = divmod(seq[j].get("first", 0) + seq[j]["day"] - 1, 7); x = cx0 + 10 + c_ * 24 + 5; y = cy0 + 44 + r_ * rh + 5
+        pts = [(x + math.cos(-math.pi / 2 + k / 28 * math.pi * 2.15) * 12, y + math.sin(-math.pi / 2 + k / 28 * math.pi * 2.15) * 10) for k in range(int(28 * p) + 1)]
+        if len(pts) > 1: d.line(pts, fill=RED, width=2)
+    mark(i, eout((lt - 0.15) / 0.5))
+    nxt = lt > pt - 0.35 and i < len(seq) - 1  # 넘어가는 장
+    if nxt:
+        h = int((cy1 - cy0) * ease((lt - (pt - 0.35)) / 0.35))
+        d.rectangle([cx0, cy0, cx1, cy0 + h], fill=(220, 212, 186)); d.line([cx0, cy0 + h, cx1, cy0 + h], fill=(176, 160, 122), width=2)
+    chips = [s for j, s in enumerate(seq) if j < i or (j == i and lt > 0.65)]  # 위쪽 띠
+    ws = [FB11.getlength(s.get("note", "")) + 16 for s in chips]; x = (W - sum(ws)) / 2
+    for s, w_ in zip(chips, ws): ui.chip(d, (x, 104), s.get("note", ""), GOLD); x += w_
     return im
 
 # ---------------- 도장 쾅 ----------------
@@ -173,7 +204,8 @@ def geomap(t, a):
     """args: view=[서,남,동,북], from=[...](줌 시작 화면), zoom=[t0,t1],
        pins=[{at:[경,위], text, color, t}], places=[{at, text}](작은 지명),
        routes=[{pts:[[경,위]...], t0, t1, color, ship:true, text}], rulers=[{a, b, text, t0, t1, color}],
-       lines=[{pts, text, at(라벨 위치), color, t0, t1}](점선 경계선 등), footnote"""
+       lines=[{pts, text, at(라벨 위치), color, t0, t1}](점선 경계선 등), footnote,
+       areas=[{pts, color, alpha, t0, t1, text, at}](영역 칠하기), scatter=[{at, n, r_km, dir:[도,도](동=0·북=90), t0, t1, color, text, label_at}](점 퍼짐)"""
     view = a["view"]
     if a.get("from"):
         z0, z1 = a.get("zoom", [0.2, 1.6]); view = lerp_view(a["from"], view, ease((t - z0) / (z1 - z0)))
@@ -191,6 +223,27 @@ def geomap(t, a):
         if bx1 < vx0 or bx0 > vx1 or by1 < vy0 or by0 > vy1: continue
         xy = [pr(x, y) for x, y in poly]
         if len(xy) > 2: d.polygon(xy, fill=LAND_C, outline=COAST_C)
+    for ar in a.get("areas", []):  # 영역 칠하기(디더 반투명) + 테두리 점선
+        p = clamp((t - ar.get("t0", 0)) / max(0.01, ar.get("t1", 0.8) - ar.get("t0", 0)))
+        if p <= 0: continue
+        import numpy as np, fx as FX
+        c = col(ar.get("color", "gold")); m = Image.new("L", (W, H), 0); xy = [pr(*q) for q in ar["pts"]]
+        ImageDraw.Draw(m).polygon(xy, fill=255)
+        im = FX.dither_blend(im, Image.new("RGB", (W, H), c), np.asarray(m) / 255.0 * ar.get("alpha", 0.45) * p); d = ImageDraw.Draw(im)
+        dashed(d, xy + [xy[0]], c, 3, 2, 1)
+        if p >= 1 and ar.get("text"):
+            x, y = pr(*ar.get("at", ar["pts"][0])); ui.chip(d, (x, y), ar["text"], c)
+    for sc in a.get("scatter", []):  # 한 점에서 여러 점이 흩어짐
+        p = eout((t - sc.get("t0", 0.3)) / max(0.01, sc.get("t1", 2.4) - sc.get("t0", 0.3)))
+        if p <= 0: continue
+        rnd = random.Random(sc.get("seed", 5)); lon0, lat0 = sc["at"]; c = col(sc.get("color", "red"))
+        a0, a1 = sc.get("dir", [0, 360]); rk = sc.get("r_km", 10); kx = 111.32 * math.cos(math.radians(lat0))
+        for i in range(sc.get("n", 10)):
+            ang = math.radians(rnd.uniform(a0, a1)); dist = rk * (0.25 + 0.75 * math.sqrt(rnd.random())) * p
+            x, y = pr(lon0 + math.cos(ang) * dist / kx, lat0 + math.sin(ang) * dist / 111.32)
+            d.rectangle([x - 2, y - 2, x + 2, y + 2], fill=INK); d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=c)
+        if p >= 1 and sc.get("text"):
+            x, y = pr(*sc.get("label_at", sc["at"])); ui.chip(d, (x, y), sc["text"], c)
     for pl in a.get("places", []):
         x, y = pr(*pl["at"]); ui.ktext(d, (x - F11.getlength(pl["text"]) / 2, y - 6), pl["text"], (152, 162, 100), F11)
     for ln in a.get("lines", []):
@@ -268,6 +321,17 @@ def seascape(t, a):
             if (k // 2 + int(t * 6)) % 5: d.point((k, y), fill=(232, 224, 196))
         for k in range(30):
             r = random.Random(100 + k); d.point((r.uniform(0, W), r.uniform(300, 345)), fill=(176, 160, 122))
+    if kind == "fleet":  # 새벽 바다의 함대 실루엣 + 왼쪽 섬
+        pts = [(0, hz + 4)] + [(x, hz - 34 * math.sin(math.pi * x / 110) ** 0.6 - (3 if x % 12 < 6 else 0)) for x in range(0, 111, 4)] + [(110, hz + 4)]
+        d.polygon(pts, fill=(46, 52, 32) if not dusk else (40, 44, 46))
+        rnd = random.Random(11); n = a.get("n", 18)
+        for k in range(n):
+            depth = rnd.random(); y = hz + 3 + depth * 70; s = 0.6 + depth * 1.6
+            x = (rnd.uniform(90, 330) - t * (3 + depth * 6)) % 300 - 15
+            L = 26 * s; hh = 4 * s; c = (40, 42, 46) if depth > 0.4 else (70, 74, 80)
+            d.polygon([(x, y), (x + L, y), (x + L - 3 * s, y + hh), (x + 3 * s, y + hh)], fill=c)
+            d.rectangle([x + L * 0.35, y - 4 * s, x + L * 0.6, y], fill=c); d.rectangle([x + L * 0.45, y - 8 * s, x + L * 0.5, y - 4 * s], fill=c)
+        if a.get("island_text") and t > 0.8: ui.callout(d, (55, hz - 28), (20, 140), a["island_text"], GOLD)
     if a.get("fog", kind == "horizon"):  # 안개가 걷히며 드러남
         import numpy as np, fx as FX
         y = np.arange(H)[:, None]; alpha = np.clip(1 - (t - 0.3) / 1.6, 0, 1) * np.clip(1 - abs(y - hz + 20) / 120, 0, 1) * np.ones((1, W))
@@ -295,10 +359,10 @@ def bignum(t, a):
     return im
 
 KIT = {
-    "geomap": (geomap, [], set(), "실제 해안선 지도(Natural Earth). args: view, from+zoom(줌인), pins, places, routes(ship), rulers, lines(점선 경계), scale_km, footnote"),
-    "seascape": (seascape, [], set(), "바다 풍경. args: kind=horizon(먼 능선+안개 걷힘)|cliffs(바위 절벽)|beach(모래 해변), text, time=day|dusk"),
+    "geomap": (geomap, [], set(), "실제 해안선 지도(Natural Earth). args: view, from+zoom(줌인), pins, places, routes(ship), rulers, lines(점선 경계), areas(영역 칠하기), scatter(점 퍼짐), scale_km, footnote"),
+    "seascape": (seascape, [], set(), "바다 풍경. args: kind=horizon(먼 능선+안개 걷힘)|cliffs(바위 절벽)|beach(모래 해변)|fleet(함대 실루엣+섬, n, island_text), text, time=day|dusk"),
     "bignum": (bignum, [], set(), "큰 숫자 카운트업. args: value, start, unit, prefix, top, sub, color, count, bg"),
     "bars": (bars, [], set(), "가로 막대그래프. args: items[{label,value,color,hi,dim}], unit, max, sort, footnote"),
-    "calendar": (calendar, [], set(), "막사 벽 달력 넘김 + 날짜 동그라미. args: flips, day, note, month_index"),
+    "calendar": (calendar, [], set(), "막사 벽 달력 넘김 + 날짜 동그라미. args: flips, day, note, month_index | seq[{month,day,first,days,note}], page_t(여러 달 차례로)"),
     "stamp": (stamp, [], set(), "문서에 도장 쾅. args: doc, lines[], stamp, at, color"),
 }
