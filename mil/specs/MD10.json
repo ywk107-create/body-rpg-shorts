@@ -15,7 +15,7 @@
   {"scene": "pocket", "title": "동원되면", "dur": 4.6, "args": {"move_t": 1.0, "order": "동원 시"}, "caption": "동원되면 다시 목에 건다", "hl": "목", "sfx": [[1.0, "whoosh_rise"], [2.2, "pop_8bit"]]},
   {"scene": "notch", "title": "V자 홈 소문", "dur": 4.8, "trans": "push", "args": {"x_t": 2.4}, "caption": "옛 인식표의 V자 홈, 이빨에 끼우라고?", "hl": "V자 홈", "sfx": [[0.5, "blip"], [2.4, "buzz_down"]]},
   {"scene": "notch", "title": "진짜 이유", "dur": 5.0, "args": {"x_t": 0, "machine_t": 0.6}, "caption": "사실은 각인 기계에 고정하는 홈", "hl": "각인 기계", "sfx": [[0.6, "whoosh_rise"], [1.6, "coin_get"]]},
-  {"scene": "stamp", "title": "1999", "dur": 4.8, "args": {"doc": "한국군 인식표", "lines": ["옛 모양: V자 홈", "1999년 자동발급기 도입", "지금의 타원형으로"], "stamp": "변경"}, "caption": "1999년부터 지금의 타원형이 됐다", "hl": "1999년", "sfx": [[0.8, "pop_8bit"], [2.0, "blip"]]},
+  {"scene": "stamp", "title": "1999", "dur": 4.8, "args": {"doc": "한국군 인식표", "lines": ["옛 모양: V자 홈", "1999년 자동발급기 도입"], "stamp": "변경"}, "caption": "1999년부터 지금의 타원형이 됐다", "hl": "1999년", "sfx": [[0.8, "pop_8bit"], [2.0, "blip"]]},
   {"scene": "dogtag", "title": "질문", "dur": 5.0, "caption": "당신의 인식표, 아직 갖고 있나요?", "hl": "인식표", "sfx": [[0.4, "blip"], [1.4, "jingle_up"]]}
  ],
  "sources": [
