@@ -1,0 +1,39 @@
+{
+ "id": "MD35",
+ "series": "병기 해부",
+ "sub": "야간투시경",
+ "title": "야간투시경은 어떻게 밤을 낮처럼 볼까",
+ "thumb": {"lines": ["빛을", "2만 배?"], "hl": "2만 배?", "beat": 0, "t": 2.6},
+ "beats": [
+  {"scene": "nv", "title": "야간투시경", "dur": 4.6, "args": {"mode": "reveal", "t0": 0.7}, "caption": "2만 배로 키운 빛이면 밤이 보일까?", "hl": "2만 배", "bgm": "stealth", "labels": [{"text": "2세대 증폭관 약 2만 배", "at": [14, 112], "t": 1.6, "color": "gold"}], "sfx": [[0.2, "whoosh_rise"], [0.7, "zap"]]},
+  {"scene": "nv", "title": "맨눈의 밤", "dur": 4.4, "args": {"mode": "dark"}, "caption": "달빛과 별빛은 맨눈에겐 너무 약하다", "hl": "너무 약하다", "labels": [{"text": "달빛·별빛·근적외선", "at": [14, 112], "t": 1.0, "color": "cream"}], "sfx": [[0.3, "buzz_down"]]},
+  {"scene": "stamp", "title": "두 갈래", "dur": 4.6, "args": {"doc": "밤을 보는 두 방법", "lines": ["1  약한 빛을 키운다", "2  ??? 를 본다"], "stamp": "2번?", "at": 1.9, "color": "red"}, "caption": "방법은 둘, 두 번째는 빛도 필요 없다", "hl": "두 번째", "sfx": [[0.3, "blip"], [1.9, "pop_8bit"]]},
+  {"scene": "tube", "title": "광음극", "dur": 4.6, "args": {"stage": 0, "top": "영상증폭관 (개념도)"}, "caption": "첫 관문 광음극이 빛을 전자로 바꾼다", "hl": "전자", "sfx": [[0.3, "blip"]]},
+  {"scene": "tube", "title": "채널판", "dur": 4.4, "args": {"stage": 1, "names": {"mcp": "채널판"}, "top": "마이크로채널판 (MCP)"}, "caption": "전자는 마이크로채널판으로 날아간다", "hl": "마이크로채널판", "sfx": [[0.3, "whoosh_rise"]]},
+  {"scene": "mcp", "title": "전자 눈사태", "dur": 5.2, "args": {"t0": 0.4, "step": 0.55, "count_text": "관 지름 약 5~20㎛"}, "caption": "가는 관 벽에 부딪힐 때마다 불어난다", "hl": "불어난다", "sfx": [[0.95, "pop_8bit"], [1.5, "pop_8bit"], [2.05, "pop_8bit"], [2.6, "pop_8bit"]]},
+  {"scene": "tube", "title": "형광면", "dur": 4.6, "args": {"stage": 2, "top": "전자가 다시 빛으로"}, "caption": "불어난 전자가 형광면을 때려 빛난다", "hl": "형광면", "sfx": [[0.3, "zap"]]},
+  {"scene": "nv", "title": "왜 초록?", "dur": 5.0, "args": {"mode": "green"}, "caption": "초록인 이유는 눈이 초록에 민감해서", "hl": "초록", "labels": [{"text": "초기 형광 물질도 초록빛", "at": [14, 112], "t": 2.2, "color": "hud"}], "sfx": [[0.3, "blip"], [2.2, "blip"]]},
+  {"scene": "specs", "title": "세대", "dur": 6.0, "args": {"title": "영상증폭 세대 (공개 자료)", "rows": [{"k": "0세대", "v": "2차대전 무렵·적외선 조명"}, {"k": "1세대", "v": "1960년대·주변 빛 이용"}, {"k": "2세대", "v": "1970년대·채널판 추가", "hi": true, "color": "gold"}, {"k": "3세대", "v": "1980년대 후반·GaAs 광음극"}], "foot": "위키백과 Night-vision device", "gap": 0.7}, "caption": "세대가 오를수록 핵심 부품이 바뀌었다", "hl": "핵심 부품", "sfx": [[0.3, "blip"], [1.0, "blip"], [1.7, "blip"], [2.4, "blip"]]},
+  {"scene": "nv", "title": "약점 1", "dur": 5.2, "args": {"mode": "nolight", "ir_t": 2.4, "ir_text": "적외선 조명 ON"}, "caption": "빛이 아예 없으면 키울 것도 없다", "hl": "키울 것", "labels": [{"text": "그래서 적외선 조명을 켜기도", "at": [14, 112], "t": 2.6, "color": "cream"}], "sfx": [[0.3, "buzz_down"], [2.4, "zap"]]},
+  {"scene": "nv", "title": "약점 2", "dur": 5.0, "args": {"mode": "glare", "t0": 1.8, "gate_text": "전원을 빠르게 켰다 껐다"}, "caption": "갑자기 밝아지면 전원을 잘게 끊는다", "hl": "잘게 끊는다", "labels": [{"text": "오토 게이팅", "at": [14, 112], "t": 1.8, "color": "gold"}], "sfx": [[0.3, "zap"], [1.8, "blip"]]},
+  {"scene": "nv", "title": "두 번째 방법", "dur": 5.0, "args": {"mode": "thermal"}, "caption": "둘째, 열영상은 물체가 낸 적외선을 본다", "hl": "열영상", "trans": "flash", "labels": [{"text": "원적외선 약 7~14㎛ 등", "at": [14, 112], "t": 1.5, "color": "cream"}], "sfx": [[0.2, "whoosh_rise"]]},
+  {"scene": "nv", "title": "따뜻할수록", "dur": 4.8, "args": {"mode": "thermal"}, "caption": "따뜻할수록 더 많이 내서 도드라진다", "hl": "도드라진다", "labels": [{"text": "사람", "at": [40, 150], "t": 0.5, "color": "gold", "to": [86, 236]}, {"text": "데워진 엔진 쪽", "at": [166, 150], "t": 1.6, "color": "cream", "to": [168, 314]}], "sfx": [[0.5, "blip"], [1.6, "blip"]]},
+  {"scene": "nv", "title": "비교", "dur": 5.2, "args": {"mode": "split", "chips": ["빛을 키움", "열을 봄"]}, "caption": "증폭은 빛을, 열영상은 온도차를 본다", "hl": "온도차", "trans": "push", "sfx": [[0.2, "whoosh_rise"], [0.9, "blip"]]},
+  {"scene": "nv", "title": "질문", "dur": 4.8, "args": {"mode": "split", "chips": ["증폭", "열영상"]}, "caption": "하나만 쓸 수 있다면 어느 쪽일까요?", "hl": "어느 쪽", "sfx": [[0.4, "jingle_up"]]}
+ ],
+ "sources": [
+  "Wikipedia 'Night-vision device' https://en.wikipedia.org/wiki/Night-vision_device — 세대 구분(0세대 2차대전 말 이전, 1세대 1960년대 미 육군 수동식, 2세대 1970년대 MCP, 3세대 1980년대 후반 GaAs 광음극), 2세대 증폭 약 20,000, 적외선 조명(능동), 오토 게이팅",
+  "Wikipedia 'Image intensifier' https://en.wikipedia.org/wiki/Image_intensifier — 광음극 광전효과, MCP 수천 개 채널·2차 전자, 형광면, 초록색인 이유(눈의 민감도, 초기 형광 물질)",
+  "Wikipedia 'Microchannel plate detector' https://en.wikipedia.org/wiki/Microchannel_plate_detector — 채널 지름 보통 5~20㎛, 전자 연쇄 증식",
+  "Wikipedia 'Thermography' https://en.wikipedia.org/wiki/Thermography — 물체 표면의 적외선 검출, 주변 빛과 무관, LWIR 7~14㎛, 온도가 높을수록 방사 증가"
+ ],
+ "note": "원리를 단순화한 개념도입니다. 특정 군이 쓰는 장비의 성능이 아닙니다. '약 2만 배'는 위키백과의 2세대 영상증폭관 설명 기준이며 장비·측정 방식에 따라 크게 다릅니다. 관 속 전자가 2배씩 늘어나는 그림은 개념 표현입니다.",
+ "tags": ["#밀리도트", "#야간투시경", "#열영상", "#원리", "#병기해부", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "야간투시경은 어떻게 밤을 낮처럼 볼까? #shorts",
+  "body": "야간투시경의 영상증폭관은 달빛·별빛 같은 약한 빛을 전자로 바꾼 뒤, 마이크로채널판에서 불리고 형광면에서 다시 빛으로 만듭니다. 화면이 초록색인 건 사람 눈이 초록에 민감하기 때문입니다.\n\n열영상은 방식이 다릅니다. 빛을 키우는 대신 물체가 내는 적외선을 보기 때문에 주변에 빛이 없어도 됩니다.\n\n※ 공개 자료 기반의 개념도이며 특정 장비의 성능이 아닙니다.",
+  "insta": "밤이 초록색으로 보이는 이유 🌙\n\n· 빛을 전자로 바꾸고\n· 마이크로채널판에서 불리고\n· 형광면에서 다시 빛으로\n\n열영상은 아예 다른 방식이에요. 물체가 내는 적외선을 봅니다.",
+  "question": "💬 하나만 쓸 수 있다면 증폭식과 열영상 중 어느 쪽을 고르시겠어요?"
+ },
+ "verified": "2026-12-06 위키백과 Night-vision device·Image intensifier·Microchannel plate detector·Thermography 원문 대조. 화이트 포스퍼·유리창 투과 여부는 원문 확인이 안 돼 넣지 않음. MCP 이득은 자료마다 달라(1만~3만 배) 수치 대신 2세대 전체 증폭 약 2만 배만 사용"
+}

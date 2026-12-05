@@ -79,6 +79,8 @@
 | MD32 | 278 | 깔깔이(방한내피)는 왜 따뜻할까 | 군대 공감 원리 | 렌더 완료(72.5초, 장면 `kit_31_32` kalkal·fabric·quilt·fillvs·bigtext), 사실 확인 완료(2026-12-06) |
 | MD33 | 104 | 레이더는 어떻게 물체를 볼까 | 원리 과학 | 렌더 완료(77.8초, 새 장면 `kit_33_34` pulse·ppi·doppler + stamp·bignum·specs), 사실 확인 완료(2026-12-06) — 0.001초→150km는 R=c·t/2 계산, 특정 레이더 성능·배치 없음 |
 | MD34 | 106 | 스텔스는 왜 레이더에 잘 안 보일까 | 원리 과학 | 렌더 완료(78.6초, 새 장면 `kit_33_34` sizes·shape·ram·bay·detect + ppi·stamp, topics 57 통합), 사실 확인 완료(2026-12-06) — RCS는 위키백과 '센티미터파 레이더 대표값'만(소형 전투기 2~3㎡·새 0.01㎡·F-117A 0.001㎡), 골프공·구슬 비유는 출처가 약해 뺌 |
+| MD35 | 32 | 야간투시경은 어떻게 밤을 낮처럼 볼까 | 병기 해부 | 렌더 완료(78.1초, 새 장면 `kit_35_36` nv·tube·mcp + stamp·specs), 사실 확인 완료(2026-12-06) |
+| MD36 | 30 | 방탄헬멧은 총알을 어떻게 막을까 | 병기 해부 | 렌더 완료(78.3초, 새 장면 `kit_35_36` helmet·weave·layers·dent·plate + stamp·specs·bigtext, topics 31 통합), 사실 확인 완료(2026-12-06) |
 
 ### 25~28편 메모 (사실 확인 완료 2026-12-05, 근거는 각 대본 `verified`·`sources`)
 - 장면: `kit_25_26` versus=두 장비 VS 막대, burst=연사 타임라인, exportmap=손그림 픽셀 세계지도(국경 없음, `kit_25_26.LAND`) / `kit_27_28` jsa=회담장 건물 줄, confroom=회의실 위에서, curb=경계석 단면(h_text·w_text로 라벨 변경)·두 사람 넘기 — 사람·경비 없음
@@ -100,6 +102,12 @@
 - 29편: 합참 발표 보도(세계일보 2011.1.21) 기준. 총상 수는 자료마다 달라(3곳·6곳 이상) '여러 곳', 선장 퇴원일은 원문을 못 찾아 뺌, 작전 전술 세부 없음
 - 30편: 피란민 수는 자료마다 8만 6천~10만 → 한국민족문화대백과(군사편찬연구소 2011 인용) '9만 1천여 명' + note에 범위. 빅토리호 거제 도착일(24~26일)·흥남항 폭파일은 자료가 엇갈려 뺌. 보훈부·군편연 페이지는 직접 못 열어 백과사전 인용
 - 29·30편 `post` body는 humanize-korean(light) 다듬기 완료
+
+### 35·36편 메모 (사실 확인 완료 2026-12-06, 근거는 각 대본 `verified`·`sources`)
+- 장면 `kit_35_36`: nv=야간 풍경(dark|green|reveal|nolight|glare|thermal|split), tube=영상증폭관 단면(stage), mcp=채널 확대, weave=섬유 직물(plain|catch), layers=겹층에 탄(flatten|spread), helmet=머리+헬멧(still|hit|frag), dent=후면 변형(pad), plate=세라믹+섬유 방탄판
+- 35편: 위키백과 원문. 채널판 이득은 자료마다 달라(1만~3만 배) '2세대 증폭관 약 2만 배'만 사용, 화이트 포스퍼·유리창 투과는 원문 확인 안 돼 제외
+- 36편: NIJ 0106.01 PDF 본문(II 9mm 358m/s), 무게 900g·1.25kg·IIIA·후면 변형 25.4mm는 2026.7 방사청 구매 공고를 보도한 뉴스1 기준(요구 조건, 실측 아님) — 공고 결과·보급이 바뀌면 note 갱신. 층간 분리·헬멧 틈 설명은 원문이 없어 제외
+- 35·36편 `post`는 humanize-korean(light) 다듬기 완료
 
 ## 3D 장비 샷 (완료, `out/shots` + `../milidot_out/shots`)
 - 기존 `assets_bpy.py`: k9_hook·k9_cut·k9_load·k9_scoot, tel, vls

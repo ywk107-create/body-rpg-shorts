@@ -1,0 +1,43 @@
+{
+ "id": "MD36",
+ "series": "병기 해부",
+ "sub": "방탄헬멧",
+ "title": "방탄헬멧은 총알을 어떻게 막을까",
+ "thumb": {"lines": ["실로 짠 헬멧이", "총알을?"], "hl": "총알을?", "beat": 0, "t": 1.7},
+ "beats": [
+  {"scene": "helmet", "title": "방탄헬멧", "dur": 4.8, "args": {"mode": "hit", "t0": 0.9}, "caption": "초속 358m 총알, 섬유 헬멧이 막는다?", "hl": "초속 358m", "bgm": "battle", "labels": [{"text": "NIJ 2등급 9mm 시험탄", "at": [14, 112], "t": 1.6, "color": "gold"}], "sfx": [[0.2, "whoosh_rise"], [0.9, "hit_crunch"]]},
+  {"scene": "weave", "title": "아라미드", "dur": 4.8, "args": {"mode": "plain", "top": "아라미드 직물 (확대)"}, "caption": "재료 중 하나는 질긴 합성섬유 아라미드", "hl": "아라미드", "labels": [{"text": "케블라: 1965년 듀폰에서 개발", "at": [14, 327], "t": 1.8, "color": "gold"}], "sfx": [[0.3, "blip"], [1.8, "blip"]]},
+  {"scene": "bigtext", "title": "얼마나 질길까", "dur": 4.4, "args": {"text": "5배", "top": "무게 대비 인장강도", "sub": "케블라 vs 강철", "color": "gold"}, "caption": "무게를 따지면 강철보다 5배 질기다", "hl": "5배", "sfx": [[0.3, "pop_8bit"]]},
+  {"scene": "weave", "title": "붙잡기", "dur": 5.2, "args": {"mode": "catch", "t0": 1.1, "chip": "힘이 실을 따라 퍼진다", "chip_t": 1.9}, "caption": "총알이 닿으면 실들이 붙잡고 버틴다", "hl": "붙잡고", "sfx": [[1.1, "hit_crunch"], [1.9, "blip"]]},
+  {"scene": "layers", "title": "여러 겹", "dur": 5.0, "args": {"mode": "flatten", "t0": 0.5, "dur": 2.0, "top": "겹친 섬유층 (단면)", "chip": "총알은 납작하게", "chip_t": 2.0}, "caption": "겹겹이 파고들수록 총알은 뭉개진다", "hl": "뭉개진다", "sfx": [[0.5, "hit_crunch"], [2.0, "blip"]]},
+  {"scene": "layers", "title": "에너지 분산", "dur": 5.0, "args": {"mode": "spread", "t0": 0.3, "dur": 1.2, "chip": "더 넓은 섬유가 흡수", "chip_t": 1.8}, "caption": "닿는 면이 넓어지며 에너지를 흡수한다", "hl": "에너지", "sfx": [[0.3, "hit_crunch"], [1.8, "blip"]]},
+  {"scene": "stamp", "title": "끝이 아니다", "dur": 4.4, "args": {"doc": "안 뚫리면 끝?", "lines": ["관통  X", "그런데 헬멧 안쪽은?"], "stamp": "???", "at": 1.8, "color": "red"}, "caption": "그런데 안 뚫려도 끝난 게 아니다", "hl": "끝난 게 아니다", "sfx": [[0.3, "blip"], [1.8, "pop_8bit"]]},
+  {"scene": "dent", "title": "후면 변형", "dur": 4.8, "args": {"t0": 0.9, "depth_text": "안쪽으로 움푹"}, "caption": "껍데기가 머리 쪽으로 움푹 들어온다", "hl": "움푹", "labels": [{"text": "군 요구 예: 25.4mm 이하", "at": [14, 112], "t": 2.2, "color": "gold"}], "sfx": [[0.9, "hit_crunch"], [2.2, "blip"]]},
+  {"scene": "dent", "title": "완충재", "dur": 4.8, "args": {"t0": 0.8, "pad": true, "pad_text": "완충 패드"}, "caption": "그래서 안쪽 완충재가 충격을 줄인다", "hl": "완충재", "labels": [{"text": "3.2mm 쿠션: 두개골 충격 -24%", "at": [14, 112], "t": 2.0, "color": "cyan"}], "sfx": [[0.8, "hit_crunch"], [2.0, "blip"]]},
+  {"scene": "specs", "title": "방호 등급", "dur": 5.4, "args": {"title": "NIJ 0106.01 헬멧 기준 (1981)", "rows": [{"k": "I", "v": "22LR · 38구경"}, {"k": "II-A", "v": "9mm 332m/s · 357"}, {"k": "II", "v": "9mm 358m/s · 357", "hi": true, "color": "gold"}], "foot": "미 법집행용 공개 기준 · 권총탄 시험", "gap": 0.8}, "caption": "등급은 정해진 탄을 쏘아 보고 매긴다", "hl": "정해진 탄", "sfx": [[0.3, "blip"], [1.1, "blip"], [1.9, "blip"]]},
+  {"scene": "specs", "title": "무게", "dur": 5.4, "args": {"title": "2026년 방사청 새 헬멧 공고", "rows": [{"k": "본체 무게", "v": "900g 이하 (특대형)", "hi": true, "color": "gold"}, {"k": "구성품 포함", "v": "1.25kg 이하"}, {"k": "방호", "v": "NIJ IIIA 수준"}, {"k": "시험탄", "v": "9mm · .44 매그넘"}], "foot": "2026.7 뉴스1 보도 · 구매 요구 조건", "gap": 0.7}, "caption": "새 공고의 본체 무게는 900g 이하", "hl": "900g", "sfx": [[0.3, "blip"], [1.0, "blip"], [1.7, "blip"], [2.4, "blip"]]},
+  {"scene": "helmet", "title": "파편", "dur": 5.0, "args": {"mode": "frag", "chip": "파편 방호도 핵심", "chip_t": 1.2}, "caption": "전투에선 파편이 더 큰 위협으로 꼽힌다", "hl": "파편", "sfx": [[0.4, "pop_8bit"], [1.2, "blip"]]},
+  {"scene": "plate", "title": "소총탄은?", "dur": 4.8, "args": {"t0": 1.2, "top": "방탄복에 넣는 단단한 판", "chip": "소총탄 대비", "chip_t": 2.4}, "caption": "소총탄엔 방탄복도 단단한 판이 필요하다", "hl": "단단한 판", "sfx": [[1.2, "hit_crunch"], [2.4, "blip"]]},
+  {"scene": "plate", "title": "세라믹", "dur": 5.0, "args": {"t0": 0.5, "chip": "단단함으로 관통 저지", "chip_t": 1.6}, "caption": "세라믹은 깨지며 막고, 섬유가 받친다", "hl": "깨지며", "sfx": [[0.5, "hit_crunch"]]},
+  {"scene": "helmet", "title": "질문", "dur": 4.8, "args": {"mode": "still"}, "caption": "다음엔 어떤 장비를 해부할까요?", "hl": "어떤 장비", "trans": "iris", "sfx": [[0.4, "jingle_up"]]}
+ ],
+ "sources": [
+  "NIJ Standard-0106.01 Ballistic Helmets (1981) https://www.ojp.gov/pdffiles1/nij/077182.pdf — 3개 등급(I, II-A, II), 시험탄: II-A 9mm 332±15m/s, II 9mm 358±15m/s",
+  "뉴스1(다음) 2026.7.26 https://v.daum.net/v/20260726070159796 — 방위사업청 전투용 헬멧 구매 공고: 본체 특대형 900g 이하, 구성품 포함 1.25kg 이하, NIJ IIIA(9mm·44 매그넘), 후면 변형 25.4mm 이하",
+  "서울신문 2022.6.5 https://m.seoul.co.kr/news/2022/06/05/20220605500017 — 아라미드 신형 헬멧, 9mm 변형 기준 25.4mm 이하",
+  "이코노미스트 2022.5.23 https://economist.co.kr/article/view/ecn202205230059 — 국방부·국방기술진흥연구소: 아라미드 국산화 신형 방탄헬멧 개발",
+  "Wikipedia 'Kevlar' https://en.wikipedia.org/wiki/Kevlar — 1965년 듀폰의 스테파니 퀄렉 개발, 무게 대비 인장강도가 강철의 5배",
+  "Wikipedia 'Bulletproof vest' https://en.wikipedia.org/wiki/Bulletproof_vest — 섬유층이 탄을 붙잡아 변형시키고 힘을 넓게 분산, 비관통에도 후면 변형, 소총탄은 장갑판 필요, 세라믹+섬유 받침",
+  "Wikipedia 'Combat helmet' https://en.wikipedia.org/wiki/Combat_helmet — 3.2mm 완충재가 두개골 충격력 24% 감소(2011 로런스 리버모어 연구 인용)",
+  "Wikipedia 'List of body armor performance standards' https://en.wikipedia.org/wiki/List_of_body_armor_performance_standards — 전투 상황에서는 총알보다 파편이 중요한 위협"
+ ],
+ "note": "원리를 단순화한 개념도입니다. 어떤 헬멧도 모든 탄을 막지는 않습니다. NIJ 0106.01은 미국 법집행용 헬멧의 옛 공개 기준이며, 900g·1.25kg·NIJ IIIA·25.4mm는 2026년 7월 방위사업청 구매 공고의 요구 조건(보도 기준, 2026년 12월 확인)으로 보급품 실측치가 아닙니다. 헬멧 소재는 아라미드 외에 초고분자량 폴리에틸렌도 쓰입니다.",
+ "tags": ["#밀리도트", "#방탄헬멧", "#아라미드", "#방탄복", "#병기해부", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "방탄헬멧은 총알을 어떻게 막을까? #shorts",
+  "body": "방탄헬멧과 방탄복에 쓰이는 아라미드 섬유는 총알을 붙잡아 납작하게 만들고 힘을 넓은 면적으로 퍼뜨립니다. 뚫리지 않아도 껍데기가 안쪽으로 들어오기 때문에 안쪽 완충재도 중요합니다.\n\n방호 등급은 정해진 시험탄으로 매깁니다. 어떤 장비도 모든 탄을 막지는 않고 소총탄에는 방탄복에 단단한 판이 필요합니다.\n\n※ 공개 자료 기반의 개념도입니다. 무게·방호 수치는 2026년 방위사업청 구매 공고의 요구 조건(보도)입니다.",
+  "insta": "섬유로 만든 헬멧이 총알을 막는 원리 🪖\n\n· 실이 총알을 붙잡고\n· 힘을 넓게 퍼뜨리고\n· 안쪽 완충재가 충격을 줄여요\n\n소총탄에는 방탄복에 단단한 판이 따로 필요합니다.",
+  "question": "💬 다음엔 어떤 장비를 해부해 볼까요? 댓글로 남겨 주세요!"
+ },
+ "verified": "2026-12-06 NIJ 0106.01 PDF 본문(시험탄·속도), 뉴스1(2026.7.26)·서울신문(2022)·이코노미스트(2022), 위키백과 Kevlar·Bulletproof vest·Combat helmet·List of body armor performance standards 원문 대조. 층간 분리(delamination)·껍데기와 머리 사이 틈은 원문 확인이 안 돼 뺌. 구형 1.15kg 기준은 정한 기관이 원문에 없어 제외"
+}
