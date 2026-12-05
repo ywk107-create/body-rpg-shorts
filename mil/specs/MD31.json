@@ -1,0 +1,387 @@
+{
+ "id": "MD31",
+ "series": "군대 공감 원리",
+ "sub": "CS가스",
+ "title": "화생방실에서 눈물 콧물이 쏟아지는 이유, CS가스",
+ "thumb": {
+  "lines": [
+   "눈물 콧물",
+   "왜 날까?"
+  ],
+  "hl": "왜 날까?",
+  "beat": 5
+ },
+ "beats": [
+  {
+   "scene": "gasroom",
+   "title": "화생방실",
+   "dur": 4.8,
+   "args": {
+    "mode": "nomask",
+    "dens": 0.75,
+    "smoke_t": 0,
+    "tears_t": 0.9,
+    "cough": true
+   },
+   "caption": "화생방실, 왜 눈물 콧물이 쏟아질까?",
+   "hl": "눈물 콧물",
+   "sfx": [
+    [
+     0.3,
+     "whoosh_rise"
+    ],
+    [
+     1.0,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "csdust",
+   "title": "가스가 아니다",
+   "dur": 4.8,
+   "args": {
+    "tag": "CS = 상온에서 고체",
+    "lens_text": "아주 작은 알갱이"
+   },
+   "caption": "CS는 사실 가스가 아니라 고체 알갱이",
+   "hl": "고체 알갱이",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ],
+    [
+     0.9,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "이름의 비밀",
+   "dur": 4.8,
+   "args": {
+    "text": "C · S",
+    "top": "1928년 처음 합성",
+    "sub": "Corson + Stoughton",
+    "sub2": "만든 두 사람 성의 첫 글자"
+   },
+   "caption": "이름 CS는 만든 두 사람 성의 첫 글자",
+   "hl": "첫 글자",
+   "sfx": [
+    [
+     0.3,
+     "pop_8bit"
+    ],
+    [
+     1.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "trpa1",
+   "title": "통증 센서",
+   "dur": 4.8,
+   "args": {
+    "mode": "closed",
+    "chan_text": "TRPA1",
+    "nerve_text": "통증 신경 끝",
+    "top_text": "눈·코 점막 확대"
+   },
+   "caption": "눈·코 점막엔 통증을 느끼는 신경 끝이 있다",
+   "hl": "신경 끝",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ],
+    [
+     0.8,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "trpa1",
+   "title": "TRPA1 열림",
+   "dur": 4.8,
+   "args": {
+    "mode": "open",
+    "open_t": 1.4,
+    "chan_text": "TRPA1",
+    "top_text": "CS가 센서를 건드림"
+   },
+   "caption": "CS가 닿으면 센서 TRPA1이 열린다",
+   "hl": "TRPA1",
+   "sfx": [
+    [
+     1.4,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "trpa1",
+   "title": "뇌로",
+   "dur": 4.8,
+   "args": {
+    "mode": "signal",
+    "sig_t": 0.3,
+    "chan_text": "TRPA1",
+    "pain_text": "따갑다!"
+   },
+   "caption": "뇌로 '따갑고 화끈하다' 신호가 간다",
+   "hl": "화끈",
+   "sfx": [
+    [
+     0.3,
+     "zap"
+    ],
+    [
+     1.4,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "gasroom",
+   "title": "방어 반응",
+   "dur": 4.8,
+   "args": {
+    "mode": "nomask",
+    "dens": 0.6,
+    "tears_t": 0,
+    "cough": true,
+    "chip": "눈물 · 콧물 · 기침",
+    "chip_t": 0.8,
+    "chip_color": "gold"
+   },
+   "caption": "눈물·콧물·기침은 몸의 방어 반응",
+   "hl": "방어 반응",
+   "sfx": [
+    [
+     0.8,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "trpa1",
+   "title": "같은 센서",
+   "dur": 5.0,
+   "args": {
+    "mode": "open",
+    "agent": "wasabi",
+    "open_t": 1.6,
+    "chan_text": "TRPA1",
+    "icons": [
+     [
+      "wasabi",
+      "와사비"
+     ],
+     [
+      "mustard",
+      "겨자"
+     ]
+    ]
+   },
+   "caption": "와사비가 코를 찌를 때도 같은 센서다",
+   "hl": "와사비",
+   "sfx": [
+    [
+     0.3,
+     "pop_8bit"
+    ],
+    [
+     0.7,
+     "pop_8bit"
+    ],
+    [
+     1.6,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "gasroom",
+   "title": "방독면",
+   "dur": 4.6,
+   "trans": "push",
+   "args": {
+    "mode": "mask",
+    "dens": 0.75,
+    "chip": "멀쩡한 이유는?",
+    "chip_t": 0.6
+   },
+   "caption": "그럼 방독면을 쓰면 왜 멀쩡할까?",
+   "hl": "방독면",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "canister",
+   "title": "정화통 속",
+   "dur": 5.0,
+   "args": {
+    "hl": "filter",
+    "in_text": "들어오는 공기",
+    "out_text": "깨끗한 공기"
+   },
+   "caption": "정화통의 섬유 필터가 알갱이를 걸러 내고",
+   "hl": "섬유 필터",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "canister",
+   "title": "활성탄",
+   "dur": 5.2,
+   "args": {
+    "hl": "carbon",
+    "zoom": true,
+    "zoom_text": "구멍 벽에 달라붙는다"
+   },
+   "caption": "구멍투성이 활성탄은 가스를 붙잡는다",
+   "hl": "활성탄",
+   "labels": [
+    {
+     "text": "1g 표면적 3,000㎡ 넘기도",
+     "at": [
+      8,
+      322
+     ],
+     "t": 2.2,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.6,
+     "pop_8bit"
+    ],
+    [
+     2.2,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "gasroom",
+   "title": "틈이 있으면",
+   "dur": 4.8,
+   "args": {
+    "mode": "leak",
+    "dens": 0.75,
+    "chip": "새는 곳은 없나?",
+    "chip_t": 0.4,
+    "chip_color": "red"
+   },
+   "caption": "단, 얼굴에 꽉 붙어야 소용이 있다",
+   "hl": "꽉",
+   "sfx": [
+    [
+     0.6,
+     "buzz_down"
+    ],
+    [
+     1.6,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "gasroom",
+   "title": "밖으로",
+   "dur": 4.8,
+   "trans": "iris",
+   "args": {
+    "mode": "out",
+    "tears": 0.4
+   },
+   "caption": "나와서 씻고 바람 쐬면 보통 15~30분",
+   "hl": "15~30분",
+   "labels": [
+    {
+     "text": "증상이 가라앉는 시간 (CDC)",
+     "at": [
+      58,
+      104
+     ],
+     "t": 0.8,
+     "color": "cyan"
+    }
+   ],
+   "sfx": [
+    [
+     0.3,
+     "whoosh_rise"
+    ],
+    [
+     1.2,
+     "jingle_up"
+    ]
+   ]
+  },
+  {
+   "scene": "gasroom",
+   "title": "질문",
+   "dur": 4.8,
+   "args": {
+    "mode": "out",
+    "tears": 0.4,
+    "chip": "화생방 훈련, 기억나나요?",
+    "chip_t": 0.3,
+    "chip_color": "gold"
+   },
+   "caption": "화생방실, 당신은 몇 초 버텼나요?",
+   "hl": "몇 초",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     1.0,
+     "jingle_up"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "CDC 'Riot Control Agents' 팩트시트(2026 갱신): CS(Chlorobenzylidenemalononitrile)는 최루제, 눈 과다 눈물·화끈거림·충혈, 콧물·화끈거림, 노출 후 몇 초 안에 증상, 원인에서 벗어나 씻으면 보통 15~30분 지속, 신선한 공기·비누와 물로 씻기, 군에서 방독면 사용 능력 확인에 CS를 쓴다",
+  "Wikipedia 'CS gas': 2-chlorobenzalmalononitrile은 상온에서 고체(기체 아님)이며 용매·열로 에어로졸로 퍼뜨림, 1928년 미들버리 칼리지의 Ben Corson·Roger Stoughton이 처음 합성해 성의 첫 글자로 이름, 통증 수용 신경(특히 삼차신경)의 TRPA1이 작용 지점으로 지목",
+  "Wikipedia 'TRPA1': 감각 신경세포의 이온 통로로 통증·자극물질 센서, 자극물질에 대해 눈물·기침 같은 방어 반응, 겨자·와사비의 매운 성분(알릴 아이소싸이오사이아네이트) 수용체, 최루가스가 활성화, TRPA1 결손 쥐는 최루가스 반응이 거의 없음",
+  "Bessac & Jordt 외, FASEB J 2008 'Transient receptor potential ankyrin 1 antagonists block the noxious effects of toxic industrial isocyanates and tear gases'(PMC2660642): 최루가스가 TRPA1을 표적으로 함",
+  "Wikipedia 'Gas mask': 마스크가 코·입을 밀봉해 덮음, 입자 필터 + 활성탄 등 흡착제로 입자·가스를 함께 제거, 필터는 포화되면 보호 못 함",
+  "Wikipedia 'Activated carbon': 미세한 구멍으로 표면적이 커서 1g에 3,000㎡가 넘는 경우도 있음, 흡착(표면에 달라붙음), 호흡보호구 필터에 사용",
+  "한국어 위키백과 '방독면': 정화통 안에 흡수제·여과지·필터, 군용은 활성탄 사용, 방독면을 쓰고 화생방에 들어가 가스가 새지 않는지 확인하는 훈련"
+ ],
+ "verified": "2026-12-06 전 자막·라벨·업로드 글을 web-fetch로 원문 대조(CDC 최루제 팩트시트, 위키백과 CS gas·TRPA1·Gas mask·Activated carbon·방독면). FASEB 2008 논문은 PMC가 봇 확인으로 막혀 본문 대신 위키백과 TRPA1의 같은 내용(결손 쥐 반응 감소)으로 확인. 훈련 절차·시간·농도는 넣지 않음(가스실 시간 '보통 1분' 등 커뮤니티 정보 제외). 활성탄 표면적은 '넘기도'로 상한 사례임을 표시",
+ "note": "의학 정보가 아니라 원리 설명입니다. 증상·회복 시간은 미국 CDC 안내 기준이며 사람과 노출 정도에 따라 다를 수 있습니다. 훈련은 반드시 교관 통제에 따르세요.",
+ "tags": [
+  "#밀리도트",
+  "#화생방",
+  "#CS가스",
+  "#방독면",
+  "#군대",
+  "#과학",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "화생방실에서 눈물 콧물이 쏟아지는 진짜 이유 #shorts",
+  "body": "화생방 훈련 가스실에 들어가면 눈물과 콧물이 쏟아집니다. 그 원인인 CS는 이름과 달리 가스가 아니라 상온에서 고체인 아주 작은 알갱이입니다. 이름 CS는 1928년 처음 합성한 두 과학자(Corson, Stoughton) 성의 첫 글자입니다.\n\n이 알갱이가 눈과 코의 점막에 닿으면 통증 신경 끝에 있는 센서 TRPA1이 열립니다. 뇌는 이를 따갑고 화끈한 통증으로 받아들이고 몸은 눈물·콧물·기침 같은 방어 반응을 보입니다. 와사비나 겨자가 코를 찌를 때 반응하는 센서도 바로 이 TRPA1입니다.\n\n방독면 정화통은 섬유 필터로 알갱이를 걸러 내고 구멍투성이 활성탄으로 가스를 붙잡습니다. 단, 마스크가 얼굴에 꽉 붙어 있어야 소용이 있습니다. 미국 CDC에 따르면 노출된 곳을 벗어나 씻으면 증상은 보통 15~30분 안에 가라앉습니다.\n\n※ 의학 정보가 아닌 원리 설명입니다. 훈련은 교관 통제에 따르세요.",
+  "insta": "화생방실에서 눈물 콧물이 쏟아지는 이유 😭\n\n🧂 CS는 가스가 아니라 고체 알갱이\n🔤 이름 CS = 만든 두 사람 성의 첫 글자 (1928)\n⚡ 눈·코 신경 끝의 센서 TRPA1이 열림 → '따갑다!'\n🍣 와사비가 코를 찌를 때도 같은 센서\n😷 정화통: 섬유 필터 + 활성탄\n🌬 씻고 바람 쐬면 보통 15~30분 (CDC)",
+  "question": "💬 화생방실, 당신은 몇 초 버텼나요?"
+ }
+}

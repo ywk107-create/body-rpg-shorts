@@ -73,6 +73,8 @@
 | MD26 | 250 | K-방산 수출국 지도 | 비교·랭킹 | 렌더 완료(53.8초, 장면 `kit_25_26` exportmap), 사실 확인 완료(2026-12-05) |
 | MD27 | 222 | 판문점 JSA는 어떻게 생겼을까 | 최전방 지도 | 렌더 완료(70.4초, 장면 `kit_27_28` jsa·confroom·curb + geomap), 사실 확인 완료(2026-12-05) |
 | MD28 | 235 | 155마일 휴전선을 따라가 보자 | 최전방 지도 | 렌더 완료(64.5초, geomap·bignum·specs, MD14 분계선 좌표 재사용), 사실 확인 완료(2026-12-05) |
+| MD31 | 276 | CS가스는 왜 눈물 콧물이 날까 | 군대 공감 원리 | 렌더 완료(72.1초, 장면 `kit_31_32` gasroom·csdust·trpa1·canister·bigtext), 사실 확인 완료(2026-12-06) |
+| MD32 | 278 | 깔깔이(방한내피)는 왜 따뜻할까 | 군대 공감 원리 | 렌더 완료(72.5초, 장면 `kit_31_32` kalkal·fabric·quilt·fillvs·bigtext), 사실 확인 완료(2026-12-06) |
 
 ### 25~28편 메모 (사실 확인 완료 2026-12-05, 근거는 각 대본 `verified`·`sources`)
 - 장면: `kit_25_26` versus=두 장비 VS 막대, burst=연사 타임라인, exportmap=손그림 픽셀 세계지도(국경 없음, `kit_25_26.LAND`) / `kit_27_28` jsa=회담장 건물 줄, confroom=회의실 위에서, curb=경계석 단면(h_text·w_text로 라벨 변경)·두 사람 넘기 — 사람·경비 없음
@@ -82,6 +84,12 @@
 - 28편: 248km를 '흔히 쓰는 휴전선 길이'로(실측은 자료마다 다름, note), 국립통일교육원 PDF는 원문을 못 열어 출처 제외
 - `kit.py` `dashed()` 소수점 버그 수정(좌표 반올림) → geomap `areas` 사용 가능
 - 25~28편 `post`는 humanize-korean 다듬기 전
+
+### 31·32편 메모 (사실 확인 완료 2026-12-06, 근거는 각 대본 `verified`·`sources`)
+- 장면 `kit_31_32`: gasroom=가스실 연기 속 철모 인물(nomask 눈물·콧물/mask/leak/out), csdust=돋보기 속 고체 알갱이, trpa1=점막 신경 끝 이온 통로(closed/open/signal, 와사비·겨자 아이콘), canister=정화통 단면(섬유 필터·활성탄, zoom), kalkal=누빔 내피(색 khaki·brown·yellow·digital, items로 변천), fabric=옷 단면(parts·air·heat split·stack·wet), quilt=누빔선 박기, fillvs=O/X 비교, bigtext=소수점 그대로 큰 글자(bignum은 정수만)
+- 31편: CDC 최루제 팩트시트(증상·15~30분·군 방독면 시험), 위키 CS gas(상온 고체·1928 Corson·Stoughton)·TRPA1(와사비·겨자, 방어 반응)·Gas mask·Activated carbon. 가스실 시간·농도·정화통 교체 절차는 넣지 않음. FASEB 2008 원문은 PMC 봇 차단으로 위키로 대조
+- 32편: 정식 명칭 '방한복 상의 내피(방상내피)'(뉴시스·국방기술품질원), 공기층 단열·깃털 미사용 이유·규격 1.687 clo는 국방기술품질원 2020 논문 PDF 본문, 겹쳐 입기·젖으면 교체는 질병관리청 2026.1.19, 색 변천(2011 갈색·2018 디지털)은 서울신문 2020.7.3. 무게·국군 도입 연도는 원문 없어 제외
+- 31·32편 `post`는 humanize-korean(light) 다듬기 완료
 
 ## 3D 장비 샷 (완료, `out/shots` + `../milidot_out/shots`)
 - 기존 `assets_bpy.py`: k9_hook·k9_cut·k9_load·k9_scoot, tel, vls
