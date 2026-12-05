@@ -40,6 +40,8 @@ import kit_9_10; SCENES.update(kit_9_10.KIT)  # 9편 발열팩·10편 인식표
 import kit_arms; SCENES.update(kit_arms.KIT)  # 병기 해부 범용: 3D 샷·현수장치·단계·제원
 import kit_15_16; SCENES.update(kit_15_16.KIT)  # 16편 제2연평해전 고속정
 
+import kit_17_18; SCENES.update(kit_17_18.KIT)  # 17편 K21 수상도하·18편 잠수함 밸러스트
+
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
 def frame_fn(name, args=None, title=None, num=1):
