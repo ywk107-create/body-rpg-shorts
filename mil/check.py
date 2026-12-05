@@ -15,6 +15,7 @@ python mil/check.py mil/specs/E01.json [더 많은 파일 또는 폴더]
      "bgm": "stealth", "sfx": [[0.3, "blip"]], "trans": "dither"}   # 모두 생략 가능
   ],
   "sources": ["출처1", "출처2"], "note": "고정댓글 안내문", "tags": ["#밀리도트"],
+  "verified": "2026-12-05 전 문장 원문 대조",   # 사실 확인 완료 기록. 없으면 렌더 안 함
   "post": {"yt_title": "유튜브 제목(생략 시 title)", "body": "영상 설명 본문(여러 줄)",
            "insta": "인스타 캡션(생략 시 body)", "question": "댓글 유도 질문"}
 }"""
@@ -114,6 +115,7 @@ def check(spec):
             if (b.get("fx") or {}).get("flash"): E.append(f"{w}: 그날의 기록에 화면 번쩍(flash) 금지")
             if (b.get("fx") or {}).get("grade") not in (None, "archive"): Wn.append(f"{w}: 그날의 기록은 archive 색보정 권장")
     if any(not str(s).strip() for s in spec["sources"]): E.append("빈 출처 항목")
+    if not spec.get("verified"): E.append("사실 확인 안 됨 → 자막·라벨·업로드 글의 사실을 원문 출처로 확인·수정한 뒤 \"verified\": \"YYYY-MM-DD 확인 방법\" 기록 (CLAUDE.md 사실 확인)")
     post = spec.get("post") or {}
     if not post.get("body"): E.append("업로드 글(post.body) 없음 → 영상 설명 본문 작성")
     if not post.get("question"): Wn.append("참여 질문(post.question) 없음 → 댓글 유도 질문 권장")
