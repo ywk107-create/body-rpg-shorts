@@ -73,6 +73,8 @@
 | MD26 | 250 | K-방산 수출국 지도 | 비교·랭킹 | 렌더 완료(53.8초, 장면 `kit_25_26` exportmap), 사실 확인 완료(2026-12-05) |
 | MD27 | 222 | 판문점 JSA는 어떻게 생겼을까 | 최전방 지도 | 렌더 완료(70.4초, 장면 `kit_27_28` jsa·confroom·curb + geomap), 사실 확인 완료(2026-12-05) |
 | MD28 | 235 | 155마일 휴전선을 따라가 보자 | 최전방 지도 | 렌더 완료(64.5초, geomap·bignum·specs, MD14 분계선 좌표 재사용), 사실 확인 완료(2026-12-05) |
+| MD29 | 198 | 아덴만 여명작전 (2011) | 그날의 기록 | 렌더 완료(74.5초, 새 장면 `kit_29_30` merchant + exportmap·specs·clock·calendar(seq)·memorial), 사실 확인 완료(2026-12-06) |
+| MD30 | 176 | 흥남 철수 (1950) | 그날의 기록 | 렌더 완료(76.4초, 새 장면 `kit_29_30` merchant·pier + geomap·seascape·bignum·specs·stamp·memorial), 사실 확인 완료(2026-12-06) |
 | MD31 | 276 | CS가스는 왜 눈물 콧물이 날까 | 군대 공감 원리 | 렌더 완료(72.1초, 장면 `kit_31_32` gasroom·csdust·trpa1·canister·bigtext), 사실 확인 완료(2026-12-06) |
 | MD32 | 278 | 깔깔이(방한내피)는 왜 따뜻할까 | 군대 공감 원리 | 렌더 완료(72.5초, 장면 `kit_31_32` kalkal·fabric·quilt·fillvs·bigtext), 사실 확인 완료(2026-12-06) |
 | MD33 | 104 | 레이더는 어떻게 물체를 볼까 | 원리 과학 | 렌더 완료(77.8초, 새 장면 `kit_33_34` pulse·ppi·doppler + stamp·bignum·specs), 사실 확인 완료(2026-12-06) — 0.001초→150km는 R=c·t/2 계산, 특정 레이더 성능·배치 없음 |
@@ -92,6 +94,12 @@
 - 31편: CDC 최루제 팩트시트(증상·15~30분·군 방독면 시험), 위키 CS gas(상온 고체·1928 Corson·Stoughton)·TRPA1(와사비·겨자, 방어 반응)·Gas mask·Activated carbon. 가스실 시간·농도·정화통 교체 절차는 넣지 않음. FASEB 2008 원문은 PMC 봇 차단으로 위키로 대조
 - 32편: 정식 명칭 '방한복 상의 내피(방상내피)'(뉴시스·국방기술품질원), 공기층 단열·깃털 미사용 이유·규격 1.687 clo는 국방기술품질원 2020 논문 PDF 본문, 겹쳐 입기·젖으면 교체는 질병관리청 2026.1.19, 색 변천(2011 갈색·2018 디지털)은 서울신문 2020.7.3. 무게·국군 도입 연도는 원문 없어 제외
 - 31·32편 `post`는 humanize-korean(light) 다듬기 완료
+
+### 29·30편 메모 (사실 확인 완료 2026-12-06, 근거는 각 대본 `verified`·`sources`)
+- 장면: `kit_29_30` merchant=상선 측면(kind=tanker|victory, time=day|gray|night|dawn|winter|dusk, dawn[t0,t1] 밤→새벽, escort 먼 구축함, crowd 갑판 사람, snow) / pier=겨울 부두 피란민(board[t0,t1] 배로 오름) — 사격·폭발 없음
+- 29편: 합참 발표 보도(세계일보 2011.1.21) 기준. 총상 수는 자료마다 달라(3곳·6곳 이상) '여러 곳', 선장 퇴원일은 원문을 못 찾아 뺌, 작전 전술 세부 없음
+- 30편: 피란민 수는 자료마다 8만 6천~10만 → 한국민족문화대백과(군사편찬연구소 2011 인용) '9만 1천여 명' + note에 범위. 빅토리호 거제 도착일(24~26일)·흥남항 폭파일은 자료가 엇갈려 뺌. 보훈부·군편연 페이지는 직접 못 열어 백과사전 인용
+- 29·30편 `post` body는 humanize-korean(light) 다듬기 완료
 
 ## 3D 장비 샷 (완료, `out/shots` + `../milidot_out/shots`)
 - 기존 `assets_bpy.py`: k9_hook·k9_cut·k9_load·k9_scoot, tel, vls

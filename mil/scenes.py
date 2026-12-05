@@ -46,6 +46,7 @@ import kit_21_22; SCENES.update(kit_21_22.KIT)  # 21편 긴급발진·22편 다�
 import kit_25_26; SCENES.update(kit_25_26.KIT)  # 25편 K9 vs PzH2000·26편 수출 지도
 import kit_23_24; SCENES.update(kit_23_24.KIT)  # 23편 디지털 위장무늬·24편 음성문자
 import kit_27_28; SCENES.update(kit_27_28.KIT)  # 27편 판문점 JSA 건물·회의실·경계석
+import kit_29_30; SCENES.update(kit_29_30.KIT)  # 29편 아덴만 여명작전 상선·30편 흥남 철수 부두
 import kit_31_32; SCENES.update(kit_31_32.KIT)  # 31편 CS가스 가스실·TRPA1·정화통, 32편 깔깔이 단면·누빔
 import kit_33_34; SCENES.update(kit_33_34.KIT)  # 33편 레이더 원리·34편 스텔스 원리
 
