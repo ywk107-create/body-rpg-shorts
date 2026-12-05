@@ -317,7 +317,7 @@ def transition(kind, a, b, p):
 
 LABEL_COL = {"gold": GOLD, "red": RED, "cyan": CYAN, "hud": HUD, "cream": CREAM}
 def labels(d, items, lt):
-    """명세서 라벨: UI층에 그림 (카메라·색보정 영향 없음). to가 있으면 지시선 콜아웃"""
+    """대본 라벨: UI층에 그림 (카메라·색보정 영향 없음). to가 있으면 지시선 콜아웃"""
     for lb in items:
         if not lb.get("t", 0) <= lt < lb.get("until", 999): continue
         col = LABEL_COL[lb.get("color", "gold")]

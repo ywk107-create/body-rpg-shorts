@@ -1,9 +1,9 @@
-"""밀리도트 명세서 → 완성 쇼츠. 렌더 전에 check.py 자동 검수 (오류 있으면 그 편은 렌더 안 함).
-사용:  python mil/make.py [명세서.json | 폴더 ...] [--check] [--force]
+"""밀리도트 대본 → 완성 쇼츠. 렌더 전에 check.py 자동 검수 (오류 있으면 그 편은 렌더 안 함).
+사용:  python mil/make.py [대본.json | 폴더 ...] [--check] [--force]
   인자 없으면 mil/specs/ 전체 (이름이 _로 시작하는 파일 제외)
   --check : 검수만    --force : 검수 오류 무시(비권장)
 출력:  out/<ID>/<ID>.mp4, contact.png(확인은 이것 1장만), upload.txt, check.txt
-명세서 형식은 mil/check.py 맨 위, 장면 목록은 python mil/scenes.py"""
+대본 형식은 mil/check.py 맨 위, 장면 목록은 python mil/scenes.py"""
 import sys, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, f"{ROOT}/audio"]
@@ -16,7 +16,7 @@ SERIES_BGM = {"병기 해부": "stealth", "원리 과학": "stealth", "그날의
               "방어망 시뮬레이션": "battle", "최전방 지도": "stealth", "비교·랭킹": "daily"}
 
 def to_episode(spec):
-    """JSON 명세서 → episodes.render 가 쓰는 비트 튜플 (fn, 최소길이, 자막, 강조, bgm, sfx, 전환, fx, 라벨)"""
+    """JSON 대본 → episodes.render 가 쓰는 비트 튜플 (fn, 최소길이, 자막, 강조, bgm, sfx, 전환, fx, 라벨)"""
     memorial = spec["series"] == CK.MEMORIAL; n = len(spec["beats"]); beats = []
     for i, b in enumerate(spec["beats"]):
         f = dict(b.get("fx") or {})
@@ -45,7 +45,7 @@ def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     only_check, force = "--check" in argv, "--force" in argv
     files = CK.spec_files(args or [f"{HERE}/specs"])
-    if not files: raise SystemExit("명세서 없음")
+    if not files: raise SystemExit("대본 없음")
     done, failed = [], []
     for p in files:
         spec = CK.load(p); sid = spec.get("id", os.path.basename(p))

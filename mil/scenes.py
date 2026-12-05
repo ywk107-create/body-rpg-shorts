@@ -1,5 +1,5 @@
-"""장면 등록부 — 명세서의 "scene" 이름 → 그림 함수.
-python mil/scenes.py   → 장면 목록 출력 (명세서 작성 시 코드 대신 이것만 본다)
+"""장면 등록부 — 대본의 "scene" 이름 → 그림 함수.
+python mil/scenes.py   → 장면 목록 출력 (대본 작성 시 코드 대신 이것만 본다)
 
 등록 항목: 이름: (함수, 필요한 3D 샷 목록, 태그, 설명)
   - 함수는 t(초) → 270x480 RGB 이미지
@@ -30,7 +30,7 @@ SCENES = {
 }
 
 import kit
-SCENES.update(kit.KIT)  # 범용 장면: 명세서 "args"로 내용 지정
+SCENES.update(kit.KIT)  # 범용 장면: 대본 "args"로 내용 지정
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 

@@ -2,7 +2,7 @@
   "id": "T00",
   "series": "방어망 시뮬레이션",
   "sub": "파이프라인 시험",
-  "title": "[시험] 명세서 파이프라인 동작 확인",
+  "title": "[시험] 대본 파이프라인 동작 확인",
   "beats": [
     {"scene": "m_map", "caption": "발사 순간 위성과 레이더가 잡는다", "hl": "레이더",
      "sfx": [[0.3, "radar_ping"], [1.3, "radar_ping"]],
@@ -19,9 +19,9 @@
      "sfx": [[0.2, "boom"], [1.0, "boom"], [1.8, "boom"], [3.0, "boom"]],
      "fx": {"weather": "fog", "camera": {"punch": [[3.0, 0.2]], "center": [200, 280]}},
      "labels": [{"text": "착탄점", "at": [150, 200], "to": [238, 298], "t": 0.5, "color": "red", "num": 1}]},
-    {"scene": "m_sum", "caption": "명세서 한 장으로 영상 한 편", "hl": "한 편", "sfx": [[0.3, "blip"], [2.1, "jingle_up"]]}
+    {"scene": "m_sum", "caption": "대본 한 장으로 영상 한 편", "hl": "한 편", "sfx": [[0.3, "blip"], [2.1, "jingle_up"]]}
   ],
   "sources": ["시험용 — 업로드 금지"],
-  "note": "파이프라인 시험용 명세서입니다.",
+  "note": "파이프라인 시험용 대본입니다.",
   "tags": ["#시험"]
 }
