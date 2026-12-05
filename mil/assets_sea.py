@@ -31,7 +31,7 @@ def mesh(name, verts, faces, m, parent=None):
 
 def sph(name, loc, r, scale, m, parent=None):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=r, location=loc)
-    o = bpy.context.object; o.name = name; o.scale = scale; bpy.ops.object.transform_apply(scale=True); bpy.ops.object.shade_smooth()
+    o = bpy.context.object; o.name = name; o.scale = scale; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); bpy.ops.object.shade_smooth()  # scale만: 기본값은 위치까지 메시에 구워 원점이 (0,0,0)이 됨
     o.data.materials.append(m)
     if parent: o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted()
     return o
