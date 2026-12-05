@@ -4,7 +4,7 @@
  "thumb": {"lines": ["긴급발진", "몇 분", "만에?"], "hl": "몇 분", "beat": 3, "t": 3.0},
  "beats": [
   {"scene": "scope", "title": "낯선 점", "dur": 4.8, "bgm": "warning", "args": {"t0": 0.0, "t1": 4.8, "alarm_t": 1.6},
-   "caption": "레이더에 낯선 점 하나가 나타났다", "hl": "낯선 점",
+   "caption": "낯선 점 하나, 전투기는 몇 분 만에 뜰까?", "hl": "몇 분",
    "sfx": [[0.3, "radar_ping"], [1.6, "alarm_2tone"]]},
   {"scene": "alertroom", "title": "비상벨", "dur": 4.8, "bgm": "warning", "args": {"ring_t": 0.8, "run_t": 2.0},
    "caption": "비상벨이 울리면 조종사가 뛴다", "hl": "뛴다",

@@ -6,7 +6,7 @@
   {"scene": "versus", "title": "자주포 라이벌", "dur": 4.6, "args": {"top": "155mm 자주포 수출 경쟁",
      "left": {"name": "K9", "sub": "한국", "color": "gold", "wheels": 6},
      "right": {"name": "PzH 2000", "sub": "독일", "color": "cyan", "wheels": 7, "gun": 1.08, "turret": 1.1}},
-   "caption": "수출 경쟁에서 자주 맞붙는 두 자주포", "hl": "맞붙는",
+   "caption": "똑같은 155mm, 두 자주포는 뭐가 다를까?", "hl": "뭐가 다를까?",
    "bgm": "battle", "sfx": [[0.1, "whoosh_rise"], [0.45, "hit_crunch"]]},
   {"scene": "arms", "title": "같은 포", "dur": 4.6, "args": {"shot": "k9_hook", "bg": "dawn", "dy": -60, "dx": -30, "fire": [1.0, 2.2],
      "chip": {"text": "155mm 52구경장", "at": [135, 110], "t": 0.5, "color": "gold"}},

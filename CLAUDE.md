@@ -9,6 +9,12 @@
 - 3D 장비 샷: `.venv-bpy\Scripts\python mil/assets_bpy.py <샷> out/shots` (+`MIL_GPU=OPTIX`). 새 장비 추가법은 assets_bpy.py 맨 위 주석
 - 결과 확인은 contact.png 1장만. 영상 프레임 여러 장 금지
 
+## 시청 유지 (대본 쓸 때)
+- 첫 비트 = 후킹: 자막에 큰 숫자나 질문, 강조어(hl)를 자막 앞쪽에. 설명보다 가장 강한 장면(발사·충돌·이륙)부터 (검수기 경고)
+- 6초 넘는 비트는 labels·camera로 화면 변화를 주거나 둘로 나눈다 (검수기 경고)
+- 중간에 열린 고리 1개("진짜 문제는 세 번째"), 마지막 비트는 첫 장면과 이어지거나 댓글 질문으로 끝
+- 자동 연출(make.py `auto_fx`): 첫 비트 강조어 순간 펀치 줌, boom·hit_crunch 순간 흔들림+번쩍, 강조어 팝. 그날의 기록은 자동 제외
+
 ## 토큰 절약
 - 큰 파일은 필요한 부분만: `planning/storyboards_01.md`는 `grep -n "^## "`로 해당 편 위치 찾아 그 구간만, `planning/topics.csv`는 grep으로 해당 줄만
 - 렌더·Blender 출력은 `| tail` 로 끝만 보기

@@ -5,7 +5,9 @@ fx = {
   "particles": [{"type": "dust|sparks|debris|embers|shockring", "at": 1.3, "xy": (x, y), "n": 20}],
   "camera": {"punch": [(t, 0.25)], "dolly": (1.0, 1.12), "shake": [(t, 4)], "center": (x, y)},
   "slowmo": (a, b, rate),                                  # a~b초 구간을 rate배속(예: 0.25)
+  "flash": [t],                                            # 임팩트 프레임(화면 전체 번쩍)
 }
+※ make.py가 자동으로 붙임(그날의 기록 제외): 첫 비트 강조어 순간 펀치 줌, boom·hit_crunch 효과음 순간 흔들림+번쩍
 모두 생략 가능. 생략하면 효과 없음."""
 import math, random
 import numpy as np
@@ -143,6 +145,9 @@ def apply(img, fx, lt, st):
     img = weather(img, fx.get("weather"), lt)
     img = camera(img, fx.get("camera"), st)
     img = grade(img, fx.get("grade"))
+    for tp in fx.get("flash", []):  # 임팩트 프레임: 화면 전체가 0.1초 하얗게 번쩍
+        a = st - tp
+        if 0 <= a < 0.1: img = Image.blend(img.convert("RGB"), Image.new("RGB", img.size, CREAM), 0.85 * (1 - a / 0.1))
     if in_slowmo(lt, fx.get("slowmo")):
         d = ImageDraw.Draw(img); r = fx["slowmo"][2]
         chip(d, (W - 96, 30), f"|| SLOW-MO 1/{round(1 / r)}", (110, 200, 230))

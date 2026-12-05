@@ -120,7 +120,7 @@ def wrap(s, font=F11, maxw=W - 28):
     if cur: out.append(cur)
     return out
 
-def caption(im, s, lt, hl=None, y=356):
+def caption(im, s, lt, hl=None, y=356, pop=True):
     if not s: return im
     d = ImageDraw.Draw(im); lines = wrap(s)[:3]; h = 10 + 15 * len(lines)
     d.rectangle([6, y - 2, W - 7, y + h + 1], fill=INK); d.rectangle([8, y, W - 9, y + h - 1], fill=(28, 32, 20))
@@ -130,9 +130,17 @@ def caption(im, s, lt, hl=None, y=356):
         part = ln[:max(0, n - shown)]; shown += len(ln); x = 14; yy = y + 5 + i * 15
         if hl and hl in part:
             a, b = part.split(hl, 1)
-            x += ktext(d, (x, yy), a); x += ktext(d, (x, yy), hl, GOLD, FB11); ktext(d, (x, yy), b)
+            x += ktext(d, (x, yy), a)
+            if pop and 0 <= lt - hl_t(lines, hl) < 0.3:  # 강조어 팝: 다 찍힌 순간 0.3초 금색 블록으로 반전
+                w = FB11.getlength(hl); d.rectangle([x - 2, yy - 2, x + w + 1, yy + 13], fill=GOLD); x += ktext(d, (x, yy), hl, INK, FB11, None)
+            else: x += ktext(d, (x, yy), hl, GOLD, FB11)
+            ktext(d, (x, yy), b)
         else: ktext(d, (x, yy), part)
     return im
+
+def hl_t(lines, hl):
+    """강조어가 자막에 다 찍히는 시각(초) — caption 타자 속도 26자/초와 같은 계산"""
+    j = "".join(lines).find(hl); return -1 if j < 0 else (j + len(hl)) / 26
 
 def read_time(s): return 0 if not s else 1.2 + len(s.replace(" ", "")) / 7.5
 

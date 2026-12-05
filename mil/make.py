@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, f"{ROOT}/audio"]
 if not os.path.exists(f"{ROOT}/audio/bgm/daily.wav"):  # 음원은 저장소에 없음 → 첫 실행 시 합성
     subprocess.run([sys.executable, f"{ROOT}/audio/synth.py"], check=True)
-import episodes as EP, scenes as SC, check as CK, thumb as TH
+import episodes as EP, scenes as SC, check as CK, thumb as TH, ui
 
 # 시리즈별 기본 BGM (비트에 bgm을 적으면 그게 우선)
 SERIES_BGM = {"병기 해부": "stealth", "원리 과학": "stealth", "그날의 기록": "heal", "군대 공감 원리": "daily",
@@ -22,11 +22,29 @@ def to_episode(spec):
     for i, b in enumerate(spec["beats"]):
         f = dict(b.get("fx") or {})
         if memorial: f.setdefault("grade", "archive")
+        else: f = auto_fx(f, b, i)
         beats.append((SC.frame_fn(b["scene"], b.get("args"), b.get("title"), i + 1), b.get("dur", 0), b.get("caption", ""), b.get("hl"),
                       b.get("bgm", SERIES_BGM[spec["series"]]), [tuple(s) for s in b.get("sfx", [])],
                       b.get("trans", "iris" if i == n - 1 else "dither"), f, b.get("labels", [])))
     return dict(id=spec["id"], series=spec["series"], sub=spec["sub"], title=spec["title"], beats=beats,
                 sources=spec["sources"], note=spec["note"], tags=spec.get("tags"), upload_text=upload_text(spec))
+
+IMPACT = {"boom", "hit_crunch"}
+
+def auto_fx(f, b, i):
+    """시청 유지용 자동 연출(그날의 기록 제외). 대본에 "auto_fx": false 면 끔
+    - 첫 비트: 강조어가 다 찍히는 순간 펀치 줌
+    - boom·hit_crunch 효과음: 그 순간 흔들림, 비트의 첫 번째엔 화면 번쩍"""
+    if b.get("auto_fx") is False: return f
+    cam = {k: list(v) if isinstance(v, list) else v for k, v in (f.get("camera") or {}).items()}
+    if i == 0 and b.get("hl"):
+        t = ui.hl_t(ui.wrap(b.get("caption", "")), b["hl"])
+        if t >= 0: cam.setdefault("punch", []).append((t, 0.12))
+    hits = sorted(t for t, s in b.get("sfx", []) if s in IMPACT)
+    if hits:
+        cam.setdefault("shake", []).extend((t, 3) for t in hits)
+        f = {**f, "flash": f.get("flash", []) + hits[:1]}
+    return {**f, "camera": cam} if cam else f
 
 DISCLAIMER = "※ 공개 자료만 사용합니다. 이 채널은 개인 채널이며 군 공식 채널이 아닙니다."
 

@@ -327,7 +327,7 @@ def labels(d, items, lt):
 def overlay(im, ep, beat, lt):
     d = ImageDraw.Draw(im); ui.series_tag(d, ep["series"], ep["sub"])
     if len(beat) > 8: labels(d, beat[8], lt)
-    return ui.caption(im, beat[2], lt, beat[3])
+    return ui.caption(im, beat[2], lt, beat[3], pop=ep["series"] != "그날의 기록")
 
 def inv_map(a, sm):
     if not sm or a < sm[0]: return a

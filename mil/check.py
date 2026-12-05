@@ -10,7 +10,8 @@ python mil/check.py mil/specs/E01.json [더 많은 파일 또는 폴더]
      "dur": 3.4,                       # 최소 길이(초). 생략 시 자막 읽기 시간으로 자동
      "labels": [{"text": "0.1초", "at": [x, y], "t": 0.5, "until": 3.0, "color": "gold", "to": [ax, ay], "num": 1}],
                                        # 화면 라벨. to가 있으면 지시선(콜아웃). 좌표는 270x480 기준
-     "fx": {...},                      # mil/fx.py 형식 (grade·weather·particles·camera·slowmo), 필요한 장면만
+     "fx": {...},                      # mil/fx.py 형식 (grade·weather·particles·camera·slowmo·flash), 필요한 장면만
+     "auto_fx": false,                 # 자동 연출(첫 비트 펀치 줌, boom·hit_crunch 흔들림+번쩍) 끄기. 보통 생략
      "bgm": "stealth", "sfx": [[0.3, "blip"]], "trans": "dither"}   # 모두 생략 가능
   ],
   "sources": ["출처1", "출처2"], "note": "고정댓글 안내문", "tags": ["#밀리도트"],
@@ -29,7 +30,8 @@ SFX = {"whoosh_rise", "zap", "hit_crunch", "pop_8bit", "jingle_up", "buzz_down",
        "fanfare_short", "boom", "launch_roar", "radar_ping", "lock_beep"}
 TRANS = {"flash", "push", "iris", "dither"}
 COLORS = {"gold": ui.GOLD, "red": ui.RED, "cyan": ui.CYAN, "hud": ui.HUD, "cream": ui.CREAM}
-FX_KEYS = {"grade", "weather", "particles", "camera", "slowmo"}
+FX_KEYS = {"grade", "weather", "particles", "camera", "slowmo", "flash"}
+BEAT_MAX = 6.0  # 시청 유지: 화면 변화 없는 긴 비트 금지
 WEATHER = {"snow", "rain", "fog", "ash"}
 PARTICLES = {"dust", "sparks", "debris", "embers", "shockring"}
 
@@ -71,6 +73,11 @@ def check(spec):
     if series not in SERIES: E.append(f"시리즈 '{series}' 없음 (가능: {SERIES})")
     beats = spec["beats"]
     if not 8 <= len(beats) <= 18: Wn.append(f"비트 {len(beats)}개 → 40~80초면 보통 8~18개")
+    durs = beat_durs(spec); c0 = beats[0].get("caption", "")
+    if not any(ch.isdigit() for ch in c0) and "?" not in c0: Wn.append(f"첫 비트(후킹): 자막에 숫자나 질문이 없음 → 큰 숫자·질문으로 시작: {c0}")
+    for i, b in enumerate(beats):
+        if durs[i] > BEAT_MAX and not b.get("labels") and not (b.get("fx") or {}).get("camera"):
+            Wn.append(f"비트{i + 1}: {durs[i]:.1f}초 동안 라벨·카메라 변화 없음 → 둘로 나누거나 labels/camera 추가")
     for i, b in enumerate(beats):
         w = f"비트{i + 1}"; sc = b.get("scene")
         if sc not in SC.SCENES: E.append(f"{w}: 없는 장면 '{sc}' (목록: python mil/scenes.py)"); continue
@@ -104,6 +111,7 @@ def check(spec):
             texts = [cap] + [lb.get("text", "") for lb in b.get("labels", [])]
             for word in MEMORIAL_BAN_WORDS:
                 if any(word in t for t in texts): E.append(f"{w}: 그날의 기록에 게임식 문구 '{word}' 금지")
+            if (b.get("fx") or {}).get("flash"): E.append(f"{w}: 그날의 기록에 화면 번쩍(flash) 금지")
             if (b.get("fx") or {}).get("grade") not in (None, "archive"): Wn.append(f"{w}: 그날의 기록은 archive 색보정 권장")
     if any(not str(s).strip() for s in spec["sources"]): E.append("빈 출처 항목")
     post = spec.get("post") or {}
