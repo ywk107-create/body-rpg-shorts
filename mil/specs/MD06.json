@@ -3,6 +3,7 @@
  "series": "그날의 기록",
  "sub": "강릉 무장공비 침투",
  "title": "1996 강릉 무장공비 침투, 49일",
+ "thumb": {"lines": ["무장공비", "침투", "49일"], "hl": "49일", "beat": 0},
  "beats": [
   {
    "scene": "nightcoast",

@@ -1,6 +1,7 @@
 {
  "id": "MD01", "series": "원리 과학", "sub": "사출좌석",
  "title": "사출좌석, 손잡이를 당기면 일어나는 일",
+ "thumb": {"lines": ["손잡이를", "당기면?"], "hl": "당기면?", "beat": 2},
  "beats": [
   {"scene": "cockpit", "title": "비상", "dur": 4.2, "args": {"alarm": true, "smoke": true, "roll": [[0, -12], [4, 14]], "hand": false},
    "caption": "경고등이 켜졌다, 탈출해야 한다", "hl": "탈출",

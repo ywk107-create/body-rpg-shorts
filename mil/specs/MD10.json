@@ -1,6 +1,7 @@
 {
  "id": "MD10", "series": "군대 공감 원리", "sub": "인식표",
  "title": "군번줄 인식표는 왜 2개일까",
+ "thumb": {"lines": ["인식표는", "왜 2개?"], "hl": "2개", "beat": 0},
  "beats": [
   {"scene": "dogtag", "title": "훈련소 첫날", "dur": 4.6,
    "caption": "이 인식표, 왜 두 장일까?", "hl": "두 장",

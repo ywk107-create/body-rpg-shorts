@@ -1,6 +1,7 @@
 {
  "id": "MD08", "series": "비교·랭킹", "sub": "군 복무기간",
  "title": "나라별 군 복무기간, 한국은 몇 위?",
+ "thumb": {"lines": ["군 복무", "한국은", "몇 위?"], "hl": "몇 위?", "beat": 0},
  "beats": [
   {"scene": "calendar", "title": "전역까지", "dur": 4.3, "args": {"flips": 3, "day": 18, "month_index": 10},
    "caption": "전역날만 손꼽아 기다렸던 그때", "hl": "전역날",

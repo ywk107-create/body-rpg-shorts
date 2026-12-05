@@ -1,6 +1,7 @@
 {
  "id": "MD02", "series": "원리 과학", "sub": "강선",
  "title": "총열 안 꽈배기, 강선이 하는 일",
+ "thumb": {"lines": ["총열 속", "꽈배기의", "정체"], "hl": "꽈배기", "beat": 0},
  "beats": [
   {"scene": "muzzle", "title": "총구 속", "dur": 4.2, "args": {"zoom": [0.2, 2.4], "spin": 0.3},
    "caption": "총구 안은 왜 꼬여 있을까?", "hl": "꼬여", "sfx": [[0.2, "whoosh_rise"], [1.2, "blip"]]},

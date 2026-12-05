@@ -1,6 +1,7 @@
 {
  "id": "MD03", "series": "방어망 시뮬레이션", "sub": "플레어",
  "title": "열추적 미사일을 속이는 플레어",
+ "thumb": {"lines": ["미사일을", "속이는", "불꽃"], "hl": "불꽃", "beat": 0},
  "beats": [
   {"scene": "dogfight", "title": "추격", "dur": 4.4, "args": {"warn": true, "missile": {"t0": 0.0, "t1": 7.0, "start": [-30, 300]}},
    "caption": "뒤에서 열추적 미사일이 따라온다", "hl": "열추적 미사일",

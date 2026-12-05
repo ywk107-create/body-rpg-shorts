@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, f"{ROOT}/audio"]
 if not os.path.exists(f"{ROOT}/audio/bgm/daily.wav"):  # 음원은 저장소에 없음 → 첫 실행 시 합성
     subprocess.run([sys.executable, f"{ROOT}/audio/synth.py"], check=True)
-import episodes as EP, scenes as SC, check as CK
+import episodes as EP, scenes as SC, check as CK, thumb as TH
 
 # 시리즈별 기본 BGM (비트에 bgm을 적으면 그게 우선)
 SERIES_BGM = {"병기 해부": "stealth", "원리 과학": "stealth", "그날의 기록": "heal", "군대 공감 원리": "daily",
@@ -64,11 +64,11 @@ def main(argv):
             for s in SC.SCENES[b["scene"]][1]:
                 if s not in EP.SH: EP.SH[s] = EP.Shot(s)
         path, dur = EP.render(to_episode(spec)); done.append(sid)
-        print(f"✓ {sid} {dur:.1f}s → {path}")
+        print(f"✓ {sid} {dur:.1f}s → {path}"); TH.make(spec)
         pub = f"{ROOT}/../milidot_out/episodes/{sid}"  # 업로드용 폴더로 자동 복사
         if os.path.isdir(os.path.dirname(pub)):
             os.makedirs(pub, exist_ok=True)
-            for f in (path, f"{od}/upload.txt", f"{od}/contact.png"):
+            for f in (path, f"{od}/upload.txt", f"{od}/contact.png", f"{od}/thumb.png"):
                 if os.path.isfile(f): shutil.copy2(f, pub)
     print(f"\n완료 {len(done)} / 실패 {len(failed)}" + (f"  {failed}" if failed else ""))
     return 1 if failed else 0

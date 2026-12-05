@@ -1,6 +1,7 @@
 {
  "id": "MD04", "series": "방어망 시뮬레이션", "sub": "공습경보",
  "title": "공습경보 사이렌이 울리면",
+ "thumb": {"lines": ["공습경보", "울리면", "어디로?"], "hl": "어디로?", "beat": 0},
  "beats": [
   {"scene": "siren", "title": "사이렌", "dur": 4.6, "bgm": "warning", "args": {"stop_t": 1.4, "people": 6},
    "caption": "이 소리, 구별할 수 있나요?", "hl": "구별",
