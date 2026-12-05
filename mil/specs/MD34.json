@@ -1,0 +1,489 @@
+{
+ "id": "MD34",
+ "series": "원리 과학",
+ "sub": "스텔스",
+ "title": "전투기가 레이더엔 새만큼 작게? 스텔스의 원리",
+ "thumb": {
+  "lines": [
+   "전투기가",
+   "새만큼",
+   "작게?"
+  ],
+  "hl": "새만큼",
+  "beat": 0
+ },
+ "beats": [
+  {
+   "scene": "sizes",
+   "title": "새만큼?",
+   "dur": 4.6,
+   "args": {
+    "items": [
+     {
+      "label": "소형 전투기",
+      "area": 2.5,
+      "text": "2~3㎡",
+      "t": 0.2
+     },
+     {
+      "label": "새",
+      "area": 0.01,
+      "text": "0.01㎡",
+      "color": "cyan",
+      "t": 1.2
+     },
+     {
+      "label": "F-117A",
+      "area": 0.001,
+      "text": "0.001㎡",
+      "color": "red",
+      "t": 2.0
+     }
+    ],
+    "foot": "넓이 비례 · 레이더 반사 면적 대표값"
+   },
+   "caption": "전투기가 레이더엔 새만큼 작게 보인다?",
+   "hl": "새만큼",
+   "sfx": [
+    [
+     0.2,
+     "pop_8bit"
+    ],
+    [
+     1.2,
+     "pop_8bit"
+    ],
+    [
+     2.0,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "stamp",
+   "title": "RCS",
+   "dur": 4.6,
+   "args": {
+    "doc": "단어 노트",
+    "lines": [
+     "RCS = 레이더 반사 면적",
+     "레이더에 보이는 크기"
+    ],
+    "stamp": "RCS",
+    "at": 1.6,
+    "color": "gold"
+   },
+   "caption": "레이더에 보이는 크기를 RCS라 한다",
+   "hl": "RCS",
+   "sfx": [
+    [
+     1.6,
+     "hit_crunch"
+    ]
+   ]
+  },
+  {
+   "scene": "sizes",
+   "title": "비교",
+   "dur": 4.6,
+   "args": {
+    "items": [
+     {
+      "label": "소형 전투기",
+      "area": 2.5,
+      "text": "2~3㎡",
+      "t": 0
+     },
+     {
+      "label": "새",
+      "area": 0.01,
+      "text": "0.01㎡",
+      "color": "cyan",
+      "t": 0
+     },
+     {
+      "label": "F-117A",
+      "area": 0.001,
+      "text": "0.001㎡",
+      "color": "red",
+      "t": 0
+     }
+    ],
+    "top": "센티미터파 레이더 대표값",
+    "foot": "넓이 비례 · 위키백과 대표값"
+   },
+   "caption": "소형 전투기 2~3㎡, F-117A는 0.001㎡",
+   "hl": "0.001㎡",
+   "labels": [
+    {
+     "text": "실제 수치는 대부분 기밀",
+     "at": [
+      60,
+      140
+     ],
+     "t": 2.0,
+     "color": "cream"
+    }
+   ],
+   "sfx": [
+    [
+     2.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "stamp",
+   "title": "비결 셋",
+   "dur": 4.4,
+   "args": {
+    "doc": "스텔스 비결",
+    "lines": [
+     "1. 모양",
+     "2. 칠",
+     "3. ???"
+    ],
+    "stamp": "?",
+    "at": 1.6,
+    "color": "red"
+   },
+   "caption": "비결은 셋, 마지막은 의외로 단순하다",
+   "hl": "의외로",
+   "sfx": [
+    [
+     1.6,
+     "hit_crunch"
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "title": "둥근 면",
+   "dur": 4.4,
+   "args": {
+    "mode": "round",
+    "back_text": "되돌아옴 = 탐지",
+    "result_t": 1.8
+   },
+   "caption": "둥근 면은 전파 일부를 되돌려 보낸다",
+   "hl": "되돌려",
+   "sfx": [
+    [
+     0.3,
+     "radar_ping"
+    ],
+    [
+     1.8,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "title": "각진 면",
+   "dur": 4.4,
+   "args": {
+    "mode": "facet",
+    "result_t": 1.8
+   },
+   "caption": "각진 면은 전파를 엉뚱한 쪽으로 튕긴다",
+   "hl": "엉뚱한 쪽",
+   "sfx": [
+    [
+     0.3,
+     "radar_ping"
+    ],
+    [
+     1.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "title": "직각 모서리",
+   "dur": 4.6,
+   "args": {
+    "mode": "corner",
+    "part_text": "날개+꼬리 = 직각",
+    "result_t": 2.0
+   },
+   "caption": "직각 모서리는 전파를 그대로 되돌린다",
+   "hl": "직각",
+   "sfx": [
+    [
+     0.3,
+     "radar_ping"
+    ],
+    [
+     2.0,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "title": "기울인 꼬리",
+   "dur": 4.6,
+   "args": {
+    "mode": "cant",
+    "part_text": "꼬리를 기울임",
+    "result_t": 2.0
+   },
+   "caption": "그래서 꼬리날개를 비스듬히 세운다",
+   "hl": "비스듬히",
+   "sfx": [
+    [
+     0.3,
+     "radar_ping"
+    ],
+    [
+     2.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "shape",
+   "title": "F-117",
+   "dur": 4.6,
+   "args": {
+    "mode": "facet",
+    "result_t": 1.6,
+    "part_text": "F-117 (첫 비행 1981)"
+   },
+   "caption": "1981년 첫 비행한 F-117은 평평한 면투성이",
+   "hl": "평평한 면",
+   "labels": [
+    {
+     "text": "당시 컴퓨터 계산 한계로 면 수를 줄임",
+     "at": [
+      14,
+      130
+     ],
+     "t": 2.4,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.3,
+     "radar_ping"
+    ],
+    [
+     2.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "ram",
+   "title": "금속",
+   "dur": 4.4,
+   "args": {
+    "mode": "metal"
+   },
+   "caption": "금속 표면은 전파를 그대로 튕겨낸다",
+   "hl": "그대로",
+   "sfx": [
+    [
+     1.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "ram",
+   "title": "흡수재",
+   "dur": 4.8,
+   "args": {
+    "mode": "ram",
+    "heat_t": 1.6
+   },
+   "caption": "흡수재를 칠하면 전파가 열로 바뀐다",
+   "hl": "열로",
+   "sfx": [
+    [
+     1.6,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "bay",
+   "title": "밖에 단 무장",
+   "dur": 4.4,
+   "args": {
+    "mode": "external"
+   },
+   "caption": "미사일을 밖에 달면 반사가 커진다",
+   "hl": "밖에",
+   "sfx": [
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bay",
+   "title": "무장창",
+   "dur": 4.6,
+   "args": {
+    "mode": "internal",
+    "open_t": 0.6,
+    "close_t": 2.6
+   },
+   "caption": "세 번째 비결, 무기를 몸속에 넣는다",
+   "hl": "몸속",
+   "labels": [
+    {
+     "text": "F-35도 내부 무장창",
+     "at": [
+      78,
+      140
+     ],
+     "t": 3.3,
+     "color": "cream"
+    }
+   ],
+   "sfx": [
+    [
+     0.6,
+     "pop_8bit"
+    ],
+    [
+     2.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "detect",
+   "title": "탐지 거리",
+   "dur": 5.4,
+   "args": {
+    "items": [
+     {
+      "r": 1,
+      "label": "보통 전투기",
+      "t": 0.2
+     },
+     {
+      "r": 0.1,
+      "label": "RCS 1만분의 1",
+      "color": "cyan",
+      "t": 1.0
+     }
+    ],
+    "fly": [
+     1.6,
+     5.0
+    ]
+   },
+   "caption": "반사를 1만분의 1로 줄여야 거리는 10분의 1",
+   "hl": "1만분의 1",
+   "sfx": [
+    [
+     0.2,
+     "radar_ping"
+    ],
+    [
+     1.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "stamp",
+   "title": "진짜 뜻",
+   "dur": 4.6,
+   "args": {
+    "doc": "스텔스의 진짜 뜻",
+    "lines": [
+     "X 레이더에 안 보인다",
+     "O 더 가까이 와야 보인다"
+    ],
+    "stamp": "늦게",
+    "at": 1.6,
+    "color": "red"
+   },
+   "caption": "안 보이는 게 아니라 늦게 보이는 것",
+   "hl": "늦게",
+   "sfx": [
+    [
+     1.6,
+     "hit_crunch"
+    ]
+   ]
+  },
+  {
+   "scene": "ppi",
+   "title": "질문",
+   "dur": 4.6,
+   "args": {
+    "speed": 120,
+    "start": 0,
+    "blips": [
+     {
+      "ang": 60,
+      "r": 0.8,
+      "label": "보통 전투기"
+     },
+     {
+      "ang": 200,
+      "r": 0.2,
+      "label": "?",
+      "color": "cyan"
+     }
+    ]
+   },
+   "caption": "스텔스기를 찾아낼 방법, 뭐가 있을까요?",
+   "hl": "찾아낼 방법",
+   "labels": [
+    {
+     "text": "댓글로 남겨주세요",
+     "at": [
+      6,
+      318
+     ],
+     "t": 2.0,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.4,
+     "radar_ping"
+    ],
+    [
+     2.0,
+     "blip"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia Radar cross-section https://en.wikipedia.org/wiki/Radar_cross_section — 센티미터파 레이더 대표값: 새 0.01㎡, 스텔스기 <0.1㎡(예: F-117A 0.001㎡), 소형 전투기 2~3㎡ / '현대 스텔스기는 작은 새나 큰 곤충 수준이라고 한다(기체·레이더에 따라 크게 다름)' / 실제 군용기 RCS는 대부분 기밀 / 반사 방향을 레이더 반대쪽으로 / F-117은 당시 컴퓨터 계산 능력 한계로 면 수를 최소화 / 흡수 칠(iron ball paint)은 레이더 에너지를 열로 바꿈 / 탐지 거리는 RCS의 네제곱근에 비례: 거리를 1/10로 줄이려면 RCS를 1/10,000로",
+  "Wikipedia Stealth technology https://en.wikipedia.org/wiki/Stealth_technology — 직각 금속판이 코너 반사기를 만듦, 꼬리면을 기울여 코너 반사를 줄임, 가장자리 방향 정렬, 무기·연료탱크를 밖에 달면 안 됨, 문이 열리면 스텔스가 깨짐, 탐지거리는 RCS 네제곱근에 비례",
+  "Wikipedia Lockheed F-117 Nighthawk https://en.wikipedia.org/wiki/Lockheed_F-117_Nighthawk — YF-117A 첫 비행 1981년 6월 18일, 평평한 면으로 된 각진 모양이 낮은 RCS에 크게 기여",
+  "Wikipedia Lockheed Martin F-35 Lightning II https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II — 내부 무장창(internal weapons bay)"
+ ],
+ "note": "교과서 수준의 원리 개념도입니다. RCS 값은 위키백과가 정리한 센티미터파 레이더 대표값이며 레이더·각도에 따라 크게 달라집니다(실제 군용기 값은 대부분 기밀). 특정 기체의 실제 형상·성능은 다루지 않습니다.",
+ "tags": [
+  "#밀리도트",
+  "#스텔스",
+  "#레이더",
+  "#RCS",
+  "#원리과학",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "전투기가 레이더엔 새만큼 작게? 스텔스의 원리 #shorts",
+  "body": "레이더에 비치는 크기를 RCS(레이더 반사 면적)라고 합니다. 위키백과가 정리한 센티미터파 레이더 대표값을 보면 소형 전투기는 2~3㎡, 새는 0.01㎡, 스텔스기 F-117A는 0.001㎡입니다. 다만 실제 군용기 수치는 대부분 기밀이고 레이더와 각도에 따라 크게 달라집니다.\n\n스텔스의 비결은 세 가지입니다. 첫째는 모양입니다. 둥근 면은 전파 일부를 레이더로 되돌려 보내지만 각진 면은 엉뚱한 방향으로 튕겨냅니다. 날개와 꼬리가 직각으로 만나면 전파가 그대로 되돌아가기 때문에 꼬리날개를 비스듬히 세웁니다. 1981년 처음 날아오른 F-117은 당시 컴퓨터 계산 능력의 한계로 평평한 면을 이어 붙인 모양이었습니다. 둘째는 전파흡수재로, 전파 에너지를 열로 바꿔 반사를 줄입니다. 셋째는 의외로 단순합니다. 미사일을 밖에 달면 반사가 커지니 F-35처럼 몸속 무장창에 넣습니다.\n\n그래도 투명해지는 건 아닙니다. 탐지 거리는 RCS의 네제곱근에 비례해서 반사를 1만분의 1로 줄여야 탐지 거리가 10분의 1이 됩니다. 스텔스는 안 보이는 게 아니라 더 가까이 와야 보이는 기술입니다.",
+  "insta": "전투기가 레이더엔 새만큼 작게 보인다? 🛩️📡\n\n📏 RCS(레이더 반사 면적): 소형 전투기 2~3㎡ / 새 0.01㎡ / F-117A 0.001㎡ (대표값)\n🔷 각진 면으로 전파를 엉뚱한 쪽으로\n📐 직각 모서리는 피하고 꼬리날개는 비스듬히\n🎨 흡수재가 전파를 열로 바꿈\n🚀 무기는 몸속 무장창에\n👀 반사 1만분의 1 → 탐지 거리 10분의 1. 안 보이는 게 아니라 늦게 보임",
+  "question": "💬 스텔스기를 찾아낼 방법, 뭐가 있을까요? 댓글로 남겨주세요!"
+ },
+ "verified": "2026-12-06 위키백과 Radar cross-section·Stealth technology·Lockheed F-117 Nighthawk·F-35 Lightning II 원문 대조. RCS 수치는 RCS 문서의 '센티미터파 레이더 대표값' 목록 그대로, 골프공·구슬 비유는 출처 사슬이 약해 뺌. 1981년은 YF-117A 첫 비행(1981.6.18)"
+}
