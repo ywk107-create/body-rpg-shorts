@@ -34,8 +34,9 @@
    "labels": [{"text": "댓글로 적어 주세요", "at": [74, 330], "t": 3.6, "color": "gold"}],
    "sfx": [[0.3, "blip"], [3.6, "jingle_up"]]}
  ],
- "sources": ["ICAO Annex 10 Vol.II·NATO 공개 음성문자(Radiotelephony spelling alphabet, 숫자 TREE·FIFE·NINER 발음)",
-             "Wikipedia NATO phonetic alphabet(1956년 시행, 이전 Able Baker 체계, ALFA·JULIETT 철자 이유)"],
+ "sources": ["위키백과 NATO phonetic alphabet https://en.wikipedia.org/wiki/NATO_phonetic_alphabet (1956 시행, Joint Army/Navy 'Able Baker' 1941, Alfa·Juliett 철자 이유, 숫자 tree·fower·fife·niner)",
+             "ICAO Annex 10 Vol.II 무선전화 철자 알파벳(위 위키백과 문서가 인용하는 국제 표준)"],
+ "verified": "2026-12-05 위키백과 NATO phonetic alphabet 원문 대조(1955~56 ICAO 제정·1956 시행, 1941년부터 미군 Able Baker 체계, ALFA는 PH를 F로 못 읽을까 봐, JULIETT은 프랑스어 화자가 끝 T를 묵음 처리할까 봐, ICAO·NATO 숫자 tree·fife·niner). 한국군 절차 없음",
  "note": "국제 공개 표준(ICAO·NATO 음성문자)의 원리만 다룬 영상입니다. 특정 군의 통신 절차와는 관계없습니다.",
  "tags": ["#밀리도트", "#음성문자", "#알파브라보찰리", "#무전", "#NATO", "#픽셀아트", "#shorts"],
  "post": {

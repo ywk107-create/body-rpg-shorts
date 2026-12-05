@@ -30,7 +30,11 @@
    "labels": [{"text": "댓글로 의견을 남겨주세요", "at": [56, 336], "t": 2.0, "color": "gold"}],
    "sfx": [[0.4, "radar_ping"], [2.0, "blip"]]}
  ],
- "sources": ["위키백과 Ballistic missile(동력 비행 후 관성 비행·상승·중간·종말 단계)", "위키백과 Cruise missile(제트 엔진·날개·저고도 지형 추종 비행·대체로 아음속)", "위키백과 Rocket engine(산화제를 싣고 감)", "위키백과 Radar horizon(지구 곡률과 저고도 표적)"],
+ "sources": ["위키백과 Ballistic missile https://en.wikipedia.org/wiki/Ballistic_missile (초기 짧은 동력 비행 후 자유 비행, 3단계, 대형은 대기권 밖, 재진입 초속 6~8km, 기동 탄도 예외)",
+             "위키백과 Cruise missile https://en.wikipedia.org/wiki/Cruise_missile (대부분 구간 양력 비행, 초저고도 비행, 고아음속·초음속·극초음속, 자율 항법)",
+             "위키백과 Rocket engine https://en.wikipedia.org/wiki/Rocket_engine (산화제를 싣고 가 진공에서도 작동)",
+             "위키백과 Radar horizon https://en.wikipedia.org/wiki/Radar_horizon (지구 곡률로 수평선 아래는 레이더 그림자, 저공 비행으로 탐지 회피)"],
+ "verified": "2026-12-05 위키백과 Ballistic missile·Cruise missile·Radar horizon·Rocket engine 원문을 열어 문장별 대조(동력은 초기 부스트 단계만, 상승·중간·종말 3단계, 대형은 대기권 밖, 순항은 양력·초저고도 비행·아음속~극초음속, 로켓은 산화제 탑재, 레이더 수평선 아래 그림자). 속도·경로 비교는 일반론이라 '예외 있음' 고지 유지",
  "note": "교과서 수준 개념도입니다. 궤적 높이·거리·지구 곡률은 실제 비율이 아니며, 표는 일반적인 경우입니다(초음속 순항미사일, 궤도를 바꾸는 탄도미사일 등 예외가 있습니다).",
  "tags": ["#밀리도트", "#탄도미사일", "#순항미사일", "#미사일", "#원리과학", "#픽셀아트", "#shorts"],
  "post": {
