@@ -1,0 +1,48 @@
+{
+ "id": "MD08", "series": "비교·랭킹", "sub": "군 복무기간",
+ "title": "나라별 군 복무기간, 한국은 몇 위?",
+ "beats": [
+  {"scene": "calendar", "title": "전역까지", "dur": 4.3, "args": {"flips": 3, "day": 18, "month_index": 10},
+   "caption": "전역날만 손꼽아 기다렸던 그때", "hl": "전역날",
+   "labels": [{"text": "D-???", "at": [14, 96], "t": 1.4, "color": "red"}],
+   "sfx": [[0.05, "pop_8bit"], [0.4, "pop_8bit"], [0.75, "pop_8bit"], [1.3, "blip"]]},
+  {"scene": "bignum", "title": "18개월", "dur": 4.3, "args": {"value": 548, "prefix": "약 ", "unit": "일", "top": "육군 18개월을 하루로 세면", "sub": "평균 한 달 30.4일 기준"},
+   "caption": "하루로 세면 약 548일이다", "hl": "548일", "trans": "push", "sfx": [[0.2, "whoosh_rise"], [1.6, "blip"]]},
+  {"scene": "bars", "title": "한국", "dur": 4.3, "args": {"unit": "개월", "max": 36, "items": [
+    {"label": "육군·해병", "value": 18, "color": "olive"}, {"label": "해군", "value": 20, "color": "cyan"}, {"label": "공군", "value": 21, "color": "cream"}]},
+   "caption": "같은 한국도 군마다 다르다", "hl": "군마다", "sfx": [[0.2, "blip"], [0.45, "blip"], [0.7, "blip"]]},
+  {"scene": "bars", "title": "예전엔", "dur": 4.3, "args": {"unit": "개월", "max": 36, "items": [
+    {"label": "2011 육군", "value": 21, "color": "gray"}, {"label": "지금 육군", "value": 18, "color": "olive", "hi": true, "note": "2018~2021 단계적 단축"}]},
+   "caption": "2011년 육군은 21개월이었다", "hl": "21개월", "sfx": [[0.2, "blip"], [0.45, "blip"]]},
+  {"scene": "bars", "title": "짧은 쪽", "dur": 4.3, "args": {"unit": "개월", "max": 36, "items": [
+    {"label": "한국 육군", "value": 18, "dim": true}, {"label": "대만", "value": 12, "color": "gold", "hi": true, "note": "2024년 4개월 → 12개월"}]},
+   "caption": "대만은 2024년 1년으로 늘렸다", "hl": "1년", "trans": "push", "sfx": [[0.2, "blip"], [0.45, "blip"]]},
+  {"scene": "bars", "title": "긴 쪽", "dur": 4.3, "args": {"unit": "개월", "max": 36, "footnote": "2026.12 기준", "items": [
+    {"label": "한국 육군", "value": 18, "dim": true}, {"label": "싱가포르", "value": 24, "color": "cyan"}, {"label": "이스라엘 남", "value": 32, "color": "red", "hi": true}]},
+   "caption": "2년 넘게 복무하는 나라도 있다", "hl": "2년 넘게", "sfx": [[0.2, "blip"], [0.45, "blip"], [0.7, "blip"]]},
+  {"scene": "bars", "title": "여성도", "dur": 4.3, "args": {"unit": "개월", "max": 36, "items": [
+    {"label": "이스라엘 남", "value": 32, "dim": true}, {"label": "이스라엘 여", "value": 24, "color": "gold", "hi": true}]},
+   "caption": "이스라엘은 여성도 의무 복무", "hl": "여성도", "sfx": [[0.2, "blip"], [0.45, "blip"]]},
+  {"scene": "bars", "title": "순위", "dur": 5.0, "trans": "push", "args": {"unit": "개월", "max": 36, "sort": true, "sort_at": 1.3, "stagger": 0.12, "footnote": "2026.12 기준", "items": [
+    {"label": "한국 육군", "value": 18, "color": "olive", "hi": true}, {"label": "대만", "value": 12, "color": "gold"},
+    {"label": "이스라엘 남", "value": 32, "color": "red"}, {"label": "한국 공군", "value": 21, "color": "cream"},
+    {"label": "싱가포르", "value": 24, "color": "cyan"}, {"label": "한국 해군", "value": 20, "color": "cyan"}]},
+   "caption": "줄 세워 보면 한국은 중간쯤", "hl": "중간쯤", "sfx": [[1.3, "whoosh_rise"], [2.1, "blip"]]},
+  {"scene": "stamp", "dur": 4.6, "args": {"doc": "전역증", "lines": ["성명  ○ ○ ○", "복무  ○○개월", "위 사람은 복무를 마쳤음"], "stamp": "전역", "at": 0.8},
+   "caption": "당신은 몇 개월 했나요?", "hl": "몇 개월",
+   "labels": [{"text": "댓글로 알려주세요", "at": [74, 96], "t": 1.4, "color": "gold"}],
+   "fx": {"camera": {"punch": [[0.8, 0.12]], "shake": [[0.8, 3]], "center": [150, 250]}},
+   "sfx": [[0.8, "hit_crunch"], [1.4, "jingle_up"]]}
+ ],
+ "sources": ["병무청 병역이행안내(육군·해병 18, 해군 20, 공군 21개월)", "국방부 발표(2018~2021 복무기간 단계적 단축, 2011년 육군 21개월)",
+             "대만 국방부 발표·Statista(2024 의무복무 1년 환원)", "싱가포르 MINDEF(전일 복무 2년)",
+             "Haaretz·Times of Israel 2026.7(남성 32개월 유지 의결)", "Britannica IDF(여성 24개월)"],
+ "note": "각국 기본 의무복무 기간 비교입니다(2026.12 기준, 병과·제도 변경에 따라 다를 수 있음). 북한은 제외했습니다.",
+ "tags": ["#밀리도트", "#군복무", "#복무기간", "#군대", "#전역", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "나라별 군 복무기간 비교, 한국은 몇 위? #shorts",
+  "body": "전역날만 기다리던 그 시절, 다른 나라 군인들은 얼마나 복무할까요?\n\n지금 한국 육군·해병대는 18개월, 해군은 20개월, 공군은 21개월입니다. 2011년만 해도 육군이 21개월이었는데, 2018년부터 단계적으로 줄었습니다.\n\n대만은 4개월까지 줄였던 의무복무를 2024년에 다시 1년으로 늘렸습니다. 싱가포르는 2년, 이스라엘은 남성 32개월에 여성도 24개월을 복무합니다.\n\n줄을 세워 보면 한국은 딱 중간쯤입니다.",
+  "insta": "나라별 군 복무기간, 한국은 몇 위일까요? 🎯\n\n🇰🇷 한국 육군 18 · 해군 20 · 공군 21개월\n🇹🇼 대만 12개월 (2024년 4개월 → 1년)\n🇸🇬 싱가포르 24개월\n🇮🇱 이스라엘 남 32 · 여 24개월\n\n줄 세워 보면 한국은 중간쯤!",
+  "question": "💬 여러분은 몇 개월 복무하셨나요? 어느 군이었는지도 댓글로 알려주세요!"
+ }
+}

@@ -7,6 +7,7 @@
 >   - 집 PC: `pip install bpy` 된 파이썬으로 실행. 그래픽카드 쓰려면 `MIL_GPU=OPTIX`(엔비디아 RTX) / `CUDA` / `HIP`(AMD) / `METAL`(맥). 빠른 미리보기는 `MIL_ENGINE=WORKBENCH`
 > - `mil/ui.py`: 270x480 픽셀 그래픽(고정 팔레트 픽셀화, 지도, 궤적, 콜아웃, 게이지, 챕터 카드, 한글 자막) → 4배 출력
 > - `mil/episodes.py`: 예시 M01(미사일 방어 시뮬레이션), W01(K9 해부). `python mil/episodes.py all`
+> - **군사 편 제작**: 명세서 `mil/specs/<ID>.json` (형식: `mil/check.py` 맨 위) → `python mil/make.py --check` 검수만 / `python mil/make.py [파일…]` 검수 후 렌더. 장면 목록은 `python mil/scenes.py`. 아래 "제작 명령"·"명세서 규칙"은 구 인체 채널용
 > - 시리즈: 병기 해부 / 방어망 시뮬레이션 / 그날의 기록(실제 사건, 추모 톤·게임요소 금지) / 최전방 지도
 > - **보안·중립 원칙**: 공개 자료(국방백서·국방부/합참·방사청·제조사·언론)만. 작전계획·대응절차·부대배치·비공개 제원 금지. 정치 논평 금지, 논쟁 사건은 공식 발표+출처만. 공식 채널 오인 표현·군 상징 사용 금지.
 

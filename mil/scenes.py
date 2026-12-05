@@ -1,0 +1,54 @@
+"""장면 등록부 — 명세서의 "scene" 이름 → 그림 함수.
+python mil/scenes.py   → 장면 목록 출력 (명세서 작성 시 코드 대신 이것만 본다)
+
+등록 항목: 이름: (함수, 필요한 3D 샷 목록, 태그, 설명)
+  - 함수는 t(초) → 270x480 RGB 이미지
+  - 샷이 필요한 장면은 out/shots/<샷>/ 이 있어야 렌더 가능 (assets_bpy.py로 먼저 생성)
+  - 태그 "game": 게임식 연출(LOCK·HIT·점수 등) → "그날의 기록"에서 사용 금지
+새 장면은 아래 SCENES에 한 줄 추가."""
+import os, sys
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
+import episodes as EP
+
+SCENES = {
+    # --- 예시편 M01 (미사일 방어) ---
+    "m_hook": (EP.m_hook, ["tel"], set(), "이동식발사대 야간 발사 + '미사일이 날아오면?'"),
+    "m_map":  (EP.m_map, [], set(), "한반도 지도: 발사 지점·위성 감지·레이더 부채꼴·궤적"),
+    "m_side": (EP.m_side, [], set(), "탄도 궤적 측면도: 상승·중간·종말 단계"),
+    "m_calc": (EP.m_calc, [], {"game"}, "낙하 예상 지역 + 요격 수단 선택 메뉴 + LOCK"),
+    "m_vls":  (EP.m_vls, ["vls"], set(), "수직발사대 콜드런치 → 공중 점화"),
+    "m_hit":  (EP.m_hit, [], {"game"}, "탄두 vs 요격탄 충돌, HIT-TO-KILL"),
+    "m_sum":  (EP.m_sum, [], set(), "5단계 요약 카드가 차례로 들어옴"),
+    # --- 예시편 W01 (K9) ---
+    "k_hook":  (EP.k_hook, ["k9_hook"], set(), "K9 새벽 3연사 + 탄 카운터·스톱워치"),
+    "k_cut":   (EP.k_cut, ["k9_cut"], set(), "K9 포탑 절개도 + 번호 콜아웃 4개"),
+    "k_load":  (EP.k_load, ["k9_load"], set(), "장전 트레이 동작 + 장전 게이지"),
+    "k_fcs":   (EP.k_fcs, [], set(), "사격통제 녹색 화면: 좌표 수신→계산→준비 완료"),
+    "k_mrsi":  (EP.k_mrsi, [], set(), "측면도: 각도 다른 3발이 동시 탄착"),
+    "k_scoot": (EP.k_scoot, ["k9_scoot"], set(), "사격 후 이동, 빈 자리에 반격탄"),
+    "k_spec":  (EP.k_spec, [], set(), "제원 카드 + 막대 게이지"),
+}
+
+import kit
+SCENES.update(kit.KIT)  # 범용 장면: 명세서 "args"로 내용 지정
+
+def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
+
+def frame_fn(name, args=None, title=None, num=1):
+    """장면 함수 → t만 받는 함수. args 전달 + (title 있으면) 챕터 카드를 UI층에 얹음"""
+    f = SCENES[name][0]; base = (lambda t: f(t, args or {})) if takes_args(name) else f
+    if not title: return base
+    return lambda t: ui_title(base(t), num, title, t)
+
+def ui_title(im, num, s, t):
+    import ui; return ui.title_card(im, num, s, EP.eout(t / 0.3))
+
+def shots_dir(): return f"{EP.ROOT}/out/shots"
+def missing_shots(name):
+    return [s for s in SCENES[name][1] if not os.path.isfile(f"{shots_dir()}/{s}/anchors.json")]
+
+if __name__ == "__main__":
+    print("※ m_·k_ 장면은 예시편 전용(챕터 제목이 그림에 고정). 새 편은 범용 장면 + beat의 title 사용\n")
+    for k, (_, shots, tags, desc) in SCENES.items():
+        extra = (f"  [샷: {', '.join(shots)}]" if shots else "") + ("  [게임연출]" if "game" in tags else "")
+        print(f"{k:10s} {desc}{extra}")

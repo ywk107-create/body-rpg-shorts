@@ -1,0 +1,68 @@
+"""밀리도트 명세서 → 완성 쇼츠. 렌더 전에 check.py 자동 검수 (오류 있으면 그 편은 렌더 안 함).
+사용:  python mil/make.py [명세서.json | 폴더 ...] [--check] [--force]
+  인자 없으면 mil/specs/ 전체 (이름이 _로 시작하는 파일 제외)
+  --check : 검수만    --force : 검수 오류 무시(비권장)
+출력:  out/<ID>/<ID>.mp4, contact.png(확인은 이것 1장만), upload.txt, check.txt
+명세서 형식은 mil/check.py 맨 위, 장면 목록은 python mil/scenes.py"""
+import sys, os, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path[:0] = [HERE, f"{ROOT}/audio"]
+if not os.path.exists(f"{ROOT}/audio/bgm/daily.wav"):  # 음원은 저장소에 없음 → 첫 실행 시 합성
+    subprocess.run([sys.executable, f"{ROOT}/audio/synth.py"], check=True)
+import episodes as EP, scenes as SC, check as CK
+
+# 시리즈별 기본 BGM (비트에 bgm을 적으면 그게 우선)
+SERIES_BGM = {"병기 해부": "stealth", "원리 과학": "stealth", "그날의 기록": "heal", "군대 공감 원리": "daily",
+              "방어망 시뮬레이션": "battle", "최전방 지도": "stealth", "비교·랭킹": "daily"}
+
+def to_episode(spec):
+    """JSON 명세서 → episodes.render 가 쓰는 비트 튜플 (fn, 최소길이, 자막, 강조, bgm, sfx, 전환, fx, 라벨)"""
+    memorial = spec["series"] == CK.MEMORIAL; n = len(spec["beats"]); beats = []
+    for i, b in enumerate(spec["beats"]):
+        f = dict(b.get("fx") or {})
+        if memorial: f.setdefault("grade", "archive")
+        beats.append((SC.frame_fn(b["scene"], b.get("args"), b.get("title"), i + 1), b.get("dur", 0), b.get("caption", ""), b.get("hl"),
+                      b.get("bgm", SERIES_BGM[spec["series"]]), [tuple(s) for s in b.get("sfx", [])],
+                      b.get("trans", "iris" if i == n - 1 else "dither"), f, b.get("labels", [])))
+    return dict(id=spec["id"], series=spec["series"], sub=spec["sub"], title=spec["title"], beats=beats,
+                sources=spec["sources"], note=spec["note"], tags=spec.get("tags"), upload_text=upload_text(spec))
+
+DISCLAIMER = "※ 공개 자료만 사용합니다. 이 채널은 개인 채널이며 군 공식 채널이 아닙니다."
+
+def upload_text(spec):
+    """업로드용 글 묶음: 유튜브 제목·설명 / 인스타 캡션 / 고정댓글 / 자막 원고"""
+    p = spec.get("post") or {}; tags = " ".join(spec.get("tags") or [])
+    src = "\n".join(f"- {s}" for s in spec["sources"])
+    script = "\n".join(f"{i + 1}. {b.get('caption', '')}" for i, b in enumerate(spec["beats"]))
+    q = p.get("question", "")
+    return (f"[유튜브 제목]\n{p.get('yt_title', spec['title'])}\n\n"
+            f"[유튜브 설명]\n{p.get('body', '')}\n\n{q}\n\n출처\n{src}\n\n{DISCLAIMER}\n{tags}\n\n"
+            f"[인스타 캡션]\n{p.get('insta', p.get('body', ''))}\n\n{q}\n\n{tags}\n\n"
+            f"[고정댓글]\n📌 {spec['note']}\n출처: {' / '.join(spec['sources'])}\n\n"
+            f"[자막 원고]\n{script}\n")
+
+def main(argv):
+    args = [a for a in argv if not a.startswith("--")]
+    only_check, force = "--check" in argv, "--force" in argv
+    files = CK.spec_files(args or [f"{HERE}/specs"])
+    if not files: raise SystemExit("명세서 없음")
+    done, failed = [], []
+    for p in files:
+        spec = CK.load(p); sid = spec.get("id", os.path.basename(p))
+        errs, warns, est = CK.check(spec)
+        od = f"{ROOT}/out/{sid}"; os.makedirs(od, exist_ok=True)
+        with open(f"{od}/check.txt", "w", encoding="utf-8") as f: f.write("\n".join([f"예상 길이 {est:.1f}s", "오류:"] + errs + ["경고:"] + warns))
+        for w in warns: print(f"  △ {sid}: {w}")
+        if errs and not force:
+            print(f"✗ {sid} 검수 오류 → 렌더 안 함"); [print("   -", e) for e in errs]; failed.append(sid); continue
+        if only_check: print(f"✓ {sid} 검수 통과 ({est:.1f}s)"); continue
+        for b in spec["beats"]:  # 필요한 3D 샷만 로드
+            for s in SC.SCENES[b["scene"]][1]:
+                if s not in EP.SH: EP.SH[s] = EP.Shot(s)
+        path, dur = EP.render(to_episode(spec)); done.append(sid)
+        print(f"✓ {sid} {dur:.1f}s → {path}")
+    print(f"\n완료 {len(done)} / 실패 {len(failed)}" + (f"  {failed}" if failed else ""))
+    return 1 if failed else 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

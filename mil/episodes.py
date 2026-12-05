@@ -315,8 +315,18 @@ def transition(kind, a, b, p):
     M = (np.tile(ui.BAYER + 0.5, (H // 4 + 1, W // 4 + 1))[:H, :W] < q)[..., None]
     return Image.fromarray(np.where(M, B, A).astype(np.uint8))
 
+LABEL_COL = {"gold": GOLD, "red": RED, "cyan": CYAN, "hud": HUD, "cream": CREAM}
+def labels(d, items, lt):
+    """명세서 라벨: UI층에 그림 (카메라·색보정 영향 없음). to가 있으면 지시선 콜아웃"""
+    for lb in items:
+        if not lb.get("t", 0) <= lt < lb.get("until", 999): continue
+        col = LABEL_COL[lb.get("color", "gold")]
+        if lb.get("to"): ui.callout(d, lb["to"], lb["at"], lb["text"], col, lb.get("num"))
+        else: ui.chip(d, lb["at"], (f"{lb['num']} " if lb.get("num") else "") + lb["text"], col)
+
 def overlay(im, ep, beat, lt):
     d = ImageDraw.Draw(im); ui.series_tag(d, ep["series"], ep["sub"])
+    if len(beat) > 8: labels(d, beat[8], lt)
     return ui.caption(im, beat[2], lt, beat[3])
 
 def inv_map(a, sm):
@@ -358,12 +368,15 @@ def render(ep):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{od}/silent.mp4", "-i", f"{od}/audio.wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", f"{od}/{ep['id']}.mp4"], check=True)
     for f in files + [f"{od}/list.txt", f"{od}/silent.mp4", f"{od}/audio.wav"]: os.remove(f)
-    sh = Image.new("RGB", (4 * 280 + 10, 2 * 490 + 10), INK)
-    for k, im in enumerate(thumbs): sh.paste(im, (10 + (k % 4) * 280, 10 + (k // 4) * 490))
+    cols = 6 if len(thumbs) > 8 else 4; rows = (len(thumbs) + cols - 1) // cols  # 비트 수에 맞춰 칸 수 조정
+    sh = Image.new("RGB", (cols * 280 + 10, rows * 490 + 10), INK)
+    for k, im in enumerate(thumbs): sh.paste(im, (10 + (k % cols) * 280, 10 + (k // cols) * 490))
     sh.save(f"{od}/contact.png")
     script = "\n".join(f"{i + 1}. {b[2]}" for i, b in enumerate(ep["beats"]))
-    open(f"{od}/upload.txt", "w").write(f"[제목] {ep['title']}\n\n[설명]\n{ep['title']}\n#K방산 #국방 #밀리터리 #픽셀아트 #shorts\n\n"
-        f"[고정댓글]\n📌 {ep['note']}\n출처: {' / '.join(ep['sources'])}\n\n[자막]\n{script}\n\n[길이] {t0:.1f}s\n")
+    tags = " ".join(ep.get("tags") or ["#K방산", "#국방", "#밀리터리", "#픽셀아트", "#shorts"])
+    text = ep.get("upload_text") or (f"[제목] {ep['title']}\n\n[설명]\n{ep['title']}\n{tags}\n\n"
+        f"[고정댓글]\n📌 {ep['note']}\n출처: {' / '.join(ep['sources'])}\n\n[자막]\n{script}\n")
+    open(f"{od}/upload.txt", "w", encoding="utf-8").write(text + f"\n[길이] {t0:.1f}s\n")
     return f"{od}/{ep['id']}.mp4", t0
 
 SH = {}
