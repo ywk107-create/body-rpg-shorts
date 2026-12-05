@@ -4,7 +4,8 @@
   --check : 검수만    --force : 검수 오류 무시(비권장)
 출력:  out/<ID>/<ID>.mp4, contact.png(확인은 이것 1장만), upload.txt, check.txt
 대본 형식은 mil/check.py 맨 위, 장면 목록은 python mil/scenes.py"""
-import sys, os, subprocess
+import sys, os, subprocess, shutil
+sys.stdout.reconfigure(encoding="utf-8")  # 파이프 출력 시 cp949 오류 방지
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, f"{ROOT}/audio"]
 if not os.path.exists(f"{ROOT}/audio/bgm/daily.wav"):  # 음원은 저장소에 없음 → 첫 실행 시 합성
@@ -49,6 +50,9 @@ def main(argv):
     done, failed = [], []
     for p in files:
         spec = CK.load(p); sid = spec.get("id", os.path.basename(p))
+        mp4 = f"{ROOT}/out/{sid}/{sid}.mp4"
+        if p not in args and not only_check and os.path.isfile(mp4) and os.path.getmtime(mp4) > os.path.getmtime(p):
+            print(f"· {sid} 최신 → 건너뜀 (다시 하려면 파일을 직접 지정)"); continue
         errs, warns, est = CK.check(spec)
         od = f"{ROOT}/out/{sid}"; os.makedirs(od, exist_ok=True)
         with open(f"{od}/check.txt", "w", encoding="utf-8") as f: f.write("\n".join([f"예상 길이 {est:.1f}s", "오류:"] + errs + ["경고:"] + warns))
@@ -61,6 +65,11 @@ def main(argv):
                 if s not in EP.SH: EP.SH[s] = EP.Shot(s)
         path, dur = EP.render(to_episode(spec)); done.append(sid)
         print(f"✓ {sid} {dur:.1f}s → {path}")
+        pub = f"{ROOT}/../milidot_out/episodes/{sid}"  # 업로드용 폴더로 자동 복사
+        if os.path.isdir(os.path.dirname(pub)):
+            os.makedirs(pub, exist_ok=True)
+            for f in (path, f"{od}/upload.txt", f"{od}/contact.png"):
+                if os.path.isfile(f): shutil.copy2(f, pub)
     print(f"\n완료 {len(done)} / 실패 {len(failed)}" + (f"  {failed}" if failed else ""))
     return 1 if failed else 0
 
