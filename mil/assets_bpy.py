@@ -376,6 +376,7 @@ if __name__ == "__main__":
     sys.modules.setdefault("assets_bpy", sys.modules["__main__"])
     import assets_ground; SHOTS.update(assets_ground.SHOTS)  # 묶음 A 지상 장비
     import assets_sea; SHOTS.update(assets_sea.SHOTS)  # 묶음 B 해상 장비
+    import assets_air; SHOTS.update(assets_air.SHOTS)  # 묶음 C 항공·미사일
     which, out = sys.argv[1], os.path.abspath(sys.argv[2])  # 상대경로면 Blender가 드라이브 루트(C:\out)에 저장하므로 절대경로로
     for nm, fn in SHOTS.items():
         if which == "all" or any(nm == w or (w.endswith("*") and nm.startswith(w[:-1])) for w in which.split(",")):  # 예: k2_*,k21_ramp
