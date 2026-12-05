@@ -26,7 +26,8 @@
 ## 2. 저장소에 있는 것
 | 경로 | 내용 |
 |---|---|
-| `mil/assets_bpy.py` | Blender(bpy) 장비 3D 샷 → 픽셀화 (K9, TEL, VLS). `MIL_GPU=OPTIX` 등, 미리보기 `MIL_ENGINE=WORKBENCH` |
+| `mil/assets_bpy.py` | Blender(bpy) 장비 3D 샷 → 픽셀화 (K9, TEL, VLS) + 공용 도우미. `MIL_GPU=OPTIX` 등, 미리보기 `MIL_ENGINE=WORKBENCH`, 샷당 1장 확인 `MIL_PREVIEW=1`(지상 장비) |
+| `mil/assets_ground.py` | 묶음 A 지상 장비 3D (K2·K1A1·K21·천무·차륜형 장갑차·레이더 차량, 샷 13개). assets_bpy 실행 시 자동 합류 |
 | `mil/ui.py` | 270x480 픽셀 UI (지도, 궤적, 콜아웃, 게이지, 타이틀카드, 한글 자막) → ×4 출력 |
 | `mil/fx.py` | 선택형 효과: grade / weather / particles / camera / slowmo |
 | `mil/episodes.py` | 예시 2편 M01(미사일 방어), W01(K9 15초 3발). `python mil/episodes.py all` |
@@ -35,7 +36,8 @@
 | `planning/storyboards_01.md` | **1차 10편 장면 구성표 (숫자 출처 재확인 완료)** |
 | `engine/`, `make.py`, `check.py`, `selector.py` | 구 인체 엔진 (대본→검수→렌더 파이프라인 구조 참고용) |
 
-`out/`은 .gitignore라 PC에서 새로 렌더해야 함. Blender는 `pip install bpy` 된 파이썬 필요.
+`out/`은 .gitignore라 PC에서 새로 렌더해야 함. Blender는 `.venv-bpy`(파이썬 3.13 + bpy 5.3, 이 PC에 설치됨, git 제외)로 실행:
+`$env:MIL_GPU="OPTIX"; .venv-bpy\Scripts\python mil/assets_bpy.py "k2_*,k21_ramp" out/shots` (샷 이름 쉼표 구분, `접두어*`, `all`)
 
 ## 3. 온라인 문서 (Claude 앱에서 열림)
 - 장면 구성표 문서: https://claude.ai/artifact/3qzWevq97uUd6UtT6FKqLm (`planning/storyboards_01.md`와 같은 내용)
@@ -54,14 +56,14 @@
 **Opus로 진행.** 카테고리별로 대화를 나눈다 (한 대화 = 한 묶음, 끝나면 이 표 갱신·커밋·푸시).
 | 묶음 | 장비 (topics.csv 등장 횟수) | 상태 |
 |---|---|---|
-| 0. 준비 | Blender 모듈(bpy) 설치 + K9 샷 1개 재렌더로 GPU 동작 확인 | 대기 |
-| A. 지상 | K2 전차(6) · K1 계열(3) · K21 장갑차(2) · 천무(2) · 차륜형 장갑차(2) · 레이더 차량(2) | 대기 |
+| 0. 준비 | Blender 모듈(bpy) 설치 + K9 샷 1개 재렌더로 GPU 동작 확인 | **완료** (2026-12-05) 3.13 venv, OPTIX 동작, 기존 K9와 동일 |
+| A. 지상 | K2 전차(6) · K1 계열(3) · K21 장갑차(2) · 천무(2) · 차륜형 장갑차(2) · 레이더 차량(2) | **완료** (2026-12-05) `mil/assets_ground.py`. 샷: k2_hook(선회+사격)·k2_front(정면)·k2_drive(주행+자세제어), k1_hook·k1_drive(K1A1), k21_hook·k21_ramp(후방 램프 개방·내부), chunmoo_hook(발사대 전개)·chunmoo_fire(야간 3발), k808_hook·k808_drive(8륜), radar_hook(안테나 전개)·radar_scan(야간 회전) |
 | B. 해상 | 이지스 구축함(3) · 잠수함(3) · 독도함(2) | 대기 |
 | C. 항공·미사일 | FA-50(3) · KF-21(2) · 수리온(2) · 미사일 범용(3) | 대기 |
-| 이미 있음 | K9(5) · 수직발사대(3) · 이동식발사대 | `out/shots`, `../milidot_out/shots` |
-- **bpy 설치**: 이 PC 파이썬은 3.14뿐(`py -0`). PyPI `bpy`가 지원하는 파이썬 버전을 먼저 확인(`pip index versions bpy` 또는 PyPI 페이지) → 맞는 버전 파이썬을 따로 설치하고 그 파이썬으로 venv(`.venv-bpy`, .gitignore에 추가) → `pip install bpy`. 기존 3.14는 2D 렌더용으로 그대로 둔다
-- 그래픽카드: **NVIDIA RTX 2060 → `MIL_GPU=OPTIX`** (안 되면 `CUDA`). 미리보기는 `MIL_ENGINE=WORKBENCH`
-- 제작 방식: `mil/assets_bpy.py`의 `build_k9`·`k9_shot`·`SHOTS` 패턴을 따라 `build_<장비>()` + 기본 샷 2~3개(측면 회전·정면 클로즈업·이동). 실루엣 투박 OK, 조명·디테일은 중요. 공개된 외형만, 내부는 개념도 수준
+| 이미 있음 | K9(5) · 수직발사대(3) · 이동식발사대 + 묶음 A 13샷 | `out/shots`, `../milidot_out/shots` |
+- **bpy 설치 (완료됨, 다른 PC용 참고)**: 이 PC 파이썬은 3.14뿐(`py -0`). PyPI `bpy`가 지원하는 파이썬 버전을 먼저 확인(`pip index versions bpy` 또는 PyPI 페이지) → 맞는 버전 파이썬을 따로 설치하고 그 파이썬으로 venv(`.venv-bpy`, .gitignore에 추가) → `pip install bpy`. 기존 3.14는 2D 렌더용으로 그대로 둔다
+- 그래픽카드: **NVIDIA RTX 2060 → `MIL_GPU=OPTIX`** (안 되면 `CUDA`, 장치 없으면 자동 CPU). 지상 13샷 전체 GPU 렌더 약 7분 (OPTIX). 확인용 시트 `out/shots/contact_ground.png`. 출력 폴더는 코드가 절대경로로 바꿈(예전엔 상대경로면 `C:out`에 저장되는 버그). 미리보기는 `MIL_ENGINE=WORKBENCH`
+- 제작 방식: `mil/assets_ground.py` 패턴(공용 `run()`·`orbit()`·`tracked()`·`wheels()`)을 따라 묶음별 새 파일(`assets_sea.py`, `assets_air.py`)을 만들고 assets_bpy 맨 아래 `SHOTS.update`에 추가. 원형은 `build_k9`·`k9_shot`·`SHOTS` 패턴, `build_<장비>()` + 기본 샷 2~3개(측면 회전·정면 클로즈업·이동). 실루엣 투박 OK, 조명·디테일은 중요. 공개된 외형만, 내부는 개념도 수준
 - 확인: 샷마다 프레임 1장씩 모은 콘택트시트 PNG 1장만 본다. 완성 샷은 `../milidot_out/shots/`에도 복사
 
 ## 5. 렌더 소요 참고

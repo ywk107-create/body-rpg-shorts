@@ -2,3 +2,4 @@ out/
 __pycache__/
 *.wav
 *.tmp.mp4
+.venv-bpy/

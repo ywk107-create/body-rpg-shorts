@@ -12,6 +12,18 @@ TRACK, METAL, SHELL, BRASS = (0.07, 0.07, 0.07), (0.45, 0.47, 0.48), (0.42, 0.44
 WHITE, RED = (0.85, 0.85, 0.80), (0.75, 0.12, 0.10)
 _mats = {}
 ENGINE = os.environ.get("MIL_ENGINE", "CYCLES")  # CYCLES(자연광) | WORKBENCH(빠른 미리보기)
+GPU = os.environ.get("MIL_GPU", "")  # OPTIX | CUDA | HIP | METAL (비우면 CPU)
+
+def use_gpu(sc):
+    """factory reset 때마다 환경설정이 초기화되므로 매 샷 다시 켠다. 실패하면 CPU"""
+    if not GPU: return
+    try:
+        pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = GPU; pr.get_devices()
+        devs = [d for d in pr.devices if d.type == GPU]
+        for d in pr.devices: d.use = d.type == GPU
+        if devs: sc.cycles.device = "GPU"
+        else: print("MIL_GPU: 장치 없음 → CPU", flush=True)
+    except Exception as e: print("MIL_GPU 실패 → CPU:", e, flush=True)
 
 def _bsdf(m):
     m.use_nodes = True; return m.node_tree.nodes["Principled BSDF"]
@@ -49,7 +61,7 @@ def dirt_mat(c1=(0.30, 0.27, 0.17), c2=(0.20, 0.24, 0.12)):
 # 조명 프리셋: 장면 분위기에 맞춰 자동 (하늘광 + 태양 + 림라이트)
 LIGHTS = {
     "dawn":  dict(sun_el=8,  sun_az=120, sun_col=(1.0, 0.88, 0.76), sun_str=2.4, sky=0.45, rim_col=(1.0, 0.55, 0.35), rim=900),
-    "day":   dict(sun_el=45, sun_az=150, sun_col=(1.0, 0.96, 0.90), sun_str=2.6, sky=0.8,  rim_col=(1.0, 0.95, 0.9),  rim=500),
+    "day":   dict(sun_el=40, sun_az=150, sun_col=(1.0, 0.95, 0.88), sun_str=1.7, sky=0.5,  rim_col=(1.0, 0.95, 0.9),  rim=500),
     "night": dict(sun_el=35, sun_az=210, sun_col=(0.60, 0.70, 1.0), sun_str=3.2, sky=0.0,  rim_col=(0.5, 0.65, 1.0),  rim=1800, world=(0.05, 0.06, 0.11), work=True),
     "studio": dict(sun_el=50, sun_az=135, sun_col=(1.0, 0.97, 0.92), sun_str=2.2, sky=0.0, rim_col=(0.7, 0.85, 1.0), rim=600, world=(0.07, 0.075, 0.06)),
 }
@@ -116,7 +128,7 @@ def reset(light="day"):
         try: sc.view_settings.look = "AgX - Medium High Contrast"
         except Exception: pass
         sc.view_settings.exposure = -0.3
-        sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 10
+        sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; use_gpu(sc); sc.cycles.samples = 10
         sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.render.use_persistent_data = True
         sc.cycles.pixel_filter_type = "BOX"; sc.cycles.filter_width = 0.01  # 픽셀아트용: 안티에일리어싱 최소
         setup_light(light)
@@ -361,7 +373,9 @@ def scoot_anim(k, t):
     return {}
 
 if __name__ == "__main__":
-    which, out = sys.argv[1], sys.argv[2]
+    sys.modules.setdefault("assets_bpy", sys.modules["__main__"])
+    import assets_ground; SHOTS.update(assets_ground.SHOTS)  # 묶음 A 지상 장비
+    which, out = sys.argv[1], os.path.abspath(sys.argv[2])  # 상대경로면 Blender가 드라이브 루트(C:\out)에 저장하므로 절대경로로
     for nm, fn in SHOTS.items():
-        if which in ("all", nm):
+        if which == "all" or any(nm == w or (w.endswith("*") and nm.startswith(w[:-1])) for w in which.split(",")):  # 예: k2_*,k21_ramp
             os.makedirs(f"{out}/{nm}", exist_ok=True); fn(out); print("shot done", nm, flush=True)
