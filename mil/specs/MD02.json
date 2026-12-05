@@ -36,7 +36,11 @@
    "labels": [{"text": "댓글로 알려주세요", "at": [74, 330], "t": 1.8, "color": "gold"}],
    "sfx": [[0.5, "pop_8bit"], [0.85, "pop_8bit"], [1.2, "pop_8bit"], [1.8, "blip"]]}
  ],
- "sources": ["위키백과 Rifling(강선의 구조·회전 안정·꼬임 비율 개념·머스킷과 비교)", "나무위키 강선", "위키백과 Rifle(이름의 유래)", "위키백과 Ballistic fingerprinting(강선 자국 감식)"],
+ "sources": [
+   "Wikipedia 'Rifling' (홈·산, 탄이 강선에 파고드는 engraving, 회전 안정·자이로, 꼬임이 촘촘할수록 빠른 회전, 회전 부족 시 텀블링, 강선 자국 법탄도학 감식, 활강 머스킷의 낮은 명중률)",
+   "Wikipedia 'Rifle' (원래 'rifled gun', 동사 to rifle = 홈을 파는 가공)"
+ ],
+ "verified": "2026-12-05 전 자막·라벨·업로드 글을 web-fetch로 원문 대조(Wikipedia Rifling·Rifle). 수치 없는 원리 설명이라 수정 없음",
  "note": "강선 구조와 회전 원리를 단순화한 그림입니다. 홈 개수·꼬임 정도는 총마다 다르며, 그림 속 꼬임은 실제 비율이 아닙니다.",
  "tags": ["#밀리도트", "#강선", "#총열", "#소총", "#원리과학", "#픽셀아트", "#shorts"],
  "post": {

@@ -35,9 +35,13 @@
    "fx": {"camera": {"punch": [[0.8, 0.12]], "shake": [[0.8, 3]], "center": [150, 250]}},
    "sfx": [[0.8, "hit_crunch"], [1.4, "jingle_up"]]}
  ],
- "sources": ["병무청 병역이행안내(육군·해병 18, 해군 20, 공군 21개월)", "국방부 발표(2018~2021 복무기간 단계적 단축, 2011년 육군 21개월)",
-             "대만 국방부 발표·Statista(2024 의무복무 1년 환원)", "싱가포르 MINDEF(전일 복무 2년)",
-             "Haaretz·Times of Israel 2026.7(남성 32개월 유지 의결)", "Britannica IDF(여성 24개월)"],
+ "sources": [
+   "정책브리핑 2021.12.17 '병 복무기간 단축'(korea.kr/news/policyNewsView.do?newsId=148896977): 2018.10.1 전역자부터 2021.12.14 완료, 육군·해병 21→18, 해군 23→20, 공군 24→21개월, 2011년 21개월에서 단축 중단",
+   "Wikipedia 'Conscription in Taiwan' (2024년부터 4개월→1년)",
+   "Wikipedia 'National service in Singapore' (전일 복무 2년)",
+   "Wikipedia 'Israeli Defense Service Law' (남성 32개월, 2026.7 크네세트 43-12 의결로 30개월 단축 2029년까지 연기 / 여성 24개월)"
+ ],
+ "verified": "2026-12-05 전 자막·라벨·업로드 글을 web-fetch로 원문 대조(정책브리핑·Wikipedia 각국 병역 문서). 모든 숫자가 원문과 일치해 수정 없음",
  "note": "각국 기본 의무복무 기간 비교입니다(2026.12 기준, 병과·제도 변경에 따라 다를 수 있음). 북한은 제외했습니다.",
  "tags": ["#밀리도트", "#군복무", "#복무기간", "#군대", "#전역", "#픽셀아트", "#shorts"],
  "post": {
