@@ -292,5 +292,5 @@ SHOTS = {
     "kt1_hook": lambda out: run("kt1_hook", out, 3.4, build_kt1, orbit((0.0, 0, 1.5), 21, 6.0, -30, -72, 3.4, 30),
                                 prop_flight((0, -14)), "air_hook", gnd=None, keys=KEYS),
     "kt1_takeoff": lambda out: run("kt1_takeoff", out, 3.4, kt1_runway, track(KT_X, lambda t: (0.5 * KT_X(t) + 2.0, -17.0, 1.4), (0.0, 0, 1.8), 30),
-                                   kt1_to, "dawn", keys=("nose", "tail")),
+                                   kt1_to, "air_hook", keys=("nose", "tail")),
 }
