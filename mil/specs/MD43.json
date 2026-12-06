@@ -1,0 +1,547 @@
+{
+ "id": "MD43",
+ "series": "원리 과학",
+ "sub": "날개안정분리철갑탄",
+ "title": "폭약 없이 장갑을 뚫는다? 날개안정분리철갑탄",
+ "thumb": {
+  "lines": [
+   "폭약 0g",
+   "쇠막대가",
+   "장갑을?"
+  ],
+  "hl": "폭약 0g",
+  "beat": 0
+ },
+ "beats": [
+  {
+   "scene": "apfly",
+   "dur": 4.4,
+   "args": {
+    "mode": "hit",
+    "t_hit": 1.0
+   },
+   "caption": "폭약 0g, 쇠막대가 장갑을 뚫는다?",
+   "hl": "폭약 0g",
+   "title": "폭약 0g",
+   "bgm": "stealth",
+   "sfx": [
+    [
+     0.1,
+     "launch_roar"
+    ],
+    [
+     1.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "apcut",
+   "dur": 4.8,
+   "args": {
+    "hl": "rod",
+    "hl_t": 0.5,
+    "top": "전차포용 한 발 (개략 단면)"
+   },
+   "caption": "이름은 날개안정분리철갑탄(APFSDS)",
+   "hl": "날개안정분리철갑탄",
+   "title": "정체",
+   "labels": [
+    {
+     "text": "관통자(막대)",
+     "at": [
+      176,
+      140
+     ],
+     "t": 0.5,
+     "color": "gold",
+     "to": [
+      222,
+      214
+     ]
+    },
+    {
+     "text": "이탈피",
+     "at": [
+      116,
+      278
+     ],
+     "t": 1.4,
+     "color": "cream",
+     "to": [
+      170,
+      244
+     ]
+    },
+    {
+     "text": "추진제",
+     "at": [
+      30,
+      300
+     ],
+     "t": 2.2,
+     "color": "cream",
+     "to": [
+      70,
+      250
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "dur": 4.2,
+   "args": {
+    "text": "1.4~1.8",
+    "top": "포구를 떠나는 속도(대략)",
+    "sub": "km/s (초속)",
+    "sub2": "음속의 약 4~5배",
+    "color": "gold"
+   },
+   "caption": "초속 1.4~1.8km로 포구를 떠난다",
+   "hl": "1.4~1.8km",
+   "title": "속도",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "dur": 4.6,
+   "args": {
+    "unit": "배",
+    "max": 10,
+    "footnote": "같은 무게일 때 · 운동에너지 = ½mv²",
+    "items": [
+     {
+      "label": "속도 1배",
+      "value": 1,
+      "color": "gray"
+     },
+     {
+      "label": "속도 2배",
+      "value": 4,
+      "color": "gold",
+      "hi": true
+     },
+     {
+      "label": "속도 3배",
+      "value": 9,
+      "color": "red"
+     }
+    ]
+   },
+   "caption": "속도가 2배면 운동에너지는 4배",
+   "hl": "4배",
+   "title": "힘의 비밀",
+   "sfx": [
+    [
+     0.2,
+     "blip"
+    ],
+    [
+     0.5,
+     "blip"
+    ],
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "apbore",
+   "dur": 4.2,
+   "args": {
+    "mode": "gap",
+    "gap_t": 0.6,
+    "gap_text": "빈틈",
+    "top": "포신 속 단면"
+   },
+   "caption": "그런데 가는 막대는 포신에 헐겁다",
+   "hl": "헐겁다",
+   "title": "문제",
+   "trans": "push",
+   "sfx": [
+    [
+     0.6,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "apbore",
+   "dur": 4.6,
+   "args": {
+    "mode": "fill",
+    "go": [
+     0.9,
+     3.8
+    ],
+    "fill_text": "이탈피",
+    "push_text": "넓은 면으로 가스 압력",
+    "top": "포신 속 단면"
+   },
+   "caption": "그래서 '이탈피'를 입혀 틈을 메운다",
+   "hl": "이탈피",
+   "title": "해결",
+   "sfx": [
+    [
+     0.9,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "apfly",
+   "dur": 4.6,
+   "args": {
+    "mode": "sep",
+    "t0": 0.9
+   },
+   "caption": "포구를 나서면 이탈피는 떨어져 나간다",
+   "hl": "떨어져",
+   "title": "분리",
+   "labels": [
+    {
+     "text": "이탈피 분리",
+     "at": [
+      150,
+      118
+     ],
+     "t": 1.6,
+     "color": "gold"
+    }
+   ],
+   "fx": {
+    "slowmo": [
+     1.0,
+     1.8,
+     0.5
+    ]
+   },
+   "sfx": [
+    [
+     0.85,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "apfly",
+   "dur": 5.0,
+   "args": {
+    "mode": "fly",
+    "foot": "현대 전차용 관통자의 일반적인 크기"
+   },
+   "caption": "남은 건 가는 막대, 공기저항이 적다",
+   "hl": "공기저항",
+   "title": "관통자",
+   "labels": [
+    {
+     "text": "지름 흔히 2~3cm",
+     "at": [
+      40,
+      150
+     ],
+     "t": 0.6,
+     "color": "gold",
+     "to": [
+      110,
+      218
+     ]
+    },
+    {
+     "text": "긴 것은 80cm 안팎",
+     "at": [
+      112,
+      288
+     ],
+     "t": 1.8,
+     "color": "cream",
+     "to": [
+      170,
+      224
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ],
+    [
+     1.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "apspin",
+   "dur": 5.0,
+   "args": {
+    "mode": "spin",
+    "up_text": "짧은 총알: 회전으로 안정",
+    "down_text": "긴 막대: 회전만으론 부족",
+    "ratio_text": "지름의 6~7배 넘게 길면",
+    "ratio_t": 1.6
+   },
+   "caption": "총알처럼 돌리면? 문제는 길이다",
+   "hl": "길이",
+   "title": "왜 날개?",
+   "trans": "push",
+   "sfx": [
+    [
+     1.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "apspin",
+   "dur": 4.4,
+   "args": {
+    "mode": "fins",
+    "up_text": "날개 없음",
+    "down_text": "날개 있음"
+   },
+   "caption": "그래서 화살 깃처럼 날개를 단다",
+   "hl": "날개",
+   "title": "날개",
+   "sfx": [
+    [
+     1.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "apbore",
+   "dur": 4.4,
+   "args": {
+    "mode": "fill",
+    "go": [
+     0.4,
+     3.8
+    ],
+    "top": "강선 없는 매끈한 포신",
+    "foot": "강선포에서는 회전을 덜 전하는 띠를 씀"
+   },
+   "caption": "그래서 대개 강선 없는 활강포로 쏜다",
+   "hl": "활강포",
+   "title": "활강포",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "dur": 4.4,
+   "args": {
+    "title": "관통자 재료",
+    "gap": 0.5,
+    "rows": [
+     {
+      "k": "재료 1",
+      "v": "텅스텐 중합금"
+     },
+     {
+      "k": "재료 2",
+      "v": "열화우라늄 합금"
+     },
+     {
+      "k": "공통점",
+      "v": "무겁고 단단함",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "재료는 텅스텐 합금이나 열화우라늄",
+   "hl": "텅스텐",
+   "title": "재료",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.8,
+     "blip"
+    ],
+    [
+     1.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "appen",
+   "dur": 5.0,
+   "args": {
+    "mode": "erode",
+    "t0": 0.7,
+    "dur": 2.8,
+    "top": "충돌 순간 (개략)",
+    "foot": "초고속 충돌에선 고체도 유체처럼 흐름"
+   },
+   "caption": "맞는 순간 막대와 장갑이 함께 깎인다",
+   "hl": "함께 깎인다",
+   "title": "관통",
+   "fx": {
+    "camera": {
+     "shake": [
+      [
+       0.7,
+       3
+      ]
+     ]
+    }
+   },
+   "sfx": [
+    [
+     0.7,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "appen",
+   "dur": 4.6,
+   "args": {
+    "mode": "compare",
+    "t0": 0.6,
+    "dur": 2.4,
+    "short_text": "얕게",
+    "long_text": "깊게",
+    "foot": "같은 재료·속도를 가정한 개념 그림"
+   },
+   "caption": "그래서 막대가 길수록 깊이 파고든다",
+   "hl": "길수록",
+   "title": "길이의 힘",
+   "sfx": [
+    [
+     0.6,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "dur": 4.8,
+   "args": {
+    "shot": "k2_hook",
+    "bg": "dawn",
+    "dy": -30,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "center": [
+     150,
+     250
+    ],
+    "zoom_t": [
+     0,
+     4.5
+    ]
+   },
+   "caption": "우리 K2 전차의 K279탄도 이 방식",
+   "hl": "K279",
+   "title": "K2",
+   "labels": [
+    {
+     "text": "120mm 55구경장 활강포",
+     "at": [
+      14,
+      118
+     ],
+     "t": 0.8,
+     "color": "gold"
+    },
+    {
+     "text": "K279 날개안정분리철갑탄",
+     "at": [
+      14,
+      138
+     ],
+     "t": 1.8,
+     "color": "cream"
+    }
+   ],
+   "sfx": [
+    [
+     0.8,
+     "blip"
+    ],
+    [
+     1.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "apfly",
+   "dur": 4.4,
+   "args": {
+    "mode": "fly"
+   },
+   "caption": "다음엔 어떤 포탄 원리가 궁금해요?",
+   "hl": "어떤 포탄",
+   "title": "질문",
+   "trans": "iris",
+   "labels": [
+    {
+     "text": "댓글로 알려주세요",
+     "at": [
+      74,
+      128
+     ],
+     "t": 0.8,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.8,
+     "jingle_up"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia 'Armour-piercing fin-stabilized discarding sabot' (en.wikipedia.org/wiki/Armour-piercing_fin-stabilized_discarding_sabot): 이탈피 필요성, 길이가 지름의 6~7배를 넘으면 강선 회전 효과 감소·날개로 안정, 주로 활강포·강선포는 슬립 링, 포구속도 1,400~1,800m/s, 텅스텐 중합금·열화우라늄(조밀·단단), 지름 흔히 2~3cm·길이 80cm 안팎까지, 고속 충돌 시 유체처럼 거동, 관통 깊이 ∝ 길이×√(밀도비)",
+  "Wikipedia 'Kinetic energy penetrator' (en.wikipedia.org/wiki/Kinetic_energy_penetrator): 폭약 없이 운동에너지(mv²/2)로 관통, 이탈피는 포구를 벗어나면 떨어져 나감, 작은 단면적·낮은 공기저항",
+  "Wikipedia 'K2 Black Panther' (en.wikipedia.org/wiki/K2_Black_Panther): CN08 120mm 55구경장 활강포, K279 APFSDS-T(국방과학연구소·풍산 개발)",
+  "한국어 위키백과 '날개안정분리철갑탄': 발사가스가 이탈피를 밀고 포구 밖에서 공기저항으로 분리, 장갑과 관통자가 서로 깎임"
+ ],
+ "verified": "2026-12-06 en.wikipedia APFSDS·Kinetic energy penetrator·K2 Black Panther, ko.wikipedia 날개안정분리철갑탄 원문(web-fetch) 대조. 음속 4~5배는 340m/s 기준 계산. K279 포구속도·관통력은 자료마다 달라 넣지 않음",
+ "note": "원리를 설명하는 개략 그림입니다. 실제 탄의 치수·구조와 다릅니다. 수치는 공개 백과 자료의 일반적인 범위입니다.",
+ "tags": [
+  "#밀리도트",
+  "#날개안정분리철갑탄",
+  "#APFSDS",
+  "#전차",
+  "#K2전차",
+  "#원리",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "폭약 없는 포탄이 장갑을 뚫는다? 날개안정분리철갑탄 #shorts",
+  "body": "전차포에는 폭약 없이 장갑을 뚫는 포탄이 있습니다. 이름은 날개안정분리철갑탄(APFSDS)입니다.\n\n주인공은 가는 금속 막대입니다. 초속 1.4~1.8km로 포구를 떠납니다. 속도가 2배면 운동에너지는 4배가 됩니다.\n\n가는 막대는 포신에 헐거워서 '이탈피'를 입혀 쏩니다. 포구를 나서면 이탈피는 떨어져 나가고 막대만 날아갑니다. 길이가 지름의 6~7배를 넘으면 회전만으로는 안정시키기 어려워 화살 깃 같은 날개를 답니다.\n\n맞는 순간에는 막대와 장갑이 함께 깎이며 파고듭니다. K2 전차의 K279탄도 이 방식입니다.",
+  "insta": "폭약 0g인데 장갑을 뚫는다? 🎯\n\n날개안정분리철갑탄(APFSDS)\n• 초속 1.4~1.8km\n• 포구를 나서면 이탈피 분리\n• 긴 막대는 날개로 안정\n• 막대와 장갑이 함께 깎이며 관통\n\nK2 전차의 K279탄도 이 방식!",
+  "question": "💬 다음엔 어떤 포탄의 원리가 궁금하세요? 댓글로 알려주세요!"
+ }
+}

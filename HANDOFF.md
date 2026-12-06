@@ -87,6 +87,8 @@
 | MD40 | 127 | 전투기 조종사와 G-포스 | 원리 과학 | 렌더 완료(78.8초, 새 장면 `kit_39_40` gturn·gbody·vision·onset·centrifuge + bignum·bigtext), 사실 확인 완료(2026-12-06) |
 | MD41 | 189 | 휴전선 아래 땅굴, 몇 개나 발견됐을까 | 최전방 지도 | 렌더 완료(74.8초, 새 장면 `kit_41_42` tunnel·tunnelsize·depths + geomap·bignum·bigtext, topics 232 통합), 사실 확인 완료(2026-12-06) — 공식 4개·발견일·깊이만. 자료끼리 다른 제1 깊이·폭, 제4 폭·거리 제외, '1시간 3만 명'은 백과사전 기록으로 명시, 추가 땅굴 추정 제외 |
 | MD42 | 286 | 막대·꺾쇠·다이아·별, 계급장 한눈에 보기 | 군대 공감 원리 | 렌더 완료(72.9초, 새 장면 `kit_41_42` insignia + bignum), 사실 확인 완료(2026-12-06) — 군인복제령 별도4(2024.7.9.) PDF 도형 직접 대조, 군인사법 제3조 20계급, 원수 임명 없음. 영관 표지 이름(무궁화/대나무)은 엇갈려 생략. 병 3단계 축소는 2026.6 검토 발표(확정 전) — 확정되면 마지막 비트·note 갱신 |
+| MD43 | 101 | 폭약 없이 장갑을 뚫는다? 날개안정분리철갑탄 | 원리 과학 | 렌더 완료(79.2초, 새 장면 `kit_43_44` apfly·apcut·apbore·apspin·appen + 3D k2 · bigtext·bars·specs), 사실 확인 완료(2026-12-06) |
+| MD44 | 197 | 2010.11.23 연평도 포격전 | 그날의 기록 | 렌더 완료(77.6초, 새 장면 `kit_43_44` ypisle·ypk9·ypfall·ypdock + geomap·clock·memorial·stamp), 사실 확인 완료(2026-12-06) |
 
 ### 25~28편 메모 (사실 확인 완료 2026-12-05, 근거는 각 대본 `verified`·`sources`)
 - 장면: `kit_25_26` versus=두 장비 VS 막대, burst=연사 타임라인, exportmap=손그림 픽셀 세계지도(국경 없음, `kit_25_26.LAND`) / `kit_27_28` jsa=회담장 건물 줄, confroom=회의실 위에서, curb=경계석 단면(h_text·w_text로 라벨 변경)·두 사람 넘기 — 사람·경비 없음
@@ -121,6 +123,12 @@
 - 39편: 정책브리핑 2026.1.30(탑재량·사거리·7분), 세계일보 2015(실전배치·구룡 2배), 더구루 2026(포드 교체·혼합·GPS+INS), 파이낸셜뉴스 2023(발사기 크레인). 무유도 로켓은 130·131㎜가 엇갈려 '130㎜급', 재장전 소요 시간·분당 발사 수는 근거가 엇갈려 뺌, 수출은 MD26과 겹쳐 뺌
 - 40편: FAA 조종사 안전 브로슈어(PDF 본문)·위키 G-LOC·G-suit·머니투데이 2024 르포(9G 15초, 공군 공식 문서 아님 → '보도 기준'). 보통 사람 한계는 자료마다 3~6G라 위키 '4~6G(갑자기)'만, G슈트·호흡법 보호량 숫자 없음
 - 39·40편 `post` body는 humanize-korean(light) 다듬기 완료
+
+### 43·44편 메모 (사실 확인 완료 2026-12-06, 근거는 각 대본 `verified`·`sources`)
+- 장면 `kit_43_44`: apfly=관통자 비행(fly|hit|sep), apcut=한 발 단면, apbore=포신 속(gap|fill), apspin=회전 vs 날개, appen=장갑 파고들기(erode|compare) / 추모용 ypisle=서해 섬(calm|shell|burn), ypk9=K9(ready|damaged|manual|fire), ypfall=섬 80·바다 90 점 지도, ypdock=선착장
+- 43편: 위키백과 원문(APFSDS·Kinetic energy penetrator·K2). K279 포구속도·관통력은 자료마다 달라 뺌
+- 44편: 정책브리핑 2021.4.1 + 2010 당시 보도(합참 발표). 부상자 수(10~19명)·민간인 부상은 자료가 엇갈려 '장병 16명'(국방부)만. 2차 포격 15:11/15:12 중 15:12
+- 43·44편 `post`는 humanize-korean(light) 다듬기 완료
 
 ## 3D 장비 샷 (완료, `out/shots` + `../milidot_out/shots`)
 - 기존 `assets_bpy.py`: k9_hook·k9_cut·k9_load·k9_scoot, tel, vls
