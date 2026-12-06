@@ -26,8 +26,8 @@ import ui, fx as FX, scenes as SC
 FPS = 30; TR = 0.35
 DUR_MIN, DUR_MAX = 40.0, 80.0  # 2026-12-05 사용자 결정: 40~80초, 내용에 맞게 자연스럽게
 SERIES = ["병기 해부", "원리 과학", "그날의 기록", "군대 공감 원리", "방어망 시뮬레이션", "최전방 지도", "비교·랭킹"]
-BGM = {"siren", "daily", "warning", "stealth", "battle", "boss", "heal", "clear", "levelup"}
-SFX = {"whoosh_rise", "zap", "hit_crunch", "pop_8bit", "jingle_up", "buzz_down", "coin_get", "alarm_2tone", "blip",
+BGM = {"siren", "stealth2", "stealth3", "daily2", "daily3", "heal2", "heal3", "battle2", "daily", "warning", "stealth", "battle", "boss", "heal", "clear", "levelup"}
+SFX = {"blip_soft", "tick", "pop_low", "whoosh_soft", "whoosh_rise", "zap", "hit_crunch", "pop_8bit", "jingle_up", "buzz_down", "coin_get", "alarm_2tone", "blip",
        "fanfare_short", "boom", "launch_roar", "radar_ping", "lock_beep"}
 TRANS = {"flash", "push", "iris", "dither"}
 COLORS = {"gold": ui.GOLD, "red": ui.RED, "cyan": ui.CYAN, "hud": ui.HUD, "cream": ui.CREAM}
@@ -39,7 +39,7 @@ PARTICLES = {"dust", "sparks", "debris", "embers", "shockring"}
 # "그날의 기록"(실제 희생이 있었던 사건)에서 금지: 게임식 연출
 MEMORIAL = "그날의 기록"
 MEMORIAL_BAN_BGM = {"battle", "boss", "levelup", "clear", "warning"}
-MEMORIAL_BAN_SFX = {"coin_get", "jingle_up", "fanfare_short", "pop_8bit", "lock_beep", "hit_crunch"}
+MEMORIAL_BAN_SFX = {"pop_low", "coin_get", "jingle_up", "fanfare_short", "pop_8bit", "lock_beep", "hit_crunch"}
 MEMORIAL_BAN_WORDS = ["HIT", "KILL", "LOCK", "CLEAR", "LEVEL", "SCORE", "COMBO", "WIN", "점수", "격파", "전과", "명중", "섬멸", "승리!"]
 
 def beat_durs(spec):

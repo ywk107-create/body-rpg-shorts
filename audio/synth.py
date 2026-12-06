@@ -146,6 +146,14 @@ BGM = {
     "battle":  lambda: track(160, 64, "minor", [0, 5, 6, 0], seed=5, lead_rhythm=(2, 2, 2, 2, 4, 2, 2), arp_rate=1, drums="drive", bass="oct"),
     "boss":    lambda: track(150, 48, "phryg", [0, 1, 0, 4], seed=9, lead_rhythm=(4, 4, 2, 2, 4), lead_oct=24, duty=0.5, drums="heavy", bass="oct", vol=(0.2, 0.08, 0.36, 0.55)),
     "heal":    lambda: track(72, 65, "major", [0, 2, 3, 0], seed=13, lead_rhythm=(8, 4, 4), arp_rate=4, pad=True, bass="long", drums="none", vol=(0.12, 0.08, 0.22, 0)),
+    # 변주곡: 같은 시리즈도 편마다 다른 곡(mil/make.py SERIES_BGM이 편 번호로 돌림)
+    "stealth2": lambda: track(88, 52, "minor", [0, 5, 3, 4], seed=21, lead_rhythm=(6, 2, 4, 4), arp=False, bass="walk", drums="hats", vol=(0.15, 0.09, 0.34, 0.5)),
+    "stealth3": lambda: track(104, 55, "phryg", [0, 1, 3, 1], seed=31, lead_rhythm=(4, 4, 8), arp_rate=4, bass="long", drums="hats", vol=(0.14, 0.08, 0.32, 0.45)),
+    "daily2":  lambda: track(118, 62, "major", [0, 3, 4, 0], seed=17, lead_rhythm=(2, 2, 2, 2, 4, 4), drums="basic", bass="oct"),
+    "daily3":  lambda: track(100, 57, "major", [5, 3, 0, 4], seed=23, lead_rhythm=(4, 2, 2, 4, 4), duty=0.125, drums="basic", bass="root8"),
+    "heal2":   lambda: track(66, 60, "major", [0, 5, 3, 4], seed=19, lead_rhythm=(8, 8), arp_rate=4, pad=True, bass="long", drums="none", vol=(0.10, 0.08, 0.22, 0)),
+    "heal3":   lambda: track(70, 57, "minor", [0, 5, 2, 6], seed=29, lead_rhythm=(8, 4, 4), arp_rate=4, pad=True, bass="long", drums="none", vol=(0.11, 0.08, 0.22, 0)),
+    "battle2": lambda: track(150, 59, "minor", [0, 3, 4, 0], seed=27, lead_rhythm=(2, 2, 4, 2, 2, 4), arp_rate=1, drums="drive", bass="oct"),
     "clear":   lambda: stinger([60, 64, 67, 72, 67, 72], [0.1, 0.1, 0.1, 0.25, 0.1, 0.15], hold_chord=[72, 76, 79], hold=1.1),
     "levelup": lambda: stinger([72, 76, 79, 84], [0.07, 0.07, 0.07, 0.07], hold_chord=[84, 88], hold=0.5),
 }
@@ -164,6 +172,11 @@ SFX = {
     "coin_get":   lambda: stinger([83, 88], [0.07, 0.25], duty=0.5),
     "alarm_2tone": lambda: np.concatenate([pulse(midi(n), int(0.15 * SR), 0.5) * 0.3 for n in (81, 76, 81, 76)]),
     "blip":       lambda: pulse(midi(84), int(0.025 * SR), 0.5) * 0.15,
+    # 변형: make.py SFX_ALT가 편 번호로 돌림(같은 소리 반복 피로 줄이기)
+    "blip_soft":  lambda: tri(midi(79), int(0.04 * SR)) * np.linspace(0.35, 0, int(0.04 * SR)),
+    "tick":       lambda: noise(int(0.012 * SR), 5, 2) * np.linspace(0.5, 0, int(0.012 * SR)) + pulse(midi(96), int(0.012 * SR), 0.5) * 0.08,
+    "pop_low":    lambda: sweep(160, 700, 0.1, 0.5) * np.linspace(0.4, 0, int(0.1 * SR)),
+    "whoosh_soft": lambda: noise(int(0.45 * SR), 3, 2) * np.sin(np.linspace(0, np.pi, int(0.45 * SR))) * 0.35,
     "fanfare_short": lambda: stinger([67, 72, 76, 79], [0.06, 0.06, 0.06, 0.3]),
     # 군사 채널용
     "boom": lambda: (lambda n: (np.sin(2 * np.pi * np.cumsum(np.geomspace(90, 30, n)) / SR) * 0.9 + noise(n, 7, 6) * 0.7) * np.exp(-np.linspace(0, 6, n)))(int(0.9 * SR)),

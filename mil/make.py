@@ -8,23 +8,32 @@ import sys, os, subprocess, shutil, glob
 sys.stdout.reconfigure(encoding="utf-8")  # 파이프 출력 시 cp949 오류 방지
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, f"{ROOT}/audio"]
-if not os.path.exists(f"{ROOT}/audio/bgm/daily.wav"):  # 음원은 저장소에 없음 → 첫 실행 시 합성
+if not os.path.exists(f"{ROOT}/audio/sfx/whoosh_soft.wav"):  # 음원은 저장소에 없음 → 첫 실행(또는 곡 추가 뒤) 합성
     subprocess.run([sys.executable, f"{ROOT}/audio/synth.py"], check=True)
 import episodes as EP, scenes as SC, check as CK, thumb as TH, ui
 
-# 시리즈별 기본 BGM (비트에 bgm을 적으면 그게 우선)
-SERIES_BGM = {"병기 해부": "stealth", "원리 과학": "stealth", "그날의 기록": "heal", "군대 공감 원리": "daily",
-              "방어망 시뮬레이션": "battle", "최전방 지도": "stealth", "비교·랭킹": "daily"}
+# 시리즈별 기본 BGM 후보 (비트에 bgm을 적으면 그게 우선). 편 번호로 돌려서 같은 시리즈도 이웃 편끼리 곡이 다르게
+STEALTH = ["stealth", "stealth2", "stealth3"]; DAILY = ["daily", "daily2", "daily3"]
+SERIES_BGM = {"병기 해부": STEALTH, "원리 과학": STEALTH, "그날의 기록": ["heal", "heal2", "heal3"], "군대 공감 원리": DAILY,
+              "방어망 시뮬레이션": ["battle", "battle2"], "최전방 지도": STEALTH, "비교·랭킹": DAILY}
+# 자주 쓰는 효과음은 편마다 변형을 돌려 씀(대본엔 기본 이름 그대로)
+SFX_ALT = {"blip": ["blip", "blip_soft", "tick"], "pop_8bit": ["pop_8bit", "pop_low"], "whoosh_rise": ["whoosh_rise", "whoosh_soft"]}
+
+def epnum(spec):
+    d = "".join(c for c in spec["id"] if c.isdigit()); return int(d) if d else 0
+
+def pick(opts, k): return opts[k % len(opts)]
 
 def to_episode(spec):
     """JSON 대본 → episodes.render 가 쓰는 비트 튜플 (fn, 최소길이, 자막, 강조, bgm, sfx, 전환, fx, 라벨)"""
-    memorial = spec["series"] == CK.MEMORIAL; n = len(spec["beats"]); beats = []
+    memorial = spec["series"] == CK.MEMORIAL; n = len(spec["beats"]); beats = []; k = epnum(spec)
+    bgm0 = pick(SERIES_BGM[spec["series"]], k)
     for i, b in enumerate(spec["beats"]):
         f = dict(b.get("fx") or {})
         if memorial: f.setdefault("grade", "archive")
         else: f = auto_fx(f, b, i)
         beats.append((SC.frame_fn(b["scene"], b.get("args"), b.get("title"), i + 1), b.get("dur", 0), b.get("caption", ""), b.get("hl"),
-                      b.get("bgm", SERIES_BGM[spec["series"]]), [tuple(s) for s in b.get("sfx", [])],
+                      b.get("bgm", bgm0), [(t, pick(SFX_ALT[x], k) if x in SFX_ALT else x) for t, x in b.get("sfx", [])],
                       b.get("trans", "iris" if i == n - 1 else "dither"), f, b.get("labels", [])))
     return dict(id=spec["id"], series=spec["series"], sub=spec["sub"], title=spec["title"], beats=beats,
                 sources=spec["sources"], note=spec["note"], tags=spec.get("tags"), upload_text=upload_text(spec))
