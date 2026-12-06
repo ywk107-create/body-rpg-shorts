@@ -52,6 +52,7 @@ import kit_33_34; SCENES.update(kit_33_34.KIT)  # 33편 레이더 원리·34편 
 import kit_35_36; SCENES.update(kit_35_36.KIT)  # 35편 야간투시경·36편 방탄헬멧
 import kit_37_38; SCENES.update(kit_37_38.KIT)  # 37편 화생방 대피·38편 대피소 찾기
 import kit_39_40; SCENES.update(kit_39_40.KIT)  # 39편 천무 포드·교체·유도, 40편 G-포스 몸·시야·원심분리기
+import kit_41_42; SCENES.update(kit_41_42.KIT)  # 41편 땅굴 단면·크기·깊이, 42편 계급장 도형
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
