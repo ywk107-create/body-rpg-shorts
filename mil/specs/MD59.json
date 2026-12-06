@@ -1,0 +1,310 @@
+{
+ "id": "MD59",
+ "series": "군대 공감 원리",
+ "sub": "빨간 불빛",
+ "title": "밤눈 트는 데 20~30분, 밤에는 왜 빨간 불빛을 쓸까",
+ "thumb": {
+  "lines": [
+   "밤엔 왜",
+   "빨간 불빛?"
+  ],
+  "hl": "빨간 불빛?",
+  "beat": 0,
+  "t": 2.0
+ },
+ "beats": [
+  {
+   "scene": "nightcamp",
+   "title": "빨간 불빛",
+   "dur": 4.4,
+   "args": {
+    "light": "red",
+    "foot": "개략도"
+   },
+   "caption": "밤에 켜는 불빛, 왜 하필 빨간색일까?",
+   "hl": "빨간색",
+   "sfx": [
+    [
+     0.4,
+     "blip_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "nightcamp",
+   "title": "흰 불을 켜면",
+   "dur": 4.8,
+   "args": {
+    "light": "white",
+    "on_t": 0.7,
+    "off_t": 2.6,
+    "vis": [
+     [
+      0,
+      1
+     ],
+     [
+      0.7,
+      1
+     ],
+     [
+      1.6,
+      0.3
+     ],
+     [
+      4.8,
+      0.35
+     ]
+    ],
+    "foot": "개략도"
+   },
+   "caption": "흰 불을 켰다 끄면 주변이 더 깜깜하다",
+   "hl": "더 깜깜",
+   "sfx": [
+    [
+     0.7,
+     "zap"
+    ]
+   ],
+   "trans": "dither"
+  },
+  {
+   "scene": "retina",
+   "title": "망막",
+   "dur": 4.6,
+   "args": {
+    "mode": "parts"
+   },
+   "caption": "눈 안쪽 망막엔 빛을 받는 세포가 두 종류",
+   "hl": "두 종류",
+   "trans": "push"
+  },
+  {
+   "scene": "retina",
+   "title": "원뿔세포",
+   "dur": 4.4,
+   "args": {
+    "mode": "cone",
+    "cone_text": "원뿔세포",
+    "cone_t": 0.2,
+    "light_text": "밝은 빛"
+   },
+   "caption": "원뿔세포는 색을 보지만 밝아야 일한다",
+   "hl": "원뿔세포"
+  },
+  {
+   "scene": "retina",
+   "title": "막대세포",
+   "dur": 4.6,
+   "args": {
+    "mode": "rod",
+    "rod_text": "막대세포",
+    "rod_t": 0.2,
+    "light_text": "희미한 빛"
+   },
+   "caption": "어둠 담당은 9천만 개 넘는 막대세포",
+   "hl": "막대세포"
+  },
+  {
+   "scene": "bignum",
+   "title": "100배",
+   "dur": 4.4,
+   "args": {
+    "value": 100,
+    "prefix": "약 ",
+    "unit": "배",
+    "top": "원뿔세포보다 예민한 정도",
+    "sub": "빛 알갱이 하나 기준",
+    "bg": "dark"
+   },
+   "caption": "빛에는 원뿔세포보다 약 100배 예민하다",
+   "hl": "100배",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ],
+   "trans": "flash"
+  },
+  {
+   "scene": "retina",
+   "title": "로돕신",
+   "dur": 5.0,
+   "args": {
+    "mode": "bleach",
+    "t0": 0.8,
+    "rod_text": "로돕신(보라 색소)",
+    "rod_t": 0.1,
+    "pig_text": "빛 받자 색소가 바램"
+   },
+   "caption": "비밀은 색소 로돕신, 빛을 받으면 바로 바랜다",
+   "hl": "로돕신",
+   "sfx": [
+    [
+     0.8,
+     "zap"
+    ]
+   ],
+   "trans": "dither"
+  },
+  {
+   "scene": "adapt",
+   "title": "밤눈 적응",
+   "dur": 5.0,
+   "args": {
+    "mode": "plain",
+    "draw": [
+     0.3,
+     3.2
+    ],
+    "end_text": "약 20~30분"
+   },
+   "caption": "색소가 다시 차 밤눈이 트기까지 약 20~30분",
+   "hl": "20~30분",
+   "sfx": [
+    [
+     3.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "adapt",
+   "title": "흰 빛 한 번",
+   "dur": 4.8,
+   "args": {
+    "mode": "flash",
+    "draw": [
+     0.2,
+     3.2
+    ],
+    "flash_t": 2.0,
+    "flash_text": "밝은 흰 빛"
+   },
+   "caption": "그런데 밝은 흰 빛을 보면 또 기다려야 한다",
+   "hl": "흰 빛",
+   "sfx": [
+    [
+     2.0,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "spectrum",
+   "title": "막대세포의 약점",
+   "dur": 5.4,
+   "args": {
+    "draw": [
+     0.2,
+     1.8
+    ],
+    "peak_text": "가장 잘 느낌 498nm",
+    "red_t": 2.2,
+    "red_text": "못 느낌",
+    "foot": "개략도"
+   },
+   "caption": "답은 막대세포의 약점, 640nm 넘는 빨간빛",
+   "hl": "640nm",
+   "trans": "push",
+   "sfx": [
+    [
+     2.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "retina",
+   "title": "빨간 빛을 비추면",
+   "dur": 4.8,
+   "args": {
+    "mode": "red",
+    "t0": 0.5,
+    "light_text": "빨간 빛",
+    "pig_text": "막대 색소는 그대로"
+   },
+   "caption": "빨간 불은 원뿔세포만 깨워 앞을 보게 하고",
+   "hl": "원뿔세포만"
+  },
+  {
+   "scene": "adapt",
+   "title": "밤눈 지키기",
+   "dur": 4.6,
+   "args": {
+    "mode": "red",
+    "draw": [
+     0.2,
+     3.0
+    ],
+    "red_t": 0.3,
+    "red_text": "빨간 불 켜도 그대로",
+    "end_text": "밤눈 유지"
+   },
+   "caption": "막대세포의 밤눈은 그대로 지켜 준다",
+   "hl": "그대로"
+  },
+  {
+   "scene": "redroom",
+   "title": "잠수함",
+   "dur": 4.6,
+   "args": {
+    "mode": "sub",
+    "chip": "밤엔 붉은 조명",
+    "chip_t": 0.8
+   },
+   "caption": "그래서 잠수함은 밤에 붉은 조명으로 바꾸고",
+   "hl": "잠수함",
+   "trans": "dither"
+  },
+  {
+   "scene": "redroom",
+   "title": "조종사",
+   "dur": 4.6,
+   "args": {
+    "mode": "pilot",
+    "chip": "빨간 렌즈 고글",
+    "chip_t": 0.8
+   },
+   "caption": "조종사는 밤 이륙 전 빨간 고글을 쓰기도 한다",
+   "hl": "빨간 고글"
+  },
+  {
+   "scene": "nightcamp",
+   "title": "여러분은?",
+   "dur": 4.4,
+   "args": {
+    "light": "red",
+    "foot": "개략도"
+   },
+   "caption": "밤 훈련 때 빨간 불, 써 본 적 있나요?",
+   "hl": "빨간 불",
+   "trans": "dither"
+  }
+ ],
+ "sources": [
+  "Wikipedia 'Rod cell' https://en.wikipedia.org/wiki/Rod_cell (approximately 92 million rod cells / about 120 million rod cells(Structure) / more sensitive than cone cells and almost entirely responsible for night vision / about 100 times more sensitive to a single photon than cones / little role in color vision / most sensitive around 498 nm / insensitive to wavelengths longer than about 640 nm (red))",
+  "Wikipedia 'Cone cell' https://en.wikipedia.org/wiki/Cone_cell (less sensitive to light than rod cells / allow the perception of color / about six to seven million cones)",
+  "Wikipedia 'Adaptation (eye)' https://en.wikipedia.org/wiki/Adaptation_(eye) (approximately 20–30 minutes to fully adapt from bright sunlight to complete darkness / cone cells only function at higher illumination / rhodopsin immediately photobleaches in response to light / insensitivity to red light will prevent the rod cells from further becoming bleached / aviators commonly wear red lensed glasses or goggles prior to taking off in the dark / submarines 'rigged for red')",
+  "Wikipedia 'Rhodopsin' https://en.wikipedia.org/wiki/Rhodopsin (when exposed to light it immediately photobleaches; in humans fully regenerated in about 30 minutes)",
+  "Wikipedia 'Night vision' https://en.wikipedia.org/wiki/Night_vision (red light only slowly depletes rhodopsin; many people use red light)"
+ ],
+ "verified": "2026-12-06 web-fetch로 Wikipedia 'Rod cell'·'Cone cell'·'Adaptation (eye)'·'Rhodopsin'·'Night vision' 원문 대조. 막대세포 수는 문서 안에서 9,100만~1억 2천만으로 갈려 '9천만 개 넘는'으로, 원뿔세포보다 빛 알갱이 하나에 약 100배 예민, 색은 원뿔세포·밝아야 작동, 막대 감도 정점 498nm·약 640nm보다 긴 빨간빛 못 느낌, 로돕신 빛 받으면 즉시 탈색·약 30분에 재생, 완전 암적응 약 20~30분, 빨간빛은 막대세포를 더 탈색시키지 않음, 조종사 이륙 전 빨간 렌즈 고글·잠수함 붉은 조명 확인. '흰 빛 한 번에 몇 분' 같은 숫자는 원문에 없어 넣지 않음. 군 손전등 규격·야간 작전 절차 언급 없음. MD35 야간투시경(영상증폭)·MD53 예광탄 설명 반복 없음",
+ "note": "그림은 원리 설명용 개략도입니다(실제 망막 세포 모양·비율, 적응 곡선과 다름). 공개 백과 자료 기준입니다.",
+ "tags": [
+  "#밀리도트",
+  "#빨간불빛",
+  "#밤눈",
+  "#암적응",
+  "#군대공감",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "밤눈 트는 데 20~30분, 밤에는 왜 빨간 불빛을 쓸까 #shorts",
+  "body": "밤에 빨간 불빛을 쓰는 이유는 우리 눈 속 세포에 있습니다.\n\n망막에는 빛을 받는 세포가 두 종류 있습니다. 원뿔세포는 색을 보지만 밝아야 일하고 9천만 개가 넘는 막대세포는 어둠을 맡습니다. 막대세포는 빛 알갱이 하나에도 원뿔세포보다 약 100배 예민합니다.\n\n막대세포 안의 색소 로돕신은 빛을 받으면 바로 바래고 다시 차오르는 데 시간이 걸립니다. 어둠에 완전히 적응하는 데 약 20~30분. 그런데 밝은 흰 빛을 보면 또 기다려야 합니다.\n\n막대세포는 약 640nm보다 긴 빨간빛을 느끼지 못합니다. 그래서 빨간 불은 원뿔세포만 깨워 앞을 보게 하고 막대세포의 밤눈은 그대로 지켜 줍니다. 잠수함이 밤에 붉은 조명으로 바꾸고 조종사가 밤 이륙 전에 빨간 렌즈 고글을 쓰기도 하는 이유입니다.\n\n영상 속 그림은 원리 설명용 개략도입니다.",
+  "insta": "밤엔 왜 빨간 불빛일까? 🔴\n\n👁 망막 세포 두 종류\n🟠 원뿔세포: 색을 보지만 밝아야 일함\n🟣 막대세포: 9천만 개 넘음, 어둠 담당 (빛에 약 100배 예민)\n🧪 색소 로돕신은 빛을 받으면 바로 바램\n⏳ 어둠에 완전히 적응하는 데 약 20~30분\n💡 밝은 흰 빛을 보면 또 기다려야 함\n🔴 막대세포는 약 640nm보다 긴 빨간빛을 못 느낌 → 밤눈이 그대로\n🚢 잠수함 밤 붉은 조명, ✈️ 조종사 이륙 전 빨간 고글\n\n그림은 원리 설명용 개략도입니다.",
+  "question": "밤 훈련 때 빨간 불빛, 써 본 적 있나요?"
+ }
+}

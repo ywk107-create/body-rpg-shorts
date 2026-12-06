@@ -1,0 +1,421 @@
+{
+ "id": "MD60",
+ "series": "방어망 시뮬레이션",
+ "sub": "GPS 교란",
+ "title": "바다 위 배가 지도에선 육지에? GPS 교란을 받으면",
+ "thumb": {
+  "lines": [
+   "바다 위 배가",
+   "육지 위에?"
+  ],
+  "hl": "육지 위에?",
+  "beat": 0,
+  "t": 2.6
+ },
+ "beats": [
+  {
+   "scene": "navscreen",
+   "title": "내 위치가?",
+   "dur": 4.6,
+   "args": {
+    "mode": "jump",
+    "jump_t": 1.2,
+    "bad_text": "위치 이상?"
+   },
+   "caption": "바다 위 배가 지도에선 육지 위에?",
+   "hl": "육지",
+   "sfx": [
+    [
+     1.2,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "gpssky",
+   "title": "GPS 교란",
+   "dur": 4.2,
+   "args": {
+    "mode": "jam",
+    "jam_t": 0.5,
+    "jam_text": "교란 전파"
+   },
+   "caption": "범인은 GPS 교란 전파",
+   "hl": "GPS 교란",
+   "sfx": [
+    [
+     0.5,
+     "alarm_2tone"
+    ]
+   ],
+   "trans": "dither"
+  },
+  {
+   "scene": "gpssky",
+   "title": "위성 높이",
+   "dur": 4.6,
+   "args": {
+    "mode": "alt",
+    "alt_text": "약 2만 km"
+   },
+   "caption": "GPS 위성은 약 2만 km 높이에서 돈다",
+   "hl": "2만 km",
+   "trans": "push"
+  },
+  {
+   "scene": "gpsfix",
+   "title": "위치 계산",
+   "dur": 5.0,
+   "args": {
+    "start": 0.3,
+    "gap": 0.7,
+    "fix_text": "내 위치"
+   },
+   "caption": "위성 4개 이상의 신호로 내 위치를 계산",
+   "hl": "4개",
+   "sfx": [
+    [
+     0.3,
+     "blip_soft"
+    ],
+    [
+     1.0,
+     "blip_soft"
+    ],
+    [
+     1.7,
+     "blip_soft"
+    ],
+    [
+     2.4,
+     "blip_soft"
+    ],
+    [
+     3.1,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "gpssky",
+   "title": "약한 신호",
+   "dur": 4.6,
+   "args": {
+    "mode": "weak",
+    "weak_text": "땅에 닿을 땐 아주 약함"
+   },
+   "caption": "먼 길을 와서 땅에 닿는 신호는 아주 약하다",
+   "hl": "약하다"
+  },
+  {
+   "scene": "bigtext",
+   "title": "두 가지",
+   "dur": 4.4,
+   "args": {
+    "text": "2가지",
+    "top": "GPS 교란 방법",
+    "sub": "재밍 · 스푸핑",
+    "bg": "dark"
+   },
+   "caption": "흔드는 방법은 두 가지, 더 교묘한 건 두 번째",
+   "hl": "두 번째",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ],
+   "trans": "flash"
+  },
+  {
+   "scene": "gpssky",
+   "title": "재밍",
+   "dur": 4.8,
+   "args": {
+    "mode": "jam",
+    "jam_t": 0.6,
+    "jam_text": "센 잡음"
+   },
+   "caption": "첫째 재밍: 센 잡음으로 신호를 덮는다",
+   "hl": "재밍",
+   "sfx": [
+    [
+     0.6,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "gpssky",
+   "title": "스푸핑",
+   "dur": 5.0,
+   "args": {
+    "mode": "spoof",
+    "spoof_t": 0.6,
+    "spoof_text": "가짜 위성 신호"
+   },
+   "caption": "둘째 스푸핑: 가짜 신호로 위치를 속인다",
+   "hl": "스푸핑",
+   "sfx": [
+    [
+     0.6,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "geomap",
+   "title": "실제 사례",
+   "dur": 5.2,
+   "args": {
+    "view": [
+     124.3,
+     37.0,
+     127.3,
+     38.75
+    ],
+    "from": [
+     124.0,
+     34.0,
+     130.0,
+     39.5
+    ],
+    "zoom": [
+     0.2,
+     1.6
+    ],
+    "pins": [
+     {
+      "at": [
+       125.72,
+       38.04
+      ],
+      "text": "해주",
+      "color": "red",
+      "t": 0.8
+     },
+     {
+      "at": [
+       126.55,
+       37.97
+      ],
+      "text": "개성",
+      "color": "red",
+      "t": 1.2
+     }
+    ],
+    "footnote": "개략도"
+   },
+   "caption": "2024년 11월, 북한 해주·개성 일대 교란",
+   "hl": "2024년 11월",
+   "trans": "dither",
+   "labels": [
+    {
+     "text": "합동참모본부 발표",
+     "at": [
+      80,
+      300
+     ],
+     "t": 1.8,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "scene": "geomap",
+   "title": "운항 차질",
+   "dur": 4.8,
+   "args": {
+    "view": [
+     124.3,
+     37.0,
+     127.3,
+     38.75
+    ],
+    "pins": [
+     {
+      "at": [
+       125.72,
+       38.04
+      ],
+      "text": "해주",
+      "color": "red",
+      "t": 0
+     },
+     {
+      "at": [
+       126.55,
+       37.97
+      ],
+      "text": "개성",
+      "color": "red",
+      "t": 0
+     }
+    ],
+    "routes": [
+     {
+      "pts": [
+       [
+        124.6,
+        37.3
+       ],
+       [
+        125.6,
+        37.35
+       ],
+       [
+        126.4,
+        37.45
+       ]
+      ],
+      "t0": 0.3,
+      "t1": 3.5,
+      "color": "cream",
+      "ship": true
+     }
+    ],
+    "footnote": "개략도"
+   },
+   "caption": "서해 선박들과 민항기 수십 대가 운항에 차질",
+   "hl": "수십 대",
+   "labels": [
+    {
+     "text": "합참: 선박·항공기 유의 당부",
+     "at": [
+      60,
+      300
+     ],
+     "t": 1.6,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "scene": "bignum",
+   "title": "쌓인 기록",
+   "dur": 4.8,
+   "args": {
+    "value": 7270,
+    "unit": "건",
+    "top": "GPS 교란 장애 건수",
+    "sub": "2010.8~2024.11.13 · 과기정통부 자료",
+    "bg": "dark"
+   },
+   "caption": "2010년부터 교란 장애는 7천 건이 넘었다",
+   "hl": "7천 건",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ],
+   "trans": "flash"
+  },
+  {
+   "scene": "pntback",
+   "title": "대비 ①",
+   "dur": 4.8,
+   "args": {
+    "mode": "ins",
+    "box_text": "관성항법 · 전파 안 씀",
+    "noise_text": "교란 전파",
+    "gyro_text": "자이로",
+    "acc_text": "가속도계"
+   },
+   "caption": "관성항법은 전파를 안 써 교란이 안 통한다",
+   "hl": "관성항법",
+   "trans": "push"
+  },
+  {
+   "scene": "pntback",
+   "title": "대비 ②",
+   "dur": 5.0,
+   "args": {
+    "mode": "eloran",
+    "tower_text": "땅 위 송신탑"
+   },
+   "caption": "땅 위 송신탑에서 위치를 주는 eLoran도",
+   "hl": "eLoran",
+   "labels": [
+    {
+     "text": "해수부, 2021년 서해 접경 바다 시범",
+     "at": [
+      40,
+      300
+     ],
+     "t": 1.4,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "scene": "navscreen",
+   "title": "교란이 오면",
+   "dur": 4.8,
+   "args": {
+    "mode": "lost",
+    "lost_t": 0.5,
+    "lost_text": "위치 신호 없음"
+   },
+   "caption": "교란 땐 작은 배는 출항 자제, 운전은 조심",
+   "hl": "출항 자제",
+   "labels": [
+    {
+     "text": "과기정통부 행동요령",
+     "at": [
+      80,
+      130
+     ],
+     "t": 1.2,
+     "color": "gold"
+    }
+   ],
+   "trans": "dither"
+  },
+  {
+   "scene": "navscreen",
+   "title": "여러분은?",
+   "dur": 4.4,
+   "args": {
+    "mode": "jump",
+    "jump_t": 1.0,
+    "bad_text": "여기가 어디?"
+   },
+   "caption": "폰 지도가 엉뚱한 곳을 가리킨 적 있나요?",
+   "hl": "엉뚱한 곳",
+   "sfx": [
+    [
+     1.0,
+     "buzz_down"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia 'Global Positioning System' https://en.wikipedia.org/wiki/Global_Positioning_System (orbital height 20,180 km / at a minimum four satellites must be in view of the receiver to compute four unknown quantities)",
+  "Wikipedia 'Spoofing attack' https://en.wikipedia.org/wiki/Spoofing_attack (GNSS signals relatively weak on Earth's surface / jamming merely blocks devices from using GNSS / spoofing broadcasts fake GNSS signals so the receiver estimates its position somewhere other than where it actually is)",
+  "Wikipedia 'Radio jamming' https://en.wikipedia.org/wiki/Radio_jamming (transmitter tuned to the same frequency can, with enough power, override any signal at the receiver)",
+  "Wikipedia 'Inertial navigation system' https://en.wikipedia.org/wiki/Inertial_navigation_system (accelerometers and gyroscopes, no external references, immune to jamming and deception)",
+  "YTN 2024.11.09 '합참 \"북, 해주와 개성 일대 GPS 전파 교란 도발\"' https://www.ytn.co.kr/_ln/0101_202411091319392383 (이틀 연속 서해 지역 GPS 교란, 합참이 밝힌 지역 해주와 개성 일대, 서해를 지나는 선박과 항공기 피해, 운항 차질 민항기 수십 대, 합참 유의 당부)",
+  "세계일보 2024.11.17 https://www.segye.com/newsView/20241117507200 (정희용 의원이 과학기술정보통신부로부터 제출받은 자료: 2010년 8월부터 2024년 11월 13일까지 교란 영향 장애 7270건)",
+  "사이언스타임즈(연합뉴스) 2021.4.1 https://www.sciencetimes.co.kr/news/전파-간섭-없는-선박-지상파항법시스템-6월-운영-개시/?cat=133 (해양수산부 6월부터 eLoran 운영, 지상 송신탑, 서해 접경수역 관공선부터 시범)",
+  "보안뉴스 2024.11.10 http://www.boannews.com/news/articleView.html?idxno=134202 (과기정통부 GPS 전파혼신 행동요령: 자동차 안전운전 주의, 소형 선박 가능한 출항 자제)"
+ ],
+ "verified": "2026-12-06 web-fetch로 Wikipedia(GPS·Spoofing attack·Radio jamming·INS), YTN 2024.11.09, 세계일보 2024.11.17, 사이언스타임즈 2021.4.1, 보안뉴스 2024.11.10 원문 대조. 위성 고도 20,180km→'약 2만 km', 최소 위성 4개, 지표 신호 약함, 재밍(차단)·스푸핑(가짜 신호로 위치 오인), 관성항법 외부 신호 없이 교란 불가, 합참 발표 해주·개성 일대·서해 선박과 민항기 수십 대 운항 차질·유의 당부, 2010.8~2024.11.13 장애 7,270건(과기정통부 자료, 항목 합계와 총계가 기사에서 맞지 않아 총계만 '7천 건 넘게'), 해수부 eLoran 2021년 서해 접경수역 시범 발표, 행동요령(소형 선박 출항 자제·운전 주의) 확인. 신호 세기 dB 수치·군 대응 장비·대응 절차는 넣지 않음. 정치 평가 없이 공식 발표만. MD39 천무(위성+관성 복합항법) 설명 반복 없음",
+ "note": "그림은 원리 설명용 개략도입니다(실제 위성 배치·항법 화면과 다름). 사례는 2024년 11월 합참 발표와 언론 보도 기준, 2026년 12월 기준 공개 자료입니다.",
+ "tags": [
+  "#밀리도트",
+  "#GPS교란",
+  "#재밍",
+  "#스푸핑",
+  "#방어망",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "바다 위 배가 지도에선 육지에? GPS 교란을 받으면 #shorts",
+  "body": "바다 위 배가 항법 화면에서는 육지 위에 찍힌다면? GPS 교란 이야기입니다.\n\nGPS 위성은 약 2만 km 높이에서 돌고 수신기는 위성 4개 이상의 신호로 위치를 계산합니다. 먼 길을 온 신호라 땅에 닿을 때는 아주 약합니다.\n\n교란 방법은 두 가지입니다. 재밍은 센 잡음으로 신호를 덮어 위치를 못 잡게 하고 스푸핑은 가짜 위성 신호를 보내 엉뚱한 곳을 내 위치로 믿게 합니다.\n\n2024년 11월 합참은 북한이 해주·개성 일대에서 GPS 교란을 일으켰다고 밝혔고 서해의 선박들과 민항기 수십 대가 운항에 차질을 빚었습니다. 과기정통부 자료로는 2010년 8월부터 2024년 11월 13일까지 교란 때문에 생긴 장애가 7,270건입니다.\n\n대비책도 있습니다. 관성항법은 전파를 쓰지 않아 교란이 통하지 않습니다. 해양수산부는 땅 위 송신탑에서 위치 정보를 보내는 eLoran을 2021년 서해 접경 바다에서 시범 운영한다고 발표했습니다. 교란이 생기면 작은 배는 되도록 출항을 미루고 운전할 때는 더 조심하라는 게 과기정통부 행동요령입니다.\n\n영상 속 그림은 원리 설명용 개략도입니다.",
+  "insta": "바다 위 배가 지도에선 육지에? 🛰\n\n📡 GPS 위성: 약 2만 km 높이\n🔢 위성 4개 이상 신호로 위치 계산\n📉 땅에 닿을 땐 신호가 아주 약함\n🔊 재밍: 센 잡음으로 신호를 덮음\n🎭 스푸핑: 가짜 신호로 위치를 속임\n📍 2024년 11월 합참 발표: 해주·개성 일대 교란, 서해 선박들·민항기 수십 대 운항 차질\n📊 2010.8~2024.11.13 장애 7,270건 (과기정통부 자료)\n🧭 대비: 관성항법, 땅 위 송신탑 eLoran\n⚓ 교란 땐 작은 배 출항 자제, 운전 조심\n\n그림은 원리 설명용 개략도입니다.",
+  "question": "폰 지도가 엉뚱한 곳을 가리킨 적 있나요?"
+ }
+}
