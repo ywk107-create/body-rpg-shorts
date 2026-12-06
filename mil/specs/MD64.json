@@ -1,0 +1,476 @@
+{
+ "id": "MD64",
+ "series": "비교·랭킹",
+ "sub": "군용기 이름",
+ "title": "F·C·E·P, 군용기 이름 첫 글자는 무슨 뜻일까",
+ "thumb": {
+  "lines": [
+   "F·C·E·P",
+   "무슨 뜻?"
+  ],
+  "hl": "F·C·E·P",
+  "beat": 0,
+  "t": 2.0
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "한 글자",
+   "dur": 4.6,
+   "args": {
+    "shot": "f15k_arm",
+    "bg": "day",
+    "chip": {
+     "text": "F-15K",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "F·C·E·P, 한 글자에 임무가 숨어 있다?",
+   "hl": "한 글자",
+   "sfx": [
+    [
+     0.1,
+     "whoosh_rise"
+    ],
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ],
+   "bgm": "daily2"
+  },
+  {
+   "scene": "bigtext",
+   "title": "규칙",
+   "dur": 4.4,
+   "args": {
+    "text": "1962",
+    "top": "미국 육·해·공군 통일 명명법",
+    "sub": "1962년 9월 18일 공식 도입"
+   },
+   "caption": "1962년 미국이 정리한 군용기 이름 규칙",
+   "hl": "1962년",
+   "trans": "push",
+   "sfx": [
+    [
+     0.2,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "F",
+   "dur": 4.0,
+   "args": {
+    "shot": "f15k_hook",
+    "bg": "day",
+    "chip": {
+     "text": "F = 전투기(Fighter)",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "F는 전투기, 영어 Fighter",
+   "hl": "F",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "A·B",
+   "dur": 4.4,
+   "args": {
+    "title": "기본 임무 글자",
+    "rows": [
+     {
+      "k": "A",
+      "v": "공격기(Attack)"
+     },
+     {
+      "k": "B",
+      "v": "폭격기(Bomber)"
+     }
+    ],
+    "foot": "1962 미국 3군 통합 명명법"
+   },
+   "caption": "A는 공격기, B는 폭격기",
+   "hl": "B",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "C",
+   "dur": 4.0,
+   "args": {
+    "shot": "c130_hook",
+    "bg": "day",
+    "chip": {
+     "text": "C = 수송(Cargo)",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "C는 화물, 곧 수송기 C-130",
+   "hl": "C",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "E",
+   "dur": 4.0,
+   "args": {
+    "shot": "e737_radar",
+    "bg": "day",
+    "chip": {
+     "text": "E = 특수 전자장비",
+     "at": [
+      135,
+      300
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "E는 특수 전자장비, 공군 E-737",
+   "hl": "E",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "P",
+   "dur": 4.0,
+   "args": {
+    "shot": "p8_sea",
+    "bg": "day",
+    "chip": {
+     "text": "P = 해상초계",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "P는 해상초계, 해군 P-8A 포세이돈",
+   "hl": "P",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "T",
+   "dur": 4.0,
+   "args": {
+    "shot": "kt1_takeoff",
+    "bg": "day",
+    "chip": {
+     "text": "KT-1 · T = 훈련",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "T는 훈련기, 첫 국산 훈련기 KT-1",
+   "hl": "T",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "H·U",
+   "dur": 4.0,
+   "args": {
+    "shot": "surion_hook",
+    "bg": "day",
+    "chip": {
+     "text": "KUH-1 수리온",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "cyan"
+    }
+   },
+   "caption": "H는 헬기, U는 다용도(Utility)",
+   "hl": "H",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "두 글자",
+   "dur": 4.4,
+   "args": {
+    "text": "K C",
+    "top": "글자가 두 개면?",
+    "sub": "앞 = 바뀐 임무 · 뒤 = 기본 임무"
+   },
+   "caption": "글자가 두 개면 앞은 바뀐 임무",
+   "hl": "두 개",
+   "trans": "push",
+   "sfx": [
+    [
+     0.2,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "mrtt",
+   "title": "KC",
+   "dur": 4.4,
+   "args": {
+    "mode": "boom",
+    "link_t": 1.2,
+    "top": "KC = 급유(K) + 수송(C)"
+   },
+   "caption": "KC는 수송기를 바꾼 급유기, K는 급유",
+   "hl": "급유",
+   "sfx": [
+    [
+     1.2,
+     "lock_beep"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "다른 K",
+   "dur": 4.0,
+   "args": {
+    "shot": "kf21_front",
+    "bg": "day",
+    "chip": {
+     "text": "KF-21",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "그런데 KF-21의 K는 급유가 아니다",
+   "hl": "급유가 아니다",
+   "sfx": [
+    [
+     0.4,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "KF-21",
+   "dur": 4.4,
+   "args": {
+    "text": "K·F·21",
+    "top": "KF-21 보라매",
+    "sub": "K 한국 · F 전투기 · 21 21세기"
+   },
+   "caption": "K는 한국, F는 전투기, 21은 21세기",
+   "hl": "21세기",
+   "sfx": [
+    [
+     0.2,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "번호",
+   "dur": 4.4,
+   "args": {
+    "text": "F-24?",
+    "top": "숫자는 원래 차례대로",
+    "sub": "F-35는 X-35 번호를 그대로 써서 예외",
+    "color": "cyan"
+   },
+   "caption": "순서대로면 F-24였을 F-35",
+   "hl": "F-24",
+   "trans": "push",
+   "sfx": [
+    [
+     0.2,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "끝 글자",
+   "dur": 4.4,
+   "args": {
+    "text": "I · O",
+    "top": "끝 글자는 A부터 개량 순서",
+    "sub": "I·O는 숫자 1·0과 헷갈려 건너뜀",
+    "color": "red"
+   },
+   "caption": "끝 글자는 개량 순서, I·O는 건너뛴다",
+   "hl": "I·O",
+   "sfx": [
+    [
+     0.2,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "한눈에",
+   "dur": 5.2,
+   "args": {
+    "title": "글자 한눈에",
+    "gap": 0.3,
+    "rows": [
+     {
+      "k": "F",
+      "v": "전투기"
+     },
+     {
+      "k": "A · B",
+      "v": "공격기 · 폭격기"
+     },
+     {
+      "k": "C",
+      "v": "수송기"
+     },
+     {
+      "k": "E · P",
+      "v": "특수 전자 · 해상초계"
+     },
+     {
+      "k": "T",
+      "v": "훈련기"
+     },
+     {
+      "k": "K",
+      "v": "급유(앞에 붙을 때)",
+      "hi": true,
+      "color": "gold"
+     }
+    ],
+    "foot": "1962 미국 3군 통합 명명법"
+   },
+   "caption": "한 글자만 알아도 임무가 보인다",
+   "hl": "임무",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     1.8,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 4.0,
+   "args": {
+    "shot": "fa50_fly",
+    "bg": "day",
+    "chip": {
+     "text": "FA-50 = ?",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "cyan"
+    }
+   },
+   "caption": "FA-50의 FA는 무슨 뜻일까요? 댓글로!",
+   "hl": "FA",
+   "sfx": [
+    [
+     0.4,
+     "blip_soft"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia '1962 United States Tri-Service aircraft designation system' https://en.wikipedia.org/wiki/1962_United_States_Tri-Service_aircraft_designation_system (1962.9.18 공식 도입, 기본 임무 A 공격·B 폭격·C 화물(수송)·E 특수 전자장비·F 전투기·P 해상초계·T 훈련·U 다용도, 바뀐 임무 K 급유, 기체 종류 H 헬기, 바뀐 임무 글자가 앞, 설계 번호는 차례대로, 끝 글자는 A부터 차례로·I와 O는 숫자 1·0과 헷갈려 건너뜀, F-35는 X-35 번호를 써서 다음 번호 24 대신 35)",
+  "Wikipedia 'Lockheed Martin F-35 Lightning II' https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II (록히드는 F-24를 예상, 표준 번호 순서와 어긋남)",
+  "파이낸셜뉴스 2021.4.12 https://www.fnnews.com/news/202104121730068409 (KF-21의 K는 Korea, F는 Fighter, 21은 21세기)",
+  "아시아경제 2023.8.8 https://www.asiae.co.kr/en/article/2023080713464942389 (A Attacker·B Bomber·C Cargo·F Fighter·H 헬기·T 훈련·E 전자전·P 해상초계, KC-330의 K는 급유, KT-1은 첫 국산 훈련기 '웅비')",
+  "뉴시스 2024.7.4 https://www.newsis.com/view/NISX20240704_0002798702 (해군 해상초계기 P-8A 포세이돈 인수식)",
+  "뉴데일리 2009.7.31 https://www.newdaily.co.kr/site/data/html/2009/07/31/2009073100040.html (한국형기동헬기(KUH) 수리온)",
+  "위키백과 KF-21 보라매 https://ko.wikipedia.org/wiki/KF-21_보라매 (공군 장비 목록: E-737 피스아이, 전술 수송기 C-130J·C-130H)"
+ ],
+ "note": "미국식 군용기 명명법(1962) 기준의 일반 설명입니다. 모든 기체 이름이 이 규칙을 그대로 따르지는 않습니다.",
+ "tags": [
+  "#밀리도트",
+  "#군용기",
+  "#명명법",
+  "#KF21",
+  "#비교랭킹",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "verified": "2026-12-06 web-fetch로 원문 대조: 영문 위키 1962 Tri-Service 명명법·F-35, 파이낸셜뉴스(KF-21 K·F·21), 아시아경제(글자 뜻·KC-330 K·KT-1 첫 국산 훈련기), 뉴시스(P-8A 인수), 뉴데일리(KUH=한국형기동헬기), 한국어 위키(E-737·C-130 공군 운용). F-15K의 K·KT-1의 KT 풀이·FA-50의 FA 풀이는 원문 명시 없어 넣지 않음(FA는 질문으로만). MD45(보라매 이름 유래)·MD48(KC-330 급유 방식) 설명 반복 없음",
+ "post": {
+  "yt_title": "F·C·E·P, 군용기 이름 첫 글자는 무슨 뜻일까? #shorts",
+  "body": "F-15K, C-130, E-737, P-8A. 군용기 이름 앞의 알파벳에는 그 비행기가 맡은 임무가 담겨 있습니다. 1962년 9월 18일 미국 육·해·공군이 공식 도입한 통일 명명법이 바탕입니다.\n\nF는 전투기(Fighter), A는 공격기, B는 폭격기입니다. C는 화물, 곧 수송기이고 E는 특수 전자장비를 단 기체, P는 해상초계기, T는 훈련기입니다. 헬기에는 H가 붙고 U는 다용도(Utility)를 뜻합니다. 공군 E-737, 해군 P-8A 포세이돈, 첫 국산 훈련기 KT-1, 한국형기동헬기 KUH-1 수리온에서도 볼 수 있습니다.\n\n글자가 두 개면 앞 글자가 바뀐 임무입니다. KC는 수송기를 급유기로 바꾼 것이라 K가 급유를 뜻합니다. 그런데 KF-21의 K는 급유가 아닙니다. K는 한국, F는 전투기, 21은 21세기를 뜻합니다.\n\n숫자는 원래 차례대로 붙습니다. 그래서 F-35는 순서대로라면 F-24가 될 뻔했지만 시험기 X-35의 번호를 그대로 쓰면서 예외가 됐습니다. 끝에 붙는 글자는 A부터 개량 순서이고 I와 O는 숫자 1·0과 헷갈려 건너뜁니다.",
+  "insta": "군용기 이름 첫 글자, 무슨 뜻일까? ✈️\n\n📜 1962년 미국 육·해·공군 통일 명명법\n🔹 F 전투기 · A 공격기 · B 폭격기\n🔹 C 수송기 · E 특수 전자장비 · P 해상초계\n🔹 T 훈련기 · H 헬기 · U 다용도\n⛽ 두 글자면 앞이 바뀐 임무: KC = 급유 + 수송\n🇰🇷 KF-21은 달라요: K 한국 · F 전투기 · 21 21세기\n🔢 순서대로면 F-24였을 F-35\n🔠 끝 글자는 개량 순서, I·O는 건너뜀",
+  "question": "💬 FA-50의 FA는 무슨 뜻일까요? 댓글로 맞혀 보세요!"
+ }
+}

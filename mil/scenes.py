@@ -60,6 +60,7 @@ import kit_49_50; SCENES.update(kit_49_50.KIT)  # 49편 소나 단면·물속 �
 import kit_53_54; SCENES.update(kit_53_54.KIT)  # 53편 예광탄(tracer·tcut·chem·belt), 54편 자유의 다리(bridge·loco·altar)
 import kit_55_56; SCENES.update(kit_55_56.KIT)  # 55편 채프(chaffsky·chaffscope·dipole·cart·window55), 56편 백마고지(hill395)
 import kit_59_60; SCENES.update(kit_59_60.KIT)  # 59편 빨간 불빛·밤눈(nightcamp·retina·spectrum·adapt·redroom), 60편 GPS 교란(gpssky·navscreen·gpsfix·pntback)
+import kit_63_64; SCENES.update(kit_63_64.KIT)  # 63편 레드닷(dotview·dotcut·moonride)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
