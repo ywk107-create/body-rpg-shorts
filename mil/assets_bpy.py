@@ -388,6 +388,7 @@ if __name__ == "__main__":
     import assets_ground; SHOTS.update(assets_ground.SHOTS)  # 묶음 A 지상 장비
     import assets_sea; SHOTS.update(assets_sea.SHOTS)  # 묶음 B 해상 장비
     import assets_air; SHOTS.update(assets_air.SHOTS)  # 묶음 C 항공·미사일
+    import assets_ad; SHOTS.update(assets_ad.SHOTS)  # 묶음 D 방공·지상
     which, out = sys.argv[1], os.path.abspath(sys.argv[2])  # 상대경로면 Blender가 드라이브 루트(C:\out)에 저장하므로 절대경로로
     # 프레임마다 나오는 Blender 'Saved:' 로그는 out/<폴더>/bpy.log로 (화면엔 'shot done'만 → 세션 토큰 절약)
     os.makedirs(out, exist_ok=True); con = os.fdopen(os.dup(1), "w", encoding="utf-8")
