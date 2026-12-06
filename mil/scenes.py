@@ -50,6 +50,7 @@ import kit_29_30; SCENES.update(kit_29_30.KIT)  # 29편 아덴만 여명작전 �
 import kit_31_32; SCENES.update(kit_31_32.KIT)  # 31편 CS가스 가스실·TRPA1·정화통, 32편 깔깔이 단면·누빔
 import kit_33_34; SCENES.update(kit_33_34.KIT)  # 33편 레이더 원리·34편 스텔스 원리
 import kit_35_36; SCENES.update(kit_35_36.KIT)  # 35편 야간투시경·36편 방탄헬멧
+import kit_37_38; SCENES.update(kit_37_38.KIT)  # 37편 화생방 대피·38편 대피소 찾기
 import kit_39_40; SCENES.update(kit_39_40.KIT)  # 39편 천무 포드·교체·유도, 40편 G-포스 몸·시야·원심분리기
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
