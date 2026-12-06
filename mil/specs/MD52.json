@@ -1,0 +1,517 @@
+{
+ "id": "MD52",
+ "series": "비교·랭킹",
+ "sub": "전차·장갑차·자주포 구별법",
+ "title": "포탑에 궤도면 다 전차? 전차·장갑차·자주포 구별법",
+ "thumb": {
+  "lines": [
+   "전차?",
+   "장갑차?",
+   "자주포?"
+  ],
+  "hl": "전차?",
+  "beat": 0,
+  "t": 2.0
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "이 차는?",
+   "dur": 4.4,
+   "args": {
+    "shot": "k21_hook",
+    "bg": "dawn",
+    "dy": -40,
+    "chip": {
+     "text": "전차? 장갑차? 자주포?",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.5,
+     "color": "gold",
+     "blink": true
+    }
+   },
+   "caption": "포탑에 궤도, 이 차는 전차일까?",
+   "hl": "전차일까?",
+   "bgm": "battle",
+   "fx": {
+    "grade": "dawn"
+   },
+   "sfx": [
+    [
+     0.1,
+     "whoosh_rise"
+    ],
+    [
+     0.5,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "뒷문",
+   "dur": 5.0,
+   "args": {
+    "shot": "k21_ramp",
+    "bg": "grid",
+    "dy": -40,
+    "callouts": [
+     {
+      "anchor": "door",
+      "text": "뒤쪽 문 = 보병 타는 곳",
+      "at": [
+       20,
+       330
+      ],
+      "t": 1.2,
+      "color": "cyan",
+      "num": 1
+     }
+    ]
+   },
+   "caption": "정답은 장갑차, 뒤에 보병 문이 있다",
+   "hl": "장갑차",
+   "labels": [
+    {
+     "text": "K21: 승무원 3 + 보병 9",
+     "at": [
+      60,
+      120
+     ],
+     "t": 2.6,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     1.2,
+     "pop_8bit"
+    ],
+    [
+     2.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "포 크기",
+   "dur": 5.4,
+   "args": {
+    "unit": "mm",
+    "max": 160,
+    "items": [
+     {
+      "label": "K21 장갑차",
+      "value": 40,
+      "color": "cyan"
+     },
+     {
+      "label": "K2 전차",
+      "value": 120,
+      "color": "gold"
+     },
+     {
+      "label": "K9 자주포",
+      "value": 155,
+      "color": "red",
+      "hi": true
+     }
+    ],
+    "footnote": "주포 구경 · 공개 자료"
+   },
+   "caption": "포 구경: 장갑차 40, 전차 120, 자주포 155",
+   "hl": "155",
+   "trans": "push",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.7,
+     "blip"
+    ],
+    [
+     1.1,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "큰 포, 얇은 장갑",
+   "dur": 5.6,
+   "args": {
+    "shot": "k9_hook",
+    "bg": "dawn",
+    "dy": -40,
+    "callouts": [
+     {
+      "xy": [
+       150,
+       200
+      ],
+      "text": "155mm 52구경장",
+      "at": [
+       150,
+       110
+      ],
+      "t": 0.4,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "포는 제일 큰데, 장갑은 전차보다 얇다",
+   "hl": "얇다",
+   "labels": [
+    {
+     "text": "14.5mm 철갑탄·포탄 파편 방호",
+     "at": [
+      30,
+      330
+     ],
+     "t": 2.4,
+     "color": "cyan"
+    }
+   ],
+   "fx": {
+    "grade": "dawn"
+   },
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ],
+    [
+     2.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "susp",
+   "title": "직접 조준",
+   "dur": 5.0,
+   "args": {
+    "pose": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "ground": "flat",
+    "kind": "tank",
+    "gun": 0,
+    "aim": true,
+    "aim_t": 0.8,
+    "aim_len": 120
+   },
+   "caption": "전차는 눈에 보이는 목표를 바로 쏜다",
+   "hl": "바로",
+   "labels": [
+    {
+     "text": "전차: 직접 조준",
+     "at": [
+      60,
+      120
+     ],
+     "t": 0.6,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.8,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "susp",
+   "title": "멀리 높이",
+   "dur": 5.4,
+   "args": {
+    "pose": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "ground": "flat",
+    "kind": "spg",
+    "gun": 40,
+    "aim": true,
+    "aim_t": 0.8,
+    "aim_len": 140
+   },
+   "caption": "자주포는 보이지 않는 먼 곳을 높이 쏜다",
+   "hl": "높이",
+   "labels": [
+    {
+     "text": "자주포: 간접 사격",
+     "at": [
+      60,
+      120
+     ],
+     "t": 0.6,
+     "color": "red"
+    },
+    {
+     "text": "K9 사거리 40km 이상",
+     "at": [
+      20,
+      200
+     ],
+     "t": 2.4,
+     "color": "cream"
+    }
+   ],
+   "sfx": [
+    [
+     0.8,
+     "boom"
+    ],
+    [
+     2.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "무게",
+   "dur": 5.2,
+   "args": {
+    "unit": "t",
+    "max": 60,
+    "items": [
+     {
+      "label": "K2 전차",
+      "value": 55,
+      "color": "gold",
+      "hi": true
+     },
+     {
+      "label": "K9 자주포",
+      "value": 47,
+      "color": "red"
+     },
+     {
+      "label": "K21 장갑차",
+      "value": 26,
+      "color": "cyan"
+     }
+    ],
+    "footnote": "반올림 값 · 공개 자료(자료마다 조금씩 다름)"
+   },
+   "caption": "무게는 전차 약 55t, 장갑차는 절반쯤",
+   "hl": "55t",
+   "trans": "push",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.7,
+     "blip"
+    ],
+    [
+     1.1,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "바퀴 함정",
+   "dur": 5.0,
+   "args": {
+    "shot": "k808_hook",
+    "bg": "day",
+    "dy": -40,
+    "chip": {
+     "text": "8×8 바퀴 장갑차 K808",
+     "at": [
+      60,
+      110
+     ],
+     "t": 0.4,
+     "color": "cyan"
+    }
+   },
+   "caption": "진짜 함정은 바퀴, 바퀴 장갑차도 있다",
+   "hl": "바퀴",
+   "labels": [
+    {
+     "text": "뒤쪽 자동 램프로 타고 내림",
+     "at": [
+      30,
+      330
+     ],
+     "t": 2.2,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ],
+    [
+     2.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "바퀴 자주포",
+   "dur": 5.0,
+   "args": {
+    "title": "K105A1 풍익 (공개 자료)",
+    "foot": "언론 보도 기준",
+    "rows": [
+     {
+      "k": "차체",
+      "v": "5톤 군용 트럭",
+      "hi": true
+     },
+     {
+      "k": "포",
+      "v": "105mm 곡사포"
+     },
+     {
+      "k": "종류",
+      "v": "차륜형 자주포"
+     }
+    ]
+   },
+   "caption": "트럭에 포를 얹은 바퀴 자주포도 있다",
+   "hl": "바퀴 자주포",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.7,
+     "blip"
+    ],
+    [
+     1.1,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "cycle",
+   "title": "3초 구별법",
+   "dur": 5.8,
+   "args": {
+    "top": "궤도·바퀴 말고 이것을 보자",
+    "period": 1.3,
+    "start": 0.4,
+    "loop": false,
+    "steps": [
+     {
+      "text": "뒤에 보병 문 → 장갑차",
+      "who": "none"
+     },
+     {
+      "text": "큰 포를 높이 든다 → 자주포",
+      "who": "none"
+     },
+     {
+      "text": "큰 포로 바로 겨눈다 → 전차",
+      "who": "none"
+     }
+    ]
+   },
+   "caption": "정리: 뒷문, 포 크기, 쏘는 각도",
+   "hl": "뒷문",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ],
+    [
+     1.7,
+     "blip"
+    ],
+    [
+     3.0,
+     "jingle_up"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "다음 문제",
+   "dur": 4.8,
+   "args": {
+    "shot": "k2_hook",
+    "bg": "dawn",
+    "dy": -40,
+    "chip": {
+     "text": "전차? 장갑차? 자주포?",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold",
+     "blink": true
+    }
+   },
+   "caption": "길에서 본 그 궤도 차, 셋 중 뭐였을까?",
+   "hl": "뭐였을까?",
+   "fx": {
+    "grade": "dawn"
+   },
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "위키백과 '자주포' https://ko.wikipedia.org/wiki/자주포 (전차에 비해 장갑이 얇음, 대부분 간접 사격이 주목표, 전차는 시야에 들어온 목표를 직접 공격)",
+  "Wikipedia 'K2 Black Panther' https://en.wikipedia.org/wiki/K2_Black_Panther (120mm 55구경, 승무원 3, 공차 55t·전투 56t)",
+  "Army Technology 'K2 Black Panther' https://www.army-technology.com/projects/k2-black-panther/ (120mm L/55)",
+  "위드뉴스 2026.10.26 K2·K9 기동 https://car.withnews.kr/military/11div-k2-k9-maneuver (K2 120mm 55구경·3명·55t, K9 사거리 40km 이상·46.3t)",
+  "Wikipedia 'K9 Thunder' https://en.wikipedia.org/wiki/K9_Thunder (155mm 52구경, 전투중량 47t)",
+  "Army Technology 'K9 Thunder' https://www.army-technology.com/projects/thunderselfpropelled/ (155mm/52, 155mm 포탄 파편·14.5mm 철갑탄 방호)",
+  "Army Technology 'K21' https://www.army-technology.com/projects/k21-fighting-vehicle/ (40mm 포, 승무원 3·보병 9)",
+  "Wikipedia 'K21' https://en.wikipedia.org/wiki/K21 (40mm, 3+9, 25.6t)",
+  "Tank Nut Dave 'K21' https://tanknutdave.com/the-korean-k21-infantry-armed-vehicle (뒤쪽 칸 보병 9명이 뒤 램프로 하차)",
+  "Wikipedia 'K808 White Tiger' https://en.wikipedia.org/wiki/K808_White_Tiger (8×8, 뒤쪽 병력칸, rear automatic ramp)",
+  "아시아경제 2023.12.29 '105mm 곡사포의 변신' https://www.asiae.co.kr/en/article/2023122914393431757 (105mm 곡사포를 5톤 군용 트럭에 얹은 K105A1 풍익 차륜형 자주포)"
+ ],
+ "note": "공개 자료 기준(2026년 12월). 무게는 자료마다 조금씩 달라 반올림한 값입니다(K2 55~56t, K9 46.3~47t, K21 25.6t). 구별법은 대표 장비 기준이며 예외 장비도 있습니다.",
+ "tags": [
+  "#밀리도트",
+  "#전차",
+  "#장갑차",
+  "#자주포",
+  "#K2",
+  "#K21",
+  "#K9",
+  "#밀리터리"
+ ],
+ "verified": "2026-12-06 web-fetch로 원문 대조: 위키백과 자주포, Wikipedia K2·K9·K21·K808, Army Technology K2·K9·K21, 위드뉴스 2026.10.26, 아시아경제 2023.12.29, Tank Nut Dave(K21 뒤 램프). K9 엔진·포탑 위치는 원문 확인 안 돼 뺌, K9 승무원 4·5명 엇갈려 뺌, K105A1 전력화 연도 원문 확인 안 돼 뺌. MD11 현수장치·MD12 장전·MD17 부양·MD25 K9 vs PzH 설명은 넣지 않음",
+ "post": {
+  "yt_title": "포탑에 궤도면 다 전차? 전차·장갑차·자주포 구별법 #shorts",
+  "body": "포탑이 있고 궤도로 달린다고 다 전차는 아닙니다.\n\n뒤에 보병이 타는 문이 있으면 장갑차(K21은 보병 9명).\n포가 제일 크고(155mm) 멀리 높이 쏘면 자주포. 대신 장갑은 전차보다 얇습니다.\n큰 포로 보이는 목표를 바로 겨누면 전차(K2 120mm).\n\n바퀴로 구별하는 것도 함정입니다. 바퀴 8개짜리 장갑차(K808)도, 트럭에 105mm 포를 얹은 자주포(K105A1)도 있거든요.\n\n※ 공개 자료 기준(2026년 12월). 무게는 자료마다 조금씩 달라 반올림했습니다.",
+  "insta": "포탑+궤도 = 전차? 아닙니다 🙅\n뒷문 있으면 장갑차, 포를 높이 들면 자주포, 바로 겨누면 전차.\n바퀴 달린 장갑차·자주포도 있어요.\n\n※ 공개 자료 기준",
+  "question": "길에서 본 궤도 차량, 이제 구별할 수 있을 것 같나요?"
+ }
+}
