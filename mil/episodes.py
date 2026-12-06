@@ -335,6 +335,7 @@ def inv_map(a, sm):
     return a + FX.slowmo_extra(sm)
 
 def render(ep):
+    ui.HI["on"] = True  # 하단 자막은 최종 해상도에서 갈무리14로
     od = f"{ROOT}/out/{ep['id']}"; os.makedirs(od, exist_ok=True)
     fxs = [(b[7]() if callable(b[7]) else b[7]) if len(b) > 7 else {} for b in ep["beats"]]
     base = [max(b[1], ui.read_time(b[2]) + 0.3) for b in ep["beats"]]
@@ -345,19 +346,21 @@ def render(ep):
         im = b[0](st); ui.DEFER["on"] = False
         im = ui.vignette(FX.apply(im, f, lt, st), 0.35)
         if ui.DEFER["last"]: im = ui.title_card(im, *ui.DEFER["last"])
-        return overlay(im, ep, b, lt)
+        ui.HI["ops"] = []; im = overlay(im, ep, b, lt); return im, ui.HI["ops"]  # 자막 글자는 확대 후 그림(ui.hitext)
     TR = 0.35; files, segs, fx, t0, thumbs = [], [], [], 0.0, []
     for i, b in enumerate(ep["beats"]):
         dur = durs[i]; tn = int(TR * FPS) if i else 0
-        if i: A = frame(i - 1, durs[i - 1] - 0.01); B = FX.apply(b[0](0), fxs[i], 0, 0)
+        if i: A, Aops = frame(i - 1, durs[i - 1] - 0.01); B = FX.apply(b[0](0), fxs[i], 0, 0)
         path = f"{od}/b{i}.mp4"
         pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-f", "mp4", path + ".tmp"], stdin=subprocess.PIPE)
         n = tn + int(round(dur * FPS))
         for k in range(n):
-            fr = transition(b[6], A, B, k / tn) if k < tn else frame(i, (k - tn) / FPS)
-            if k == n - int(0.4 * FPS): thumbs.append(fr.copy())
-            pr.stdin.write(fr.resize((W * S, H * S), Image.NEAREST).tobytes())
+            if k < tn: fr, ops = transition(b[6], A, B, k / tn), (Aops if k / tn < 0.5 and b[6] == "dither" else [])
+            else: fr, ops = frame(i, (k - tn) / FPS)
+            big = ui.hitext(fr.resize((W * S, H * S), Image.NEAREST), ops)
+            if k == n - int(0.4 * FPS): thumbs.append(big.resize((W, H), Image.LANCZOS))
+            pr.stdin.write(big.tobytes())
         pr.stdin.close(); assert pr.wait() == 0
         os.replace(path + ".tmp", path); files.append(path)
         sm = fxs[i].get("slowmo")

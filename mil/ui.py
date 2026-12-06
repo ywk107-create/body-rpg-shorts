@@ -9,6 +9,19 @@ FD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "
 F11 = ImageFont.truetype(f"{FD}/Galmuri11.ttf", 11)
 FB11 = ImageFont.truetype(f"{FD}/Galmuri11-Bold.ttf", 11)
 FB22 = ImageFont.truetype(f"{FD}/Galmuri11-Bold.ttf", 22)
+# 하단 자막만 최종 해상도(1080x1920)에서 갈무리14로 그림(글꼴 1픽셀 = 화면 3픽셀) → 획 많은 한글도 또렷
+F14 = ImageFont.truetype(f"{FD}/Galmuri14.ttf", 42)
+HI = {"on": False, "ops": []}  # on이면 caption은 상자만 그리고 글자는 ops에 기록 → episodes가 4배 확대 후 hitext로 그림
+
+def hitext(big, ops):
+    d = ImageDraw.Draw(big)
+    for kind, xy, s, col, sh in ops:
+        if kind == "rect": d.rectangle(xy, fill=col); continue
+        bold = kind == "bold"  # 강조어: 3픽셀 옆으로 한 번 더 찍어 굵게
+        for dx in ((0, 3) if bold else (0,)):
+            if sh: d.text((xy[0] + dx + 3, xy[1] + 3), s, font=F14, fill=sh, fontmode="1")
+        for dx in ((0, 3) if bold else (0,)): d.text((xy[0] + dx, xy[1]), s, font=F14, fill=col, fontmode="1")
+    return big
 
 INK = (16, 18, 12); CREAM = (240, 232, 206); GOLD = (250, 204, 72); RED = (226, 64, 48)
 HUD = (150, 230, 120); CYAN = (110, 200, 230); OLV = (92, 104, 56)
@@ -122,20 +135,27 @@ def wrap(s, font=F11, maxw=W - 28):
 
 def caption(im, s, lt, hl=None, y=356, pop=True):
     if not s: return im
-    d = ImageDraw.Draw(im); lines = wrap(s)[:3]; h = 10 + 15 * len(lines)
+    hi = HI["on"]; d = ImageDraw.Draw(im)
+    lines = (wrap(s, F14, (W - 28) * S) if hi else wrap(s))[:3]; h = 10 + 15 * len(lines)
     d.rectangle([6, y - 2, W - 7, y + h + 1], fill=INK); d.rectangle([8, y, W - 9, y + h - 1], fill=(28, 32, 20))
     d.line([8, y, 30, y], fill=GOLD, width=2)
+    def put(x, yy, t, col=CREAM, font=F11, sh=INK):  # 글자 1조각 → 폭(저해상도 단위)
+        if not hi: return ktext(d, (x, yy), t, col, font, sh)
+        HI["ops"].append(("bold" if font is FB11 else "text", (x * S, yy * S + 2), t, col, sh)); return (F14.getlength(t) + (3 if font is FB11 else 0)) / S
+    def block(x, yy, w):
+        if hi: HI["ops"].append(("rect", [(x - 2) * S, (yy - 2) * S, (x + w + 1) * S, (yy + 13) * S], "", GOLD, None))
+        else: d.rectangle([x - 2, yy - 2, x + w + 1, yy + 13], fill=GOLD)
     n = int(lt * 26); shown = 0
     for i, ln in enumerate(lines):
         part = ln[:max(0, n - shown)]; shown += len(ln); x = 14; yy = y + 5 + i * 15
         if hl and hl in part:
             a, b = part.split(hl, 1)
-            x += ktext(d, (x, yy), a)
+            x += put(x, yy, a)
             if pop and 0 <= lt - hl_t(lines, hl) < 0.3:  # 강조어 팝: 다 찍힌 순간 0.3초 금색 블록으로 반전
-                w = FB11.getlength(hl); d.rectangle([x - 2, yy - 2, x + w + 1, yy + 13], fill=GOLD); x += ktext(d, (x, yy), hl, INK, FB11, None)
-            else: x += ktext(d, (x, yy), hl, GOLD, FB11)
-            ktext(d, (x, yy), b)
-        else: ktext(d, (x, yy), part)
+                block(x, yy, F14.getlength(hl) / S if hi else FB11.getlength(hl)); x += put(x, yy, hl, INK, FB11, None)
+            else: x += put(x, yy, hl, GOLD, FB11)
+            put(x, yy, b)
+        else: put(x, yy, part)
     return im
 
 def hl_t(lines, hl):
