@@ -1,0 +1,385 @@
+{
+ "id": "MD49",
+ "series": "원리 과학",
+ "sub": "소나",
+ "title": "물속 소리는 1초에 1,500m, 소나의 원리",
+ "thumb": {
+  "lines": [
+   "물속 소리",
+   "1초에",
+   "1,500m"
+  ],
+  "hl": "1,500m",
+  "beat": 0
+ },
+ "beats": [
+  {
+   "scene": "sonar",
+   "title": "1,500m/s",
+   "dur": 4.4,
+   "args": {
+    "mode": "active",
+    "src": "ship",
+    "target": "sub",
+    "t0": 0.2,
+    "period": 3.0
+   },
+   "caption": "물속 소리는 1초에 1,500m를 간다",
+   "hl": "1,500m",
+   "bgm": "stealth",
+   "sfx": [
+    [
+     0.2,
+     "radar_ping"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "4.4배",
+   "dur": 4.6,
+   "args": {
+    "unit": "m/s",
+    "max": 2000,
+    "footnote": "공기 20℃ · 바닷물 대략값 · 위키백과",
+    "items": [
+     {
+      "label": "공기",
+      "value": 343,
+      "color": "cream"
+     },
+     {
+      "label": "바닷물",
+      "value": 1500,
+      "color": "cyan",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "공기 중보다 약 4.4배 빠르다",
+   "hl": "4.4배",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.7,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "medium",
+   "title": "전파 vs 소리",
+   "dur": 4.6,
+   "args": {
+    "radio_text": "전파·빛",
+    "sound_text": "소리",
+    "t0": 0.2,
+    "top": "바닷물 속에서"
+   },
+   "caption": "물속에선 전파·빛보다 소리가 멀리 간다",
+   "hl": "소리"
+  },
+  {
+   "scene": "bigtext",
+   "title": "SONAR",
+   "dur": 4.4,
+   "args": {
+    "text": "SONAR",
+    "top": "소리로 길 찾고 거리 재기",
+    "sub": "SOund Navigation",
+    "sub2": "And Ranging",
+    "color": "cyan"
+   },
+   "caption": "그래서 바다에선 레이더 대신 소나",
+   "hl": "소나",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "두 가지",
+   "dur": 4.0,
+   "args": {
+    "text": "2",
+    "top": "소나 쓰는 법",
+    "sub": "① 소리를 쏜다",
+    "sub2": "② 듣기만 한다",
+    "color": "gold"
+   },
+   "caption": "방법은 둘, 두 번째가 더 조용하다",
+   "hl": "두 번째"
+  },
+  {
+   "scene": "sonar",
+   "title": "능동 소나",
+   "dur": 4.4,
+   "args": {
+    "mode": "active",
+    "src": "ship",
+    "target": "sub",
+    "t0": 0.3,
+    "period": 3.4,
+    "src_text": "핑!"
+   },
+   "caption": "① 능동 소나: 소리를 쏘고",
+   "hl": "능동 소나",
+   "sfx": [
+    [
+     0.3,
+     "radar_ping"
+    ]
+   ]
+  },
+  {
+   "scene": "sonar",
+   "title": "메아리",
+   "dur": 4.4,
+   "args": {
+    "mode": "active",
+    "src": "ship",
+    "target": "sub",
+    "t0": 0.1,
+    "period": 3.4,
+    "tgt_text": "메아리"
+   },
+   "caption": "부딪혀 돌아온 메아리를 듣는다",
+   "hl": "메아리",
+   "sfx": [
+    [
+     0.1,
+     "radar_ping"
+    ],
+    [
+     2.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "sonar",
+   "title": "거리",
+   "dur": 5.4,
+   "args": {
+    "mode": "active",
+    "src": "ship",
+    "target": "sub",
+    "t0": 0.2,
+    "period": 9,
+    "timer": {
+     "total": 2.0,
+     "label": "왕복"
+    },
+    "dist_text": "약 1,500m",
+    "dist_t": 2.8
+   },
+   "caption": "왕복 2초면, 약 1,500m 떨어진 곳",
+   "hl": "1,500m",
+   "labels": [
+    {
+     "text": "1,500 × 2초 ÷ 2",
+     "at": [
+      70,
+      186
+     ],
+     "t": 3.4,
+     "color": "cream"
+    }
+   ],
+   "sfx": [
+    [
+     0.2,
+     "radar_ping"
+    ],
+    [
+     2.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "sonar",
+   "title": "약점",
+   "dur": 4.6,
+   "args": {
+    "mode": "exposed",
+    "src": "sub",
+    "target": "sub",
+    "t0": 0.2,
+    "period": 3.2,
+    "src_text": "우리",
+    "tgt_text": "상대"
+   },
+   "caption": "하지만 소리를 내면 내 위치도 들킨다",
+   "hl": "들킨다",
+   "sfx": [
+    [
+     0.2,
+     "radar_ping"
+    ]
+   ]
+  },
+  {
+   "scene": "sonar",
+   "title": "수동 소나",
+   "dur": 4.6,
+   "args": {
+    "mode": "passive",
+    "src": "sub",
+    "target": "sub",
+    "t0": 0.2,
+    "quiet_text": "조용히 듣기",
+    "tgt_text": "소음"
+   },
+   "caption": "② 수동 소나: 소리 없이 듣기만",
+   "hl": "수동 소나"
+  },
+  {
+   "scene": "sonar",
+   "title": "엿듣기",
+   "dur": 4.4,
+   "args": {
+    "mode": "passive",
+    "src": "ship",
+    "target": "sub",
+    "t0": 0.2,
+    "tgt_text": "배가 내는 소리"
+   },
+   "caption": "배가 내는 소리를 엿듣는 방식",
+   "hl": "엿듣는"
+  },
+  {
+   "scene": "sonar",
+   "title": "장점",
+   "dur": 4.4,
+   "args": {
+    "mode": "passive",
+    "src": "sub",
+    "target": "sub",
+    "t0": 0.0,
+    "quiet_text": "들키지 않음"
+   },
+   "caption": "숨어야 하는 군함엔 큰 장점이다",
+   "hl": "큰 장점"
+  },
+  {
+   "scene": "sonar",
+   "title": "1912",
+   "dur": 4.8,
+   "args": {
+    "mode": "none",
+    "src": "oldship",
+    "target": "iceberg",
+    "tx": 200
+   },
+   "caption": "타이타닉 침몰(1912)이 연구의 계기",
+   "hl": "1912",
+   "labels": [
+    {
+     "text": "빙산",
+     "at": [
+      178,
+      112
+     ],
+     "t": 0.6,
+     "color": "cream"
+    }
+   ],
+   "trans": "dither"
+  },
+  {
+   "scene": "sonar",
+   "title": "1914",
+   "dur": 5.0,
+   "args": {
+    "mode": "active",
+    "src": "oldship",
+    "target": "iceberg",
+    "tx": 200,
+    "t0": 0.2,
+    "period": 9,
+    "dist_text": "약 3.2km",
+    "dist_t": 2.6
+   },
+   "caption": "1914년, 약 3km 밖 빙산을 찾았다",
+   "hl": "1914년",
+   "sfx": [
+    [
+     0.2,
+     "radar_ping"
+    ]
+   ]
+  },
+  {
+   "scene": "sonar",
+   "title": "원조",
+   "dur": 4.6,
+   "args": {
+    "mode": "active",
+    "src": "dolphin",
+    "target": "fish",
+    "t0": 0.2,
+    "period": 3.0,
+    "ty": 220,
+    "tx": 200
+   },
+   "caption": "돌고래·박쥐는 훨씬 먼저 이렇게 봤다",
+   "hl": "돌고래·박쥐",
+   "labels": [
+    {
+     "text": "반향정위",
+     "at": [
+      24,
+      250
+     ],
+     "t": 1.0,
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "scene": "sonar",
+   "title": "쏠까 들을까",
+   "dur": 4.6,
+   "args": {
+    "mode": "passive",
+    "src": "sub",
+    "target": "sub",
+    "t0": 0.2,
+    "quiet_text": "쏠까? 들을까?"
+   },
+   "caption": "잠수함 함장이라면, 쏠까 들을까?",
+   "hl": "쏠까 들을까"
+  }
+ ],
+ "sources": [
+  "NOAA Ocean Service 'What is sonar?' (oceanservice.noaa.gov/facts/sonar.html): SONAR=Sound Navigation and Ranging, 능동(소리 펄스·메아리, 시간차로 거리)·수동(신호를 내지 않음, 들키기 싫은 군함에 장점), 물속에선 소리가 레이더·빛보다 멀리 감",
+  "Wikipedia 'Underwater acoustics': 바닷물 음속 약 1,500m/s, 물속 음속은 공기의 약 4.4배, Fessenden 1914 반향 측심기",
+  "Wikipedia 'Speed of sound': 20℃ 공기 약 343m/s",
+  "Wikipedia 'Sonar': 능동·수동 정의, 1912 타이타닉이 연구 계기로 보임, 1914 시험에서 약 3.2km(2마일) 밖 빙산 탐지, 돌고래·박쥐의 반향정위",
+  "위키백과 '소나': 음파 초속 약 1천 5백m, 능동 소나 송신 시 잠수함 위치 노출, 수동 소나는 듣기만 함"
+ ],
+ "verified": "2026-12-06 NOAA·영문 위키백과(Sonar·Underwater acoustics·Speed of sound)·한국어 위키백과 '소나' 원문(web-fetch) 대조. 4.4배는 위키 Underwater acoustics 표기, 1,500m/s는 대략값(수온·염분·수압에 따라 다름). 왕복 2초→1,500m는 거리=음속×시간÷2 계산. 특정 함정·잠수함 소나 성능·배치는 넣지 않음",
+ "note": "원리 설명용 개략 그림입니다(실제 함정·잠수함 모양, 거리 비율과 다름). 물속 음속 1,500m/s는 대략값으로 수온·염분·수압에 따라 달라집니다.",
+ "tags": [
+  "#밀리도트",
+  "#소나",
+  "#잠수함",
+  "#원리과학",
+  "#밀리터리",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "물속 소리는 1초에 1,500m, 소나는 어떻게 볼까 #shorts",
+  "body": "바닷물 속에서 소리는 1초에 약 1,500m를 갑니다. 공기 중보다 4배 넘게 빠릅니다.\n\n물속에서는 전파나 빛보다 소리가 훨씬 멀리 갑니다. 그래서 바다에서는 레이더 대신 소리로 보는 장비, 소나(SONAR)를 씁니다.\n\n능동 소나는 소리를 쏘고 돌아온 메아리로 거리를 잽니다. 왕복 2초가 걸렸다면 약 1,500m 떨어져 있다는 뜻입니다. 대신 소리를 내는 순간 내 위치도 상대에게 알려집니다.\n\n수동 소나는 아무 소리도 내지 않고 다른 배가 내는 소리만 듣습니다. 숨어야 하는 군함에게는 큰 장점입니다.",
+  "insta": "물속 소리, 1초에 1,500m 🌊\n\n능동 소나: 소리를 쏘고 메아리를 듣는다\n수동 소나: 소리 없이 듣기만 한다\n\n왕복 2초 = 약 1,500m\n1914년, 약 3km 밖 빙산을 소리로 찾았다",
+  "question": "💬 잠수함 함장이라면 쏘시겠어요, 듣기만 하시겠어요?"
+ }
+}

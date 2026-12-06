@@ -93,6 +93,8 @@
 | MD46 | 96 | 소음기를 달면 총소리가 '퓩'이 될까? | 원리 과학 | 렌더 완료(77.4초, 새 장면 `kit_45_46` gunshot·baffle·machcone + bars·bigtext·stamp), 사실 확인 완료(2026-12-06) |
 | MD47 | 126 | 헬기는 어떻게 떠 있을까 | 원리 과학 | 렌더 완료(75.6초, 새 장면 `kit_47_48` airfoil·heli·topview·swash + 3D surion_hook·surion_land(arms) · bigtext), 사실 확인 완료(2026-12-06) |
 | MD48 | 62 | 공중급유기 KC-330: 하늘에서 기름 넣기 | 병기 해부 | 렌더 완료(74.8초, 새 장면 `kit_47_48` mrtt·boomop + bigtext·bignum·bars·exportmap·milestones·specs), 사실 확인 완료(2026-12-06) |
+| MD49 | 107 | 소나: 소리로 보는 바다 | 원리 과학 | 렌더 완료(78.2초, 새 장면 `kit_49_50` sonar·medium + bars·bigtext), 사실 확인 완료(2026-12-06) — NOAA·위키 원문. 4.4배는 위키 표기, 왕복 2초→1,500m는 계산, 1914 빙산 약 3.2km. 레이더(MD33)는 한 줄만 연결 |
+| MD50 | 169 | 6·25 전쟁 첫날 무슨 일이 | 그날의 기록 | 렌더 완료(74.5초, 새 장면 `kit_49_50` dawn50·radio50 + calendar·geomap·bars·bigtext·stamp·memorial), 사실 확인 완료(2026-12-06) — 국가기록원(군사편찬연구소 통계 인용). 개전 시각 4시/4시 40분 엇갈려 '새벽'만, 국군 병력 104,559/105,752 엇갈려 '두 배 가까이', 안보리 결의 6.26(국가기록원 표기), 전사·사망 138,418명 |
 
 ### 25~28편 메모 (사실 확인 완료 2026-12-05, 근거는 각 대본 `verified`·`sources`)
 - 장면: `kit_25_26` versus=두 장비 VS 막대, burst=연사 타임라인, exportmap=손그림 픽셀 세계지도(국경 없음, `kit_25_26.LAND`) / `kit_27_28` jsa=회담장 건물 줄, confroom=회의실 위에서, curb=경계석 단면(h_text·w_text로 라벨 변경)·두 사람 넘기 — 사람·경비 없음
