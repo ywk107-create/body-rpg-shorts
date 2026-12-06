@@ -1,0 +1,389 @@
+{
+ "id": "MD47",
+ "series": "원리 과학",
+ "sub": "헬기 원리",
+ "title": "날개가 빙빙, 헬기는 어떻게 떠 있을까",
+ "thumb": {
+  "lines": [
+   "헬기는",
+   "어떻게",
+   "떠 있을까?"
+  ],
+  "hl": "어떻게",
+  "beat": 0
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "헬기",
+   "dur": 4.4,
+   "args": {
+    "shot": "surion_hook",
+    "bg": "day"
+   },
+   "caption": "날개가 빙빙, 헬기는 어떻게 떠 있을까?",
+   "hl": "어떻게",
+   "bgm": "stealth",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "그림: 국산 헬기 수리온 형태",
+     "at": [
+      14,
+      318
+     ],
+     "t": 1.0,
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "scene": "airfoil",
+   "title": "로터",
+   "dur": 4.2,
+   "args": {
+    "ang": [
+     [
+      0,
+      6
+     ]
+    ],
+    "lift_text": "양력",
+    "air_text": "도는 날개에 부딪히는 공기",
+    "top": "로터 날개 단면"
+   },
+   "caption": "도는 로터 날개는 하나하나가 '날개'다",
+   "hl": "날개",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "heli",
+   "title": "제자리 비행",
+   "dur": 4.2,
+   "args": {
+    "mode": "hover",
+    "lift_text": "양력",
+    "weight_text": "무게",
+    "top": "제자리 비행(호버링)"
+   },
+   "caption": "공기를 아래로 밀어내며 무게를 버틴다",
+   "hl": "아래로",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "회전 속도",
+   "dur": 4.2,
+   "args": {
+    "text": "일정",
+    "top": "로터 회전 속도",
+    "sub": "비행 내내 기본적으로",
+    "sub2": "거의 같은 빠르기로 돈다",
+    "color": "gold"
+   },
+   "caption": "그런데 로터 도는 빠르기는 거의 일정",
+   "hl": "거의 일정",
+   "sfx": [
+    [
+     0.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "airfoil",
+   "title": "각도",
+   "dur": 4.2,
+   "args": {
+    "ang": [
+     [
+      0,
+      3
+     ],
+     [
+      0.8,
+      3
+     ],
+     [
+      2.2,
+      13
+     ]
+    ],
+    "lift_text": "양력",
+    "ang_text": "각도↑ → 양력↑",
+    "top": "날개 각도(피치)"
+   },
+   "caption": "그래서 바꾸는 건 날개의 '각도'",
+   "hl": "각도",
+   "sfx": [
+    [
+     0.8,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "heli",
+   "title": "집단 피치",
+   "dur": 4.6,
+   "args": {
+    "mode": "climb",
+    "t0": 0.6,
+    "lift_text": "양력↑",
+    "lever_text": "집단 피치",
+    "top": "위·아래 = 집단 피치"
+   },
+   "caption": "집단 피치: 모든 날개 각도를 한꺼번에",
+   "hl": "집단 피치",
+   "sfx": [
+    [
+     0.6,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "swash",
+   "title": "스와시플레이트",
+   "dur": 4.6,
+   "args": {
+    "mode": "collective",
+    "t0": 0.6,
+    "plate_text": "스와시플레이트",
+    "top": "조종 → 판 → 날개"
+   },
+   "caption": "레버를 당기면 판이 올라 날개가 함께 들린다",
+   "hl": "함께",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "heli",
+   "title": "주기 피치",
+   "dur": 4.6,
+   "args": {
+    "mode": "tilt",
+    "t0": 0.8,
+    "lift_text": "양력",
+    "fwd_text": "앞으로",
+    "lever_text": "주기 피치",
+    "top": "앞뒤·좌우 = 주기 피치"
+   },
+   "caption": "주기 피치: 회전면을 기울여 그쪽으로",
+   "hl": "주기 피치",
+   "sfx": [
+    [
+     0.8,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "swash",
+   "title": "기울이기",
+   "dur": 4.6,
+   "args": {
+    "mode": "cyclic",
+    "t0": 0.5,
+    "plate_text": "기울어진 판",
+    "top": "한쪽은 각도↑ 반대쪽은↓"
+   },
+   "caption": "판이 기울면 도는 동안 각도가 달라진다",
+   "hl": "기울면",
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "topview",
+   "title": "토크",
+   "dur": 4.8,
+   "args": {
+    "mode": "torque",
+    "t0": 1.2,
+    "rotor_text": "로터 회전",
+    "body_text": "몸통은 반대로 돌려 한다",
+    "top": "위에서 본 헬기"
+   },
+   "caption": "진짜 문제: 로터가 돌면 몸통은 반대로",
+   "hl": "진짜 문제",
+   "sfx": [
+    [
+     1.2,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "topview",
+   "title": "꼬리 로터",
+   "dur": 4.2,
+   "args": {
+    "mode": "tail",
+    "t0": 0.6,
+    "rotor_text": "로터 회전",
+    "tail_text": "꼬리 로터",
+    "top": "반대로 도는 힘을 막는다"
+   },
+   "caption": "꼬리 로터가 옆으로 바람을 밀어 버틴다",
+   "hl": "꼬리 로터",
+   "sfx": [
+    [
+     0.6,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "topview",
+   "title": "페달",
+   "dur": 4.6,
+   "args": {
+    "mode": "yaw",
+    "t0": 0.6,
+    "tail_text": "꼬리 로터",
+    "pedal_text": "페달",
+    "top": "기수 방향 = 페달"
+   },
+   "caption": "페달로 꼬리 날개 각도를 바꿔 방향 전환",
+   "hl": "페달",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "topview",
+   "title": "로터 둘",
+   "dur": 4.2,
+   "args": {
+    "mode": "twin",
+    "twin_text": "앞뒤 로터가 반대로 돈다",
+    "top": "꼬리 로터 없는 헬기(탠덤)"
+   },
+   "caption": "로터 둘을 반대로 돌리면 서로 상쇄",
+   "hl": "상쇄",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "heli",
+   "title": "엔진 정지",
+   "dur": 4.8,
+   "args": {
+    "mode": "auto",
+    "air_text": "아래서 올라오는 공기",
+    "chip": "엔진 정지",
+    "chip_t": 0.3,
+    "lift_text": "양력",
+    "top": "자동회전(오토로테이션)"
+   },
+   "caption": "엔진이 꺼져도 올라오는 바람이 로터를 돌린다",
+   "hl": "엔진이 꺼져도",
+   "sfx": [
+    [
+     0.3,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "착륙",
+   "dur": 4.2,
+   "args": {
+    "shot": "surion_land",
+    "bg": "day"
+   },
+   "caption": "이 '자동회전'으로 안전하게 내려앉는다",
+   "hl": "자동회전",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 4.2,
+   "args": {
+    "shot": "surion_hook",
+    "bg": "day"
+   },
+   "caption": "레버·조종간·페달, 가장 어려운 건?",
+   "hl": "가장 어려운",
+   "labels": [
+    {
+     "text": "집단 피치 · 주기 피치 · 페달",
+     "at": [
+      14,
+      318
+     ],
+     "t": 0.6,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.3,
+     "pop_8bit"
+    ]
+   ]
+  }
+ ],
+ "note": "원리를 돕는 개략 그림과 3D 모형입니다. 실제 기체의 구조·치수와 다릅니다. 일반적인 '주 로터 1개 + 꼬리 로터' 헬기 기준 설명입니다.",
+ "tags": [
+  "#밀리도트",
+  "#헬기",
+  "#헬리콥터",
+  "#로터",
+  "#원리과학",
+  "#항공",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "sources": [
+  "Wikipedia 'Helicopter rotor' (en.wikipedia.org/wiki/Helicopter_rotor): 날개는 가늘고 긴 airfoil, 기체 무게를 받치는 양력을 만든다, 로터 토크가 몸통을 반대로 돌림, 스와시플레이트 고정판이 집단·주기 조종과 연결",
+  "Wikipedia 'Helicopter flight controls' (en.wikipedia.org/wiki/Helicopter_flight_controls): 집단 피치는 모든 주 로터 날개 각도를 동시에 바꿈, 주기 피치를 앞으로 밀면 회전면이 앞으로 기울어 앞으로 감, 페달은 꼬리 로터 날개 각도를 바꿈, 'Rotor speed is kept basically constant throughout the flight'",
+  "Wikipedia 'Helicopter' (en.wikipedia.org/wiki/Helicopter): 집단 피치는 모든 날개 받음각을 똑같이 올림, 주기 피치는 로터 기울기 조종, 페달은 꼬리 로터 추력을 바꿔 기수를 돌림, 동축 로터는 반대로 도는 두 로터",
+  "Wikipedia 'Tail rotor' (en.wikipedia.org/wiki/Tail_rotor): 꼬리 로터는 주 로터 회전으로 몸통에 생기는 반작용 토크를 상쇄, 탠덤 로터는 한 로터의 토크가 다른 로터 토크를 상쇄",
+  "Wikipedia 'Autorotation' (en.wikipedia.org/wiki/Autorotation): 로터를 지나 위로 올라오는 공기로 로터가 돎, 프리휠 장치가 엔진을 분리, 엔진이 완전히 멈춰도 안전하게 착륙하는 방법; 로터가 공기를 아래로 밀어 양력을 만듦(그림 설명)"
+ ],
+ "verified": "2026-12-06 Wikipedia 5문서(Helicopter rotor·Helicopter flight controls·Helicopter·Tail rotor·Autorotation) 원문 web-fetch 대조. FAA 헬리콥터 비행 교범 PDF는 서버가 접속을 막아(403) 백과사전으로 대조. 특정 기체 제원·꼬리 로터 출력 비율(약 10%, 출처 약함)·자이로 세차 90°(원문 미확인)는 넣지 않음. 수리온은 3D 모형 형태 표기만",
+ "post": {
+  "yt_title": "날개가 빙빙, 헬기는 어떻게 떠 있을까 #shorts",
+  "body": "헬기 위에서 도는 로터 날개는 하나하나가 비행기 날개 같은 단면입니다. 돌면서 공기를 아래로 밀어내고 그 힘으로 기체 무게를 받칩니다.\n\n신기한 점은 로터가 비행 내내 거의 같은 빠르기로 돈다는 것. 대신 날개 각도(피치)를 바꿉니다.\n• 집단 피치: 모든 날개 각도를 한꺼번에 → 위·아래\n• 주기 피치: 도는 동안 날개마다 각도를 다르게 → 회전면이 기울어 그쪽으로\n이 조종을 날개에 전하는 장치가 스와시플레이트입니다.\n\n진짜 문제는 토크. 로터가 돌면 몸통은 반대로 돌려 합니다. 그래서 꼬리 로터가 옆으로 바람을 밀어 버티고 조종사는 페달로 꼬리 날개 각도를 바꿔 기수 방향을 정합니다. 로터 두 개를 반대로 돌리는 헬기는 꼬리 로터가 없습니다.\n\n엔진이 꺼져도 내려가며 아래서 올라오는 공기가 로터를 돌립니다. 이 '자동회전'으로 안전하게 내려앉을 수 있습니다.",
+  "insta": "헬기는 어떻게 떠 있을까? 🚁\n\n• 로터 날개 = 도는 날개, 공기를 아래로\n• 회전 속도는 거의 일정, 바꾸는 건 각도\n• 집단 피치: 위·아래\n• 주기 피치: 앞뒤·좌우\n• 꼬리 로터: 몸통이 반대로 도는 걸 막음\n• 엔진이 꺼지면: 자동회전",
+  "question": "💬 레버·조종간·페달, 가장 어려울 것 같은 건?"
+ }
+}

@@ -397,3 +397,55 @@ topics 64(사출좌석)는 MD01과 중복이라 이 주제로 교체(2026-12-06 
 | 14~16 마무리 | 큰 글자 · 특허 도장 · 발사 | 미 해병대 2020 / 1909 특허 / 영화 속 '퓩'? | |
 
 출처: 영문 위키백과 Silencer (firearms)·Subsonic ammunition(Murphy 외 2018 표), CDC Stacks 221679
+
+---
+
+## 47. [원리 과학] 날개가 빙빙, 헬기는 어떻게 떠 있을까 (topics 126. 대본 `MD47.json`, 새 장면 `kit_47_48` airfoil·heli·topview·swash + 3D surion_hook·surion_land(arms) · bigtext)
+공개 원리(백과사전)만. 특정 기체 제원·꼬리 로터 출력 비율·자이로 세차는 넣지 않음. 3D 수리온은 형태 표기만.
+
+| 장면 | 화면 | 자막 |
+|---|---|---|
+| 1 헬기 | arms | 날개가 빙빙, 헬기는 어떻게 떠 있을까? |
+| 2 로터 | airfoil | 도는 로터 날개는 하나하나가 '날개'다 |
+| 3 제자리 비행 | heli hover | 공기를 아래로 밀어내며 무게를 버틴다 |
+| 4 회전 속도 | bigtext | 그런데 로터 도는 빠르기는 거의 일정 |
+| 5 각도 | airfoil | 그래서 바꾸는 건 날개의 '각도' |
+| 6 집단 피치 | heli climb | 집단 피치: 모든 날개 각도를 한꺼번에 |
+| 7 스와시플레이트 | swash collective | 레버를 당기면 판이 올라 날개가 함께 들린다 |
+| 8 주기 피치 | heli tilt | 주기 피치: 회전면을 기울여 그쪽으로 |
+| 9 기울이기 | swash cyclic | 판이 기울면 도는 동안 각도가 달라진다 |
+| 10 토크 | topview torque | 진짜 문제: 로터가 돌면 몸통은 반대로 |
+| 11 꼬리 로터 | topview tail | 꼬리 로터가 옆으로 바람을 밀어 버틴다 |
+| 12 페달 | topview yaw | 페달로 꼬리 날개 각도를 바꿔 방향 전환 |
+| 13 로터 둘 | topview twin | 로터 둘을 반대로 돌리면 서로 상쇄 |
+| 14 엔진 정지 | heli auto | 엔진이 꺼져도 올라오는 바람이 로터를 돌린다 |
+| 15 착륙 | arms | 이 '자동회전'으로 안전하게 내려앉는다 |
+| 16 질문 | arms | 레버·조종간·페달, 가장 어려운 건? |
+
+출처: Wikipedia 'Helicopter rotor' / Wikipedia 'Helicopter flight controls' / Wikipedia 'Helicopter' / Wikipedia 'Tail rotor' / Wikipedia 'Autorotation'
+
+---
+
+## 48. [병기 해부] 하늘에서 기름 넣기, 공중급유기 KC-330 시그너스 (topics 62. 대본 `MD48.json`, 새 장면 `kit_47_48` mrtt·boomop + bigtext·bignum·bars·exportmap·milestones·specs)
+제조사·언론 공개 수치만. 독도·이어도 체공 시간, 기지·부대, MD45의 KF-21 공중급유 시험은 반복하지 않음.
+
+| 장면 | 화면 | 자막 |
+|---|---|---|
+| 1 하늘 주유소 | mrtt boom | 기름 111톤을 싣고 나는 비행기? |
+| 2 KC-330 | bigtext | 공군 공중급유기 KC-330 '시그너스' |
+| 3 1시간 | bignum | 급유 한 번이면 전투기가 약 1시간 더 |
+| 4 두 방식 | mrtt both | 하늘에서 기름 넣는 방법은 두 가지 |
+| 5 붐 | mrtt boom | 첫째, 꼬리의 긴 막대 '붐'을 꽂는다 |
+| 6 조작사 | boomop | 붐은 조종실의 조작사가 화면 보며 조종 |
+| 7 드로그 | mrtt drogue | 둘째, 날개 밑 호스 끝 바구니 '드로그' |
+| 8 프로브 | mrtt drogue | 이번엔 받는 쪽이 프로브를 직접 꽂는다 |
+| 9 속도 | bars | 붐이 더 빠르다, 1분에 최대 3.6톤 |
+| 10 둘 다 | bigtext | KC-330은 두 방식 모두 쓸 수 있다 |
+| 11 몇 대 | bars | F-15K는 10여 대, KF-16은 20여 대까지 |
+| 12 수송 | bignum | 사람도 최대 300명까지 태운다 |
+| 13 귀국 | exportmap | 2026년 3월, 중동에서 211명을 태우고 귀국 |
+| 14 도입 | milestones | 2015년 선정, 2019년까지 4대 도입 |
+| 15 지금 | specs | 2026년 12월 기준 4대, 추가 도입도 추진 |
+| 16 질문 | mrtt both | 붐 vs 드로그, 내가 조종사라면? |
+
+출처: Airbus A330 MRTT 제품 페이지 / Wikipedia 'Airbus A330 MRTT' / Wikipedia 'Aerial refueling' / 뉴데일리 2019.1.30 / 뉴시스 2019.3.27 / 뉴스1 2024.6.19 / 뉴시스 2026.3.16 / 뉴스1 2026.2.3

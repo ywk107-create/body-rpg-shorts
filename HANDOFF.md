@@ -91,6 +91,8 @@
 | MD44 | 197 | 2010.11.23 연평도 포격전 | 그날의 기록 | 렌더 완료(77.6초, 새 장면 `kit_43_44` ypisle·ypk9·ypfall·ypdock + geomap·clock·memorial·stamp), 사실 확인 완료(2026-12-06) |
 | MD45 | 55 | 발표부터 인도까지 25년, KF-21 보라매 | 병기 해부 | 렌더 완료(70.5초, 3D kf21_hook·kf21_front(arms) + 새 장면 `kit_45_46` milestones·refuel + bigtext·bignum·stamp·specs), 사실 확인 완료(2026-12-06) |
 | MD46 | 96 | 소음기를 달면 총소리가 '퓩'이 될까? | 원리 과학 | 렌더 완료(77.4초, 새 장면 `kit_45_46` gunshot·baffle·machcone + bars·bigtext·stamp), 사실 확인 완료(2026-12-06) |
+| MD47 | 126 | 헬기는 어떻게 떠 있을까 | 원리 과학 | 렌더 완료(75.6초, 새 장면 `kit_47_48` airfoil·heli·topview·swash + 3D surion_hook·surion_land(arms) · bigtext), 사실 확인 완료(2026-12-06) |
+| MD48 | 62 | 공중급유기 KC-330: 하늘에서 기름 넣기 | 병기 해부 | 렌더 완료(74.8초, 새 장면 `kit_47_48` mrtt·boomop + bigtext·bignum·bars·exportmap·milestones·specs), 사실 확인 완료(2026-12-06) |
 
 ### 25~28편 메모 (사실 확인 완료 2026-12-05, 근거는 각 대본 `verified`·`sources`)
 - 장면: `kit_25_26` versus=두 장비 VS 막대, burst=연사 타임라인, exportmap=손그림 픽셀 세계지도(국경 없음, `kit_25_26.LAND`) / `kit_27_28` jsa=회담장 건물 줄, confroom=회의실 위에서, curb=경계석 단면(h_text·w_text로 라벨 변경)·두 사람 넘기 — 사람·경비 없음
@@ -137,6 +139,12 @@
 - 45편: 방사청 정책브리핑 2026.1.13(1,600여 회·1만 3천여 조건·공중급유 국내 최초)·7.30(연표), 아시아경제 2026.9.22(인도·25년·100대 이상), 뉴시스(세계 8번째, 보도 기준). 기지·부대·개발비·국산화율·인도네시아 분담금 뺌. topics 56(AESA 원리)은 아직 대기
 - 46편: 위키 Silencer·Subsonic ammunition(Murphy 외 2018 표). dB는 한 실험 값으로 명시, 흔한 '20~35dB'·'140dB 기준'은 원문 미확인이라 뺌. 구조 치수 없음
 - 45·46편 `post`는 humanize-korean(light) 다듬기 완료
+
+### 47·48편 메모 (사실 확인 완료 2026-12-06, 근거는 각 대본 `verified`·`sources`)
+- 장면 `kit_47_48`: airfoil=로터 날개 단면·공기 흐름·양력(ang[[t,도]]), heli=옆 헬기(hover|climb 집단 피치|tilt 주기 피치|auto 자동회전, lever_text 조종간 그림), topview=위에서 본 헬기(torque|tail|yaw|twin), swash=스와시플레이트(collective|cyclic), mrtt=공중급유(boom|drogue|both), boomop=붐 조작사 화면
+- 47편: FAA 헬기 교범 PDF는 403으로 막혀 위키 5문서(Helicopter rotor·flight controls·Helicopter·Tail rotor·Autorotation) 원문 대조. 꼬리 로터 출력 비율·자이로 세차·특정 기체 제원 뺌
+- 48편: 에어버스 제품 페이지(111t·붐 3,600/포드 1,300kg/분·300명), 뉴데일리 2019.1.30(선정·전력화·시그너스=백조·두 방식·F-15K 10여/KF-16 20여 대), 뉴시스 2026.3.16('사막의 빛' 211명). 화물 37t/47t 엇갈려 뺌, 독도·이어도 체공 시간·기지 뺌, MD45 KF-21 급유 시험 반복 안 함. 2차 사업은 2026.9 보도까지 기종 미정 — 결정되면 마지막 specs·note 갱신
+- 47·48편 `post`는 humanize-korean(light) 다듬기 완료
 
 ## 3D 장비 샷 (완료, `out/shots` + `../milidot_out/shots`)
 - 기존 `assets_bpy.py`: k9_hook·k9_cut·k9_load·k9_scoot, tel, vls
