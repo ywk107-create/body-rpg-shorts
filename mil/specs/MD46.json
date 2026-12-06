@@ -1,0 +1,537 @@
+{
+ "id": "MD46",
+ "series": "원리 과학",
+ "sub": "소음기",
+ "title": "소음기를 달면 총소리가 '퓩'이 될까?",
+ "thumb": {
+  "lines": [
+   "소음기 달면",
+   "총소리가",
+   "'퓩'?"
+  ],
+  "hl": "'퓩'?",
+  "beat": 0
+ },
+ "beats": [
+  {
+   "scene": "gunshot",
+   "title": "퓩?",
+   "dur": 4.2,
+   "bgm": "stealth",
+   "args": {
+    "fire": [
+     0.6
+    ],
+    "sup": true
+   },
+   "caption": "소음기를 달면 총소리가 '퓩'이 될까?",
+   "hl": "'퓩'",
+   "sfx": [
+    [
+     0.6,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "gunshot",
+   "title": "세 가지",
+   "dur": 4.6,
+   "args": {
+    "fire": [
+     0.4,
+     2.6
+    ]
+   },
+   "caption": "총소리는 세 가지 소리가 섞인 것",
+   "hl": "세 가지",
+   "labels": [
+    {
+     "text": "1",
+     "at": [
+      226,
+      176
+     ],
+     "t": 0.5,
+     "color": "red"
+    },
+    {
+     "text": "2",
+     "at": [
+      246,
+      226
+     ],
+     "t": 1.0,
+     "color": "gold"
+    },
+    {
+     "text": "3",
+     "at": [
+      96,
+      176
+     ],
+     "t": 1.5,
+     "color": "cyan"
+    }
+   ],
+   "sfx": [
+    [
+     0.4,
+     "boom"
+    ],
+    [
+     2.6,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "baffle",
+   "title": "① 가스",
+   "dur": 4.4,
+   "args": {
+    "mode": "open",
+    "t0": 0.4,
+    "loop": 1.5
+   },
+   "caption": "① 총구에서 터져 나오는 뜨거운 가스",
+   "hl": "가스",
+   "labels": [
+    {
+     "text": "총구",
+     "at": [
+      14,
+      250
+     ],
+     "t": 0.2,
+     "color": "cream",
+     "to": [
+      42,
+      214
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.4,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "machcone",
+   "title": "② 딱",
+   "dur": 4.4,
+   "args": {
+    "mode": "super",
+    "up_text": "음속보다 빠른 총알"
+   },
+   "caption": "② 음속보다 빠른 총알이 내는 '딱'",
+   "hl": "'딱'",
+   "sfx": [
+    [
+     0.3,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "gunshot",
+   "title": "③ 기계",
+   "dur": 4.0,
+   "args": {
+    "fire": [
+     0.5,
+     2.2
+    ],
+    "show": [
+     "mech"
+    ]
+   },
+   "caption": "③ 총이 움직이며 나는 기계 소리",
+   "hl": "기계 소리",
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ],
+    [
+     2.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "gunshot",
+   "title": "첫 번째뿐",
+   "dur": 4.4,
+   "args": {
+    "fire": [
+     0.5,
+     2.5
+    ],
+    "sup": true,
+    "show": [
+     "blast"
+    ]
+   },
+   "caption": "소음기가 줄이는 건 그중 첫 번째뿐",
+   "hl": "첫 번째뿐",
+   "labels": [
+    {
+     "text": "소음기",
+     "at": [
+      196,
+      250
+     ],
+     "t": 0.3,
+     "color": "gold",
+     "to": [
+      232,
+      214
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ],
+    [
+     2.5,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "baffle",
+   "title": "속",
+   "dur": 4.8,
+   "args": {
+    "mode": "can",
+    "t0": 0.4,
+    "loop": 3.6,
+    "top": "소음기 단면 (개략)"
+   },
+   "caption": "속은 칸막이로 나뉜 작은 방들",
+   "hl": "칸막이",
+   "labels": [
+    {
+     "text": "칸막이(배플)",
+     "at": [
+      96,
+      280
+     ],
+     "t": 0.8,
+     "color": "gold",
+     "to": [
+      105,
+      240
+     ]
+    },
+    {
+     "text": "방",
+     "at": [
+      150,
+      140
+     ],
+     "t": 1.6,
+     "color": "cream",
+     "to": [
+      150,
+      190
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "baffle",
+   "title": "느리게",
+   "dur": 4.6,
+   "args": {
+    "mode": "can",
+    "t0": 0.2,
+    "loop": 3.6
+   },
+   "caption": "가스가 방을 돌며 느려지고 식는다",
+   "hl": "느려지고",
+   "labels": [
+    {
+     "text": "뜨겁고 빠름",
+     "at": [
+      30,
+      140
+     ],
+     "t": 0.5,
+     "color": "red"
+    },
+    {
+     "text": "식고 느림",
+     "at": [
+      180,
+      280
+     ],
+     "t": 2.0,
+     "color": "cyan"
+    }
+   ],
+   "sfx": [
+    [
+     0.3,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "28dB",
+   "dur": 4.8,
+   "args": {
+    "unit": "dB",
+    "max": 180,
+    "footnote": "한 실험(.223 소총) · Murphy 외 2018",
+    "items": [
+     {
+      "label": "소음기 없음",
+      "value": 176,
+      "color": "red"
+     },
+     {
+      "label": "소음기",
+      "value": 148,
+      "color": "gold",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "총구 쪽 176dB가 148dB로, 28dB 줄었다",
+   "hl": "28dB",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.7,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "귀",
+   "dur": 4.6,
+   "args": {
+    "unit": "dB",
+    "max": 180,
+    "footnote": "같은 실험 · 쏘는 사람 귀 위치",
+    "items": [
+     {
+      "label": "소음기 없음",
+      "value": 160,
+      "color": "red"
+     },
+     {
+      "label": "소음기",
+      "value": 135,
+      "color": "gold",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "쏘는 사람 귀에서도 약 135dB, 여전히 크다",
+   "hl": "약 135dB",
+   "labels": [
+    {
+     "text": "좌 134 · 우 136",
+     "at": [
+      150,
+      290
+     ],
+     "t": 1.4,
+     "color": "cream"
+    }
+   ],
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.7,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "machcone",
+   "title": "진짜 범인",
+   "dur": 4.4,
+   "args": {
+    "mode": "super",
+    "up_text": "소음기로 못 줄이는 소리"
+   },
+   "caption": "진짜 남는 소리는 총알의 '딱'",
+   "hl": "'딱'",
+   "sfx": [
+    [
+     0.3,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "machcone",
+   "title": "음속",
+   "dur": 5.0,
+   "args": {
+    "mode": "both",
+    "up_text": "빠르면: 충격파 '딱'",
+    "down_text": "느리면: 소리가 앞서 퍼짐"
+   },
+   "caption": "음속(초속 약 340m)보다 빠르면 '딱'",
+   "hl": "약 340m",
+   "sfx": [
+    [
+     0.3,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "아음속탄",
+   "dur": 4.8,
+   "args": {
+    "unit": "dB",
+    "max": 180,
+    "footnote": "같은 실험 · 쏘는 사람 귀 위치(좌·우 평균 근삿값)",
+    "items": [
+     {
+      "label": "보통 탄",
+      "value": 160,
+      "color": "red"
+     },
+     {
+      "label": "보통 탄+소음기",
+      "value": 135,
+      "color": "gold"
+     },
+     {
+      "label": "아음속탄+소음기",
+      "value": 121,
+      "color": "cyan",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "느린 아음속탄까지 쓰면 귀에서 약 120dB",
+   "hl": "약 120dB",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.6,
+     "blip"
+    ],
+    [
+     0.9,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "2020",
+   "dur": 4.6,
+   "args": {
+    "text": "2020",
+    "top": "미 해병대 소음기 보급 시작",
+    "sub": "이유: 분대·소대 안에서",
+    "sub2": "서로 말이 잘 들려서",
+    "color": "gold"
+   },
+   "caption": "미 해병대는 2020년부터 소음기 보급",
+   "hl": "2020년",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "stamp",
+   "title": "1909",
+   "dur": 4.4,
+   "args": {
+    "doc": "특허",
+    "lines": [
+     "하이럼 퍼시 맥심",
+     "Maxim Silencer",
+     "1909.3.30"
+    ],
+    "stamp": "특허",
+    "at": 1.0
+   },
+   "caption": "1909년 특허, 기관총 발명가의 아들",
+   "hl": "1909년",
+   "sfx": [
+    [
+     1.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "gunshot",
+   "title": "퓩?",
+   "dur": 4.4,
+   "args": {
+    "fire": [
+     0.6
+    ],
+    "sup": true
+   },
+   "caption": "영화 속 '퓩', 어느 장면이 떠오르나요?",
+   "hl": "'퓩'",
+   "sfx": [
+    [
+     0.6,
+     "boom"
+    ]
+   ]
+  }
+ ],
+ "note": "원리를 설명하는 개략 그림입니다. 실제 총기·소음기의 구조와 치수와 다릅니다. dB 수치는 한 실험의 측정값이며 총·탄·소음기·측정 위치에 따라 달라집니다.",
+ "tags": [
+  "#밀리도트",
+  "#소음기",
+  "#총소리",
+  "#아음속탄",
+  "#원리",
+  "#과학",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "sources": [
+  "Wikipedia 'Silencer (firearms)' (en.wikipedia.org/wiki/Silencer_(firearms)): 총소리 세 근원(총구 가스 폭풍·초음속 총알 충격파·작동 기계음), 'A silencer can affect only the noise generated by the muzzle blast', 칸막이(baffle)로 나뉜 방에서 가스가 감속·냉각, Hiram Percy Maxim(Hiram Stevens Maxim의 아들) 1909.3.30 특허·'Maxim Silencer', 미 해병대 2020년 보급(분대·소대 의사소통 개선)",
+  "Wikipedia 'Subsonic ammunition' (en.wikipedia.org/wiki/Subsonic_ammunition): 음속 340.29m/s, 아음속탄은 초음속 '크랙'을 피함, Murphy 외(2018, International Journal of Audiology 57(sup1):S28–S41) 표 — .223 소총 초음속탄 총구 176→148dB, 왼귀 160→134·오른귀 160→136, 아음속탄+소음기 귀 122·120dB",
+  "CDC/NIOSH Stacks 221679 'Developing a Method to Assess Noise Reduction of Firearm Suppressors for Small-Caliber Weapons'(2018): 소음기는 배플로 총구 폭풍을 줄임, 첨두 음압 3~28dB 감소(측정 조건에 따라 다름)"
+ ],
+ "verified": "2026-12-06 en.wikipedia Silencer (firearms)·Subsonic ammunition 원문, CDC Stacks 221679 초록(web-fetch) 대조. dB는 한 실험(Murphy 외 2018) 값이라 화면·note에 명시, 135dB는 좌 134·우 136의 대략값. 흔히 쓰는 '20~35dB 감소'·'140dB 청력 기준'은 원문 확인이 안 돼 넣지 않음. 소음기 구조 치수·제작 정보 없음",
+ "post": {
+  "yt_title": "소음기를 달면 총소리가 '퓩'이 될까? #shorts",
+  "body": "영화에서는 소음기를 달면 '퓩' 하고 끝나지만 실제는 다릅니다.\n\n총소리는 세 가지가 섞인 소리입니다. 총구에서 터져 나오는 뜨거운 가스, 음속보다 빠른 총알이 내는 '딱' 하는 충격파, 그리고 총이 움직이는 기계 소리입니다.\n\n소음기가 줄일 수 있는 건 첫 번째뿐입니다. 속이 칸막이(배플)로 나뉜 작은 방들이라, 가스가 방을 돌며 느려지고 식은 뒤 천천히 빠져나옵니다.\n\n한 실험(Murphy 외, 2018)에서 .223 소총의 총구 쪽 소리는 176dB에서 148dB로 줄었지만 쏘는 사람 귀에서는 여전히 134~136dB였습니다. 음속(초속 약 340m)보다 느린 아음속탄을 함께 쓰면 귀에서 약 120dB까지 내려갔습니다.\n\n소음기 특허는 1909년, 기관총 발명가의 아들 하이럼 퍼시 맥심이 받았습니다.",
+  "insta": "소음기 달면 '퓩'? 🔇\n\n총소리 = 세 가지 소리\n① 총구 가스 → 소음기가 줄이는 건 이것뿐\n② 초음속 총알의 '딱'\n③ 기계 작동음\n\n한 실험에서 쏘는 사람 귀 기준\n• 소음기 없음 160dB\n• 소음기 134~136dB\n• 아음속탄+소음기 약 120dB",
+  "question": "💬 영화 속 소음기 장면, 어떤 게 떠오르나요?"
+ }
+}

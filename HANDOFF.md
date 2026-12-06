@@ -89,6 +89,8 @@
 | MD42 | 286 | 막대·꺾쇠·다이아·별, 계급장 한눈에 보기 | 군대 공감 원리 | 렌더 완료(72.9초, 새 장면 `kit_41_42` insignia + bignum), 사실 확인 완료(2026-12-06) — 군인복제령 별도4(2024.7.9.) PDF 도형 직접 대조, 군인사법 제3조 20계급, 원수 임명 없음. 영관 표지 이름(무궁화/대나무)은 엇갈려 생략. 병 3단계 축소는 2026.6 검토 발표(확정 전) — 확정되면 마지막 비트·note 갱신 |
 | MD43 | 101 | 폭약 없이 장갑을 뚫는다? 날개안정분리철갑탄 | 원리 과학 | 렌더 완료(79.2초, 새 장면 `kit_43_44` apfly·apcut·apbore·apspin·appen + 3D k2 · bigtext·bars·specs), 사실 확인 완료(2026-12-06) |
 | MD44 | 197 | 2010.11.23 연평도 포격전 | 그날의 기록 | 렌더 완료(77.6초, 새 장면 `kit_43_44` ypisle·ypk9·ypfall·ypdock + geomap·clock·memorial·stamp), 사실 확인 완료(2026-12-06) |
+| MD45 | 55 | 발표부터 인도까지 25년, KF-21 보라매 | 병기 해부 | 렌더 완료(70.5초, 3D kf21_hook·kf21_front(arms) + 새 장면 `kit_45_46` milestones·refuel + bigtext·bignum·stamp·specs), 사실 확인 완료(2026-12-06) |
+| MD46 | 96 | 소음기를 달면 총소리가 '퓩'이 될까? | 원리 과학 | 렌더 완료(77.4초, 새 장면 `kit_45_46` gunshot·baffle·machcone + bars·bigtext·stamp), 사실 확인 완료(2026-12-06) |
 
 ### 25~28편 메모 (사실 확인 완료 2026-12-05, 근거는 각 대본 `verified`·`sources`)
 - 장면: `kit_25_26` versus=두 장비 VS 막대, burst=연사 타임라인, exportmap=손그림 픽셀 세계지도(국경 없음, `kit_25_26.LAND`) / `kit_27_28` jsa=회담장 건물 줄, confroom=회의실 위에서, curb=경계석 단면(h_text·w_text로 라벨 변경)·두 사람 넘기 — 사람·경비 없음
@@ -129,6 +131,12 @@
 - 43편: 위키백과 원문(APFSDS·Kinetic energy penetrator·K2). K279 포구속도·관통력은 자료마다 달라 뺌
 - 44편: 정책브리핑 2021.4.1 + 2010 당시 보도(합참 발표). 부상자 수(10~19명)·민간인 부상은 자료가 엇갈려 '장병 16명'(국방부)만. 2차 포격 15:11/15:12 중 15:12
 - 43·44편 `post`는 humanize-korean(light) 다듬기 완료
+
+### 45·46편 메모 (사실 확인 완료 2026-12-06, 근거는 각 대본 `verified`·`sources`)
+- 장면 `kit_45_46`: milestones=연표(items{year,text,t,hi}, t=999로 숨김, span 괄호), refuel=공중급유 개략(link_t), gunshot=개략 소총 총소리 세 근원(show blast·crack·mech, sup), baffle=소음기 단면 가스(open|can), machcone=음파 원·충격파(super|sub|both)
+- 45편: 방사청 정책브리핑 2026.1.13(1,600여 회·1만 3천여 조건·공중급유 국내 최초)·7.30(연표), 아시아경제 2026.9.22(인도·25년·100대 이상), 뉴시스(세계 8번째, 보도 기준). 기지·부대·개발비·국산화율·인도네시아 분담금 뺌. topics 56(AESA 원리)은 아직 대기
+- 46편: 위키 Silencer·Subsonic ammunition(Murphy 외 2018 표). dB는 한 실험 값으로 명시, 흔한 '20~35dB'·'140dB 기준'은 원문 미확인이라 뺌. 구조 치수 없음
+- 45·46편 `post`는 humanize-korean(light) 다듬기 완료
 
 ## 3D 장비 샷 (완료, `out/shots` + `../milidot_out/shots`)
 - 기존 `assets_bpy.py`: k9_hook·k9_cut·k9_load·k9_scoot, tel, vls

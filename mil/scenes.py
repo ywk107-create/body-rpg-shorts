@@ -54,6 +54,7 @@ import kit_37_38; SCENES.update(kit_37_38.KIT)  # 37편 화생방 대피·38편 
 import kit_39_40; SCENES.update(kit_39_40.KIT)  # 39편 천무 포드·교체·유도, 40편 G-포스 몸·시야·원심분리기
 import kit_41_42; SCENES.update(kit_41_42.KIT)  # 41편 땅굴 단면·크기·깊이, 42편 계급장 도형
 import kit_43_44; SCENES.update(kit_43_44.KIT)  # 43편 날개안정분리철갑탄·44편 연평도 포격전
+import kit_45_46; SCENES.update(kit_45_46.KIT)  # 45편 KF-21 연표·공중급유, 46편 소음기 총소리·단면·충격파
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
