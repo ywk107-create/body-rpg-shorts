@@ -13,6 +13,9 @@ from assets_sea import mesh, sph, sea, sea_anim
 from assets_air import _m, loft, slab, burner, flicker, gear_leg, flight, track, point_light, build_runway
 
 R = math.radians
+from assets_bpy import LIGHTS
+# 선회(hook) 샷 조명: 낮은 해지만 노을색 없이 중성광 → 다른 샷과 같은 공군 회색으로 보이게
+LIGHTS.setdefault("air_hook", dict(sun_el=22, sun_az=120, sun_col=(1.0, 0.97, 0.94), sun_str=1.9, sky=0.45, rim_col=(0.85, 0.92, 1.0), rim=650))
 
 def ghost(rgb, a):
     m = bpy.data.materials.new(f"ghost{rgb}{a}"); m.diffuse_color = (*rgb, a); b = A._bsdf(m)
@@ -164,7 +167,7 @@ def build_p8_sea():
 RAMP_X0, RAMP_X1 = -3.2, -9.5
 
 def build_c130(Z=0.0):
-    M = _m(); ac = empty("ac", (0, 0, 0)); k = {"ac": ac}; G = mat((0.16, 0.19, 0.15), 0.6)
+    M = _m(); ac = empty("ac", (0, 0, 0)); k = {"ac": ac}; G = mat((0.22, 0.24, 0.26), 0.55, 0.1)
     cut = lambda x, si: RAMP_X1 - 0.01 <= x <= RAMP_X0 + 0.01 and si < -0.3
     loft_cut("fus", [(14.9, 0.1, 0.1, Z - 0.5), (14.2, 1.2, 1.15, Z - 0.3), (13.0, 1.9, 1.9, Z - 0.05), (11.5, 2.15, 2.2, Z), (RAMP_X0, 2.15, 2.2, Z),
                      (-6.3, 1.85, 1.6, Z + 0.6), (RAMP_X1, 1.25, 1.1, Z + 1.35), (-12.5, 0.75, 0.7, Z + 1.9), (-14.9, 0.25, 0.3, Z + 2.2)], G, ac, cut, n=28, p=2.6)
@@ -261,33 +264,33 @@ KEYS = ("nose", "cockpit", "tail")
 SHOTS = {
     # F-15K: 선회(여명, 무장 없음) / 무장 가득 단 근접 통과(아래에서 올려다봄)
     "f15k_hook": lambda out: run("f15k_hook", out, 3.4, build_f15k_clean, orbit((-0.5, 0, 2.0), 38, 12.0, -150, -110, 3.4, 30),
-                                 flight((4, -16)), "dawn", gnd=None, keys=KEYS),
+                                 flight((4, -16)), "air_hook", gnd=None, keys=KEYS),
     "f15k_arm": lambda out: run("f15k_arm", out, 3.4, build_f15k, track(F15_X, lambda t: (2.0 + 2.0 * t, -34.0, -3.0), (0.0, 0, 1.6), 26),
                                 f15k_arm, "day", gnd=None, keys=KEYS + ("store",)),
     # KF-16: 선회 / 옆으로 한 바퀴 롤
     "kf16_hook": lambda out: run("kf16_hook", out, 3.4, build_kf16, orbit((-0.3, 0, 1.8), 21, 8.0, -25, -75, 3.4, 30),
-                                 flight((0, -14)), "dawn", gnd=None, keys=KEYS),
-    "kf16_roll": lambda out: run("kf16_roll", out, 3.4, build_kf16, orbit((0.0, 0, 1.8), 29, 5.0, -145, -120, 3.4, 30),
+                                 flight((0, -14)), "air_hook", gnd=None, keys=KEYS),
+    "kf16_roll": lambda out: run("kf16_roll", out, 3.4, lambda: build_kf16(Z=0.0), orbit((0.0, 0, 0.0), 29, 1.6, -115, -95, 3.4, 30),
                                  flight((0, -360)), "day", gnd=None, keys=KEYS),
     # 피스아이: 선회 / 위에서 본 기울인 선회 + 레이더 판 주사 빛
     "e737_hook": lambda out: run("e737_hook", out, 3.4, build_e737, orbit((-2.0, 0, 1.5), 68, 13.0, -35, -70, 3.4, 30),
-                                 flight((0, -10)), "dawn", gnd=None, keys=KEYS + ("radar",)),
+                                 flight((0, -10)), "air_hook", gnd=None, keys=KEYS + ("radar",)),
     "e737_radar": lambda out: run("e737_radar", out, 3.4, build_e737, orbit((-3.0, 0, 2.5), 60, 34.0, -130, -100, 3.4, 30),
                                   eye_turn, "day", gnd=None, keys=KEYS + ("radar",)),
     # P-8: 선회 / 바다 위 저공 비행
     "p8_hook": lambda out: run("p8_hook", out, 3.4, lambda: build_737("p8"), orbit((-2.0, 0, 0), 76, 15.0, -30, -68, 3.4, 30),
-                               flight((0, -12)), "dawn", gnd=None, keys=KEYS),
+                               flight((0, -12)), "air_hook", gnd=None, keys=KEYS),
     "p8_sea": lambda out: run("p8_sea", out, 3.4, build_p8_sea, orbit((-2.0, 0, 8.0), 74, 15.0, -38, -62, 3.4, 30),
                               sea_anim(p8_low), "day", gnd=None, keys=KEYS),
     # C-130: 선회(프로펠러 4개) / 뒤 램프 열고 화물 공중투하
     "c130_hook": lambda out: run("c130_hook", out, 3.4, build_c130, orbit((0.0, 0, 1.0), 70, 16.0, -30, -68, 3.4, 30),
-                                 prop_flight((0, -10)), "dawn", gnd=None, keys=KEYS),
-    "c130_drop": lambda out: run("c130_drop", out, 3.6, build_c130, lambda t: (lerp((-34, -42, -7), (-44, -46, -13), ease(t / 3.6)),
-                                 lerp((-6, 0, -1.0), (-22, 0, -9.0), ease((t - 1.6) / 2.0)), 30),
+                                 prop_flight((0, -10)), "air_hook", gnd=None, keys=KEYS),
+    "c130_drop": lambda out: run("c130_drop", out, 3.6, build_c130, lambda t: (lerp((-34, -42, -7), (-56, -44, -15), ease(t / 3.6)),  # 뒤쪽 아래로 물러나며 기체+낙하 화물을 함께 담음
+                                 lerp((-6, 0, -1.0), (-13, 0, -5.0), ease((t - 1.6) / 2.0)), 30 - 4 * ease((t - 1.6) / 2.0)),
                                  c130_drop, "day", gnd=None, keys=("ramp", "tail")),
     # KT-1: 선회 / 활주로 이륙
     "kt1_hook": lambda out: run("kt1_hook", out, 3.4, build_kt1, orbit((0.0, 0, 1.5), 21, 6.0, -30, -72, 3.4, 30),
-                                prop_flight((0, -14)), "dawn", gnd=None, keys=KEYS),
+                                prop_flight((0, -14)), "air_hook", gnd=None, keys=KEYS),
     "kt1_takeoff": lambda out: run("kt1_takeoff", out, 3.4, kt1_runway, track(KT_X, lambda t: (0.5 * KT_X(t) + 2.0, -17.0, 1.4), (0.0, 0, 1.8), 30),
                                    kt1_to, "dawn", keys=("nose", "tail")),
 }
