@@ -5,7 +5,7 @@
 ## 제작
 - **주제 중복 금지(사용자 지시 2026-12-06)**: 편을 맡으면 쓰기 전에 기존 편 제목 목록과 대조 — `python -c "import json,glob;[print(s['id'],s['sub'],s['title']) for s in (json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('mil/specs/MD*.json')))]"`. 핵심 내용이 기존 편과 겹치면 만들지 말고 맡긴 쪽(세션·사용자)에 다른 주제를 제안. topics.csv에서 겹치는 줄은 상태를 'MDxx와 중복'으로 바꿔 둔다
 - 편 하나 = 대본 `mil/specs/<ID>.json` (형식: `mil/check.py` 맨 위, 예시 `MD08.json`)
-- `python mil/make.py --check` 검수만 / `python mil/make.py <대본>` 검수 후 렌더 → `out/<ID>/`(mp4·contact.png·upload.txt), `../milidot_out/episodes/<ID>/`에 자동 복사
+- `python mil/make.py --check` 검수만 / `python mil/make.py <대본>` 검수 후 렌더 → `out/<ID>/`(mp4·contact.png·upload.txt), `../milidot_out/episodes/<ID>_<부제>/`(예: MD01_사출좌석)에 자동 복사
 - 장면 목록: `python mil/scenes.py` (장면 코드는 읽지 말 것). 새 장면은 별도 `mil/kit_*.py` + scenes.py에 import 한 줄
 - 3D 장비 샷: `.venv-bpy\Scripts\python mil/assets_bpy.py <샷> out/shots` (+`MIL_GPU=OPTIX`). 새 장비 추가법은 assets_bpy.py 맨 위 주석
 - 결과 확인은 contact.png 1장만. 영상 프레임 여러 장 금지

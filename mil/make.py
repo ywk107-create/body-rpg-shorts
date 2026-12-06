@@ -4,7 +4,7 @@
   --check : 검수만    --force : 검수 오류 무시(비권장)
 출력:  out/<ID>/<ID>.mp4, contact.png(확인은 이것 1장만), upload.txt, check.txt
 대본 형식은 mil/check.py 맨 위, 장면 목록은 python mil/scenes.py"""
-import sys, os, subprocess, shutil
+import sys, os, subprocess, shutil, glob
 sys.stdout.reconfigure(encoding="utf-8")  # 파이프 출력 시 cp949 오류 방지
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, f"{ROOT}/audio"]
@@ -83,8 +83,11 @@ def main(argv):
                 if s not in EP.SH: EP.SH[s] = EP.Shot(s)
         path, dur = EP.render(to_episode(spec)); done.append(sid)
         print(f"✓ {sid} {dur:.1f}s → {path}"); TH.make(spec)
-        pub = f"{ROOT}/../milidot_out/episodes/{sid}"  # 업로드용 폴더로 자동 복사
-        if os.path.isdir(os.path.dirname(pub)):
+        eps = f"{ROOT}/../milidot_out/episodes"  # 업로드용 폴더로 자동 복사: episodes/<ID>_<부제>
+        pub = f"{eps}/{sid}_{spec['sub'].replace(' ', '_')}"
+        if os.path.isdir(eps):
+            for old in glob.glob(f"{eps}/{sid}") + glob.glob(f"{eps}/{sid}_*"):  # 부제가 바뀌었으면 옛 폴더 이름 갱신
+                if os.path.normpath(old) != os.path.normpath(pub) and not os.path.exists(pub): os.rename(old, pub)
             os.makedirs(pub, exist_ok=True)
             for f in (path, f"{od}/upload.txt", f"{od}/contact.png", f"{od}/thumb.png"):
                 if os.path.isfile(f): shutil.copy2(f, pub)

@@ -17,6 +17,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.normpath(f"{HER
 CFG, SCHED, CARDS = f"{OUT}/insta.json", f"{OUT}/insta_schedule.csv", f"{OUT}/_insta-cards"
 API = "https://graph.instagram.com/v27.0"; REPO = "ywk107-create/insta-cards"; HANDLE = "mili__dot"
 
+def epdir(sid):
+    """완성 편 폴더: episodes/<ID>_<부제> (옛 이름 episodes/<ID>도 허용)"""
+    import glob
+    m = glob.glob(f"{OUT}/episodes/{sid}_*") + glob.glob(f"{OUT}/episodes/{sid}")
+    if not m: sys.exit(f"{sid} 폴더 없음: {OUT}/episodes/{sid}_*")
+    return m[0]
+
 def cfg():
     if not os.path.isfile(CFG): sys.exit(f"토큰 파일 없음: {CFG} 에 {{\"access_token\": \"...\"}} 저장 (설명: mil/INSTA.md)")
     return json.load(open(CFG, encoding="utf-8"))
@@ -47,13 +54,13 @@ def setup():
 
 def caption(sid):
     """upload.txt의 [인스타 캡션] 부분 그대로"""
-    t = open(f"{OUT}/episodes/{sid}/upload.txt", encoding="utf-8").read()
+    t = open(f"{epdir(sid)}/upload.txt", encoding="utf-8").read()
     cap = t.split("[인스타 캡션]\n", 1)[1].split("\n\n[고정댓글]", 1)[0].strip()
     return cap.replace("#shorts", "#reels")[:2200]
 
 def host(sid):
     """mp4(앞부분 moov로 재포장)·cover.jpg를 insta-cards에 push → 공개 URL"""
-    src = f"{OUT}/episodes/{sid}"
+    src = epdir(sid)
     if not os.path.isdir(f"{CARDS}/.git"):
         subprocess.run(["git", "clone", "--depth", "1", f"https://github.com/{REPO}", CARDS], check=True)
     subprocess.run(["git", "-C", CARDS, "pull", "-q", "--rebase"], check=True)
@@ -98,7 +105,7 @@ def plan(day, hhmm, ids):
     rs = [r for r in rows() if r["id"] not in ids or r["status"] == "게시"]
     t = dt.datetime.fromisoformat(f"{day} {hhmm}")
     for k, sid in enumerate(ids):
-        if not os.path.isfile(f"{OUT}/episodes/{sid}/{sid}.mp4"): sys.exit(f"{sid} 영상 없음")
+        if not os.path.isfile(f"{epdir(sid)}/{sid}.mp4"): sys.exit(f"{sid} 영상 없음")
         rs.append(dict(id=sid, when=(t + dt.timedelta(days=k)).strftime("%Y-%m-%d %H:%M"), status="예약", link=""))
     write(sorted(rs, key=lambda r: r["when"])); show()
 
