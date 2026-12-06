@@ -63,6 +63,7 @@ import kit_59_60; SCENES.update(kit_59_60.KIT)  # 59편 빨간 불빛·밤눈(ni
 import kit_63_64; SCENES.update(kit_63_64.KIT)  # 63편 레드닷(dotview·dotcut·moonride)
 import kit_65_66; SCENES.update(kit_65_66.KIT)  # 65편 재난문자(alertpop·cellcast), 66편 민통선(ccl)
 import kit_67_68; SCENES.update(kit_67_68.KIT)  # 67편 애프터버너(jetcut·tradeoff), 68편 물집(blister)
+import kit_69_70; SCENES.update(kit_69_70.KIT)  # 69편 근접신관(vtsky·vtcut·vtsignal), 70편 현충일(graves·halfmast·memline)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 

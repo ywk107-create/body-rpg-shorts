@@ -1,0 +1,414 @@
+{
+  "id": "MD69",
+  "series": "원리 과학",
+  "sub": "근접신관",
+  "title": "안 맞혀도 떨어뜨린다? 포탄 속 작은 레이더, 근접신관",
+  "thumb": {
+    "lines": [
+      "안 맞혀도",
+      "터지는 포탄?"
+    ],
+    "hl": "안 맞혀도",
+    "beat": 0,
+    "t": 2.6
+  },
+  "beats": [
+    {
+      "scene": "vtsky",
+      "title": "근접신관",
+      "dur": 4.2,
+      "args": {
+        "mode": "vt",
+        "t0": 0.2,
+        "t1": 2.4,
+        "smoke_t": 2.4,
+        "burst_text": "가까이서 쾅"
+      },
+      "caption": "안 맞혀도 비행기를 떨어뜨리는 포탄?",
+      "hl": "안 맞혀도",
+      "sfx": [
+        [
+          0.2,
+          "launch_roar"
+        ],
+        [
+          2.15,
+          "boom"
+        ]
+      ]
+    },
+    {
+      "scene": "vtsky",
+      "title": "맞히기 어렵다",
+      "dur": 4.2,
+      "args": {
+        "mode": "contact",
+        "t0": 0.2,
+        "t1": 2.2,
+        "burst_text": "스치면 그냥 지나간다"
+      },
+      "caption": "빠른 비행기를 포탄으로 맞히긴 어렵다",
+      "hl": "맞히긴",
+      "sfx": [
+        [
+          0.2,
+          "whoosh_soft"
+        ]
+      ]
+    },
+    {
+      "scene": "vtsky",
+      "title": "시간 신관",
+      "dur": 4.4,
+      "args": {
+        "mode": "timed",
+        "t0": 0.2,
+        "t1": 2.8,
+        "burst_t": 1.8,
+        "burst_text": "너무 일찍 터짐"
+      },
+      "caption": "미리 정한 시간에 터지면 어긋나기 쉽다",
+      "hl": "어긋나기",
+      "sfx": [
+        [
+          1.8,
+          "boom"
+        ]
+      ]
+    },
+    {
+      "scene": "vtcut",
+      "title": "포탄 머리",
+      "dur": 4.4,
+      "args": {
+        "tags": [
+          {
+            "part": "antenna",
+            "t": 0.5,
+            "up": true
+          },
+          {
+            "part": "osc",
+            "t": 1.3,
+            "up": false,
+            "color": "gold"
+          }
+        ]
+      },
+      "caption": "답은 포탄 머리 속 작은 무전기",
+      "hl": "작은 무전기",
+      "sfx": [
+        [
+          0.5,
+          "blip_soft"
+        ],
+        [
+          1.3,
+          "blip_soft"
+        ]
+      ],
+      "labels": [
+        {
+          "text": "근접신관",
+          "at": [
+            104,
+            128
+          ],
+          "t": 2.2,
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "scene": "vtsky",
+      "title": "전파",
+      "dur": 4.4,
+      "args": {
+        "mode": "vt",
+        "t0": 0.0,
+        "t1": 7.0,
+        "burst_t": 99,
+        "echo_t": 1.4,
+        "shell_text": "전파를 쏨"
+      },
+      "caption": "전파를 쏘고, 맞고 돌아온 전파를 받는다",
+      "hl": "돌아온 전파",
+      "sfx": [
+        [
+          0.3,
+          "radar_ping"
+        ],
+        [
+          1.4,
+          "radar_ping"
+        ]
+      ],
+      "labels": [
+        {
+          "text": "되돌아오는 전파",
+          "at": [
+            160,
+            196
+          ],
+          "t": 1.6,
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "scene": "vtsignal",
+      "title": "신호",
+      "dur": 4.6,
+      "args": {
+        "draw": [
+          0.2,
+          6.0
+        ],
+        "cross": 0.82,
+        "thr": 0.7,
+        "th_text": "문턱",
+        "wave_text": "돌아온 신호",
+        "dist_text": "거리"
+      },
+      "caption": "가까워질수록 돌아온 신호가 커진다",
+      "hl": "커진다",
+      "sfx": [
+        [
+          0.4,
+          "radar_ping"
+        ],
+        [
+          2.4,
+          "radar_ping"
+        ]
+      ]
+    },
+    {
+      "scene": "vtsignal",
+      "title": "문턱",
+      "dur": 4.2,
+      "args": {
+        "draw": [
+          -4.6,
+          1.6
+        ],
+        "cross": 0.82,
+        "thr": 0.7,
+        "th_text": "문턱",
+        "wave_text": "돌아온 신호",
+        "dist_text": "거리",
+        "burst_text": "기폭"
+      },
+      "caption": "신호가 문턱을 넘는 순간 터진다",
+      "hl": "문턱",
+      "sfx": [
+        [
+          0.55,
+          "boom"
+        ]
+      ]
+    },
+    {
+      "scene": "vtsky",
+      "title": "파편",
+      "dur": 4.2,
+      "args": {
+        "mode": "vt",
+        "t0": 0.1,
+        "t1": 1.9,
+        "burst_t": 1.65,
+        "smoke_t": 2.0,
+        "burst_text": "파편이 덮친다"
+      },
+      "caption": "직접 맞지 않아도 파편이 비행기를 덮친다",
+      "hl": "파편",
+      "sfx": [
+        [
+          1.65,
+          "boom"
+        ]
+      ]
+    },
+    {
+      "scene": "vtcut",
+      "title": "진짜 문제",
+      "dur": 4.4,
+      "args": {
+        "g_t": 1.0,
+        "g_text": "발사 순간 약 2만 G",
+        "hl": "osc"
+      },
+      "caption": "진짜 문제는 쏘는 순간의 충격이었다",
+      "hl": "진짜 문제",
+      "sfx": [
+        [
+          1.0,
+          "hit_crunch"
+        ]
+      ]
+    },
+    {
+      "scene": "vtcut",
+      "title": "회전",
+      "dur": 4.6,
+      "args": {
+        "g_t": 0.0,
+        "g_text": "발사 순간 약 2만 G",
+        "spin_t": 0.4,
+        "spin_text": "1분에 3만 바퀴 가까이"
+      },
+      "caption": "강선 때문에 1분에 3만 바퀴 가까이 돈다",
+      "hl": "3만 바퀴",
+      "labels": [
+        {
+          "text": "진공관이 버텨야 했다",
+          "at": [
+            150,
+            292
+          ],
+          "t": 1.8,
+          "color": "cream"
+        }
+      ]
+    },
+    {
+      "scene": "stamp",
+      "title": "VT",
+      "dur": 4.2,
+      "args": {
+        "doc": "VT 신관",
+        "lines": [
+          "Variable Time(가변 시간)",
+          "진짜 기능을 숨기려 붙인 이름"
+        ],
+        "stamp": "기밀",
+        "at": 1.6
+      },
+      "caption": "이름은 VT, 진짜 기능을 숨긴 이름",
+      "hl": "VT"
+    },
+    {
+      "scene": "vtsky",
+      "title": "1943.1",
+      "dur": 4.2,
+      "args": {
+        "mode": "vt",
+        "dusk": true,
+        "t0": 0.2,
+        "t1": 2.4,
+        "smoke_t": 2.4
+      },
+      "caption": "1943년 1월 태평양, 첫 실전 성공",
+      "hl": "1943년 1월",
+      "sfx": [
+        [
+          2.15,
+          "boom"
+        ]
+      ],
+      "labels": [
+        {
+          "text": "미 해군 순양함 헬레나",
+          "at": [
+            72,
+            268
+          ],
+          "t": 0.6,
+          "color": "cream"
+        }
+      ]
+    },
+    {
+      "scene": "bigtext",
+      "title": "2,400발",
+      "dur": 4.4,
+      "args": {
+        "text": "2,400발",
+        "top": "적기 1대를 떨어뜨리는 데 든 포탄(평균)",
+        "sub": "→ 몇 발로 줄었다",
+        "sub2": "(미국 존스홉킨스대 APL 자료)",
+        "color": "gold"
+      },
+      "caption": "평균 2,400발이 몇 발로 줄었다",
+      "hl": "2,400발"
+    },
+    {
+      "scene": "vtsky",
+      "title": "1944.12",
+      "dur": 4.6,
+      "args": {
+        "mode": "ground",
+        "t0": 0.2,
+        "t1": 2.4,
+        "burst_t": 2.2,
+        "rings": true,
+        "height_text": "땅에 닿기 전",
+        "burst_text": "땅 위 공중에서 터짐"
+      },
+      "caption": "1944년 12월 벌지 전투, 땅 위에서도",
+      "hl": "땅 위",
+      "sfx": [
+        [
+          2.2,
+          "boom"
+        ]
+      ]
+    },
+    {
+      "scene": "bigtext",
+      "title": "3대 발명",
+      "dur": 4.4,
+      "args": {
+        "text": "3대 발명",
+        "top": "2차 세계대전",
+        "sub": "레이더 · 원자폭탄 · 근접신관",
+        "sub2": "(역사가들의 평가 · 미국 APL)",
+        "color": "cream"
+      },
+      "caption": "레이더·원자폭탄과 함께 꼽히는 발명",
+      "hl": "원자폭탄"
+    },
+    {
+      "scene": "vtsky",
+      "title": "질문",
+      "dur": 4.2,
+      "args": {
+        "mode": "vt",
+        "t0": 0.2,
+        "t1": 2.4,
+        "smoke_t": 2.4
+      },
+      "caption": "안 맞혀도 터지는 포탄, 알고 있었나요?",
+      "hl": "알고 있었나요",
+      "sfx": [
+        [
+          2.15,
+          "boom"
+        ]
+      ]
+    }
+  ],
+  "note": "원리 설명용 개략 그림입니다(실제 신관 구조·크기·비행 장면과 다름). 2차 세계대전 때 공개된 역사 자료만 다뤘습니다.",
+  "tags": [
+    "#밀리도트",
+    "#근접신관",
+    "#VT신관",
+    "#대공포",
+    "#원리과학",
+    "#2차세계대전",
+    "#shorts"
+  ],
+  "sources": [
+    "미국 존스홉킨스대 응용물리연구소(APL) 'Our Defining Innovations — Radio Proximity Fuze' https://www.jhuapl.edu/about/defining-innovations (VT 신관이라 불러 진짜 기능을 숨김, 함포 발사 20,000 g를 견딤, 적기 1대에 평균 2,400발 → 몇 발, 2,300만 개 이상 생산, 벌지 전투, 레이더·원자폭탄과 함께 전쟁의 가장 중요한 3대 개발로 평가)",
+    "APL 'Innovations and Breakthroughs' https://www.jhuapl.edu/about/history/innovations-and-breakthroughs (1942.1 시험 사격, 1943년 1월 USS 헬레나가 첫 실전 성공, 1944.12.29 패튼 편지·벌지 전투 지상 사용)",
+    "Wikipedia 'Proximity fuze' https://en.wikipedia.org/wiki/Proximity_fuze (발진기+안테나가 송신·수신 겸함, 반사파 도플러 신호 진폭이 크면 사이라트론이 기폭관 점화, 최대 20,000 g·30,000 rpm 가까이 회전, VT=variable time, 1944.12 벌지 전투 공중폭발)",
+    "Wikipedia 'USS Helena (CL-50)' https://en.wikipedia.org/wiki/USS_Helena_(CL-50) (1943.1.5 무렵 근접신관 5인치 포탄의 첫 실전 성공 사용)"
+  ],
+  "verified": "2026-12-07 curl·web-fetch로 원문 대조: APL Defining Innovations·Innovations and Breakthroughs(개발 기관 원문), 영문 위키 Proximity fuze 원문(wikitext)·USS Helena 원문. 작동 원리(전파 송수신·반사 신호 세기·문턱 넘으면 기폭)는 위키 원문, 2만 G는 APL+위키 일치, 3만 rpm 가까이는 위키 원문, 1943년 1월 첫 실전 성공은 APL+위키 일치(격추 대수는 출처끼리 달라 뺌), 2,400발→몇 발·3대 발명 평가는 APL 원문(자막에 출처 표기), 벌지 전투 1944년 12월은 APL+위키 일치. 생산 수량(2천만~2,300만)은 출처끼리 달라 뺌. 미 해군 NHHC는 인증서 오류로 열리지 않아 쓰지 않음. MD46 충격파·MD02 강선 원리, MD33 레이더 원리 설명은 반복하지 않음",
+  "post": {
+    "yt_title": "안 맞혀도 떨어뜨리는 포탄, 근접신관 #shorts",
+    "body": "2차 세계대전 때 대공포탄은 빠른 비행기를 직접 맞히기 어려웠고, 미리 정한 시간에 터지게 해도 조금만 어긋나면 헛방이었습니다.\n\n근접신관은 포탄 머리에 작은 무전기를 넣어 이 문제를 풀었습니다. 날아가며 전파를 쏘고 비행기에 맞고 돌아온 전파를 받습니다. 가까워질수록 돌아온 신호가 커지고, 일정한 문턱을 넘는 순간 터져 파편이 비행기를 덮칩니다.\n\n진짜 어려운 건 발사 순간이었습니다. 약 2만 G의 충격과 1분에 3만 바퀴 가까운 회전을 진공관이 버텨야 했습니다. 기능을 숨기려고 'VT(가변 시간)'라는 이름을 붙였고 1943년 1월 태평양에서 처음 실전에서 성공했습니다.\n\n개발 기관 자료에 따르면 적기 1대를 떨어뜨리는 데 평균 2,400발 들던 포탄이 몇 발로 줄었습니다. 1944년 12월 벌지 전투에서는 땅 위 공중에서 터뜨리는 데도 쓰였습니다.\n\n※ 미국 존스홉킨스대 APL 공개 자료·백과사전 기준, 그림은 개략도",
+    "insta": "안 맞혀도 터지는 포탄, 근접신관\n포탄 머리 속 작은 무전기가 전파를 쏘고 돌아온 신호가 충분히 세지면 터집니다.\n쏘는 순간 약 2만 G를 견뎌야 했던 진공관 이야기까지.\n\n※ 미국 APL 공개 자료 기준, 그림은 개략도",
+    "question": "안 맞혀도 터지는 포탄, 알고 있었나요?"
+  }
+}
