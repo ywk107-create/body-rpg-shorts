@@ -65,6 +65,7 @@ import kit_65_66; SCENES.update(kit_65_66.KIT)  # 65편 재난문자(alertpop·c
 import kit_67_68; SCENES.update(kit_67_68.KIT)  # 67편 애프터버너(jetcut·tradeoff), 68편 물집(blister)
 import kit_69_70; SCENES.update(kit_69_70.KIT)  # 69편 근접신관(vtsky·vtcut·vtsignal), 70편 현충일(graves·halfmast·memline)
 import kit_71_72; SCENES.update(kit_71_72.KIT)  # 71편 동서남북 끝(geowide: 넓은 해안선·독도)
+import kit_73_74; SCENES.update(kit_73_74.KIT)  # 73편 C-130 공중투하(holdcut·dropzone), 74편 건빵(kanpan)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 

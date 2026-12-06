@@ -1,0 +1,482 @@
+{
+ "id": "MD73",
+ "series": "병기 해부",
+ "sub": "C-130",
+ "title": "19톤을 하늘에서? C-130 수송기는 짐을 어떻게 떨어뜨릴까",
+ "thumb": {
+  "lines": [
+   "19톤을",
+   "하늘에서?"
+  ],
+  "hl": "19톤",
+  "beat": 0,
+  "t": 1.6
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "하늘의 택배",
+   "dur": 4.8,
+   "args": {
+    "shot": "c130_drop",
+    "bg": "day",
+    "speed": 0.8,
+    "chip": {
+     "text": "최대 약 19톤",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.6,
+     "color": "gold"
+    }
+   },
+   "caption": "약 19톤 짐을 하늘에서 떨어뜨린다?",
+   "hl": "19톤",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ],
+    [
+     0.6,
+     "pop_8bit"
+    ]
+   ],
+   "bgm": "battle2"
+  },
+  {
+   "scene": "arms",
+   "title": "시작",
+   "dur": 4.8,
+   "args": {
+    "shot": "c130_hook",
+    "bg": "day",
+    "chip": {
+     "text": "1951년 미 공군 요구",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.5,
+     "color": "cyan"
+    }
+   },
+   "caption": "시작은 6·25전쟁, 짧은 활주로였다",
+   "hl": "6·25전쟁",
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "C-130",
+   "dur": 5.0,
+   "args": {
+    "shot": "c130_hook",
+    "bg": "day",
+    "hold": 0,
+    "callouts": [
+     {
+      "text": "프로펠러 엔진 4개",
+      "at": [
+       200,
+       118
+      ],
+      "xy": [
+       197,
+       172
+      ],
+      "t": 0.5,
+      "color": "gold",
+      "num": 1
+     },
+     {
+      "text": "뒤쪽 램프 문",
+      "at": [
+       20,
+       250
+      ],
+      "xy": [
+       112,
+       186
+      ],
+      "t": 1.6,
+      "color": "cyan",
+      "num": 2
+     }
+    ]
+   },
+   "caption": "1954년 첫 비행, 70여 개국이 쓴다",
+   "hl": "1954년",
+   "sfx": [
+    [
+     0.5,
+     "pop_8bit"
+    ],
+    [
+     1.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "의장",
+   "dur": 4.8,
+   "args": {
+    "mode": "rig",
+    "n": 5,
+    "top": "화물 의장"
+   },
+   "caption": "화물마다 낙하산을 묶어 포장한다",
+   "hl": "낙하산",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "낙하산 묶음",
+     "at": [
+      90,
+      176
+     ],
+     "t": 0.6,
+     "until": 4.8,
+     "color": "gold",
+     "to": [
+      48,
+      236
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "줄 걸기",
+   "dur": 4.6,
+   "args": {
+    "mode": "rig",
+    "n": 5,
+    "line_t": 0.5,
+    "hl": "line"
+   },
+   "caption": "낙하산 줄은 기체 안 와이어에 건다",
+   "hl": "와이어",
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "천장 와이어",
+     "at": [
+      150,
+      172
+     ],
+     "t": 0.8,
+     "until": 4.6,
+     "color": "gold",
+     "to": [
+      150,
+      212
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "램프",
+   "dur": 4.8,
+   "args": {
+    "mode": "drop",
+    "n": 5,
+    "ramp_t": 0.5,
+    "hl": "ramp"
+   },
+   "caption": "투하 10분 전, 꼬리 램프가 열린다",
+   "hl": "10분 전",
+   "sfx": [
+    [
+     0.5,
+     "whoosh_soft"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "램프 열림",
+     "at": [
+      200,
+      300
+     ],
+     "t": 1.6,
+     "until": 4.8,
+     "color": "gold",
+     "to": [
+      220,
+      272
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "dropzone",
+   "title": "진짜 문제",
+   "dur": 5.2,
+   "args": {
+    "mode": "miss",
+    "n": 12,
+    "t0": 0.5,
+    "gap": 0.12,
+    "miss_text": "몇 초 어긋나면",
+    "ring_text": "투하 지역"
+   },
+   "caption": "진짜 어려운 건 타이밍이다",
+   "hl": "타이밍",
+   "sfx": [
+    [
+     0.5,
+     "alarm_2tone"
+    ]
+   ],
+   "trans": "flash"
+  },
+  {
+   "scene": "dropzone",
+   "title": "수백 m",
+   "dur": 4.4,
+   "args": {
+    "mode": "miss",
+    "n": 12,
+    "t0": 0.0,
+    "gap": 0.0,
+    "miss_text": "수백 m 빗나감",
+    "ring_text": "투하 지역"
+   },
+   "caption": "몇 초만 어긋나도 수백 m 빗나간다",
+   "hl": "수백 m",
+   "sfx": [
+    [
+     0.3,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "초록불",
+   "dur": 4.8,
+   "args": {
+    "mode": "drop",
+    "n": 5,
+    "ramp_t": -3,
+    "light_t": 0.6,
+    "hl": "strap"
+   },
+   "caption": "초록불이 켜지면 묶어 둔 끈을 자른다",
+   "hl": "초록불",
+   "sfx": [
+    [
+     0.6,
+     "lock_beep"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "초록불",
+     "at": [
+      150,
+      168
+     ],
+     "t": 0.8,
+     "until": 4.8,
+     "color": "hud",
+     "to": [
+      174,
+      220
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "미끄러짐",
+   "dur": 4.8,
+   "args": {
+    "mode": "drop",
+    "n": 5,
+    "ramp_t": -3,
+    "light_t": -2,
+    "cut_t": 0.4,
+    "pan": 60
+   },
+   "caption": "화물은 중력으로 미끄러져 나간다",
+   "hl": "중력",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "펼침",
+   "dur": 4.6,
+   "args": {
+    "mode": "drop",
+    "n": 5,
+    "ramp_t": -3,
+    "light_t": -3,
+    "cut_t": 0.0,
+    "pan": 120
+   },
+   "caption": "걸어 둔 줄이 당겨지며 낙하산이 펴진다",
+   "hl": "낙하산",
+   "sfx": [
+    [
+     0.8,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "holdcut",
+   "title": "무거운 짐",
+   "dur": 5.2,
+   "args": {
+    "mode": "heavy",
+    "ramp_t": -3,
+    "pull_t": 0.5
+   },
+   "caption": "무거운 짐은 낙하산이 끌어낸다",
+   "hl": "끌어낸다",
+   "sfx": [
+    [
+     0.5,
+     "whoosh_rise"
+    ],
+    [
+     1.6,
+     "boom"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "끌어내는 낙하산",
+     "at": [
+      190,
+      330
+     ],
+     "t": 1.0,
+     "until": 3.0,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "scene": "dropzone",
+   "title": "착지",
+   "dur": 5.0,
+   "args": {
+    "mode": "land",
+    "n": 12,
+    "t0": 0.4,
+    "gap": 0.2,
+    "ring_text": "중심에서 200야드 안"
+   },
+   "caption": "공군 훈련, 화물 12개 모두 목표 안에",
+   "hl": "12개",
+   "sfx": [
+    [
+     0.4,
+     "coin_get"
+    ]
+   ],
+   "labels": [
+    {
+     "text": "2023년 2월 훈련",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.2,
+     "until": 5.0,
+     "color": "cyan"
+    }
+   ]
+  },
+  {
+   "scene": "bignum",
+   "title": "사람도",
+   "dur": 4.6,
+   "args": {
+    "value": 92,
+    "unit": "명",
+    "top": "C-130J-30 낙하산 강하 인원",
+    "sub": "최대 · 미 공군 자료",
+    "bg": "dark"
+   },
+   "caption": "C-130J-30은 강하 인원 92명까지",
+   "hl": "92명",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 5.2,
+   "args": {
+    "shot": "c130_drop",
+    "bg": "day",
+    "speed": 0.6
+   },
+   "caption": "하늘에서 받고 싶은 보급품은?",
+   "hl": "보급품",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ],
+   "bgm": "daily2"
+  }
+ ],
+ "sources": [
+  "미 공군 C-130 Hercules 팩트시트(웹 아카이브 2024) https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1555054/c-130-hercules/ (airdrop loads up to 42,000 pounds, rough dirt strips, aft loading ramp, design specification 1951·still in production, four turboprop, C-130J-30: 24 CDS bundles·128 combat troops·92 paratroopers)",
+  "Air & Space Forces Magazine 2024 'Workhorse of the Air: C-130 Celebrates 70 Years Since First Flight' https://www.airandspaceforces.com/c-130-hercules-70-years-first-flight/ (1951 요구: 6·25전쟁 때 짧은 활주로 착륙 문제, 1954.8.23 첫 비행, 70개국 운용)",
+  "Stars and Stripes 2024.8.28 https://www.stripes.com/branches/air_force/2024-08-28/c-130-70th-anniversary-legacy-future-15004591.html (1954.8.23 첫 비행, 70개국 이상 사용)",
+  "문화일보 2023.2.8 공군 대량화물 투하훈련(공군 제공) https://www.munhwa.com/article/11343095 (화물 의장, 낙하산 줄을 기체 와이어에 연결, 투하 10분 전 램프 개방, 그린라이트·끈 절단, 줄이 당겨지며 낙하산 펼침, 몇 초 어긋나면 수백 m, 12개 모두 DZ 중심 200야드 안)",
+  "GlobalSecurity 'Airdrop Equipment Delivery' https://www.globalsecurity.org/military/ops/airborne-equipment.htm (parachutes pull the load up to 42,000 pounds; Container Delivery System uses the force of gravity, 1~16 bundles)",
+  "세계일보 2026.9.27 박수찬의 軍 https://www.segye.com/newsView/20260926506027 (공군 C-130H 1988~1990년대 도입분, C-130J 2014년 도입)"
+ ],
+ "note": "공개 자료 기준(2026년 12월). 3D·단면 그림은 이해를 돕는 개략 모형이며 실제 기체 내부·화물 배치·투하 절차 세부와 다릅니다. 19톤은 미 공군 자료의 공중투하 최대 42,000파운드를 톤으로 바꾼 값입니다.",
+ "tags": [
+  "#밀리도트",
+  "#C130",
+  "#수송기",
+  "#공중투하",
+  "#허큘리스",
+  "#병기해부",
+  "#shorts"
+ ],
+ "verified": "2026-12-07 curl·web-fetch로 원문 대조: 미 공군 팩트시트(웹아카이브, 42,000파운드·1951·램프·C-130J-30 92명), Air & Space Forces 2024(6·25전쟁 짧은 활주로·1954.8.23·70개국), Stars and Stripes 2024(70개국 이상), 문화일보 2023.2.8 공군 제공 기사(의장·와이어·10분 전 램프·그린라이트·끈 절단·수백 m·200야드 안 12개), GlobalSecurity(CDS 중력·낙하산이 끌어냄). 부대명·훈련장 위치·투하 고도·주기는 뺌. 한국 공군 C-130 대수는 출처 엇갈려 뺌",
+ "post": {
+  "yt_title": "19톤을 하늘에서? C-130 수송기는 짐을 어떻게 떨어뜨릴까 #shorts",
+  "body": "C-130 허큘리스는 공중투하로 최대 42,000파운드(약 19톤)까지 떨어뜨릴 수 있습니다(미 공군 자료).\n시작은 1951년, 6·25전쟁 때 짧은 활주로에 내리기 힘들었던 수송기 문제를 풀려고 미 공군이 요구한 데서 출발했고 1954년 8월 23일 처음 날았습니다. 지금은 70여 개국이 씁니다.\n\n하늘에서 짐을 떨어뜨리는 순서\n① 화물마다 낙하산을 묶어 포장(의장)하고 낙하산 줄은 기체 안 와이어에 겁니다.\n② 투하 10분쯤 전 꼬리 쪽 램프 문이 열립니다.\n③ 초록불이 켜지면 화물을 묶어 둔 끈을 자르고 화물은 중력으로 미끄러져 나갑니다.\n④ 걸어 둔 줄이 당겨지면서 낙하산이 펴집니다. 아주 무거운 짐은 낙하산이 끌어냅니다.\n\n신호가 몇 초만 어긋나도 떨어지는 곳이 수백 m 달라집니다. 2023년 2월 공군 훈련에서는 C-130에서 떨어뜨린 화물 12개가 모두 목표 중심 200야드 안에 내려앉았습니다.\n사람도 태웁니다. C-130J-30은 낙하산 강하 인원을 최대 92명까지 실을 수 있습니다.\n\n※ 공개 자료(미 공군·언론) 기준, 2026년 12월. 그림은 개략도입니다.",
+  "insta": "하늘에서 19톤을 떨어뜨리는 수송기, C-130 허큘리스 🪂\n램프를 열고 초록불에 끈을 자르면 화물이 중력으로 미끄러져 나가고 걸어 둔 줄이 낙하산을 펼칩니다.\n몇 초만 늦어도 수백 m 빗나간다고 해요.\n\n※ 공개 자료 기준(2026년 12월)",
+  "question": "하늘에서 받고 싶은 보급품, 뭐가 있을까요?"
+ }
+}
