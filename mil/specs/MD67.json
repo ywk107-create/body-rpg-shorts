@@ -1,0 +1,357 @@
+{
+ "id": "MD67",
+ "series": "병기 해부",
+ "sub": "애프터버너",
+ "title": "엔진 뒤에서 연료를 또 태운다? 애프터버너는 왜 불을 뿜을까",
+ "thumb": {
+  "lines": [
+   "엔진 뒤에서",
+   "또 태운다?"
+  ],
+  "hl": "또 태운다",
+  "beat": 3,
+  "t": 1.6
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "꼬리의 불",
+   "dur": 4.6,
+   "args": {
+    "shot": "f15k_arm",
+    "bg": "day",
+    "chip": {
+     "text": "애프터버너",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.5,
+     "color": "gold"
+    }
+   },
+   "caption": "엔진 뒤에서 연료를 한 번 더 태운다고?",
+   "hl": "한 번 더",
+   "sfx": [
+    [
+     0.1,
+     "whoosh_rise"
+    ],
+    [
+     0.5,
+     "pop_8bit"
+    ]
+   ],
+   "bgm": "battle2"
+  },
+  {
+   "scene": "jetcut",
+   "title": "보통 엔진",
+   "dur": 5.2,
+   "args": {
+    "tags": [
+     {
+      "part": "intake",
+      "t": 0.3
+     },
+     {
+      "part": "comp",
+      "t": 0.8
+     },
+     {
+      "part": "burner",
+      "t": 1.4
+     },
+     {
+      "part": "turbine",
+      "t": 2.0
+     }
+    ],
+    "hl": "burner"
+   },
+   "caption": "연소기는 압축기와 터빈 사이에 있다",
+   "hl": "연소기",
+   "sfx": [
+    [
+     1.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "jetcut",
+   "title": "남은 공기",
+   "dur": 5.2,
+   "args": {
+    "air_t": 0.6,
+    "tags": [
+     {
+      "part": "turbine",
+      "t": 0.0
+     }
+    ]
+   },
+   "caption": "터빈 앞 엔진은 들이마신 산소를 거의 안 쓴다",
+   "hl": "산소",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "jetcut",
+   "title": "한 번 더",
+   "dur": 5.0,
+   "args": {
+    "ab_t": 0.8,
+    "air_t": 0.0,
+    "tags": [
+     {
+      "part": "ab",
+      "t": 0.2,
+      "up": true
+     },
+     {
+      "part": "ring",
+      "t": 1.2,
+      "text": "연료 분사",
+      "up": false,
+      "color": "gold"
+     }
+    ],
+    "hl": "ab"
+   },
+   "caption": "남은 산소에 연료를 뿌려 또 태우면",
+   "hl": "또 태우면",
+   "sfx": [
+    [
+     0.8,
+     "zap"
+    ],
+    [
+     1.2,
+     "boom"
+    ]
+   ],
+   "trans": "flash"
+  },
+  {
+   "scene": "jetcut",
+   "title": "추력",
+   "dur": 5.0,
+   "args": {
+    "ab_t": 0.2,
+    "tags": [
+     {
+      "part": "ab",
+      "t": 0.0,
+      "text": "애프터버너",
+      "color": "gold",
+      "up": true
+     }
+    ]
+   },
+   "caption": "뒤로 뿜는 가스가 더 빨라져 추력이 늘어난다",
+   "hl": "추력",
+   "sfx": [
+    [
+     0.3,
+     "launch_roar"
+    ]
+   ]
+  },
+  {
+   "scene": "jetcut",
+   "title": "불꽃 유지",
+   "dur": 5.4,
+   "args": {
+    "ab_t": 0.0,
+    "tags": [
+     {
+      "part": "ring",
+      "t": 0.3,
+      "text": "연료 분사",
+      "up": true,
+      "color": "gold"
+     },
+     {
+      "part": "holder",
+      "t": 1.2,
+      "text": "화염 홀더",
+      "up": false,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "연료 분사기와 불꽃을 잡는 화염 홀더가 달린다",
+   "hl": "화염 홀더",
+   "sfx": [
+    [
+     1.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "jetcut",
+   "title": "노즐",
+   "dur": 5.4,
+   "args": {
+    "ab_t": 1.4,
+    "hl": "nozzle",
+    "tags": [
+     {
+      "part": "nozzle",
+      "t": 0.3
+     }
+    ]
+   },
+   "caption": "더 뜨거운 배기에 맞춰 노즐 출구도 넓어진다",
+   "hl": "노즐",
+   "sfx": [
+    [
+     1.4,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "tradeoff",
+   "title": "대가",
+   "dur": 5.0,
+   "args": {
+    "t0": 0.3
+   },
+   "caption": "추력은 늘지만 연료는 훨씬 더 먹는다",
+   "hl": "훨씬 더",
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ],
+    [
+     1.0,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "웨트와 드라이",
+   "dur": 5.0,
+   "args": {
+    "text": "WET / DRY",
+    "top": "영어 표현",
+    "sub": "켜면 wet, 끄면 dry"
+   },
+   "caption": "켠 상태는 '웨트', 끈 상태는 '드라이'라고 한다",
+   "hl": "웨트",
+   "trans": "push",
+   "sfx": [
+    [
+     0.2,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "dogfight",
+   "title": "음속 벽",
+   "dur": 5.0,
+   "args": {
+    "time": "day",
+    "burner": 1.0,
+    "jet": true
+   },
+   "caption": "음속 근처의 급증하는 공기저항을 넘으려면",
+   "hl": "공기저항",
+   "sfx": [
+    [
+     0.3,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "콩코드",
+   "dur": 5.4,
+   "args": {
+    "text": "콩코드",
+    "top": "초음속 여객기도 달았다",
+    "sub": "순항 땐 끈다. 안 그러면 유럽에 닿기 전 연료가 바닥"
+   },
+   "caption": "초음속 여객기 콩코드는 순항 땐 끈다",
+   "hl": "콩코드",
+   "trans": "dither"
+  },
+  {
+   "scene": "jetcut",
+   "title": "정리",
+   "dur": 5.4,
+   "args": {
+    "ab_t": 0.5,
+    "air_t": 0.0,
+    "tags": [
+     {
+      "part": "ab",
+      "t": 0.5,
+      "text": "애프터버너",
+      "color": "gold",
+      "up": true
+     }
+    ]
+   },
+   "caption": "남은 산소로 한 번 더 태워 순간 추력을 얻는다",
+   "hl": "순간 추력",
+   "sfx": [
+    [
+     0.5,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 4.8,
+   "args": {
+    "shot": "f15k_hook",
+    "bg": "dawn"
+   },
+   "caption": "전투기 꼬리의 불꽃, 직접 본 적 있나요?",
+   "hl": "직접 본 적",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "NASA Glenn 'Afterburning Turbojet' https://www.grc.nasa.gov/www/K-12/airplane/aturba.html (2021.5.13 갱신: 켜면 확장 노즐 안 화염 홀더 고리를 통해 연료를 분사해 추력을 더함, 꺼면 기본 터보제트, 더 많은 추력·훨씬 많은 연료, 음속 부근 항력 급증을 넘으려는 전투기·콩코드에 사용, 콩코드는 순항 때 끔)",
+  "NASA Glenn 'Afterburning Jet Thrust' https://www.grc.nasa.gov/www/K-12/airplane/turbab.html (뜨거운 배기는 같은 질량 유량에 더 큰 유로 면적이 필요해 가변 형상 노즐, 노즐이 더 무겁고 복잡)",
+  "NASA Glenn 'Burner' https://www.grc.nasa.gov/www/k-12/airplane/burner.html (연소기는 압축기와 동력 터빈 사이)",
+  "Wikipedia 'Afterburner' https://en.wikipedia.org/wiki/Afterburner (터빈 앞 엔진은 흡입 산소를 거의 쓰지 않아 남은 산소로 많은 연료를 태울 수 있음, 주로 배기를 더 높은 속도로 가속해 추력을 높임, 켠 상태 wet·끈 상태 dry)"
+ ],
+ "note": "원리 설명용 개략 그림입니다(실제 엔진 구조·크기와 다름). 추력·연료 증가량은 엔진마다 달라 수치를 싣지 않았습니다.",
+ "tags": [
+  "#밀리도트",
+  "#애프터버너",
+  "#제트엔진",
+  "#전투기",
+  "#병기해부",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "verified": "2026-12-07 web-fetch로 원문 대조: NASA Glenn aturba·turbab·burner 페이지, 영문 위키 Afterburner. 연소기 위치·터빈 앞 엔진은 산소를 거의 안 씀·분사 연료·화염 홀더·노즐 확대·많은 연료·음속 항력·콩코드 순항 때 끔·wet/dry 확인. 추력 증가율(%)과 연료 소모 배수는 출처마다 달라 뺌. 한국군 기종별 수치 싣지 않음. MD40(G포스)·MD34(스텔스) 내용 반복 없음",
+ "post": {
+  "yt_title": "엔진 뒤에서 연료를 또 태운다? 애프터버너 #shorts",
+  "body": "전투기 꼬리에서 뿜는 불꽃은 애프터버너입니다. 엔진 뒤에서 연료를 한 번 더 태운다는데, 어떻게 가능할까요?\n\n보통 제트엔진의 연소기는 압축기와 터빈 사이에 있습니다. 그런데 터빈 앞쪽 엔진은 들이마신 산소를 거의 쓰지 않아서, 배기에 쓰지 않은 산소가 남아 있습니다.\n\n애프터버너는 이 남은 산소에 연료를 더 뿌려 태웁니다. 배기가스가 더 빨라지니 추력이 늘어납니다. 불꽃이 꺼지지 않게 잡아 주는 화염 홀더가 있고, 뜨거워진 배기에 맞춰 노즐도 넓게 열립니다.\n\n대신 연료를 훨씬 더 많이 먹습니다. 그래서 음속 근처에서 공기저항이 확 늘어나는 구간을 넘어야 하는 전투기에 쓰입니다. 초음속 여객기 콩코드도 달았지만 순항 때는 껐습니다. 켜면 연료가 모자라 유럽에 닿지 못했기 때문입니다.\n\n켠 상태를 '웨트', 끈 상태를 '드라이'라고 부릅니다.",
+  "insta": "엔진 뒤에서 연료를 또 태운다고? 애프터버너 🔥\n\n✈️ 터빈 앞 엔진은 산소를 거의 안 씀 → 배기에 남은 산소\n⛽ 거기에 연료를 더 뿌려 또 태움\n🚀 배기가 빨라져 추력 증가\n🔥 화염 홀더가 불꽃을 잡아 줌, 노즐도 넓게 열림\n⚠️ 대신 연료는 훨씬 더 먹음\n🛫 콩코드도 달았지만 순항 땐 껐음",
+  "question": "💬 전투기 꼬리의 불꽃, 직접 본 적 있나요?"
+ }
+}
