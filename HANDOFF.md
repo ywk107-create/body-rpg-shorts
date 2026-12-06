@@ -82,7 +82,7 @@
 - 해상 `assets_sea.py`: ddg_sail·ddg_hook·ddg_vls, sub_hook·sub_dive·sub_surface, lph_hook·lph_heli
 - 항공 `assets_air.py`: fa50_hook·fa50_fly·fa50_takeoff, kf21_hook·kf21_front, surion_hook·surion_land, msl_fly·msl_launch·msl_cut
 - 방공·지상 D `assets_ad.py`(시트 `out/shots/contact_ad.png`): biho_hook·biho_fire, chunma_hook·chunma_fire, shingung_hook·shingung_aim, hyungung_hook·hyungung_top(상부 공격 궤적), pac3_hook·pac3_raise, k10_hook·k10_feed(K9에 컨베이어 급탄), redback_hook·redback_ramp, kltv_hook·kltv_drive(둔덕 넘기), k105_hook·k105_deploy — topics 15·18·16·17·68·8·10·79·425
-- 해군 소형 `assets_navy.py`(시트 `out/shots/contact_navy.png`): pkm_hook·pkm_run(참수리 고속 항주), pkg_hook·pkg_fire(윤영하급 해성 발사), haesung_hook(발사관 발사)·haesung_skim(해면 저공), torp_hook·torp_run(물속 주행), kaav_hook·kaav_land(물 위→상륙), mcm_hook·mcm_rov(소해함 무인잠수정 내림) — topics 47·49·50·51·53·131·429·430
+- 해군 소형 `assets_navy.py`(시트 `out/shots/contact_navy.png`): pkm_hook·pkm_run(참수리 고속 항주), pkg_hook·pkg_fire(윤영하급 해성 발사), haesung_hook(윤영하급 갑판 발사관에서 발사)·haesung_skim(해면 저공), torp_hook·torp_run(물속 주행), kaav_hook·kaav_land(물 위→상륙), mcm_hook·mcm_rov(소해함 무인잠수정 내림) — topics 47·49·50·51·53·131·429·430
 - 대본에서 쓰려면 그 샷을 그리는 장면이 `mil/scenes.py`에 등록돼 있어야 함(현재 K9·TEL·VLS만). 새 장비 장면은 편 만들 때 추가
 - GPU RTX 2060 → `MIL_GPU=OPTIX`, 10샷 약 5분. 렌더 로그는 `<출력폴더>/bpy.log`
 

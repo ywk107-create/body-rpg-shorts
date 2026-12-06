@@ -15,12 +15,13 @@ import assets_air as AIR
 import assets_ad as AD
 
 R = math.radians
+LIGHTS.setdefault("sea_b", dict(LIGHTS["sea"], sun_az=315))  # 해가 카메라 뒤: 물 반사 번쩍임 없이
 LIGHTS.setdefault("under", dict(sun_el=72, sun_az=150, sun_col=(0.55, 0.85, 0.95), sun_str=2.2, sky=0.0, rim_col=(0.45, 0.85, 1.0), rim=420,
                                 world=(0.012, 0.07, 0.085)))
 
 def _M():
     M = {**AIR._m(), **S._mats()}
-    M.update(NAVY=mat((0.30, 0.32, 0.34), 0.55, 0.1), NAVY_L=mat((0.40, 0.42, 0.44), 0.5, 0.1), SAND=mat((0.55, 0.49, 0.35), 0.9),
+    M.update(NAVY=mat((0.15, 0.16, 0.17), 0.55, 0.1), NAVY_L=mat((0.23, 0.24, 0.25), 0.5, 0.1), SAND=mat((0.55, 0.49, 0.35), 0.9),
              ORG=mat((0.85, 0.42, 0.06), 0.5), BUB=mat((0.75, 0.88, 0.92), 0.2), TORP=mat((0.08, 0.09, 0.08), 0.45, 0.3))
     return M
 
@@ -38,7 +39,13 @@ def tube_launch(k, key, t, t0, acc, v0, far, dt=0.02, r0=1.0, grow=3.0):
     AD.hide_tree(rk, dist(t) > far); AD.flames(rk, t0 <= t and dist(t) < far, t)
     bpy.context.view_layer.update()
     Mw = rk.parent.matrix_world @ rk.matrix_parent_inverse
-    AD.smoke_path(k, lambda tau: Mw @ (Vector(rk["loc0"]) + Vector((dist(tau) - L * 0.55, 0, 0))), t, t0, dt=dt, grow=grow, r0=r0)
+    path = lambda tau: Mw @ (Vector(rk["loc0"]) + Vector((dist(tau) - L * 0.55, 0, 0)))
+    for i, sm in enumerate(k["smoke"]):  # 뒤로 갈수록 퍼지고 흩어지는 연기(크기·위치 불규칙)
+        tau = t - i * dt
+        if tau < t0: sm.location = (0, 0, -60); continue
+        age = i * dt; g = (r0 + grow * age) * (0.75 + 0.5 * abs(math.sin(i * 7.31)))
+        j = Vector((math.sin(i * 12.9), math.sin(i * 4.7 + 1), math.sin(i * 9.1 + 2))) * (0.25 * g * sm.dimensions.x / max(1e-6, sm.scale.x))
+        sm.location = path(tau) + j + Vector((0, 0, 0.6 * age * age * r0 * 0.1)); sm.scale = (g, g, g)
     return t >= t0
 
 def gun40(name, x, z, M, par, s=1.0):
@@ -134,12 +141,12 @@ def build_pkg(speed=2.6, wake=True, fire=False):
     box("g40_h", (-2.4, 0, az + 0.15), (0.3, 0.24, 0.16), N, g2, bevel=0.04)
     for s in (-1, 1): cyl(f"g40_br{s}", (-2.72, s * 0.05, az + 0.18), 0.012, 0.36, M["DK"], "X", g2, verts=8)
     k = dict(root=root, gun=gun, g40=g2, radar=rad, bridge=bpy.data.objects["brg"], cans=cans)
-    if fire:  # 오른쪽 위 발사관에서 해성 1발
-        c = cans[3]; bpy.context.view_layer.update(); p = c.matrix_world.translation
+    if fire:  # 오른쪽(-Y, 카메라 쪽) 위 발사관에서 해성 1발
+        c = cans[1]; bpy.context.view_layer.update(); p = c.matrix_world.translation
         rot = tuple(c.rotation_euler); c.rotation_euler = (0, 0, 0); bpy.context.view_layer.update()
         ms = AD.mini_msl("msl", p.x + 0.3, p.y, p.z + 0.0, 0.55, 0.018, c, M, body="WH", fl=0.35)
-        c.rotation_euler = rot; k["msl"] = ms; ms["loc0"] = tuple(ms.location); k["cap"] = bpy.data.objects["cap11"]
-        AIR.smoke(k, 60, M, 0.06)
+        c.rotation_euler = rot; k["msl"] = ms; ms["loc0"] = tuple(ms.location); k["cap"] = bpy.data.objects["cap-11"]
+        AIR.smoke(k, 80, M, 0.06)
     return sea(k, -L / 2, L / 2, B, speed, wake)
 
 def pkg_cruise(k, t):
@@ -153,7 +160,7 @@ PKG_IGN = 1.0
 def pkg_fire(k, t):
     bob(k, t, roll=0.6, pitch=0.3, heave=0.008); k["radar"].rotation_euler[2] = t * 3.0
     k["cap"].hide_render = t >= PKG_IGN
-    ign = tube_launch(k, "msl", t, PKG_IGN, acc=9.0, v0=2.0, far=40, r0=0.8, grow=1.5)
+    ign = tube_launch(k, "msl", t, PKG_IGN, acc=9.0, v0=2.0, far=40, dt=0.014, r0=0.5, grow=3.2)
     return {"ign": ign, "msl": k["msl"]}
 
 # ================= 해성 함대함 미사일 (1단위=1m, 외형 단순화) =================
@@ -194,35 +201,6 @@ def hs_skim(k, t):
     for i, s in enumerate(k["smoke"]):  # 미사일 뒤로 흩어지는 배기
         d = (t * 6 + i * 0.6) % 14.0; s.location = (-2.6 - d, 0.02 * math.sin(i), 2.2 + 0.05 * math.sin(i * 1.3)); g = 0.6 + d * 0.18; s.scale = (g, g, g)
     return {}
-
-def build_hs_launch():
-    """발사대 근접: 갑판 일부 + 경사 발사관 2개, 위쪽 관에서 부스터 점화 발사"""
-    M = _M(); N = M["NAVY"]; k = {}
-    root = empty("deck", (0, 0, 0)); k["root"] = root
-    box("deck", (0, 0, -0.1), (16, 8, 0.2), M["DECK"], root, bevel=0)
-    box("rail", (0, -3.9, 0.45), (16, 0.06, 0.06), M["NAVY_L"], root, bevel=0)
-    for i in range(9): box(f"post{i}", (-7 + i * 1.75, -3.9, 0.22), (0.05, 0.05, 0.45), M["NAVY_L"], root, bevel=0)
-    box("lbase", (0, 0, 0.35), (4.2, 2.6, 0.7), M["NAVY_L"], root, bevel=0.06)
-    piv = empty("lpiv", (-2.6, 0, 0.9), root)
-    for j in range(2):
-        zc = 1.25 + j * 1.0
-        box(f"can{j}", (0.6, 0, zc), (6.6, 1.0, 0.9), N, piv, bevel=0.06)
-        for xx in (-1.8, 0.6, 3.0): box(f"ring{j}{xx}", (xx, 0, zc), (0.12, 1.06, 0.96), M["NAVY_L"], piv, bevel=0.02)
-        box(f"cap{j}", (3.93, 0, zc), (0.06, 0.82, 0.74), mat((0.6, 0.6, 0.58), 0.7), piv, bevel=0)
-    m = haesung("hs", M, piv, 0.75, 2.25, booster=True); m["L"] = 6.0
-    piv.rotation_euler = (0, R(-16), 0)
-    m["loc0"] = tuple(m.location); k["msl"] = m; k["cap"] = bpy.data.objects["cap1"]; k["front"] = bpy.data.objects["cap0"]
-    AIR.smoke(k, 70, M, 0.32)
-    bpy.ops.object.light_add(type="POINT", location=(-4.5, 0, 3.0)); fl = bpy.context.object; fl.data.energy = 0; fl.data.color = (1, 0.6, 0.3)
-    fl.data.shadow_soft_size = 1.0; k["fl_light"] = fl
-    return k
-
-HS_IGN = 0.9
-def hs_launch(k, t):
-    k["cap"].hide_render = t >= HS_IGN
-    ign = tube_launch(k, "msl", t, HS_IGN, acc=34.0, v0=6.0, far=260, dt=0.022, r0=0.8, grow=1.4)
-    k["fl_light"].data.energy = (3000 + 800 * math.sin(t * 40)) * max(0.0, 1 - (t - HS_IGN) / 1.6) if ign else 0
-    return {"ign": ign, "msl": k["msl"]}
 
 # ================= 경어뢰 (1단위=1m, 일반형 단순화) =================
 def build_torp(run_mode=False):
@@ -341,7 +319,7 @@ def build_mcm(speed=0.6, wake=True):
     arm = box("cr_arm", (-2.25, 0.25, sz + 0.42), (1.35, 0.07, 0.07), M["YEL"], cpiv, rot=(0, R(-14), 0), bevel=0.01)
     tip = empty("cr_tip", (-2.9, 0.25, sz + 0.58), cpiv)
     rov = empty("rov", (-2.3, 0.0, sz + 0.1), root)
-    box("rov_b", (-2.3, 0.0, sz + 0.1), (0.34, 0.18, 0.14), M["ORG"], rov, bevel=0.02)
+    box("rov_b", (-2.3, 0.0, sz + 0.1), (0.4, 0.22, 0.16), M["ORG"], rov, bevel=0.02)
     for s in (-1, 1): cyl(f"rov_t{s}", (-2.47, s * 0.08, sz + 0.1), 0.03, 0.06, M["DK"], "X", rov, verts=10)
     cable = cyl("cable", (0, 0, 0), 0.006, 1.0, M["DK"], "Z", None, verts=6)
     for s in (-1, 1): box(f"reel{s}", (-2.6, s * 0.35, sz + 0.08), (0.2, 0.16, 0.16), M["NAVY_L"], root, bevel=0.02)
@@ -357,7 +335,7 @@ def mcm_rov(k, t):
     bob(k, t, roll=0.7, pitch=0.3, heave=0.008); k["radar"].rotation_euler[2] = t * 3.0
     k["crane"].rotation_euler[2] = R(80) * ease((t - 0.2) / 1.2)
     bpy.context.view_layer.update(); tp = k["tip"].matrix_world.translation.copy()
-    lift = ease(t / 0.6) * 0.45; down = 1.25 * ease((t - 1.5) / 1.8)
+    lift = ease(t / 0.6) * 0.45; down = 0.78 * ease((t - 1.5) / 1.8)
     if t < 1.4:  # 들어 올려 크레인과 함께 돎
         u = ease((t - 0.2) / 1.2); p0 = Vector(k["rov0"]) + Vector((0, 0, lift))
         tgt = Vector((tp.x, tp.y, tp.z - 0.35)); pos = p0.lerp(tgt, u)
@@ -375,20 +353,20 @@ def track_x(xf, off, tgt_off, lens):
 
 SHOTS = {
     # 참수리 고속정: 선회(함포 선회) / 고속 항주(낮은 측면, 물보라)
-    "pkm_hook": lambda out: run("pkm_hook", out, 3.4, build_pkm, orbit((0.2, 0, 0.35), 3.8, 0.95, -25, -68, 3.4, 30), sea_anim(pkm_hook), "dawn", gnd=None,
+    "pkm_hook": lambda out: run("pkm_hook", out, 3.4, build_pkm, orbit((0.2, 0, 0.35), 3.8, 0.95, -25, -68, 3.4, 30), sea_anim(pkm_hook), "sea", gnd=None,
                                 keys=("bridge", "gun")),
     "pkm_run": lambda out: run("pkm_run", out, 3.0, lambda: build_pkm(speed=7.0), lambda t: (lerp((3.4, -3.3, 0.45), (2.6, -3.6, 0.4), ease(t / 3)), (0.0, 0, 0.3), 26),
                                sea_anim(pkm_cruise), "sea", gnd=None, keys=("bridge", "bow_pt")),
     # 윤영하급: 선회 / 해성 발사(경사 발사관)
-    "pkg_hook": lambda out: run("pkg_hook", out, 3.4, build_pkg, orbit((0.3, 0, 0.6), 7.0, 1.6, -22, -62, 3.4, 30), sea_anim(pkg_hook), "dawn", gnd=None,
+    "pkg_hook": lambda out: run("pkg_hook", out, 3.4, build_pkg, orbit((0.3, 0, 0.6), 7.0, 1.6, -22, -62, 3.4, 30), sea_anim(pkg_hook), "sea", gnd=None,
                                 keys=("bridge", "gun")),
     "pkg_fire": lambda out: run("pkg_fire", out, 3.4, lambda: build_pkg(speed=1.6, fire=True),
                                 lambda t: (lerp((-4.6, -5.0, 1.6), (-4.4, -5.4, 1.9), ease(t / 3.4)), lerp((-0.6, 0, 0.7), (1.2, -1.4, 1.5), ease((t - PKG_IGN) / 2.0)), 28),
                                 sea_anim(pkg_fire), "dusk", gnd=None, keys=("bridge",)),
     # 해성: 발사관에서 부스터 점화 발사(첫 장면) / 해면 저공 비행
-    "haesung_hook": lambda out: run("haesung_hook", out, 3.0, build_hs_launch,
-                                    lambda t: (lerp((-1.0, -11.5, 2.2), (-0.5, -12.5, 2.6), ease(t / 3)), lerp((1.0, 0, 2.8), (9.0, 0, 6.0), ease((t - HS_IGN) / 1.6)), 24),
-                                    hs_launch, "dusk", gnd=None, keys=("front",)),
+    "haesung_hook": lambda out: run("haesung_hook", out, 3.0, lambda: build_pkg(speed=1.2, fire=True),
+                                    lambda t: (lerp((-2.5, -1.35, 0.78), (-2.4, -1.5, 0.85), ease(t / 3)), lerp((-1.05, -0.3, 0.6), (-0.55, -0.7, 0.9), ease((t - PKG_IGN) / 1.6)), 28),
+                                    sea_anim(pkg_fire), "sea", gnd=None, keys=("bridge",)),
     "haesung_skim": lambda out: run("haesung_skim", out, 3.4, build_hs_skim, lambda t: (lerp((5.0, -6.5, 2.1), (2.5, -7.5, 1.7), ease(t / 3.4)), (-0.3, 0, 2.0), 26),
                                     sea_anim(hs_skim), "sea", gnd=None, keys=("nose",)),
     # 경어뢰: 선회(물속) / 해저 위 주행(기포 줄기)
@@ -402,8 +380,8 @@ SHOTS = {
     "kaav_land": lambda out: run("kaav_land", out, 3.4, lambda: build_kaav(True, speed=0.0), track_x(kaav_x, (2.5, -15.0, 2.0), (1.5, 0, 0.4), 28),
                                  sea_anim(kaav_land), "day", gnd=None, keys=("tur", "bow_pt")),
     # 양양급 소해함: 선회 / 크레인으로 기뢰처리 무인잠수정 내림
-    "mcm_hook": lambda out: run("mcm_hook", out, 3.4, build_mcm, orbit((0.2, 0, 0.7), 6.9, 1.6, -25, -65, 3.4, 30), sea_anim(mcm_cruise), "dawn", gnd=None,
+    "mcm_hook": lambda out: run("mcm_hook", out, 3.4, build_mcm, orbit((0.2, 0, 0.7), 6.9, 1.6, -25, -65, 3.4, 30), sea_anim(mcm_cruise), "sea", gnd=None,
                                 keys=("bridge",)),
-    "mcm_rov": lambda out: run("mcm_rov", out, 3.4, lambda: build_mcm(speed=0.0, wake=False), lambda t: (lerp((-6.2, -3.6, 1.6), (-5.8, -3.9, 1.3), ease(t / 3.4)), (-2.6, -0.4, 0.3), 30),
-                               sea_anim(mcm_rov), "sea", gnd=None, keys=("bridge",)),
+    "mcm_rov": lambda out: run("mcm_rov", out, 3.4, lambda: build_mcm(speed=0.0, wake=False), lambda t: (lerp((-3.9, -3.7, 1.2), (-3.7, -3.8, 0.95), ease(t / 3.4)), (-2.0, -0.85, lerp((0, 0, 0.75), (0, 0, 0.3), ease((t - 1.4) / 1.9))[2]), 34),
+                               sea_anim(mcm_rov), "sea_b", gnd=None, keys=("bridge",)),
 }
