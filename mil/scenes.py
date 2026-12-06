@@ -57,6 +57,7 @@ import kit_43_44; SCENES.update(kit_43_44.KIT)  # 43편 날개안정분리철갑
 import kit_45_46; SCENES.update(kit_45_46.KIT)  # 45편 KF-21 연표·공중급유, 46편 소음기 총소리·단면·충격파
 import kit_47_48; SCENES.update(kit_47_48.KIT)  # 47편 헬기 원리(airfoil·heli·topview·swash), 48편 공중급유기(mrtt·boomop)
 import kit_49_50; SCENES.update(kit_49_50.KIT)  # 49편 소나 단면·물속 전파 vs 소리, 50편 6·25 첫날 새벽 능선·라디오
+import kit_53_54; SCENES.update(kit_53_54.KIT)  # 53편 예광탄(tracer·tcut·chem·belt), 54편 자유의 다리(bridge·loco·altar)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 

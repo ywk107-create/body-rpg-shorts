@@ -1,0 +1,400 @@
+{
+ "id": "MD53",
+ "series": "군대 공감 원리",
+ "sub": "예광탄",
+ "title": "5발 중 1발만 빛난다? 예광탄은 어떻게 빛날까",
+ "thumb": {
+  "lines": [
+   "5발 중",
+   "1발만",
+   "빛난다?"
+  ],
+  "hl": "1발만",
+  "beat": 0,
+  "t": 2.6
+ },
+ "beats": [
+  {
+   "scene": "tracer",
+   "title": "밤 사격장",
+   "dur": 4.6,
+   "args": {
+    "t0": 0.3,
+    "rate": 6,
+    "every": 5,
+    "count": true
+   },
+   "caption": "5발 중 1발만 빛나는 총알?",
+   "hl": "5발 중 1발",
+   "bgm": "stealth",
+   "sfx": [
+    [
+     0.3,
+     "zap"
+    ],
+    [
+     1.2,
+     "zap"
+    ],
+    [
+     2.1,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "tracer",
+   "title": "예광탄",
+   "dur": 4.4,
+   "args": {
+    "t0": 0.1,
+    "rate": 5,
+    "every": 1,
+    "top": "예광탄"
+   },
+   "caption": "이 빛나는 탄의 이름은 예광탄",
+   "hl": "예광탄",
+   "labels": [
+    {
+     "text": "날아가는 길이 눈에 보인다",
+     "at": [
+      60,
+      200
+     ],
+     "t": 1.4,
+     "color": "gold"
+    }
+   ],
+   "trans": "push"
+  },
+  {
+   "scene": "tcut",
+   "title": "탄두 단면",
+   "dur": 4.6,
+   "args": {
+    "mode": "cut",
+    "hl": "cavity",
+    "foot": "개략도 · 실제 치수 아님"
+   },
+   "caption": "비밀은 탄두 꽁무니에 있다",
+   "hl": "꽁무니",
+   "labels": [
+    {
+     "text": "속이 빈 꽁무니",
+     "at": [
+      20,
+      250
+     ],
+     "t": 1.0,
+     "color": "gold",
+     "to": [
+      80,
+      214
+     ]
+    }
+   ],
+   "trans": "dither",
+   "sfx": [
+    [
+     1.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "tcut",
+   "title": "점화",
+   "dur": 4.8,
+   "args": {
+    "mode": "ignite",
+    "ign_t": 1.2,
+    "fire_text": "화약 불꽃이 옮겨붙음",
+    "foot": "개략도"
+   },
+   "caption": "쏘는 순간 화약 불이 옮겨붙는다",
+   "hl": "옮겨붙는다",
+   "sfx": [
+    [
+     1.2,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "chem",
+   "title": "재료",
+   "dur": 5.4,
+   "args": {
+    "items": [
+     {
+      "sym": "Mg",
+      "name": "마그네슘",
+      "color": "cream",
+      "t": 0.3
+     },
+     {
+      "sym": "Sr",
+      "name": "스트론튬 화합물",
+      "color": "red",
+      "t": 0.9
+     }
+    ],
+    "mix_t": 2.0,
+    "flame": "red",
+    "flame_text": "빨간 불빛",
+    "foot": "나토 예광탄의 대표 재료"
+   },
+   "caption": "재료는 마그네슘과 스트론튬",
+   "hl": "스트론튬",
+   "trans": "push",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.9,
+     "blip"
+    ],
+    [
+     2.4,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "tracer",
+   "title": "색",
+   "dur": 5.0,
+   "args": {
+    "t0": 0.2,
+    "rate": 4,
+    "every": 1,
+    "lanes": [
+     {
+      "y": -34,
+      "color": "red",
+      "text": "스트론튬"
+     },
+     {
+      "y": 6,
+      "color": "green",
+      "text": "바륨"
+     }
+    ]
+   },
+   "caption": "바륨을 쓰면 초록빛이 난다",
+   "hl": "초록빛",
+   "labels": [
+    {
+     "text": "재료에 따라 색이 달라진다",
+     "at": [
+      56,
+      130
+     ],
+     "t": 2.0,
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "scene": "tcut",
+   "title": "타면서 난다",
+   "dur": 5.2,
+   "args": {
+    "mode": "burn",
+    "burn": [
+     0.5,
+     3.8
+    ],
+    "mass_text": "재료가 타며 가벼워짐",
+    "foot": "개략도"
+   },
+   "caption": "날아가며 타서 점점 가벼워진다",
+   "hl": "가벼워진다",
+   "trans": "dither"
+  },
+  {
+   "scene": "tracer",
+   "title": "궤적",
+   "dur": 4.6,
+   "args": {
+    "t0": 0.2,
+    "rate": 5,
+    "every": 5,
+    "show_ball": true,
+    "fly": 1.1
+   },
+   "caption": "그래서 보통 탄과 궤적이 조금 다르다",
+   "hl": "조금 다르다",
+   "labels": [
+    {
+     "text": "완벽히 같게 만들진 않는다",
+     "at": [
+      40,
+      130
+     ],
+     "t": 1.6,
+     "color": "cream"
+    }
+   ]
+  },
+  {
+   "scene": "tracer",
+   "title": "양쪽",
+   "dur": 5.6,
+   "args": {
+    "t0": 0.2,
+    "rate": 5,
+    "every": 5,
+    "back_t": 2.0,
+    "back_text": "쏜 자리도 보인다"
+   },
+   "caption": "진짜 문제는 빛이 거꾸로도 보인다는 것",
+   "hl": "거꾸로",
+   "trans": "push",
+   "sfx": [
+    [
+     2.0,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "tracer",
+   "title": "어두운 예광탄",
+   "dur": 5.4,
+   "args": {
+    "t0": 0.2,
+    "rate": 5,
+    "every": 5,
+    "dim": true,
+    "nv_t": 2.2,
+    "nv_text": "야간투시경으로 보면"
+   },
+   "caption": "그래서 맨눈엔 잘 안 보이는 예광탄도",
+   "hl": "맨눈엔",
+   "labels": [
+    {
+     "text": "흐린 예광탄(dim tracer)",
+     "at": [
+      60,
+      140
+     ],
+     "t": 2.6,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     2.2,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "tracer",
+   "title": "지연",
+   "dur": 5.0,
+   "args": {
+    "t0": 0.2,
+    "rate": 5,
+    "every": 1,
+    "delay": 0.35,
+    "delay_text": "여기선 아직 안 빛남"
+   },
+   "caption": "총구에서 조금 떨어져서야 빛나기도",
+   "hl": "떨어져서야"
+  },
+  {
+   "scene": "belt",
+   "title": "탄띠",
+   "dur": 5.4,
+   "args": {
+    "n": 10,
+    "every": 5,
+    "tip": "orange",
+    "hl_t": 1.4,
+    "ratio_text": "보통 4발 + 예광탄 1발",
+    "ratio_t": 2.0,
+    "roll": true,
+    "foot": "기관총 탄띠 개략 · 끝 색은 탄 종류마다 다름"
+   },
+   "caption": "기관총 탄띠엔 흔히 5발마다 1발",
+   "hl": "5발마다",
+   "trans": "push",
+   "sfx": [
+    [
+     1.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "시작",
+   "dur": 4.4,
+   "args": {
+    "text": "1915",
+    "top": "처음 도입",
+    "sub": "영국 .303 탄",
+    "color": "gold",
+    "bg": "dark"
+   },
+   "caption": "처음 도입한 건 1915년 영국",
+   "hl": "1915년"
+  },
+  {
+   "scene": "tracer",
+   "title": "질문",
+   "dur": 5.0,
+   "args": {
+    "t0": 0.2,
+    "rate": 6,
+    "every": 5
+   },
+   "caption": "사격장에서 예광탄 본 적 있나요?",
+   "hl": "본 적",
+   "trans": "iris",
+   "labels": [
+    {
+     "text": "무슨 색이었는지 댓글로",
+     "at": [
+      50,
+      130
+     ],
+     "t": 1.6,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     1.6,
+     "jingle_up"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia Tracer ammunition https://en.wikipedia.org/wiki/Tracer_ammunition (탄두 꽁무니 예광제·발사 화약으로 점화, 마그네슘+스트론튬 화합물=빨강, 러시아·중국 바륨=초록, 날며 질량 줄어 궤적 완전 일치 아님, 'tracers work both ways', dim tracer·지연 점화, 기관총 탄띠 5발마다 1발(four-to-one), 영국 1915년 .303, M856 주황 끝)",
+  "위키백과 예광탄 https://ko.wikipedia.org/wiki/예광탄 (발사 후 탄도를 육안으로 관측)",
+  "Wikipedia 5.56×45mm NATO https://en.wikipedia.org/wiki/5.56%C3%9745mm_NATO (M856 예광탄)"
+ ],
+ "verified": "2026-12-06 web-fetch로 Wikipedia Tracer ammunition·위키백과 예광탄·Wikipedia 5.56×45mm NATO 원문 대조. 꽁무니 예광제·화약 점화, 마그네슘·스트론튬(빨강)·바륨(초록, 러시아·중국), 질량 감소로 궤적 차이, 사수 위치 노출, dim tracer·지연 점화, 탄띠 4:1, 1915년 영국 .303 확인. 연소 시간·소진 거리는 출처에서 확인 안 돼 뺌. 한국군 예광탄 제원·편성은 넣지 않음. MD03 플레어·MD02 강선·MD35 야간투시경 원리 설명 없음",
+ "note": "원리 설명용 개략 그림입니다(실제 탄 치수·구조와 다름). 재료와 끝 색은 나라·탄 종류마다 다릅니다.",
+ "tags": [
+  "#밀리도트",
+  "#예광탄",
+  "#사격",
+  "#군대",
+  "#밀리터리",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "5발 중 1발만 빛난다? 예광탄은 어떻게 빛날까 #shorts",
+  "body": "밤 사격장에서 날아가는 빨간 빛줄기, 예광탄입니다.\n\n예광탄은 탄두 꽁무니가 비어 있고 그 안에 불꽃 재료가 들어 있습니다. 쏘는 순간 화약 불이 옮겨붙어 날아가며 탑니다. 나토식 예광탄은 주로 마그네슘과 스트론튬 화합물로 빨간빛을 내고 러시아·중국 예광탄은 바륨으로 초록빛을 냅니다.\n\n재료가 타면서 탄이 가벼워지기 때문에 보통 탄과 궤적이 완전히 같지는 않습니다. 또 빛줄기는 쏜 쪽 위치도 드러냅니다. 그래서 맨눈엔 잘 안 보이고 야간투시경으로만 보이는 흐린 예광탄, 총구에서 조금 떨어진 뒤에야 빛나는 예광탄도 있습니다.\n\n기관총 탄띠에는 흔히 일반탄 4발에 예광탄 1발을 넣습니다. 처음 도입한 나라는 1915년 영국입니다.\n\n그림은 원리 설명용 개략도입니다.",
+  "insta": "5발 중 1발만 빛나는 총알 🔴\n\n🔥 탄두 꽁무니에 불꽃 재료\n💥 쏘는 순간 화약 불이 옮겨붙음\n🧪 마그네슘 + 스트론튬 = 빨강 / 바륨 = 초록\n⚖️ 타면서 가벼워져 궤적이 조금 다름\n👀 빛은 쏜 자리도 드러냄\n🎯 탄띠엔 흔히 4발 + 예광탄 1발\n📅 처음 도입: 1915년 영국\n\n※ 그림은 개략도",
+  "question": "💬 사격장에서 예광탄 본 적 있나요? 무슨 색이었는지 댓글로 알려주세요!"
+ }
+}
