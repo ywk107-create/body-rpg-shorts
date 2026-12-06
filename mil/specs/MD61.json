@@ -1,0 +1,524 @@
+{
+ "id": "MD61",
+ "series": "병기 해부",
+ "sub": "K10",
+ "title": "K9이 다 쏘고 나면? 포탄 104발 싣고 오는 K10",
+ "thumb": {
+  "lines": [
+   "K9 탄이",
+   "떨어지면?"
+  ],
+  "hl": "K9",
+  "beat": 0,
+  "t": 1.6
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "K10",
+   "dur": 4.8,
+   "args": {
+    "shot": "k10_feed",
+    "bg": "day",
+    "speed": 0.6,
+    "chip": {
+     "text": "포탄 바닥",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "red",
+     "blink": true
+    }
+   },
+   "caption": "K9이 포탄을 다 쏘고 나면?",
+   "hl": "다 쏘고",
+   "bgm": "battle",
+   "sfx": [
+    [
+     0.3,
+     "alarm_2tone"
+    ],
+    [
+     1.6,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "K9 적재",
+   "dur": 4.8,
+   "args": {
+    "shot": "k9_hook",
+    "bg": "dawn",
+    "hold": 1.0,
+    "callouts": [
+     {
+      "text": "포탑 뒤 32발",
+      "at": [
+       130,
+       140
+      ],
+      "xy": [
+       45,
+       172
+      ],
+      "t": 0.6,
+      "color": "gold",
+      "num": 1
+     },
+     {
+      "text": "차체 뒤 16발",
+      "at": [
+       130,
+       300
+      ],
+      "xy": [
+       35,
+       222
+      ],
+      "t": 1.6,
+      "color": "gold",
+      "num": 2
+     }
+    ]
+   },
+   "caption": "K9 한 대에 실리는 포탄은 48발",
+   "hl": "48발",
+   "fx": {
+    "grade": "dawn"
+   },
+   "sfx": [
+    [
+     0.6,
+     "pop_8bit"
+    ],
+    [
+     1.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "짝꿍",
+   "dur": 4.8,
+   "args": {
+    "shot": "k10_hook",
+    "bg": "day",
+    "chip": {
+     "text": "K10 탄약운반장갑차",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "그래서 K9 곁엔 늘 짝꿍이 따라간다",
+   "hl": "짝꿍",
+   "trans": "push",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "같은 차체",
+   "dur": 5.0,
+   "args": {
+    "shot": "k10_hook",
+    "bg": "day",
+    "t0": 1.0,
+    "callouts": [
+     {
+      "text": "차체·궤도 = K9과 같은 바탕",
+      "at": [
+       20,
+       300
+      ],
+      "xy": [
+       110,
+       240
+      ],
+      "t": 0.6,
+      "color": "cyan",
+      "num": 1
+     },
+     {
+      "text": "포 대신 탄약 창고",
+      "at": [
+       20,
+       130
+      ],
+      "xy": [
+       150,
+       170
+      ],
+      "t": 2.0,
+      "color": "gold",
+      "num": 2
+     }
+    ]
+   },
+   "caption": "몸은 K9 차체를 그대로 썼다",
+   "hl": "K9 차체",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ],
+    [
+     2.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "104발",
+   "dur": 4.6,
+   "args": {
+    "text": "104발",
+    "top": "K10 한 대에 싣는 155mm 포탄",
+    "sub": "장약은 504개",
+    "color": "gold"
+   },
+   "caption": "포탄 104발, 장약 504개를 싣는다",
+   "hl": "104발",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "비교",
+   "dur": 4.8,
+   "args": {
+    "unit": "발",
+    "max": 110,
+    "footnote": "공개 자료 기준",
+    "items": [
+     {
+      "label": "K9 1대",
+      "value": 48,
+      "color": "cream"
+     },
+     {
+      "label": "K9 2대",
+      "value": 96,
+      "color": "cream"
+     },
+     {
+      "label": "K10 1대",
+      "value": 104,
+      "color": "gold",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "K9 두 대를 가득 채우고도 남는다",
+   "hl": "두 대",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "진짜 비밀",
+   "dur": 4.4,
+   "args": {
+    "text": "넘겨주는 법",
+    "top": "진짜 비밀은 따로 있다",
+    "sub": "싣는 것보다 중요한 것",
+    "color": "cyan"
+   },
+   "caption": "진짜 비밀은 넘겨주는 방법이다",
+   "hl": "넘겨주는",
+   "sfx": [
+    [
+     0.2,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "연결",
+   "dur": 5.2,
+   "args": {
+    "shot": "k10_feed",
+    "bg": "day",
+    "speed": 0.5,
+    "zoom": [
+     1.0,
+     1.6
+    ],
+    "zoom_t": [
+     0.2,
+     2.6
+    ],
+    "center": [
+     150,
+     240
+    ],
+    "callouts": [
+     {
+      "text": "이송 장치",
+      "at": [
+       30,
+       140
+      ],
+      "anchor": "tip",
+      "t": 1.0,
+      "color": "gold",
+      "num": 1
+     },
+     {
+      "text": "K9",
+      "at": [
+       200,
+       140
+      ],
+      "anchor": "k9",
+      "t": 2.6,
+      "color": "cyan",
+      "num": 2
+     }
+    ]
+   },
+   "caption": "두 차를 붙이고 이송 장치로 넘긴다",
+   "hl": "이송 장치",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_soft"
+    ],
+    [
+     1.0,
+     "pop_8bit"
+    ],
+    [
+     2.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "분당 12발",
+   "dur": 5.2,
+   "args": {
+    "shot": "k10_feed",
+    "bg": "day",
+    "t0": 1.7,
+    "count": {
+     "times": [
+      0.6,
+      1.0,
+      1.4,
+      1.8,
+      2.2,
+      2.6,
+      3.0,
+      3.4,
+      3.8,
+      4.2,
+      4.6,
+      5.0
+     ],
+     "of": 12,
+     "unit": "발"
+    },
+    "chip": {
+     "text": "1분에 최대 12발",
+     "at": [
+      135,
+      330
+     ],
+     "t": 0.3,
+     "color": "gold"
+    }
+   },
+   "caption": "1분에 최대 12발씩 자동으로",
+   "hl": "12발",
+   "sfx": [
+    [
+     0.6,
+     "tick"
+    ],
+    [
+     1.4,
+     "tick"
+    ],
+    [
+     2.2,
+     "tick"
+    ],
+    [
+     3.0,
+     "tick"
+    ],
+    [
+     3.8,
+     "tick"
+    ],
+    [
+     4.6,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "cycle",
+   "title": "손 대신 기계",
+   "dur": 5.6,
+   "args": {
+    "top": "K10 → K9 보급",
+    "period": 1.4,
+    "start": 0.4,
+    "loop": false,
+    "legend": {
+     "auto": "기계",
+     "crew": "사람"
+    },
+    "steps": [
+     {
+      "text": "두 차를 맞붙인다",
+      "who": "crew"
+     },
+     {
+      "text": "포탄·장약을 기계가 넘긴다",
+      "who": "auto"
+     },
+     {
+      "text": "손으로 나를 일이 없다",
+      "who": "crew"
+     }
+    ]
+   },
+   "caption": "K9에 넘길 땐 손으로 나르지 않는다",
+   "hl": "손으로",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ],
+    [
+     1.8,
+     "blip"
+    ],
+    [
+     3.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "K10 제원",
+   "dur": 5.6,
+   "args": {
+    "title": "K10 탄약운반장갑차",
+    "rows": [
+     {
+      "k": "승무원",
+      "v": "3명 (장전수 1명)"
+     },
+     {
+      "k": "적재",
+      "v": "포탄 104발·장약 504개",
+      "hi": true
+     },
+     {
+      "k": "이송",
+      "v": "분당 최대 12발"
+     },
+     {
+      "k": "차체",
+      "v": "K9 자주포 기반"
+     },
+     {
+      "k": "첫 출고",
+      "v": "2006년 11월"
+     }
+    ],
+    "foot": "공개 자료 기준(2026년 12월)",
+    "gap": 0.5
+   },
+   "caption": "승무원 3명, 2006년에 처음 나왔다",
+   "hl": "3명",
+   "sfx": [
+    [
+     0.4,
+     "blip_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 4.8,
+   "args": {
+    "shot": "k10_feed",
+    "bg": "dawn",
+    "t0": 1.7,
+    "chip": {
+     "text": "포병의 숨은 짝꿍",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "이런 숨은 짝꿍 장비, 또 뭐가 있을까요?",
+   "hl": "짝꿍",
+   "fx": {
+    "grade": "dawn"
+   },
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia 'K10 ammunition resupply vehicle' https://en.wikipedia.org/wiki/K10_ammunition_resupply_vehicle (K9 차체 기반, 104 x 155mm projectiles + 504 charges, 최대 12 rounds/min, 3-person crew·one loader·fully automated control system, 1998.11 개념연구·2002.2 설계·2005.10 개발 완료·2006.11 첫 출고)",
+  "Wikipedia 'K9 Thunder' https://en.wikipedia.org/wiki/K9_Thunder (K9 적재: 포탑 뒤 32발 + 차체 뒤 16발, K10에서 온 포탄은 포탑 뒤 문으로 들어감, K10이 컨베이어로 K9에 보급하는 사진 설명)",
+  "더위드카 K10 기사 https://car.withnews.kr/military/k10-armored-resupply (155mm 포탄 104발·장약 504개 적재, K9과 차체 공유, 두 차체를 기계적으로 밀착시켜 자동 보급, 병사가 해치 밖으로 나와 포탄을 나르지 않도록)",
+  "Aviation Week 2005 https://aviationweek.com/south-korean-army-deploy-ammo-supply-vehicle-2006 (3인승, 104발 적재, 2006년 배치 계획)"
+ ],
+ "note": "공개 자료 기준(2026년 12월). 3D 그림은 이해를 돕는 개략 모형이며 실제 내부·배치와 다릅니다. K9 두 대 비교는 공개된 적재량(K9 48발, K10 104발)으로 계산한 값입니다.",
+ "tags": [
+  "#밀리도트",
+  "#K10",
+  "#탄약운반장갑차",
+  "#K9자주포",
+  "#병기해부",
+  "#밀리터리",
+  "#shorts"
+ ],
+ "verified": "2026-12-06 web-fetch로 원문 대조: 영문 위키 K10·K9 Thunder 문서, 더위드카 기사, Aviation Week 소개문. 104발·504개(위키+더위드카), 3명(위키+Aviation Week), K9 차체(위키+더위드카), 분당 최대 12발·2006.11 첫 출고·K9 48발(위키). 포탄 무게(문화일보 403 차단)·수출 대수(출처 엇갈림)·최고 속도·무장(확인 안 됨)은 뺌. MD12의 K9 장전 분업 설명은 반복하지 않음",
+ "post": {
+  "yt_title": "K9이 다 쏘고 나면? 포탄 104발 싣고 오는 K10 #shorts",
+  "body": "K9 자주포 한 대에 실리는 포탄은 48발 정도입니다(포탑 뒤 32발, 차체 뒤 16발).\n다 쏘고 나면 누가 채워 줄까요? K10 탄약운반장갑차입니다.\n\nK10은 K9 차체를 바탕으로 만들어 K9과 같이 움직이고, 포탄 104발과 장약 504개를 싣습니다. K9 두 대를 가득 채우고도 남는 양입니다.\n\n두 차를 맞붙이면 이송 장치가 포탄을 1분에 최대 12발씩 넘겨 줍니다. 덕분에 포탄을 손으로 나르지 않아도 됩니다.\n\n승무원은 3명이고 2006년 11월에 첫 차가 나왔습니다.\n\n※ 공개 자료(백과사전·언론) 기준, 2026년 12월",
+  "insta": "K9이 포탄을 다 쓰면? 🚚\nK10이 포탄 104발을 싣고 와서 1분에 최대 12발씩 자동으로 넘겨 줍니다.\nK9 두 대를 채우고도 남는 양이에요.\n\n※ 공개 자료 기준(2026년 12월)",
+  "question": "이런 숨은 짝꿍 장비, 또 뭐가 있을까요?"
+ }
+}
