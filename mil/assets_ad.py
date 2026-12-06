@@ -256,15 +256,16 @@ def build_hyungung(target=False):
     rk = mini_msl("msl", 0.3, 0, 0.92, 1.25, 0.075, None if target else elev, M, fl=0.8)
     k = dict(root=root, trav=trav, elev=elev, msl=rk, front=bpy.data.objects["tcap"])
     if target:
-        tk = empty("tank", (TK_X, 0, 0))
-        box("tk_hull", (TK_X, 0, 1.1), (6.4, 3.2, 1.0), M["ENEMY"], tk, bevel=0.08)
-        box("tk_gl", (TK_X + 3.3, 0, 1.0), (0.9, 3.2, 0.7), M["ENEMY"], tk, rot=(0, R(40), 0), bevel=0.05)
+        # 표적: K2 전차 모델 재사용(상자 전차는 멀리서 덩어리로 보였음). 위장무늬 대신 회색 → 가상의 표적 전차
+        tk = G.build_k2()["root"]; tk.location.x = TK_X
         A.ground((0.12, 0.14, 0.07)).location.x = TK_X  # 표적 쪽 지면 연장
-        for s in (-1, 1): box(f"tk_tr{s}", (TK_X, s * 1.3, 0.45), (6.6, 0.62, 0.85), M["RUB"], tk, bevel=0.25)
-        cyl("tk_tur", (TK_X - 0.4, 0, 1.95), 1.4, 0.75, M["ENEMY"], "Z", tk, verts=20, r2=1.05)
-        cyl("tk_gun", (TK_X + 2.4, 0, 2.0), 0.08, 4.4, M["ENEMY"], "X", tk, verts=10)
-        k["tank"] = empty("tk_top", (TK_X - 0.4, 0, 2.35))
-        k["boom"] = AIR.sph("boom", (0, 0, 0), 1.0, (1, 1, 1), mat((1.0, 0.42, 0.12), 0.5, 0, 3.0), None); k["boom"].location = (0, 0, -60)
+        for o in tk.children_recursive:
+            if getattr(o, "data", None) is not None and hasattr(o.data, "materials"):
+                for i, m in enumerate(o.data.materials):
+                    if m and m.name == "camo": o.data.materials[i] = M["ENEMY"]
+        k["tank"] = empty("tk_top", (TK_X - 0.2, 0, 3.4))
+        # 명중 섬광: 작고 주황색, 잠깐 커졌다가 사라져 전차가 다시 보이게
+        k["boom"] = AIR.sph("boom", (0, 0, 0), 1.0, (1, 1, 1), mat((1.0, 0.36, 0.06), 0.5, 0, 1.6), None); k["boom"].location = (0, 0, -60)
         AIR.smoke(k, 80, M, 0.25)
     return k
 
@@ -272,7 +273,7 @@ TK_X = 24.0
 HG_T0, HG_T1 = 0.5, 3.0
 def hg_path(u):
     """상부 공격: 떠오른 뒤 높이 날다 전차 지붕으로 급강하 (3차 베지어, 개념 궤적)"""
-    P = [Vector((0.95, 0, 1.15)), Vector((6, 0, 13)), Vector((TK_X - 5, 0, 15)), Vector((TK_X - 0.4, 0, 2.4))]
+    P = [Vector((0.95, 0, 1.15)), Vector((6, 0, 13)), Vector((TK_X - 5, 0, 15)), Vector((TK_X - 0.2, 0, 3.0))]
     v = 1 - u
     return P[0] * v ** 3 + P[1] * 3 * v * v * u + P[2] * 3 * v * u * u + P[3] * u ** 3
 
@@ -293,7 +294,8 @@ def hyungung_top(k, t):
     b = k.get("boom")
     if b:
         g = (t - HG_T1) if hit else 0
-        b.location = (TK_X - 0.4, 0, 2.4 + g * 1.5) if hit else (0, 0, -60); s = 0.3 + 3.5 * min(g, 0.6) ** 0.7; b.scale = (s, s, s * 0.8)
+        s = 1.6 * min(1, g / 0.12) * max(0.0, 1 - (g - 0.12) / 0.3) if hit else 0
+        b.location = (TK_X - 0.2, 0, 3.0 + g * 1.2) if s > 0.02 else (0, 0, -60); b.scale = (s, s, s * 0.8)
     return {"ign": t >= HG_T0, "hit": hit, "msl": rk}
 
 def hg_cam(t):

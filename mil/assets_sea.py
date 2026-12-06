@@ -11,6 +11,8 @@ from assets_ground import run, orbit
 R = math.radians
 # 회색 함정이 낮 햇빛에 바래지 않도록 태양을 조금 낮추고 약하게
 LIGHTS.setdefault("sea", dict(sun_el=26, sun_az=140, sun_col=(1.0, 0.93, 0.84), sun_str=1.45, sky=0.5, rim_col=(0.85, 0.92, 1.0), rim=450))
+# 선회(hook) 샷 조명: 낮은 해지만 노을색 없이 중성광 → 낮 샷과 같은 해군 회색으로 보이게 (항공 2 air_hook과 같은 방식)
+LIGHTS.setdefault("sea_hook", dict(sun_el=22, sun_az=120, sun_col=(1.0, 0.97, 0.94), sun_str=1.6, sky=0.45, rim_col=(0.85, 0.92, 1.0), rim=550))
 LIGHTS.setdefault("dusk", dict(sun_el=5, sun_az=60, sun_col=(1.0, 0.72, 0.5), sun_str=2.6, sky=0.35, rim_col=(1.0, 0.5, 0.3), rim=1100))
 
 def _mats():
@@ -360,7 +362,7 @@ def track_heli(k_ref):
 SHOTS = {
     "ddg_sail": lambda out: run("ddg_sail", out, 3.4, build_ddg, lambda t: (lerp((15.5, -10.0, 2.4), (14.0, -9.0, 2.0), ease(t / 3.4)), (2.0, 0, 1.4), 30),
                                 sea_anim(ddg_cruise), "sea", gnd=None, keys=("bridge", "spy")),
-    "ddg_hook": lambda out: run("ddg_hook", out, 3.4, build_ddg, orbit((1.5, 0, 1.6), 19, 3.4, -20, -62, 3.4, 30), sea_anim(ddg_hook), "dawn", gnd=None,
+    "ddg_hook": lambda out: run("ddg_hook", out, 3.4, build_ddg, orbit((1.5, 0, 1.6), 19, 3.4, -20, -62, 3.4, 30), sea_anim(ddg_hook), "sea_hook", gnd=None,
                                 keys=("spy", "gun")),
     "ddg_vls": lambda out: run("ddg_vls", out, 3.4, lambda: build_ddg(speed=0.4),
                                lambda t: (lerp((7.3, -1.9, 1.55), (7.0, -1.7, 1.4), ease(t / 3.4)), (4.2, 0.1, 1.1 + vls_rise(t) * 0.55), 26), sea_anim(ddg_vls), "night", gnd=None),
@@ -370,7 +372,7 @@ SHOTS = {
                                 sea_anim(sub_dive), "sea", gnd=None, keys=("sail", "bow")),
     "sub_surface": lambda out: run("sub_surface", out, 3.4, lambda: build_sub(speed=0.5), lambda t: ((8.5, -6.0, 1.0), (1.2, 0, 0.35), 30),
                                    sea_anim(sub_surface), "dusk", gnd=None, keys=("sail", "bow")),
-    "lph_hook": lambda out: run("lph_hook", out, 3.4, build_lph, orbit((0.5, 0, 1.8), 20, 4.0, -25, -60, 3.4, 30), sea_anim(lph_cruise), "dawn", gnd=None,
+    "lph_hook": lambda out: run("lph_hook", out, 3.4, build_lph, orbit((0.5, 0, 1.8), 20, 4.0, -25, -60, 3.4, 30), sea_anim(lph_cruise), "sea_hook", gnd=None,
                                 keys=("island", "heli")),
     "lph_heli": lambda out: run("lph_heli", out, 3.4, lambda: build_lph(speed=0.8), track_heli({"hx": -5.2}), sea_anim(lph_heli), "sea", gnd=None,
                                 keys=("heli", "spot")),
