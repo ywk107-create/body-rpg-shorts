@@ -1,8 +1,9 @@
 """군사 채널 그래픽 모듈 — 270x480 네이티브 픽셀 (최종 4배 → 1080x1920)
 픽셀화(고정 팔레트+디더), 배경, 지도, 궤적, 콜아웃, 게이지, 타이틀 카드, 한글 자막"""
 import os, math, random
+from functools import lru_cache
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageColor
 
 W, H, S = 270, 480, 4
 FD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine", "fonts")
@@ -17,11 +18,39 @@ def hitext(big, ops):
     d = ImageDraw.Draw(big)
     for kind, xy, s, col, sh in ops:
         if kind == "rect": d.rectangle(xy, fill=col); continue
+        if kind == "g":
+            f, b = sh
+            for dx in range(0, b + 1, 3) if b else (0,): d.text((xy[0] + dx, xy[1]), s, font=f, fill=col, fontmode="1")  # 굵게: 3픽셀씩 겹쳐 찍기(제목은 3번)
+            continue
         bold = kind == "bold"  # 강조어: 3픽셀 옆으로 한 번 더 찍어 굵게
         for dx in ((0, 3) if bold else (0,)):
             if sh: d.text((xy[0] + dx + 3, xy[1] + 3), s, font=F14, fill=sh, fontmode="1")
         for dx in ((0, 3) if bold else (0,)): d.text((xy[0] + dx, xy[1]), s, font=F14, fill=col, fontmode="1")
     return big
+
+# 화면 글자 전부 최종 해상도로: REC 켜진 동안 갈무리11 글자는 270x480 그림에 찍지 않고 기록만 → rec_ops로 바꿔 hitext가 갈무리14로 그림
+HIF = {F11: (1, False), FB11: (1, True), FB22: (2, True)}  # 글꼴 → (크기 배수, 굵게)
+REC = {"on": False, "ops": []}
+_draw_text = ImageDraw.ImageDraw.text
+def _rec_text(self, xy, text, fill=None, font=None, *a, **kw):
+    if (REC["on"] and font in HIF and fill is not None and not a and set(kw) <= {"fontmode"} and isinstance(text, str) and "\n" not in text
+            and getattr(self, "_image", None) is not None and self._image.size == (W, H)):
+        col = ImageColor.getrgb(fill) if isinstance(fill, str) else tuple(fill)[:3]
+        REC["ops"].append((self._image, tuple(xy), text, col, font)); return
+    return _draw_text(self, xy, text, fill, font, *a, **kw)
+ImageDraw.ImageDraw.text = _rec_text
+
+@lru_cache(None)
+def f14(size): return ImageFont.truetype(f"{FD}/Galmuri14.ttf", size)
+
+def rec_ops(ops, cam=None):
+    """기록된 글자 → hitext 조작. cam=(x0, y0, z): 카메라 줌·흔들림을 글자 위치·크기에도 똑같이"""
+    x0, y0, z = cam or (0, 0, 1); out = []
+    for _, (x, y), s, col, font in ops:
+        k, bold = HIF[font]; f = f14(max(8, round(42 * k * z)))
+        X = (x - x0) * z * S + (font.getlength(s) * z * S - f.getlength(s)) / 2  # 폭 차이는 가운데 맞춤
+        out.append(("g", (X, (y - y0) * z * S + round(k * z)), s, col, (f, round(3 * k * z) if bold else 0)))
+    return out
 
 INK = (16, 18, 12); CREAM = (240, 232, 206); GOLD = (250, 204, 72); RED = (226, 64, 48)
 HUD = (150, 230, 120); CYAN = (110, 200, 230); OLV = (92, 104, 56)

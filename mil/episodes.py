@@ -340,17 +340,21 @@ def render(ep):
     fxs = [(b[7]() if callable(b[7]) else b[7]) if len(b) > 7 else {} for b in ep["beats"]]
     base = [max(b[1], ui.read_time(b[2]) + 0.3) for b in ep["beats"]]
     durs = [base[i] + FX.slowmo_extra(fxs[i].get("slowmo")) for i in range(len(base))]
-    def frame(i, lt):
+    def frame(i, lt, rec=True):
         b = ep["beats"][i]; f = fxs[i]; st = FX.slowmo_map(lt, f.get("slowmo"))
-        ui.DEFER["on"] = True; ui.DEFER["last"] = None
-        im = b[0](st); ui.DEFER["on"] = False
-        im = ui.vignette(FX.apply(im, f, lt, st), 0.35)
+        ui.DEFER["on"] = True; ui.DEFER["last"] = None; ui.REC["on"] = rec; ui.REC["ops"] = []
+        im = b[0](st)
+        if any(o[0] is not im for o in ui.REC["ops"]):  # 글자 찍은 그림을 다른 그림에 합성한 장면 → 이 프레임만 예전처럼 저해상도 글자
+            ui.REC["on"] = False; im = b[0](st); ui.REC["on"] = rec
+        sc = ui.REC["ops"]; ui.REC["ops"] = []; ui.DEFER["on"] = False
+        im = ui.vignette(FX.apply(im, f, lt, st), 0.35); ops = ui.rec_ops(sc, FX.CAM["last"])
         if ui.DEFER["last"]: im = ui.title_card(im, *ui.DEFER["last"])
-        ui.HI["ops"] = []; im = overlay(im, ep, b, lt); return im, ui.HI["ops"]  # 자막 글자는 확대 후 그림(ui.hitext)
+        ui.HI["ops"] = []; im = overlay(im, ep, b, lt); ui.REC["on"] = False
+        return im, ops + ui.rec_ops(ui.REC["ops"]) + ui.HI["ops"]  # 화면 글자·자막은 확대 후 그림(ui.hitext)
     TR = 0.35; files, segs, fx, t0, thumbs = [], [], [], 0.0, []
     for i, b in enumerate(ep["beats"]):
         dur = durs[i]; tn = int(TR * FPS) if i else 0
-        if i: A, Aops = frame(i - 1, durs[i - 1] - 0.01); B = FX.apply(b[0](0), fxs[i], 0, 0)
+        if i: A, Aops = frame(i - 1, durs[i - 1] - 0.01, rec=False); B = FX.apply(b[0](0), fxs[i], 0, 0)
         path = f"{od}/b{i}.mp4"
         pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-f", "mp4", path + ".tmp"], stdin=subprocess.PIPE)

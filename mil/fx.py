@@ -121,7 +121,9 @@ def particles(im, specs, t):
     return im
 
 # ---------- 카메라 (후처리) ----------
+CAM = {"last": None}  # 마지막 카메라 변환 (x0, y0, z) — 최종 해상도 글자도 같은 위치로 옮기려고
 def camera(im, cam, t):
+    CAM["last"] = None
     if not cam: return im
     z = 1.0
     if "dolly" in cam: z0, z1 = cam["dolly"]; z *= z0 + (z1 - z0) * clamp(t / cam.get("dolly_t", 4.0))
@@ -135,11 +137,12 @@ def camera(im, cam, t):
             r = random.Random(int(t * 60)); k = amp * (1 - a / 0.4); dx += r.uniform(-k, k); dy += r.uniform(-k, k)
     if z == 1.0 and dx == 0 and dy == 0: return im
     cx, cy = cam.get("center", (W / 2, H / 2)); w, h = W / z, H / z
-    x0, y0 = cx - w / 2 + dx, cy - h / 2 + dy
+    x0, y0 = cx - w / 2 + dx, cy - h / 2 + dy; CAM["last"] = (x0, y0, z)
     return im.transform((W, H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.NEAREST, fillcolor=INK)
 
 def apply(img, fx, lt, st):
     """lt: 실제 비트 시간, st: 슬로모 반영된 장면 시간"""
+    CAM["last"] = None
     if not fx: return img
     img = particles(img, fx.get("particles"), st)
     img = weather(img, fx.get("weather"), lt)
