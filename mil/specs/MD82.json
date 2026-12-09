@@ -1,0 +1,595 @@
+{
+ "id": "MD82",
+ "series": "병기 해부",
+ "sub": "KT-1",
+ "title": "한국 기술로 처음 만든 군용기는 프로펠러기? KT-1 웅비",
+ "thumb": {
+  "lines": [
+   "첫 국산 군용기",
+   "프로펠러기?"
+  ],
+  "hl": "프로펠러기",
+  "beat": 4,
+  "t": 2.0
+ },
+ "beats": [
+  {
+   "scene": "arms",
+   "title": "KT-1 웅비",
+   "dur": 4.8,
+   "args": {
+    "shot": "kt1_hook",
+    "bg": "day",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "center": [
+     150,
+     250
+    ],
+    "zoom_t": [
+     0,
+     4
+    ],
+    "chip": {
+     "text": "KT-1 웅비",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.5,
+     "color": "gold"
+    }
+   },
+   "caption": "한국 기술로 처음 만든 군용기, 프로펠러기?",
+   "hl": "처음",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ],
+    [
+     0.5,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "milestones",
+   "title": "시작",
+   "dur": 4.4,
+   "args": {
+    "items": [
+     {
+      "year": "1988",
+      "text": "개발 결정(KTX 사업)",
+      "t": 0.3
+     },
+     {
+      "year": "1991",
+      "text": "시제기 첫 비행",
+      "t": 999
+     },
+     {
+      "year": "1995",
+      "text": "'웅비' 이름 붙음",
+      "t": 999
+     },
+     {
+      "year": "2000",
+      "text": "공군에 첫 인도",
+      "t": 999
+     },
+     {
+      "year": "2003",
+      "text": "인도네시아에 첫 인도",
+      "t": 999
+     }
+    ],
+    "top": "KT-1 연표"
+   },
+   "caption": "1988년, 국산 훈련기 개발을 정했다",
+   "hl": "1988년",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "milestones",
+   "title": "첫 비행",
+   "dur": 4.8,
+   "args": {
+    "items": [
+     {
+      "year": "1988",
+      "text": "개발 결정(KTX 사업)",
+      "t": 0
+     },
+     {
+      "year": "1991",
+      "text": "시제기 첫 비행",
+      "t": 0.3
+     },
+     {
+      "year": "1995",
+      "text": "'웅비' 이름 붙음",
+      "t": 1.2
+     },
+     {
+      "year": "2000",
+      "text": "공군에 첫 인도",
+      "t": 2.1
+     },
+     {
+      "year": "2003",
+      "text": "인도네시아에 첫 인도",
+      "t": 999
+     }
+    ],
+    "top": "KT-1 연표"
+   },
+   "caption": "1991년 첫 비행, 2000년 공군에 인도",
+   "hl": "2000년",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     1.2,
+     "blip"
+    ],
+    [
+     2.1,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "생김새",
+   "dur": 4.8,
+   "args": {
+    "shot": "kt1_hook",
+    "bg": "day",
+    "callouts": [
+     {
+      "anchor": "nose",
+      "text": "날개 4장 프로펠러",
+      "at": [
+       150,
+       124
+      ],
+      "t": 0.4,
+      "color": "gold",
+      "num": 1
+     },
+     {
+      "anchor": "cockpit",
+      "text": "조종석(2인승)",
+      "at": [
+       20,
+       150
+      ],
+      "t": 1.4,
+      "color": "cyan",
+      "num": 2
+     }
+    ]
+   },
+   "caption": "엔진 1개에 프로펠러 날개는 4장",
+   "hl": "4장",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ],
+    [
+     1.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "turboprop",
+   "title": "터보프롭",
+   "dur": 5.2,
+   "args": {
+    "tags": [
+     {
+      "part": "comp",
+      "t": 0.4
+     },
+     {
+      "part": "burner",
+      "t": 1.0,
+      "color": "red",
+      "up": false
+     },
+     {
+      "part": "turbine",
+      "t": 1.6
+     }
+    ],
+    "top": "터보프롭 엔진(개략)"
+   },
+   "caption": "속은 제트처럼 가스터빈, 터보프롭이다",
+   "hl": "터보프롭",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ],
+    [
+     1.0,
+     "blip"
+    ],
+    [
+     1.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "turboprop",
+   "title": "감속 기어",
+   "dur": 4.8,
+   "args": {
+    "hl": "gear",
+    "shaft_t": 0.3,
+    "tags": [
+     {
+      "part": "gear",
+      "t": 0.8
+     }
+    ],
+    "top": "터보프롭 엔진(개략)"
+   },
+   "caption": "터빈이 기어를 거쳐 프로펠러를 돌린다",
+   "hl": "프로펠러",
+   "sfx": [
+    [
+     0.8,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "turboprop",
+   "title": "미는 힘",
+   "dur": 5.0,
+   "args": {
+    "split_t": 0.4,
+    "prop_text": "프로펠러 약 90%",
+    "jet_text": "배기 약 10%",
+    "top": "터보프롭 엔진(개략)"
+   },
+   "caption": "미는 힘의 약 90%는 프로펠러에서",
+   "hl": "90%",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_soft"
+    ],
+    [
+     1.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "제원",
+   "dur": 5.4,
+   "args": {
+    "title": "KT-1 공개 제원",
+    "rows": [
+     {
+      "k": "엔진",
+      "v": "PT6A-62 950마력"
+     },
+     {
+      "k": "최대 속도",
+      "v": "350노트(약 648km/h)",
+      "hi": true
+     },
+     {
+      "k": "길이",
+      "v": "10.26m"
+     },
+     {
+      "k": "날개폭",
+      "v": "10.6m"
+     },
+     {
+      "k": "탑승",
+      "v": "2명"
+     }
+    ],
+    "foot": "KAI·위키백과 공개 자료"
+   },
+   "caption": "950마력, 최대 시속 약 648km",
+   "hl": "950마력",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "tandem",
+   "title": "훈련기",
+   "dur": 5.0,
+   "args": {
+    "chip": "학생 조종사 + 교관, 앞뒤 2인승",
+    "chip_t": 0.5,
+    "top": "기본훈련기(개략)"
+   },
+   "caption": "조종사 후보생이 기초 조종을 배운다",
+   "hl": "기초",
+   "sfx": [
+    [
+     0.5,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "곡예비행",
+   "dur": 4.6,
+   "args": {
+    "text": "+7G",
+    "top": "곡예비행 하중 한계",
+    "sub": "외부 장착물 없을 때 · -3.5G까지",
+    "color": "gold"
+   },
+   "caption": "곡예비행 하중 한계는 +7G",
+   "hl": "+7G",
+   "sfx": [
+    [
+     0.2,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "하나 더",
+   "dur": 4.4,
+   "args": {
+    "shot": "kt1_hook",
+    "bg": "day",
+    "speed": 0.8,
+    "chip": {
+     "text": "또 하나의 '처음'",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "cyan"
+    }
+   },
+   "caption": "그런데 KT-1엔 '처음'이 하나 더 있다",
+   "hl": "하나 더",
+   "trans": "push",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "exportmap",
+   "title": "첫 수출",
+   "dur": 5.0,
+   "args": {
+    "view": [
+     90,
+     -20,
+     150,
+     45
+    ],
+    "home_text": "한국",
+    "pins": [
+     {
+      "name": "인도네시아",
+      "ll": [
+       106.8,
+       -6.2
+      ],
+      "t": 0.5,
+      "text": "2003년",
+      "color": "gold",
+      "arc": true
+     }
+    ]
+   },
+   "caption": "2003년 인도네시아, 국산 항공기 첫 수출",
+   "hl": "첫 수출",
+   "sfx": [
+    [
+     0.5,
+     "radar_ping"
+    ]
+   ]
+  },
+  {
+   "scene": "exportmap",
+   "title": "4개국",
+   "dur": 5.0,
+   "args": {
+    "view": [
+     -100,
+     -45,
+     160,
+     62
+    ],
+    "home_text": "한국",
+    "pins": [
+     {
+      "name": "인도네시아",
+      "ll": [
+       106.8,
+       -6.2
+      ],
+      "t": 0.2,
+      "color": "gold"
+     },
+     {
+      "name": "튀르키예",
+      "ll": [
+       32.8,
+       39.9
+      ],
+      "t": 0.7,
+      "color": "gold",
+      "arc": true
+     },
+     {
+      "name": "페루",
+      "ll": [
+       -77.0,
+       -12.0
+      ],
+      "t": 1.2,
+      "color": "gold",
+      "arc": true
+     },
+     {
+      "name": "세네갈",
+      "ll": [
+       -17.4,
+       14.7
+      ],
+      "t": 1.7,
+      "color": "gold",
+      "arc": true
+     }
+    ],
+    "count": {
+     "t": 2.3,
+     "text": "4개국",
+     "color": "gold"
+    },
+    "foot": "KT-1 계열(KA-1 포함) · 2026년 12월 기준"
+   },
+   "caption": "튀르키예·페루·세네갈까지 4개국",
+   "hl": "4개국",
+   "sfx": [
+    [
+     0.7,
+     "blip"
+    ],
+    [
+     1.2,
+     "blip"
+    ],
+    [
+     1.7,
+     "blip"
+    ],
+    [
+     2.3,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "웅비",
+   "dur": 4.8,
+   "args": {
+    "shot": "kt1_hook",
+    "bg": "day",
+    "chip": {
+     "text": "웅비(雄飛)",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "gold"
+    }
+   },
+   "caption": "웅비, 기운차고 용기 있게 활동함",
+   "hl": "웅비",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 4.8,
+   "args": {
+    "shot": "kt1_hook",
+    "bg": "day",
+    "zoom": [
+     1.15,
+     1.0
+    ],
+    "center": [
+     150,
+     250
+    ],
+    "zoom_t": [
+     0,
+     3
+    ],
+    "chip": {
+     "text": "타 보고 싶은 비행기는?",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.4,
+     "color": "cyan"
+    }
+   },
+   "caption": "타 보고 싶은 국산 비행기는? 댓글로!",
+   "hl": "댓글",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "KAI KT-1 제품 페이지 https://www.koreaaero.com/KO/Business/KT1.aspx (순수 국내기술로 개발한 기본훈련기·학생조종사 비행훈련, 엔진 950마력(shp), 최대속도 350노트, 탑승 2명, 인도네시아·터키·페루·세네갈 등 총 4개국 수출)",
+  "위키백과 KAI KT-1 Woongbi https://en.wikipedia.org/wiki/KAI_KT-1_Woongbi (KTX programme launched 1988, ADD·KAI, 1995 named Woongbi, 2000 first handed over to ROKAF, 2003 first delivered to Indonesia = first Korean aircraft export, PT6A-62 950hp, 4-bladed propeller, g limits +7 -3.5 aerobatic clean, Turkey·Peru·Senegal)",
+  "한국어 위키백과 KT-1 웅비 https://ko.wikipedia.org/wiki/KT-1_웅비 (대한민국 기술로 처음 제작한 군용 항공기, 1988 개발 결정, 1991년 첫 비행, 길이 10.26m·날개폭 10.60m, 터보프롭, 전투기 조종사 후보생이 기초 조종술을 익히는 훈련기)",
+  "Airforce Technology KT-1 https://www.airforce-technology.com/projects/kt1/ (tandem seating for two crew members, student pilot and instructor)",
+  "위키백과 Turboprop https://en.wikipedia.org/wiki/Turboprop (gas-turbine engine that drives a propeller, reduction gear, exhaust jet about 10% of total thrust)",
+  "표준국어대사전 '웅비' https://stdict.korean.go.kr (기운차고 용기 있게 활동함)"
+ ],
+ "note": "공개 자료 기준(2026년 12월). 3D·단면 그림은 이해를 돕는 개략 모형입니다(실제 PT6A 엔진은 공기 흐름 배치가 다름). 수출 4개국에는 무장형 KA-1을 받은 세네갈이 포함됩니다. 최대 속도 648km/h는 350노트를 바꾼 값입니다.",
+ "tags": [
+  "#밀리도트",
+  "#KT1",
+  "#웅비",
+  "#훈련기",
+  "#KAI",
+  "#병기해부",
+  "#shorts"
+ ],
+ "verified": "2026-12-10 web-fetch로 원문 대조: KAI 제품 페이지(순수 국내기술·950마력·350노트·2명·4개국 수출), en.wikipedia KT-1(1988 KTX·1995 이름·2000 공군 인도·2003 인도네시아 첫 수출·4날 프로펠러·+7/-3.5G), ko.wikipedia KT-1 웅비(처음 제작한 군용 항공기·1991 첫 비행·10.26m·10.60m·기초 조종술), airforce-technology(앞뒤 2인승 학생·교관), en.wikipedia Turboprop(감속 기어·배기 약 10%), 표준국어대사전 웅비. 첫 비행 월(11월/12월)·총 생산 대수·튀르키예 대수·공군 보유 대수는 출처끼리 달라 뺌. 앞·뒷좌석 누가 앉는지는 확인 못 해 위치는 적지 않음",
+ "post": {
+  "yt_title": "한국 기술로 처음 만든 군용기는 프로펠러기? KT-1 웅비 #shorts",
+  "body": "KT-1 웅비는 대한민국 기술로 처음 만든 군용 항공기입니다. KAI는 순수 국내 기술로 개발한 기본훈련기라고 소개합니다.\n\n1988년 개발을 정했고 1991년 시제기가 처음 날았습니다. 1995년 '웅비'라는 이름을 얻었고 2000년 공군에 처음 인도됐습니다.\n\n엔진 하나에 날개 4장짜리 프로펠러를 답니다. 엔진은 제트엔진처럼 가스터빈을 쓰는 터보프롭입니다. 터빈이 감속 기어를 거쳐 프로펠러를 돌립니다. 미는 힘의 약 90%는 프로펠러에서, 약 10%는 배기에서 나옵니다.\n• 엔진 PT6A-62, 950마력\n• 최대 속도 350노트(약 648km/h)\n• 길이 10.26m, 날개폭 10.6m\n• 학생 조종사와 교관이 앞뒤로 타는 2인승\n\n전투기 조종사 후보생이 기초 조종을 배우는 비행기이고 곡예비행 하중 한계는 +7G입니다.\n\n'처음'이 하나 더 있습니다. 2003년 인도네시아에 인도되면서 한국 항공기의 첫 수출이 됐습니다. 지금은 튀르키예·페루·세네갈까지 모두 4개국에 수출됐습니다(KA-1 포함).\n이름 웅비(雄飛)는 '기운차고 용기 있게 활동함'이라는 뜻입니다.\n\n※ KAI·위키백과 등 공개 자료 기준(2026년 12월). 그림은 개략도입니다.",
+  "insta": "한국 기술로 처음 만든 군용기, KT-1 웅비 ✈️\n\n• 1988 개발 결정 → 1991 첫 비행 → 2000 공군 인도\n• 터보프롭 950마력, 날개 4장 프로펠러\n• 학생 조종사와 교관이 앞뒤로 타는 2인승\n• 2003년 인도네시아로 국산 항공기 첫 수출, 지금은 4개국\n\n※ 공개 자료 기준(2026년 12월)",
+  "question": "한 번 타 보고 싶은 국산 비행기는 뭔가요?"
+ }
+}
