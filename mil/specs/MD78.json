@@ -1,0 +1,428 @@
+{
+ "id": "MD78",
+ "series": "비교·랭킹",
+ "sub": "105mm vs 155mm",
+ "title": "5cm 차이인데 무게는 3배? 105mm vs 155mm 대포 구경",
+ "thumb": {
+  "lines": [
+   "5cm 차이인데",
+   "무게는 3배?"
+  ],
+  "hl": "3배",
+  "beat": 0,
+  "t": 2.6
+ },
+ "beats": [
+  {
+   "scene": "shells",
+   "title": "5cm 차이",
+   "dur": 4.8,
+   "args": {
+    "mode": "size",
+    "grow": [
+     0.1,
+     0.9
+    ],
+    "left_text": "105mm",
+    "right_text": "155mm",
+    "sub_l": "?",
+    "sub_r": "?",
+    "sub_t": 1.4
+   },
+   "caption": "5cm 차이인데 포탄 무게는 약 3배?",
+   "hl": "약 3배",
+   "sfx": [
+    [
+     0.1,
+     "whoosh_rise"
+    ],
+    [
+     0.9,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "shells",
+   "title": "구경",
+   "dur": 4.6,
+   "args": {
+    "mode": "bore",
+    "arrow_t": 0.6
+   },
+   "caption": "구경은 포신 안쪽 지름이다",
+   "hl": "안쪽 지름",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "shells",
+   "title": "무게",
+   "dur": 5.0,
+   "args": {
+    "mode": "size",
+    "left_text": "105mm",
+    "right_text": "155mm",
+    "sub_l": "약 15kg",
+    "sub_r": "약 43kg",
+    "sub_t": 0.6,
+    "foot": "미군 표준 고폭탄 M1·M107 기준"
+   },
+   "caption": "105mm 탄 약 15kg, 155mm 탄 약 43kg",
+   "hl": "43kg",
+   "sfx": [
+    [
+     0.6,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "cubes",
+   "title": "왜 3배",
+   "dur": 5.0,
+   "args": {
+    "edge_t": 0.6,
+    "result_t": 2.2,
+    "result_text": "부피 약 3.4배",
+    "left_text": "1",
+    "right_text": "?",
+    "foot": "개념도 · 1.5×1.5×1.5 = 약 3.4"
+   },
+   "caption": "굵기가 1.5배면 부피는 약 3.4배",
+   "hl": "3.4배",
+   "sfx": [
+    [
+     0.6,
+     "tick"
+    ],
+    [
+     1.0,
+     "tick"
+    ],
+    [
+     1.4,
+     "tick"
+    ],
+    [
+     2.2,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "shells",
+   "title": "작약",
+   "dur": 4.8,
+   "args": {
+    "mode": "fill",
+    "fill_t": 0.5,
+    "left_text": "작약 2.18kg",
+    "right_text": "작약 6.86kg",
+    "foot": "TNT 기준 · 개략 단면"
+   },
+   "caption": "속에 든 작약도 2.18kg 대 6.86kg",
+   "hl": "6.86kg",
+   "sfx": [
+    [
+     0.5,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "사거리",
+   "dur": 5.0,
+   "args": {
+    "items": [
+     {
+      "label": "M101 105mm",
+      "value": 11.3,
+      "color": "cyan"
+     },
+     {
+      "label": "M114 155mm",
+      "value": 14.6,
+      "color": "gold",
+      "hi": true
+     }
+    ],
+    "unit": "km",
+    "max": 45,
+    "footnote": "견인포 최대 사거리 · 공개 자료"
+   },
+   "caption": "같은 시대 견인포 사거리 11.3km 대 14.6km",
+   "hl": "14.6km",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "K9",
+   "dur": 4.8,
+   "args": {
+    "items": [
+     {
+      "label": "M101 105mm",
+      "value": 11.3,
+      "color": "cyan",
+      "dim": true
+     },
+     {
+      "label": "M114 155mm",
+      "value": 14.6,
+      "color": "gold",
+      "dim": true
+     },
+     {
+      "label": "K9 155mm",
+      "value": 41,
+      "color": "gold",
+      "hi": true,
+      "note": "K307탄 기준"
+     }
+    ],
+    "unit": "km",
+    "max": 45,
+    "footnote": "최대 사거리 · 공개 자료"
+   },
+   "caption": "155mm K9 자주포는 최대 41km",
+   "hl": "41km",
+   "sfx": [
+    [
+     0.4,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "howitzer",
+   "title": "105mm는?",
+   "dur": 4.4,
+   "args": {
+    "mode": "towed",
+    "crew": 6,
+    "stop_t": 1.2,
+    "top": "105mm는 끝났을까?"
+   },
+   "caption": "그럼 105mm는 이제 쓸모없을까?",
+   "hl": "쓸모없을까",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "포 무게",
+   "dur": 4.8,
+   "args": {
+    "items": [
+     {
+      "label": "105mm M101",
+      "value": 2.26,
+      "color": "cyan",
+      "hi": true
+     },
+     {
+      "label": "155mm M114",
+      "value": 5.8,
+      "color": "gold"
+     }
+    ],
+    "unit": "t",
+    "max": 7,
+    "footnote": "견인포 무게(이동 시) · 공개 자료"
+   },
+   "caption": "포 무게는 약 2.3t 대 5.8t, 훨씬 가볍다",
+   "hl": "2.3t",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bignum",
+   "title": "남은 포탄",
+   "dur": 4.8,
+   "args": {
+    "value": 340,
+    "unit": "만 발",
+    "top": "우리 군 105mm 포탄",
+    "sub": "M101 계열 2,000여 문 · 2023년 보도",
+    "bg": "dark"
+   },
+   "caption": "우리 군엔 105mm 포탄 340만 발이 있다",
+   "hl": "340만 발",
+   "sfx": [
+    [
+     0.3,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "howitzer",
+   "title": "풍익",
+   "dur": 4.8,
+   "args": {
+    "mode": "sp",
+    "stop_t": 2.4,
+    "chip": "K105A1 풍익",
+    "chip_t": 0.4
+   },
+   "caption": "그래서 5톤급 트럭에 105mm를 얹었다",
+   "hl": "5톤급 트럭",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "howitzer",
+   "title": "1분",
+   "dur": 5.0,
+   "args": {
+    "mode": "sp",
+    "stop_t": 0.3,
+    "fire_t": 2.4,
+    "chip": "정차 → 첫 발 1분 이내",
+    "chip_t": 0.2
+   },
+   "caption": "멈춰 서서 첫 발까지 1분이 채 안 걸린다",
+   "hl": "1분",
+   "sfx": [
+    [
+     2.4,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "K105A1",
+   "dur": 5.2,
+   "args": {
+    "title": "K105A1 풍익",
+    "rows": [
+     {
+      "k": "운용 인원",
+      "v": "5명",
+      "hi": true
+     },
+     {
+      "k": "최대 사거리",
+      "v": "11.3km"
+     },
+     {
+      "k": "발사 속도",
+      "v": "분당 최대 10발",
+      "color": "gold"
+     },
+     {
+      "k": "개발",
+      "v": "2017년 6월"
+     }
+    ],
+    "foot": "방위사업청 발표 보도(파이낸셜뉴스 2023)",
+    "gap": 0.4
+   },
+   "caption": "5명이 운용하고 분당 최대 10발",
+   "hl": "10발",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "howitzer",
+   "title": "60발",
+   "dur": 4.6,
+   "args": {
+    "mode": "load",
+    "stop_t": 0.0,
+    "n": 12,
+    "load_t": 0.4,
+    "chip": "15kg 탄 60발 적재",
+    "chip_t": 0.3
+   },
+   "caption": "15kg짜리 탄을 60발 싣고 다닌다",
+   "hl": "60발",
+   "sfx": [
+    [
+     0.4,
+     "tick"
+    ],
+    [
+     1.2,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "shells",
+   "title": "질문",
+   "dur": 5.0,
+   "args": {
+    "mode": "size",
+    "left_text": "가볍고 빠른 105",
+    "right_text": "멀리 세게 155",
+    "sub_l": "약 15kg",
+    "sub_r": "약 43kg",
+    "sub_t": 0.4
+   },
+   "caption": "가볍고 빠른 105, 멀리 센 155. 여러분은?",
+   "hl": "여러분은?",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia 'Caliber (artillery)' https://en.wikipedia.org/wiki/Caliber_(artillery) (caliber is the internal diameter of a gun barrel)",
+  "Wikipedia 'M101 howitzer' https://en.wikipedia.org/wiki/M101_howitzer (HE M1 Shell projectile 14.97 kg, TNT 2.18 kg; max range 11,270 m; mass 2,260 kg; KM101A1; South Korea about 2,000 pieces)",
+  "Bulletpicker 105mm HE M1 https://bulletpicker.com/cartridge_-105mm-he_-m1.html (filler TNT 4.80 lb, 2.18 kg)",
+  "Wikipedia 'M107 projectile' https://en.wikipedia.org/wiki/M107_projectile (weight 43.2 kg, TNT 6.86 kg)",
+  "Wikipedia 'M114 155 mm howitzer' https://en.wikipedia.org/wiki/M114_155_mm_howitzer (max range 14,600 m; travel weight 5,800 kg)",
+  "Wikipedia 'K9 Thunder' https://en.wikipedia.org/wiki/K9_Thunder (155 mm 52 caliber; 41 km with K307)",
+  "파이낸셜뉴스 2023.8.20 https://www.fnnews.com/news/202308200626008688 (K105A1 풍익: 5t급 K711 전술차량 탑재, 운용 5명, 최대사거리 11.3km, 분당 최대 10발, 정차 후 초탄 1분 이내, 2017년 6월 개발 성공·2018년 양산, M101 계열 2000여문·포탄 340만발)",
+  "아시아경제 2023.12.29 https://view.asiae.co.kr/article/2023122914393431757 (15kg 105mm 탄 60발 적재, 포탄 340만발, 풍익 명칭)"
+ ],
+ "note": "공개 자료·언론 보도 기준(2026년 12월). 포탄 무게·작약은 미군 표준 고폭탄 M1(105mm)·M107(155mm) 기준이며, 그림은 지름 비율만 맞춘 개략도입니다. 보유 수량은 2023년 보도 기준입니다.",
+ "tags": [
+  "#밀리도트",
+  "#105mm",
+  "#155mm",
+  "#K105A1",
+  "#K9",
+  "#비교랭킹",
+  "#shorts"
+ ],
+ "verified": "2026-12-09 web-fetch 원문 대조: 위키백과 Caliber(구경=안지름), M101(HE M1 14.97kg·TNT 2.18kg·11,270m·2,260kg·한국 2,000여 문), Bulletpicker(TNT 2.18kg), M107(43.2kg·TNT 6.86kg), M114(14,600m·5,800kg), K9 Thunder(K307 41km), 파이낸셜뉴스 2023(K105A1 5명·11.3km·분당 10발·초탄 1분 이내·2017.6 개발·340만발), 아시아경제 2023(15kg 탄 60발). 기존 견인포 운용 인원은 보도마다 9명/11명으로 달라 뺌, 차량 속도도 60/70km로 달라 뺌",
+ "post": {
+  "yt_title": "5cm 차이인데 무게는 3배? 105mm vs 155mm 대포 구경 #shorts",
+  "body": "구경은 포신 안쪽 지름입니다. 105mm와 155mm는 5cm 차이지만 미군 표준 고폭탄 기준으로 105mm 탄은 약 15kg, 155mm 탄은 약 43kg으로 무게가 3배 가까이 됩니다. 굵기가 1.5배가 되면 가로·세로·높이가 모두 커져서 부피는 약 3.4배가 되기 때문입니다. 속에 든 작약도 2.18kg 대 6.86kg입니다.\n\n사거리도 차이가 납니다. 같은 시대 견인포인 M101(105mm)은 약 11.3km, M114(155mm)는 약 14.6km이고 155mm K9 자주포는 K307탄으로 최대 41km를 쏩니다.\n\n그렇다고 105mm가 끝난 건 아닙니다. 포 무게가 약 2.3t으로 155mm 견인포(5.8t)보다 훨씬 가볍고 우리 군엔 105mm 포탄이 340만 발 남아 있습니다(2023년 보도). 그래서 105mm를 5톤급 트럭에 얹은 K105A1 풍익이 나왔습니다. 5명이 운용하고 멈춰 서서 첫 발까지 1분이 채 안 걸리며 15kg짜리 탄 60발을 싣고 다닙니다.\n\n※ 공개 자료·언론 보도 기준(2026년 12월). 그림은 개략도입니다.",
+  "insta": "5cm 차이인데 포탄 무게는 3배? 💥\n105mm 탄 약 15kg, 155mm 탄 약 43kg.\n굵기가 1.5배면 부피는 약 3.4배가 되기 때문입니다.\n그래도 105mm는 가볍고 빨라서 5톤급 트럭에 얹은 K105A1 풍익으로 다시 쓰이고 있어요.\n\n※ 공개 자료·언론 보도 기준(2026년 12월)",
+  "question": "가볍고 빠른 105mm, 멀리 세게 쏘는 155mm. 여러분이라면 어느 쪽을 고르시겠어요?"
+ }
+}
