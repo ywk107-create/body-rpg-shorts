@@ -1,0 +1,400 @@
+{
+ "id": "MD75",
+ "series": "원리 과학",
+ "sub": "무한궤도",
+ "title": "60톤 전차가 승용차보다 덜 누른다? 무한궤도의 비밀",
+ "thumb": {
+  "lines": [
+   "60톤 전차가",
+   "덜 누른다?"
+  ],
+  "hl": "60톤",
+  "beat": 0,
+  "t": 2.6
+ },
+ "beats": [
+  {
+   "scene": "mud",
+   "title": "60톤 전차",
+   "dur": 4.8,
+   "args": {
+    "mode": "vs",
+    "t0": 0.5,
+    "car_text": "승용차",
+    "tank_text": "전차"
+   },
+   "caption": "60톤 전차가 승용차보다 땅을 덜 누른다?",
+   "hl": "60톤",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_rise"
+    ],
+    [
+     0.6,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "1cm²마다",
+   "dur": 5.0,
+   "args": {
+    "items": [
+     {
+      "label": "승용차 타이어",
+      "value": 2.1,
+      "color": "red"
+     },
+     {
+      "label": "M1 전차(60톤)",
+      "value": 0.92,
+      "color": "hud",
+      "hi": true
+     }
+    ],
+    "unit": "kg/cm²",
+    "max": 2.5,
+    "footnote": "M1 13.1psi(FAS) · 승용차 공기압 약 30psi"
+   },
+   "caption": "1cm²마다 승용차 약 2kg, 전차 약 1kg",
+   "hl": "1kg",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "K2",
+   "dur": 4.4,
+   "args": {
+    "shot": "k2_drive",
+    "bg": "day",
+    "chip": {
+     "text": "K2 전차",
+     "at": [
+      135,
+      110
+     ],
+     "t": 0.5,
+     "color": "cyan"
+    }
+   },
+   "caption": "수십 톤인데 어떻게 덜 누를까?",
+   "hl": "수십 톤",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "pressbox",
+   "title": "넓이",
+   "dur": 5.2,
+   "args": {
+    "t0": 0.4,
+    "weight_text": "같은 무게",
+    "left_text": "좁게: 깊이 박힘",
+    "right_text": "넓게: 얕게",
+    "formula": "누르는 힘 = 무게 ÷ 닿는 넓이",
+    "formula_t": 1.8
+   },
+   "caption": "비밀은 무게가 아니라 '닿는 넓이'",
+   "hl": "닿는 넓이",
+   "sfx": [
+    [
+     0.5,
+     "pop_low"
+    ],
+    [
+     1.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "mud",
+   "title": "바퀴",
+   "dur": 4.8,
+   "args": {
+    "mode": "wheel",
+    "t0": 0.5,
+    "text": "닿는 곳에 무게가 몰림"
+   },
+   "caption": "바퀴는 몇 군데 작은 면으로만 누른다",
+   "hl": "작은 면",
+   "sfx": [
+    [
+     0.5,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "mud",
+   "title": "궤도",
+   "dur": 4.8,
+   "args": {
+    "mode": "track",
+    "t0": 0.5,
+    "text": "긴 띠 전체로 나눔"
+   },
+   "caption": "궤도는 긴 띠 전체로 무게를 나눈다",
+   "hl": "긴 띠",
+   "sfx": [
+    [
+     0.5,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "trackloop",
+   "title": "진짜 비밀",
+   "dur": 5.0,
+   "args": {
+    "hl": "ground",
+    "tags": [
+     {
+      "part": "ground",
+      "text": "땅에 깔린 궤도판",
+      "t": 0.8,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "진짜 재미있는 건, 궤도는 '길'이라는 것",
+   "hl": "길",
+   "sfx": [
+    [
+     0.8,
+     "pop_8bit"
+    ]
+   ],
+   "trans": "flash"
+  },
+  {
+   "scene": "trackloop",
+   "title": "깔고 간다",
+   "dur": 5.6,
+   "args": {
+    "mark": true,
+    "speed": 22,
+    "tags": [
+     {
+      "part": "link",
+      "text": "빨간 판을 따라가 보면",
+      "t": 0.3,
+      "color": "red"
+     }
+    ]
+   },
+   "caption": "바닥 판은 멈춰 있고, 차가 그 위를 굴러간다",
+   "hl": "멈춰",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "trackloop",
+   "title": "부품",
+   "dur": 5.4,
+   "args": {
+    "hl": "sprocket",
+    "speed": 18,
+    "tags": [
+     {
+      "part": "sprocket",
+      "text": "구동륜",
+      "t": 0.4,
+      "color": "gold"
+     },
+     {
+      "part": "idler",
+      "text": "유동륜(팽팽하게)",
+      "t": 1.4,
+      "color": "cyan"
+     },
+     {
+      "part": "road",
+      "text": "보기륜",
+      "t": 2.4,
+      "color": "cream"
+     }
+    ]
+   },
+   "caption": "엔진 힘은 구동륜이 궤도를 감아 돌린다",
+   "hl": "구동륜",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ],
+    [
+     1.4,
+     "pop_8bit"
+    ],
+    [
+     2.4,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "oldtrack",
+   "title": "애벌레",
+   "dur": 5.2,
+   "args": {
+    "mode": "crawler",
+    "name_text": "caterpillar = 애벌레",
+    "name_t": 1.0,
+    "foot": "옛 궤도 트랙터(개략)"
+   },
+   "caption": "1907년 영국 병사들이 붙인 별명, '애벌레'",
+   "hl": "애벌레",
+   "sfx": [
+    [
+     1.0,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "oldtrack",
+   "title": "1916",
+   "dur": 5.4,
+   "args": {
+    "mode": "trench",
+    "cross": [
+     0.6,
+     4.6
+    ],
+    "width_text": "2.4m 참호",
+    "width_t": 0.3,
+    "foot": "영국 마크 I 전차(개략)"
+   },
+   "caption": "1916년 첫 전차는 2.4m 참호를 넘게 만들었다",
+   "hl": "1916년",
+   "sfx": [
+    [
+     0.6,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "trackloop",
+   "title": "약점",
+   "dur": 5.0,
+   "args": {
+    "speed": 22,
+    "gap_t": 1.4,
+    "tags": [
+     {
+      "part": "ground",
+      "text": "끊어지면 제자리",
+      "t": 1.8,
+      "color": "red"
+     }
+    ]
+   },
+   "caption": "약점도 있다, 판 하나만 빠져도 멈춘다",
+   "hl": "멈춘다",
+   "sfx": [
+    [
+     1.4,
+     "hit_crunch"
+    ]
+   ]
+  },
+  {
+   "scene": "specs",
+   "title": "궤도 vs 바퀴",
+   "dur": 5.4,
+   "args": {
+    "title": "궤도의 장단점",
+    "rows": [
+     {
+      "k": "무른 땅·험한 길",
+      "v": "강함",
+      "color": "hud",
+      "hi": true
+     },
+     {
+      "k": "최고 속도",
+      "v": "느림",
+      "color": "red"
+     },
+     {
+      "k": "구조",
+      "v": "복잡",
+      "color": "red"
+     },
+     {
+      "k": "포장도로",
+      "v": "상처 → 고무 패드",
+      "color": "gold"
+     }
+    ],
+    "foot": "일반 원리(차량마다 다름)"
+   },
+   "caption": "느리고 복잡해서 길에선 바퀴가 유리하다",
+   "hl": "바퀴",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "arms",
+   "title": "질문",
+   "dur": 4.8,
+   "args": {
+    "shot": "k2_drive",
+    "bg": "day",
+    "speed": 0.6
+   },
+   "caption": "눈밭을 건넌다면 바퀴? 궤도?",
+   "hl": "궤도?",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Federation of American Scientists, M1 Abrams Main Battle Tank (DoD 101) https://man.fas.org/dod-101/sys/land/m1.htm (Weight 60 tons, Ground Pressure 13.1 PSI — M1A1 13.8, M1A2 15.4)",
+  "Wikipedia 'Ground pressure' https://en.wikipedia.org/wiki/Ground_pressure (P = F/A, weight divided by contact area; pneumatic tire ground pressure roughly equal to inflation pressure; passenger car 205 kPa/30 psi)",
+  "Wikipedia 'Continuous track' https://en.wikipedia.org/wiki/Continuous_track (large surface area distributes weight → less sinking; drive sprocket·idler tensions track·road wheels; 1907 Aldershot soldiers christened the Hornsby crawler 'caterpillar' (Glanfield, The Devil's Chariots); disadvantages: lower top speed, greater mechanical complexity, shorter life, damage to surfaces, rubber pads; loss of a single segment immobilizes the vehicle)",
+  "Wikipedia 'British heavy tanks of World War I' https://en.wikipedia.org/wiki/British_heavy_tanks_of_World_War_I (Mark I first used 15 September 1916, designed to cross wide trenches, requirement to cross 8 ft (2.4 m) trench)"
+ ],
+ "note": "공개 자료 기준(2026년 12월). 그림은 원리를 돕는 개략도이며 실제 차량 구조·접지 면적과 다릅니다. 1cm²당 무게는 M1 전차 13.1psi(미 FAS 자료)와 승용차 타이어 공기압 약 30psi를 kg/cm²로 바꾼 값입니다.",
+ "tags": [
+  "#밀리도트",
+  "#무한궤도",
+  "#전차",
+  "#접지압",
+  "#원리과학",
+  "#shorts"
+ ],
+ "verified": "2026-12-07 curl·web-fetch 원문 대조: FAS M1 사양표(60톤·13.1psi), 위키백과 Ground pressure(P=F/A·타이어=공기압·승용차 30psi), Continuous track(무게 분산·구동륜/유동륜/보기륜·1907 애벌레 별명·단점·판 하나 빠지면 멈춤·고무 패드), British heavy tanks of WWI(1916.9.15·8피트=2.4m 참호). K2 접지압 공식 수치는 못 찾아 쓰지 않음, 사람 발 수치는 출처 약해 뺌",
+ "post": {
+  "yt_title": "60톤 전차가 승용차보다 덜 누른다? 무한궤도의 비밀 #shorts",
+  "body": "미 FAS 자료에 따르면 60톤짜리 M1 전차가 땅을 누르는 힘은 13.1psi, 1cm²마다 약 0.9kg입니다. 승용차는 타이어 공기압(약 30psi)만큼, 1cm²마다 약 2kg으로 누릅니다.\n\n비밀은 무게를 닿는 넓이로 나눈다는 데 있습니다. 바퀴는 몇 군데 작은 면으로만 땅을 누르지만 궤도는 긴 띠 전체로 무게를 나눕니다.\n\n더 재미있는 건 궤도가 스스로 길을 깐다는 점입니다. 구동륜이 궤도를 감아 돌리면 바닥에 깔린 궤도판은 땅에 멈춰 있고 보기륜이 그 위를 굴러갑니다. 유동륜은 궤도를 팽팽하게 잡아 줍니다.\n\n1907년 영국 시험장에서 병사들은 이 기계를 '캐터필러(애벌레)'라고 불렀고 1916년 첫 전차는 너비 2.4m 참호를 건너도록 설계됐습니다.\n약점도 있습니다. 바퀴보다 느리고 구조가 복잡하며 궤도판 하나만 빠져도 차가 멈춥니다.\n\n※ 공개 자료 기준(2026년 12월). 그림은 개략도입니다.",
+  "insta": "60톤 전차가 승용차보다 땅을 덜 누른다? 🚜\n무게를 긴 궤도 전체로 나누기 때문에 1cm²마다 약 1kg, 승용차(약 2kg)의 절반쯤입니다.\n궤도판이 땅에 길을 깔고 그 위를 바퀴가 굴러가는 구조예요.\n\n※ 공개 자료 기준(2026년 12월)",
+  "question": "눈밭을 건너야 한다면 바퀴와 궤도 중 무엇을 고르실 건가요?"
+ }
+}
