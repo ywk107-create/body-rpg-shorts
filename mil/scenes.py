@@ -68,6 +68,7 @@ import kit_71_72; SCENES.update(kit_71_72.KIT)  # 71편 동서남북 끝(geowide
 import kit_73_74; SCENES.update(kit_73_74.KIT)  # 73편 C-130 공중투하(holdcut·dropzone), 74편 건빵(kanpan)
 import kit_75_76; SCENES.update(kit_75_76.KIT)  # 75편 무한궤도(mud·pressbox·trackloop·oldtrack), 76편 미라클 작전(buses·cabin·arrive)
 import kit_77_78; SCENES.update(kit_77_78.KIT)  # 77편 평화의 댐(dam·rivchain), 78편 105mm vs 155mm(shells·cubes·howitzer)
+import kit_79_80; SCENES.update(kit_79_80.KIT)  # 79편 저체온증(coldman·thermo·core·aid), 80편 아파트 화재(apt·icons10·unit)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
