@@ -70,6 +70,7 @@ import kit_75_76; SCENES.update(kit_75_76.KIT)  # 75편 무한궤도(mud·pressb
 import kit_77_78; SCENES.update(kit_77_78.KIT)  # 77편 평화의 댐(dam·rivchain), 78편 105mm vs 155mm(shells·cubes·howitzer)
 import kit_79_80; SCENES.update(kit_79_80.KIT)  # 79편 저체온증(coldman·thermo·core·aid), 80편 아파트 화재(apt·icons10·unit)
 import kit_85_86; SCENES.update(kit_85_86.KIT)  # 85편 지진 대피(quake·quakebld·quakeout·quakecoast), 86편 가장 빠른 전투기(speedrank·soundjet·foxbat)
+import kit_83_84; SCENES.update(kit_83_84.KIT)  # 83편 사격장 귀마개(shooter·cochlea·headtop·plugroll·earcut·cupcheck), 84편 오두산 통일전망대(oduview·oduhill)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 

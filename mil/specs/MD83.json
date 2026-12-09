@@ -1,0 +1,457 @@
+{
+ "id": "MD83",
+ "series": "군대 공감 원리",
+ "sub": "사격장귀마개",
+ "title": "총소리 한 발에 귀가 영영? 사격장 귀마개의 과학",
+ "thumb": {
+  "lines": [
+   "총 한 발에",
+   "귀가 영영?"
+  ],
+  "hl": "한 발",
+  "beat": 0,
+  "t": 1.6
+ },
+ "beats": [
+  {
+   "scene": "shooter",
+   "title": "한 발",
+   "dur": 4.6,
+   "args": {
+    "fire": [
+     0.6
+    ],
+    "ear_t": 1.3,
+    "ear_text": "귀",
+    "top": "사격장(개략)"
+   },
+   "caption": "총 한 발에 귀가 영영 상할 수 있다?",
+   "hl": "한 발",
+   "sfx": [
+    [
+     0.6,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "몇 dB?",
+   "dur": 4.6,
+   "args": {
+    "unit": "dB",
+    "max": 180,
+    "footnote": "NIOSH · Meinke 외 2017",
+    "items": [
+     {
+      "label": "청소기·잔디깎기",
+      "value": 85,
+      "color": "cyan"
+     },
+     {
+      "label": "사이렌·전기톱",
+      "value": 95,
+      "color": "gold"
+     },
+     {
+      "label": "총소리 최고치",
+      "value": 175,
+      "color": "red",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "총소리 최고치는 약 140~175dB",
+   "hl": "175dB",
+   "labels": [
+    {
+     "text": "총은 약 140~175",
+     "at": [
+      96,
+      300
+     ],
+     "t": 1.4,
+     "color": "red"
+    }
+   ],
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.6,
+     "blip"
+    ],
+    [
+     0.9,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "140dB",
+   "dur": 4.6,
+   "args": {
+    "text": "140dB",
+    "top": "최고 음압 권고선",
+    "sub": "WHO 성인 권고",
+    "sub2": "미국 직업 소음 기준도 140dB",
+    "color": "red"
+   },
+   "caption": "어른도 최고 140dB은 넘지 말라는 기준",
+   "hl": "140dB",
+   "sfx": [
+    [
+     0.3,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "cochlea",
+   "title": "달팽이관",
+   "dur": 4.6,
+   "args": {
+    "hit_t": 0.8,
+    "broken": 0.5,
+    "snail_text": "달팽이관",
+    "box_text": "섬세한 구조(개략)",
+    "hit_text": "영구 손상"
+   },
+   "caption": "넘으면 단 한 발로도 귀 속이 영구 손상",
+   "hl": "영구",
+   "sfx": [
+    [
+     0.8,
+     "hit_crunch"
+    ]
+   ]
+  },
+  {
+   "scene": "bars",
+   "title": "3dB",
+   "dur": 4.6,
+   "args": {
+    "unit": "시간",
+    "max": 8,
+    "footnote": "NIOSH 권고 노출 기준(dBA, 하루)",
+    "items": [
+     {
+      "label": "85dB",
+      "value": 8,
+      "color": "cyan"
+     },
+     {
+      "label": "88dB",
+      "value": 4,
+      "color": "gold"
+     },
+     {
+      "label": "91dB",
+      "value": 2,
+      "color": "gold"
+     },
+     {
+      "label": "94dB",
+      "value": 1,
+      "color": "red",
+      "hi": true
+     }
+    ]
+   },
+   "caption": "85dB도 8시간까지, 3dB 오를 때마다 절반",
+   "hl": "절반",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ],
+    [
+     0.6,
+     "blip"
+    ],
+    [
+     0.9,
+     "blip"
+    ],
+    [
+     1.2,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "headtop",
+   "title": "두 귀",
+   "dur": 4.6,
+   "args": {
+    "fire": [
+     0.4,
+     2.0
+    ],
+    "muzzle_text": "총구",
+    "top": "위에서 본 모습(개략)"
+   },
+   "caption": "그런데 사수의 두 귀, 어느 쪽이 더 다칠까?",
+   "hl": "어느 쪽",
+   "sfx": [
+    [
+     0.4,
+     "boom"
+    ],
+    [
+     2.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "headtop",
+   "title": "왼쪽 귀",
+   "dur": 4.6,
+   "args": {
+    "fire": [
+     0.3
+    ],
+    "hl_t": 0.8,
+    "left_text": "왼쪽 귀",
+    "right_text": "오른쪽",
+    "muzzle_text": "총구",
+    "top": "오른손잡이 기준(개략)"
+   },
+   "caption": "오른손잡이 사수는 왼쪽 귀가 더 다친다",
+   "hl": "왼쪽 귀",
+   "sfx": [
+    [
+     0.3,
+     "boom"
+    ],
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "bigtext",
+   "title": "66%",
+   "dur": 4.6,
+   "args": {
+    "text": "66%",
+    "top": "Sataloff 외 연구",
+    "sub": "오른손잡이 사수 중",
+    "sub2": "왼쪽 귀 청력 손실이 더 큼",
+    "color": "gold"
+   },
+   "caption": "한 연구에선 66%가 왼쪽 귀 손실이 더 컸다",
+   "hl": "66%",
+   "sfx": [
+    [
+     0.3,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "plugroll",
+   "title": "굴리기",
+   "dur": 4.6,
+   "args": {
+    "roll": [
+     0.5,
+     2.6
+    ],
+    "done_text": "가늘고 긴 '뱀' 모양",
+    "step": "1 굴리기",
+    "top": "폼 귀마개(개략)"
+   },
+   "caption": "그래서 귀마개. 먼저 손가락으로 가늘게",
+   "hl": "가늘게",
+   "sfx": [
+    [
+     0.5,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "earcut",
+   "title": "당기기",
+   "dur": 4.6,
+   "args": {
+    "mode": "pull",
+    "pull": [
+     0.6,
+     1.8
+    ],
+    "straight_text": "귓길이 곧게",
+    "drum_text": "고막",
+    "step": "2 당기기",
+    "top": "귀 옆 단면(개략)"
+   },
+   "caption": "반대 손으로 귀 윗부분을 위·뒤로 당기고",
+   "hl": "위·뒤로",
+   "sfx": [
+    [
+     0.6,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "earcut",
+   "title": "누르기",
+   "dur": 4.6,
+   "args": {
+    "mode": "insert",
+    "go": [
+     0.3,
+     1.2
+    ],
+    "grow": [
+     1.4,
+     3.8
+    ],
+    "chip": "부풀 때까지 누르기",
+    "chip_t": 1.4,
+    "step": "3 누르기",
+    "top": "귀 옆 단면(개략)"
+   },
+   "caption": "부풀어 귓길을 채울 때까지 손가락으로",
+   "hl": "부풀어",
+   "sfx": [
+    [
+     0.3,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "earcut",
+   "title": "먹먹",
+   "dur": 4.6,
+   "args": {
+    "mode": "sound",
+    "plug": true,
+    "voice_t": 0.8,
+    "voice_text": "내 목소리 웅웅…",
+    "chip": "잘 막힘",
+    "chip_t": 1.6,
+    "drum_text": "고막",
+    "top": "귀 옆 단면(개략)"
+   },
+   "caption": "잘 막히면 내 목소리가 먹먹하게 들린다",
+   "hl": "먹먹",
+   "sfx": [
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "cupcheck",
+   "title": "확인",
+   "dur": 4.6,
+   "args": {
+    "cup_t": 0.8,
+    "louder": true,
+    "verdict": "덜 막힌 것, 빼서 다시",
+    "verdict_t": 2.4,
+    "top": "마지막 확인"
+   },
+   "caption": "손으로 귀를 덮자 훨씬 조용해지면?",
+   "hl": "훨씬",
+   "sfx": [
+    [
+     0.8,
+     "whoosh_soft"
+    ],
+    [
+     2.4,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "shooter",
+   "title": "예방",
+   "dur": 4.6,
+   "args": {
+    "fire": [
+     0.9
+    ],
+    "plug": true,
+    "ear_t": 1.4,
+    "ear_text": "귀마개",
+    "top": "사격장(개략)"
+   },
+   "caption": "소음 난청은 영구적, 하지만 막을 수 있다",
+   "hl": "막을 수",
+   "sfx": [
+    [
+     0.9,
+     "boom"
+    ],
+    [
+     1.4,
+     "coin_get"
+    ]
+   ]
+  },
+  {
+   "scene": "shooter",
+   "title": "질문",
+   "dur": 4.6,
+   "args": {
+    "plug": true,
+    "fire": [],
+    "top": "사격장(개략)"
+   },
+   "caption": "사격장에서 귀마개, 제대로 껴 봤나요?",
+   "hl": "제대로",
+   "labels": [
+    {
+     "text": "경험을 댓글로",
+     "at": [
+      150,
+      170
+     ],
+     "t": 1.2,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     1.2,
+     "jingle_up"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Meinke DK 외, Prevention of Noise-Induced Hearing Loss from Recreational Firearms, Semin Hear 2017;38(4):267-281 https://pmc.ncbi.nlm.nih.gov/articles/PMC5634813 (총 최고 음압 약 140~175dB, WHO 성인 140dB 권고, OSHA·NIOSH 최고 140dB, 단 한 발로도 영구 난청 가능, 섬세한 달팽이관 구조 영구 손상, 오른손잡이는 왼쪽 귀 손실이 더 큼, Sataloff 외 66%)",
+  "NIOSH Noise-Induced Hearing Loss https://www.cdc.gov/niosh/noise/about/noise.html (85dBA 8시간 권고 기준, 3dBA 오를 때마다 노출 시간 절반, 85~90dBA 잔디깎기·청소기, 95dBA 이상 구급차 사이렌·전기톱)",
+  "NIOSH Noise and Hearing Loss https://www.cdc.gov/niosh/noise/ (Occupational hearing loss is permanent but preventable)",
+  "NIOSH How to Wear Soft Foam Earplugs https://cdc.gov/niosh/mining/tools/earplugs.html (Roll-Pull-Hold: 가늘게 굴리기, 반대 손으로 귀 위·뒤로 당기기, 부풀 때까지 손가락으로 누르기, 잘 막히면 목소리 먹먹, 손으로 귀를 감쌌을 때 훨씬 더 조용하면 다시 끼기)"
+ ],
+ "verified": "2026-12-10 web-fetch로 PMC5634813(Meinke 외 2017) 본문, NIOSH 소음 페이지 2개, NIOSH 폼 귀마개 착용법 원문 대조. 총 최고 음압 140~175dB·WHO 140dB·OSHA/NIOSH 140dB·한 발 영구 손상·왼쪽 귀·66%·85dBA 8시간·3dB 절반·Roll-Pull-Hold·손 덮기 확인. 귀마개 차음량(dB)·누르는 시간(초)·dB 10배 계산은 원문 확인 못 해 뺌. MD46 소음기(176→148dB, 귀 135·120dB) 수치 반복 안 함",
+ "note": "공개된 미국 NIOSH 자료와 학술지(Meinke 외 2017)로 만든 정보 영상입니다. 그림은 개략도이며 실제 귀 구조·장비와 다릅니다. 귀가 울리거나 잘 안 들리면 이비인후과 진료를 받으세요.",
+ "tags": [
+  "#밀리도트",
+  "#사격장",
+  "#귀마개",
+  "#소음성난청",
+  "#군대공감",
+  "#데시벨",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "총소리 한 발에 귀가 영영? 사격장 귀마개의 과학 #shorts",
+  "body": "총소리는 최고 약 140~175dB까지 올라갑니다. 세계보건기구는 성인도 최고 음압 140dB를 넘지 말라고 권고하고, 미국 직업 소음 기준도 140dB를 최고치로 둡니다. 이 선을 넘는 큰 충격음은 단 한 발로도 귀 속 달팽이관의 섬세한 구조를 영구적으로 망가뜨릴 수 있습니다.\n\n큰 소리는 얼마나 오래 듣느냐도 문제입니다. 미국 국립산업안전보건연구원(NIOSH)은 85dB에서 하루 8시간을 권고 한도로 두고, 3dB 오를 때마다 시간을 절반으로 줄이라고 합니다.\n\n오른손잡이 사수는 왼쪽 귀를 더 다치기 쉽습니다. 한 연구에서는 오른손잡이 사수의 66%가 왼쪽 귀 청력 손실이 더 컸습니다.\n\n폼 귀마개는 이렇게 낍니다.\n1. 손가락으로 가늘고 길게 굴린다\n2. 반대 손으로 귀 윗부분을 위·뒤로 당겨 귓길을 편다\n3. 부풀어 귓길을 채울 때까지 손가락으로 누른다\n잘 막혔다면 내 목소리가 먹먹하게 들립니다. 손으로 귀를 덮었는데 소리가 훨씬 더 줄어든다면 덜 막힌 것이니 빼서 다시 끼세요.\n\n소음으로 잃은 청력은 돌아오지 않지만 막을 수는 있습니다.\n\n※ NIOSH 공개 자료·Meinke 외(2017) 기준. 그림은 개략도입니다.",
+  "insta": "총소리 한 발에 귀가 영영? 👂\n총소리 최고치는 약 140~175dB, 권고선은 140dB.\n단 한 발로도 청력이 영구 손상될 수 있어요.\n\n폼 귀마개 끼는 법\n① 가늘게 굴리고\n② 귀 위쪽을 위·뒤로 당기고\n③ 부풀 때까지 누르기\n내 목소리가 먹먹하면 잘 막힌 거예요.\n\n※ NIOSH 공개 자료 기준, 그림은 개략도",
+  "question": "사격장에서 귀마개, 제대로 껴 봤나요?"
+ }
+}
