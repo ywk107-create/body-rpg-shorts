@@ -1,0 +1,700 @@
+{
+ "id": "MD86",
+ "series": "비교·랭킹",
+ "sub": "가장빠른전투기",
+ "title": "우리 공군에서 가장 빠른 전투기는? 마하 순위",
+ "thumb": {
+  "lines": [
+   "가장 빠른",
+   "전투기는?"
+  ],
+  "hl": "빠른",
+  "beat": 0,
+  "t": 2.4
+ },
+ "beats": [
+  {
+   "scene": "soundjet",
+   "title": "최고속도",
+   "dur": 4.4,
+   "args": {
+    "mach": [
+     [
+      0,
+      0.8
+     ],
+     [
+      2.4,
+      1.6
+     ]
+    ]
+   },
+   "caption": "우리 공군에서 가장 빠른 전투기는?",
+   "hl": "가장 빠른",
+   "sfx": [
+    [
+     0.3,
+     "launch_roar"
+    ]
+   ],
+   "bgm": "battle2"
+  },
+  {
+   "scene": "soundjet",
+   "title": "마하",
+   "dur": 4.4,
+   "args": {
+    "mach": [
+     [
+      0,
+      0.7
+     ]
+    ],
+    "sub": "소리보다 느리면 소리가 앞서 감"
+   },
+   "caption": "마하는 소리 빠르기의 몇 배인지",
+   "hl": "마하",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "soundjet",
+   "title": "마하 1",
+   "dur": 4.4,
+   "args": {
+    "mach": [
+     [
+      0,
+      0.9
+     ],
+     [
+      1.6,
+      1.5
+     ]
+    ],
+    "sub": "소리가 뒤에 쌓임"
+   },
+   "caption": "마하 1을 넘으면 소리보다 빠르다",
+   "hl": "마하 1",
+   "sfx": [
+    [
+     1.4,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "6위·5위",
+   "dur": 4.6,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 99
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 99
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 99
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 99
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 1.3
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0.4
+     }
+    ],
+    "line": {
+     "mach": 1,
+     "text": "마하 1",
+     "t": 0
+    }
+   },
+   "caption": "6위 FA-50 마하 1.5, 5위 F-35A 1.6",
+   "hl": "F-35A",
+   "sfx": [
+    [
+     0.4,
+     "tick"
+    ],
+    [
+     1.3,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "4위·3위",
+   "dur": 4.6,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 99
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 99
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 1.3
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 0.4
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 0
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0
+     }
+    ]
+   },
+   "caption": "4위 F-5E/F 1.64, 3위 KF-21 약 1.8",
+   "hl": "KF-21",
+   "sfx": [
+    [
+     0.4,
+     "tick"
+    ],
+    [
+     1.3,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "2위",
+   "dur": 4.0,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 99
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 0.4
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 0
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 0
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 0
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0
+     }
+    ]
+   },
+   "caption": "2위 KF-16, 마하 2.0",
+   "hl": "KF-16",
+   "sfx": [
+    [
+     0.4,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "1위",
+   "dur": 4.2,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 0.4
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 0
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 0
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 0
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 0
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0
+     }
+    ],
+    "hl": 0,
+    "hl_t": 1.2
+   },
+   "caption": "1위 F-15K, 마하 2.5",
+   "hl": "F-15K",
+   "sfx": [
+    [
+     1.2,
+     "fanfare_short"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "퇴역기",
+   "dur": 4.4,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 0
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 0
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 0
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 0
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 0
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0
+     }
+    ],
+    "line": {
+     "mach": 2.4,
+     "text": "F-4E(퇴역) M 2.4",
+     "t": 0.6
+    }
+   },
+   "caption": "2024년 퇴역한 F-4E는 마하 2.4",
+   "hl": "F-4E",
+   "sfx": [
+    [
+     0.6,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "질문",
+   "dur": 4.4,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 0
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 0
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 0
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 0
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 0
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0
+     }
+    ],
+    "hl": 4,
+    "hl_t": 0.6
+   },
+   "caption": "그럼 빠를수록 좋을까? 세계로 가 보자",
+   "hl": "빠를수록",
+   "sfx": [
+    [
+     0.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "foxbat",
+   "title": "MiG-25",
+   "dur": 4.6,
+   "args": {
+    "mach": [
+     [
+      0,
+      1.5
+     ],
+     [
+      3.6,
+      2.5
+     ]
+    ],
+    "heat": [
+     [
+      0,
+      0.3
+     ],
+     [
+      3.6,
+      0.55
+     ]
+    ]
+   },
+   "caption": "더 빠른 전투기도 있다, 옛 소련 MiG-25",
+   "hl": "MiG-25",
+   "sfx": [
+    [
+     0.3,
+     "launch_roar"
+    ]
+   ]
+  },
+  {
+   "scene": "foxbat",
+   "title": "마하 3.2",
+   "dur": 4.4,
+   "args": {
+    "mach": [
+     [
+      0,
+      2.5
+     ],
+     [
+      3.0,
+      3.2
+     ]
+    ],
+    "heat": [
+     [
+      0,
+      0.55
+     ],
+     [
+      3.0,
+      0.95
+     ]
+    ]
+   },
+   "caption": "마하 3.2를 넘길 힘이 있었지만",
+   "hl": "3.2",
+   "sfx": [
+    [
+     2.8,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "foxbat",
+   "title": "과열",
+   "dur": 4.4,
+   "args": {
+    "mach": [
+     [
+      0,
+      3.2
+     ]
+    ],
+    "heat": [
+     [
+      0,
+      0.95
+     ],
+     [
+      1,
+      1.0
+     ]
+    ],
+    "chips": [
+     {
+      "text": "엔진 과열!",
+      "t": 0.6,
+      "x": 160,
+      "y": 214,
+      "color": "red"
+     }
+    ]
+   },
+   "caption": "엔진이 과열돼 망가질 수 있었다",
+   "hl": "과열",
+   "sfx": [
+    [
+     0.6,
+     "alarm_2tone"
+    ]
+   ]
+  },
+  {
+   "scene": "foxbat",
+   "title": "제한",
+   "dur": 4.4,
+   "args": {
+    "mach": [
+     [
+      0,
+      3.2
+     ],
+     [
+      1.8,
+      2.83
+     ]
+    ],
+    "dec2": true,
+    "heat": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1.8,
+      0.7
+     ]
+    ],
+    "limit": 2.83,
+    "limit_t": 0.3
+   },
+   "caption": "그래서 속도 제한은 마하 2.83",
+   "hl": "2.83",
+   "sfx": [
+    [
+     0.3,
+     "lock_beep"
+    ]
+   ]
+  },
+  {
+   "scene": "foxbat",
+   "title": "5분",
+   "dur": 4.6,
+   "args": {
+    "mach": [
+     [
+      0,
+      2.83
+     ]
+    ],
+    "dec2": true,
+    "heat": [
+     [
+      0,
+      0.7
+     ],
+     [
+      3.4,
+      0.85
+     ]
+    ],
+    "limit": 2.83,
+    "timer_t": 0.4,
+    "timer_text": "최대 5분"
+   },
+   "caption": "마하 2.83도 5분을 넘기면 안 됐다",
+   "hl": "5분",
+   "sfx": [
+    [
+     0.4,
+     "tick"
+    ],
+    [
+     3.4,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "speedrank",
+   "title": "여러분은?",
+   "dur": 4.4,
+   "args": {
+    "items": [
+     {
+      "name": "F-15K",
+      "mach": 2.5,
+      "text": "M 2.5",
+      "t": 0
+     },
+     {
+      "name": "KF-16",
+      "mach": 2.0,
+      "text": "M 2.0",
+      "t": 0
+     },
+     {
+      "name": "KF-21",
+      "mach": 1.8,
+      "text": "약 M 1.8",
+      "t": 0
+     },
+     {
+      "name": "F-5E/F",
+      "mach": 1.64,
+      "text": "M 1.64",
+      "t": 0
+     },
+     {
+      "name": "F-35A",
+      "mach": 1.6,
+      "text": "M 1.6",
+      "t": 0
+     },
+     {
+      "name": "FA-50",
+      "mach": 1.5,
+      "text": "M 1.5",
+      "t": 0
+     }
+    ],
+    "hl": 0,
+    "hl_t": 0.3
+   },
+   "caption": "전투기에게 속도, 얼마나 중요할까요?",
+   "hl": "속도",
+   "sfx": [
+    [
+     0.4,
+     "pop_8bit"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "공군 홈페이지 주요무기체계 > 전투기 https://rokaf.airforce.mil.kr/airforce/1620/subview.do (최대속도 F-35A M 1.6, F-15K M 2.5, KF-16C/D M 2.0, FA-50 M 1.5, F-4E M 2.4, F-5E/F M 1.64)",
+  "KAI FA-50 제품 페이지 https://www.koreaaero.com/KO/Business/FA50.aspx (최대속도 마하 1.5)",
+  "Boeing F-15EX 페이지 http://www.boeing.com/defense/fighters-and-bombers/f-15ex-eagle (Maximum Speed Mach 2.5, F-15 계열 참고)",
+  "한국어 위키백과 'KF-21' https://ko.wikipedia.org/wiki/KF-21 (최고 속도 마하 1.8, MD45와 같은 출처), 아시아경제 2026.9.22 양산 1호기 공군 인도(MD45 출처)",
+  "한국어 위키백과 '맥도널 더글러스 F-4 팬텀' https://ko.wikipedia.org/wiki/F-4_%ED%8C%AC%ED%85%80_II (2024년 6월 7일 55년 운항을 끝으로 최종 퇴역, 각주 동아일보 2024.6.7)",
+  "영어 위키백과 'Mikoyan-Gurevich MiG-25' https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-25 (capable of reaching speeds exceeding Mach 3.2, operational top speed limited to Mach 2.83, engines tended to overspeed and overheat… possibly damaging them beyond repair, Mach 2.83 allowed for no more than 5 minutes)",
+  "NASA Glenn 'Mach Number' https://www.grc.nasa.gov/www/k-12/airplane/mach.html (마하 = 비행 속도와 음속의 비)"
+ ],
+ "note": "공군 홈페이지 주요무기체계 표·KAI 제원·위키백과 등 공개 자료(2026년 12월 기준)로 만든 정보 영상입니다(공식 채널 아님). 최고속도는 고도·조건에 따라 다르며 그림은 개략도입니다.",
+ "tags": [
+  "#밀리도트",
+  "#전투기",
+  "#마하",
+  "#F15K",
+  "#KF21",
+  "#MiG25",
+  "#비교랭킹",
+  "#shorts"
+ ],
+ "verified": "2026-12-10 web-fetch로 공군 홈페이지 전투기 표(6종 최대속도), KAI FA-50 제원, 보잉 F-15EX, NASA 마하 정의, en 위키 MiG-25(3.2·2.83·과열·5분), ko 위키 F-4 퇴역(2024.6.7) 원문 대조. KF-21 마하 약 1.8은 MD45와 같은 ko 위키 기준(KAI 페이지엔 속도 표기 없음). af.mil·록히드 페이지는 403이라 쓰지 않음. MiG-25 시나이 상공 마하 3.2 비행 일화는 원문 확인 못 해 뺌",
+ "post": {
+  "yt_title": "우리 공군에서 가장 빠른 전투기는? 마하 순위 #shorts",
+  "body": "우리 공군 전투기 가운데 가장 빠른 건 무엇일까요?\n\n마하는 비행 속도가 소리 빠르기의 몇 배인지를 나타냅니다. 공군 홈페이지 표에 적힌 최대속도로 줄을 세우면 FA-50 마하 1.5, F-35A 1.6, F-5E/F 1.64, KF-21 약 1.8(위키백과), KF-16 2.0, 그리고 1위는 F-15K 마하 2.5입니다. 2024년 퇴역한 F-4E도 마하 2.4였습니다.\n\n세계로 넓히면 더 빠른 전투기가 있습니다. 옛 소련의 MiG-25는 마하 3.2를 넘길 힘이 있었지만 엔진이 과열돼 망가질 수 있어 운용 속도를 마하 2.83으로 묶었습니다. 그 속도도 5분을 넘기면 안 됐습니다.\n\n※ 공군 홈페이지·제조사·위키백과 등 공개 자료 기준(2026년 12월). 최고속도는 고도와 조건에 따라 달라집니다.",
+  "insta": "우리 공군에서 가장 빠른 전투기는? ✈️\n1위 F-15K 마하 2.5, 2위 KF-16 2.0, 3위 KF-21 약 1.8.\n세계엔 마하 3.2를 넘긴 MiG-25도 있었지만 엔진이 버티지 못해 2.83으로 묶어 뒀어요.\n\n※ 공개 자료 기준(2026년 12월)",
+  "question": "전투기에게 속도는 얼마나 중요할까요?"
+ }
+}
