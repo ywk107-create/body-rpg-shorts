@@ -195,15 +195,12 @@ def memorial(t, a):
         d.polygon([(133, fy + L * 0.55), (113, fy + L * 0.45), (119, fy + L * 0.6)], fill=(62, 70, 40))
         d.polygon([(133, fy + L * 0.8), (155, fy + L * 0.7), (149, fy + L * 0.85)], fill=(62, 70, 40))
         chrysanthemum(d, 135, fy, 30)
-    import numpy as np, fx as FX
-    for i, s in enumerate(a.get("lines", [])):
+    for i, s in enumerate(a.get("lines", [])):  # 프레임에 직접 찍어야 고해상도 글자가 두 번 안 찍힘
         v = clamp((t - 0.6 - i * a.get("gap", 0.5)) / 0.6)
         if v <= 0: continue
-        lay = Image.new("RGB", (W, H), INK); ld = ImageDraw.Draw(lay); y = 232 + i * 22
-        ui.ktext(ld, ((W - FB11.getlength(s)) / 2, y), s, CREAM, FB11, None)
-        m = np.zeros((H, W)); m[y - 2:y + 16, :] = v
-        txt = np.asarray(lay).sum(2) > 60
-        im = FX.dither_blend(im, lay, m * txt); d = ImageDraw.Draw(im)
+        bg = im.getpixel((135, 232 + i * 22))
+        c = tuple(int(b + (k - b) * v) for b, k in zip(bg, CREAM))
+        ui.ktext(d, ((W - FB11.getlength(s)) / 2, 232 + i * 22), s, c, FB11, None)
     if a.get("foot") and t > 0.6 + len(a.get("lines", [])) * a.get("gap", 0.5): center_text(d, 334, a["foot"], (110, 116, 120), ui.F11)
     return im
 
