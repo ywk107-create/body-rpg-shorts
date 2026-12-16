@@ -74,6 +74,7 @@ import kit_85_86; SCENES.update(kit_85_86.KIT)  # 85편 지진 대피(quake·qua
 import kit_83_84; SCENES.update(kit_83_84.KIT)  # 83편 사격장 귀마개(shooter·cochlea·headtop·plugroll·earcut·cupcheck), 84편 오두산 통일전망대(oduview·oduhill)
 import kit_87_88; SCENES.update(kit_87_88.KIT)  # 87편 새벽 전화벨(bunk·reflexpath·flinch·bodytime·fogmind·hypno), 88편 휴가와 전역(leavesplit·twoclock·felt·gate·xcal·routine·memdots)
 import kit_91; SCENES.update(kit_91.KIT)  # 91편 포 안정장치(stab·hen)
+import kit_89_90; SCENES.update(kit_89_90.KIT)  # 89편 점착유탄(heshhit·heshcut·cradle), 90편 전차포탄 3종 비교(tri3)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
