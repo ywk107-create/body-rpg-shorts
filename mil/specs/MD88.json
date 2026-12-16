@@ -1,0 +1,384 @@
+{
+  "id": "MD88",
+  "series": "군대 공감 원리",
+  "sub": "휴가와전역",
+  "title": "휴가는 순삭, 전역 100일은 왜 안 갈까?",
+  "thumb": {
+    "lines": [
+      "휴가는 순삭",
+      "전역 100일은 왜?"
+    ],
+    "hl": "100일",
+    "beat": 0,
+    "t": 1.6
+  },
+  "beats": [
+    {
+      "scene": "leavesplit",
+      "title": "순삭 vs 정지",
+      "dur": 4.4,
+      "args": {
+        "left_text": "휴가",
+        "right_text": "전역 대기",
+        "cal_title": "D-100",
+        "x0": 6,
+        "x_rate": 0.7,
+        "top": "같은 하루인데(개략)",
+        "chips": [
+          {
+            "text": "반전: 돌아보면 거꾸로",
+            "t": 2.0,
+            "y": 318,
+            "color": "gold"
+          }
+        ]
+      },
+      "caption": "휴가는 순삭, 전역 100일은 왜 안 갈까?",
+      "hl": "100일",
+      "sfx": [
+        [
+          0.2,
+          "whoosh_rise"
+        ],
+        [
+          2.0,
+          "pop_8bit"
+        ]
+      ]
+    },
+    {
+      "scene": "twoclock",
+      "title": "시계 두 개",
+      "dur": 4.3,
+      "args": {
+        "left_text": "지금 느끼는 시간",
+        "right_text": "돌아볼 때 시간",
+        "spin": [
+          1.0,
+          1.0
+        ],
+        "top": "뇌의 시간 재기(개념도)"
+      },
+      "caption": "뇌는 시간을 두 번 잰다, 반전은 두 번째",
+      "hl": "두 번",
+      "sfx": [
+        [
+          0.4,
+          "tick"
+        ],
+        [
+          1.2,
+          "tick"
+        ]
+      ]
+    },
+    {
+      "scene": "felt",
+      "title": "기다림",
+      "dur": 4.3,
+      "args": {
+        "rows": [
+          {
+            "label": "쉬면서 30초",
+            "felt": 1.0,
+            "color": "cyan",
+            "t": 0.2
+          },
+          {
+            "label": "기다리며 30초",
+            "felt": 1.7,
+            "color": "red",
+            "t": 1.0
+          }
+        ],
+        "unit_text": "30초",
+        "top": "느낀 길이(개념도, 예시)"
+      },
+      "caption": "같은 30초도 기다리면 더 길게 느낀다",
+      "hl": "기다리면",
+      "sfx": [
+        [
+          0.2,
+          "blip"
+        ],
+        [
+          1.0,
+          "blip"
+        ]
+      ]
+    },
+    {
+      "scene": "gate",
+      "title": "주의의 문",
+      "dur": 4.4,
+      "args": {
+        "gate": [
+          [
+            0,
+            5
+          ],
+          [
+            1.6,
+            5
+          ],
+          [
+            2.2,
+            24
+          ]
+        ],
+        "pace_text": "뇌 속 박자",
+        "gate_text": "주의의 문",
+        "count_text": "센 박자",
+        "top": "주의 관문 모형(개념도)",
+        "chips": [
+          {
+            "text": "시간에 집중 = 문이 활짝",
+            "t": 2.2,
+            "y": 318,
+            "color": "gold"
+          }
+        ]
+      },
+      "caption": "시간에 신경 쓸수록 뇌가 더 많이 센다",
+      "hl": "신경",
+      "sfx": [
+        [
+          2.2,
+          "whoosh_soft"
+        ]
+      ]
+    },
+    {
+      "scene": "xcal",
+      "title": "D-100",
+      "dur": 4.3,
+      "args": {
+        "fill": [
+          [
+            0,
+            40
+          ],
+          [
+            3.6,
+            43
+          ]
+        ],
+        "hl_last": true,
+        "top": "D-100 달력(개략)"
+      },
+      "caption": "매일 X 치며 달력 보기, 딱 그 상황",
+      "hl": "X",
+      "sfx": [
+        [
+          1.2,
+          "tick"
+        ],
+        [
+          2.4,
+          "tick"
+        ],
+        [
+          3.6,
+          "tick"
+        ]
+      ]
+    },
+    {
+      "scene": "routine",
+      "title": "지루함",
+      "dur": 4.3,
+      "args": {
+        "n": 6,
+        "t0": 0.2,
+        "gap": 0.32,
+        "same_text": "어제 = 오늘 = 내일",
+        "same_t": 2.2,
+        "top": "반복되는 하루(개략)"
+      },
+      "caption": "지루할수록 시간은 더 길게 늘어진다",
+      "hl": "지루",
+      "sfx": [
+        [
+          0.2,
+          "pop_low"
+        ],
+        [
+          2.2,
+          "buzz_down"
+        ]
+      ]
+    },
+    {
+      "scene": "twoclock",
+      "title": "두 번째 시계",
+      "dur": 4.3,
+      "args": {
+        "left_text": "지금 느끼는 시간",
+        "right_text": "돌아볼 때 시간",
+        "spin": [
+          1.0,
+          0.3
+        ],
+        "hl": "right",
+        "hl_t": 0.6,
+        "right_sub": "기억 개수로 잰다",
+        "sub_t": 1.4,
+        "top": "뇌의 시간 재기(개념도)"
+      },
+      "caption": "두 번째 시계는 돌아볼 때, 기억으로 잰다",
+      "hl": "기억",
+      "sfx": [
+        [
+          0.6,
+          "pop_8bit"
+        ]
+      ]
+    },
+    {
+      "scene": "memdots",
+      "title": "기억 점",
+      "dur": 4.4,
+      "args": {
+        "top_label": "휴가: 새 일 가득",
+        "bottom_label": "같은 날 반복",
+        "n1": 18,
+        "n2": 3,
+        "t0": 0.2,
+        "len_t": 2.0,
+        "len_text": "기억 속 길이",
+        "top": "기억의 양(개념도)"
+      },
+      "caption": "새 일이 많던 휴가는 기억 속에선 길고",
+      "hl": "길고",
+      "sfx": [
+        [
+          2.0,
+          "whoosh_rise"
+        ]
+      ]
+    },
+    {
+      "scene": "memdots",
+      "title": "접힌 날들",
+      "dur": 4.3,
+      "args": {
+        "top_label": "휴가: 새 일 가득",
+        "bottom_label": "같은 날 반복",
+        "n1": 18,
+        "n2": 3,
+        "t0": 0,
+        "len_t": 0,
+        "len_text": "기억 속 길이",
+        "top": "기억의 양(개념도)",
+        "chips": [
+          {
+            "text": "기억이 적으면 짧게",
+            "t": 1.0,
+            "y": 318,
+            "color": "cyan"
+          }
+        ]
+      },
+      "caption": "똑같던 날들은 기억 속에서 짧게 접힌다",
+      "hl": "짧게",
+      "sfx": [
+        [
+          1.0,
+          "buzz_down"
+        ]
+      ]
+    },
+    {
+      "scene": "xcal",
+      "title": "D-0",
+      "dur": 4.3,
+      "args": {
+        "fill": [
+          [
+            0,
+            43
+          ],
+          [
+            1.6,
+            100
+          ]
+        ],
+        "top": "D-100 달력(개략)",
+        "chips": [
+          {
+            "text": "전역!",
+            "t": 1.8,
+            "y": 318,
+            "color": "gold"
+          }
+        ]
+      },
+      "caption": "지나고 보면 그 100일이 짧게 남기도 한다",
+      "hl": "짧게",
+      "sfx": [
+        [
+          0.2,
+          "whoosh_rise"
+        ],
+        [
+          1.8,
+          "fanfare_short"
+        ]
+      ]
+    },
+    {
+      "scene": "leavesplit",
+      "title": "질문",
+      "dur": 4.4,
+      "args": {
+        "left_text": "휴가",
+        "right_text": "전역 대기",
+        "cal_title": "D-100",
+        "x0": 30,
+        "x_rate": 0.7,
+        "top": "같은 하루인데(개략)"
+      },
+      "caption": "전역 며칠 전부터 시간이 안 갔나요?",
+      "hl": "며칠",
+      "labels": [
+        {
+          "text": "댓글로 D-숫자!",
+          "at": [
+            14,
+            146
+          ],
+          "t": 1.4,
+          "color": "gold"
+        }
+      ],
+      "sfx": [
+        [
+          1.4,
+          "jingle_up"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "Dan Zakay, Experiencing time in daily life, The Psychologist(영국심리학회) 2012 https://bps.org.uk/psychologist/experiencing-time-daily-life (같은 30초도 기다릴 땐 쉴 때보다 길게 느낌, 주의 관문 모형: 시간에 주의를 쏟을수록 문이 넓어짐·지켜보는 냄비, 돌아볼 때 길이는 그동안 기억에 쌓인 정보·변화의 양에 따라 길어짐)",
+    "BPS Research Digest, People prone to boredom less able to judge short intervals of time (Danckert & Allman 2005, Brain and Cognition) https://bps.org.uk/research-digest/people-prone-boredom-less-able-judge-short-intervals-time (지루함을 잘 느끼는 사람은 시간이 더 느리게 가고 길이를 길게 어림)",
+    "Time perception, Wikipedia(영문) https://en.wikipedia.org/wiki/Time_perception (느낀 시간 길이는 그동안 새로 만든 기억의 수와 연결된다는 설명)"
+  ],
+  "verified": "2026-12-16 web-fetch로 The Psychologist(Zakay 2012) 본문, BPS Research Digest 지루함 기사, Wikipedia Time perception 대조. 기다림>쉼(30초 예), 주의 관문 모형, 돌아볼 때 기억량·변화량으로 길이 판단, 지루함이 시간을 늘림 확인. '30초'는 원문 예시 그대로, 느낌 막대 길이(1.7배)는 수치 아닌 개념 표시라 '예시'로 적음. '휴가 하루 기억 6~9개' 같은 수치와 '홀리데이 패러독스' 명칭은 원문을 열지 못해 뺌. 휴가 일수·복무 기간 등 제도 수치는 다루지 않음(D-100은 흔히 쓰는 표현)",
+  "note": "공개된 심리학 자료(영국심리학회 The Psychologist·Research Digest, Wikipedia)로 만든 정보 영상입니다. 그림은 개략도이며 막대 길이는 예시입니다.",
+  "tags": [
+    "#밀리도트",
+    "#군대공감",
+    "#전역",
+    "#휴가",
+    "#시간지각",
+    "#심리학",
+    "#shorts"
+  ],
+  "post": {
+    "yt_title": "휴가는 순삭, 전역 100일은 왜 안 갈까? #shorts",
+    "body": "휴가는 눈 깜짝할 새 끝나는데 전역 D-100은 하루가 일주일 같습니다. 기분 탓만은 아닙니다. 뇌는 시간을 두 번 재거든요. 지나가는 중에 한 번, 나중에 돌아보면서 또 한 번.\n\n지나가는 중의 시간은 주의에 따라 달라집니다. 심리학자 댄 자카이는 같은 30초라도 쉬고 있을 때보다 기다리고 있을 때 더 길게 느껴진다고 설명합니다. 시간에 신경을 쓸수록 뇌가 흐르는 시간을 더 많이 세기 때문입니다. 매일 달력에 X를 치는 전역 대기가 딱 이런 상황이죠. 지루할 때도 시간이 느리게 간다는 연구가 있습니다.\n\n반전은 나중에 돌아볼 때 옵니다. 그때는 그 기간에 남은 기억의 양으로 길이를 잽니다. 새로운 일이 가득했던 휴가는 기억 속에서 길게 남고 똑같은 날이 반복된 기간은 짧게 접힙니다. 그래서 그렇게 안 가던 100일이 지나고 나면 의외로 짧게 기억되기도 합니다.",
+    "insta": "휴가는 순삭인데 전역 D-100은 왜 그렇게 안 갈까요?\n\n뇌는 시간을 두 번 잽니다. 지나가는 중에 한 번, 돌아보면서 한 번.\n\n지나가는 중에는 기다릴수록, 시간에 신경 쓸수록, 지루할수록 더 길게 느껴집니다. 매일 달력에 X 치던 그 시절이 딱 그랬죠.\n\n돌아볼 때는 기억의 양으로 길이를 잽니다. 새 일이 가득했던 휴가는 길게 남고 똑같은 날의 반복은 짧게 접힙니다. 그래서 그 100일이 지나고 보면 짧게 기억되기도 해요.\n\n같이 날짜 세던 동기에게 보내 주세요.",
+    "question": "전역 며칠 전부터 시간이 안 갔나요?"
+  }
+}
