@@ -1,0 +1,515 @@
+{
+ "id": "MD98",
+ "series": "원리 과학",
+ "sub": "소닉붐",
+ "title": "'쾅'은 음속을 넘는 순간 한 번만? 소닉붐의 진짜 모습",
+ "thumb": {
+  "lines": [
+   "소닉붐 '쾅'",
+   "딱 한 번?"
+  ],
+  "hl": "딱 한 번?",
+  "beat": 0,
+  "t": 2.6
+ },
+ "beats": [
+  {
+   "scene": "boomsky",
+   "title": "쾅",
+   "dur": 4.4,
+   "args": {
+    "mach": 1.6,
+    "x0": 70,
+    "speed": 46,
+    "t0": 0,
+    "cone_t": 0,
+    "carpet": true,
+    "houses": 5
+   },
+   "caption": "초음속 '쾅', 넘는 순간 딱 한 번일까?",
+   "hl": "한 번",
+   "bgm": "stealth",
+   "sfx": [
+    [
+     0.9,
+     "boom"
+    ],
+    [
+     2.2,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "card",
+   "title": "1947",
+   "dur": 4.8,
+   "args": {
+    "lines": [
+     {
+      "text": "1947.10.14",
+      "big": true,
+      "t": 0.2
+     },
+     {
+      "text": "로켓기 벨 X-1 · 조종사 척 예거",
+      "t": 0.8
+     },
+     {
+      "text": "마하 1.06",
+      "big": true,
+      "color": "red",
+      "t": 1.6
+     }
+    ],
+    "y0": 150
+   },
+   "caption": "1947년, 사람이 처음 소리보다 빨리 날았다",
+   "hl": "1947년",
+   "sfx": [
+    [
+     0.2,
+     "blip"
+    ],
+    [
+     1.6,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "boomsky",
+   "title": "원뿔",
+   "dur": 4.6,
+   "args": {
+    "mach": 1.6,
+    "x0": 150,
+    "speed": 22,
+    "cone_t": 0.4,
+    "boom": false,
+    "houses": 5,
+    "alt": 160,
+    "chips": [
+     {
+      "text": "원뿔 모양 충격파",
+      "t": 1.2,
+      "x": 20,
+      "y": 120,
+      "color": "red"
+     }
+    ]
+   },
+   "caption": "초음속기 뒤엔 원뿔 모양 충격파가 따라온다",
+   "hl": "원뿔",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "boomsky",
+   "title": "땅에 닿으면",
+   "dur": 4.6,
+   "args": {
+    "mach": 1.6,
+    "x0": 150,
+    "speed": 40,
+    "t0": 0,
+    "houses": 5,
+    "ring": true
+   },
+   "caption": "원뿔이 땅에 닿는 곳마다 '쾅'",
+   "hl": "땅에 닿는",
+   "sfx": [
+    [
+     0.6,
+     "boom"
+    ],
+    [
+     2.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "boomsky",
+   "title": "띠",
+   "dur": 5.0,
+   "args": {
+    "mach": 1.6,
+    "x0": 60,
+    "speed": 50,
+    "t0": 0,
+    "houses": 6,
+    "carpet": true,
+    "chips": [
+     {
+      "text": "날아가는 내내 이어짐",
+      "t": 1.4,
+      "y": 120,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "날아가는 내내 땅에 '쾅'의 띠가 깔린다",
+   "hl": "내내",
+   "sfx": [
+    [
+     0.5,
+     "boom"
+    ],
+    [
+     1.9,
+     "boom"
+    ],
+    [
+     3.3,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "nwave",
+   "title": "두 번",
+   "dur": 4.2,
+   "args": {
+    "draw": [
+     9,
+     10
+    ],
+    "chips": [
+     {
+      "text": "'쾅'은 두 번?",
+      "t": 0.5,
+      "y": 160,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "그런데 이 '쾅'은 사실 두 번 울린다",
+   "hl": "두 번",
+   "sfx": [
+    [
+     0.5,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "nwave",
+   "title": "압력",
+   "dur": 4.6,
+   "args": {
+    "draw": [
+     0.3,
+     1.6
+    ],
+    "base_text": "평소 압력"
+   },
+   "caption": "'쾅'의 정체는 갑자기 바뀌는 공기 압력",
+   "hl": "공기 압력",
+   "sfx": [
+    [
+     0.6,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "nwave",
+   "title": "N자",
+   "dur": 4.6,
+   "args": {
+    "draw": [
+     0.2,
+     2.6
+    ],
+    "base_text": "평소 압력",
+    "chips": [
+     {
+      "text": "N자 모양",
+      "t": 2.6,
+      "x": 160,
+      "y": 140,
+      "color": "red"
+     }
+    ]
+   },
+   "caption": "확 올랐다가 내려가 확 돌아오는 N자",
+   "hl": "N자",
+   "sfx": [
+    [
+     0.6,
+     "zap"
+    ],
+    [
+     2.3,
+     "zap"
+    ]
+   ]
+  },
+  {
+   "scene": "nwave",
+   "title": "쾅쾅",
+   "dur": 4.4,
+   "args": {
+    "draw": [
+     0,
+     0.01
+    ],
+    "marks_t": 0.4,
+    "base_text": "평소 압력"
+   },
+   "caption": "앞뒤로 두 번 확 바뀌어 '쾅쾅'",
+   "hl": "쾅쾅",
+   "sfx": [
+    [
+     0.4,
+     "boom"
+    ],
+    [
+     0.8,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "scene": "boomalt",
+   "title": "높이",
+   "dur": 4.6,
+   "args": {
+    "t0": 0.3,
+    "low_text": "낮게",
+    "high_text": "높이",
+    "bar_text": "땅에 닿는 압력"
+   },
+   "caption": "높이 날수록 땅에 닿는 압력은 약해진다",
+   "hl": "높이",
+   "sfx": [
+    [
+     0.9,
+     "boom"
+    ],
+    [
+     1.2,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "boomalt",
+   "title": "크기·모양",
+   "dur": 4.4,
+   "args": {
+    "t0": -1,
+    "low_text": "낮게",
+    "high_text": "높이",
+    "chips": [
+     {
+      "text": "크기·모양도 영향",
+      "t": 0.5,
+      "x": 14,
+      "y": 160,
+      "color": "cyan"
+     }
+    ]
+   },
+   "caption": "비행기 크기와 모양도 세기를 바꾼다",
+   "hl": "크기와 모양",
+   "sfx": [
+    [
+     0.5,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "card",
+   "title": "규정",
+   "dur": 4.8,
+   "args": {
+    "lines": [
+     {
+      "text": "미국 규정",
+      "t": 0.2
+     },
+     {
+      "text": "마하 1 초과 금지",
+      "big": true,
+      "color": "red",
+      "t": 0.6
+     },
+     {
+      "text": "민간기, 허가받은 경우만 예외",
+      "t": 1.4
+     }
+    ],
+    "y0": 160
+   },
+   "caption": "미국 민간기는 허가 없이 마하 1 못 넘는다",
+   "hl": "마하 1",
+   "sfx": [
+    [
+     0.6,
+     "buzz_down"
+    ]
+   ]
+  },
+  {
+   "scene": "boomsky",
+   "title": "X-59",
+   "dur": 4.6,
+   "args": {
+    "plane": "x59",
+    "mach": 1.4,
+    "x0": 90,
+    "speed": 40,
+    "t0": 0,
+    "houses": 5,
+    "power": 0.3,
+    "boom_text": "쿵",
+    "chips": [
+     {
+      "text": "첫 비행 2025.10.28",
+      "t": 0.8,
+      "y": 120,
+      "color": "cyan"
+     }
+    ]
+   },
+   "caption": "그래서 NASA가 만든 조용한 실험기 X-59",
+   "hl": "X-59",
+   "sfx": [
+    [
+     0.8,
+     "blip"
+    ],
+    [
+     1.6,
+     "pop_low"
+    ]
+   ]
+  },
+  {
+   "scene": "card",
+   "title": "목표",
+   "dur": 4.6,
+   "args": {
+    "bg": "sky",
+    "lines": [
+     {
+      "text": "높이 약 16.8km",
+      "big": true,
+      "t": 0.3,
+      "color": "cream"
+     },
+     {
+      "text": "(5만 5천 피트)",
+      "t": 0.6
+     },
+     {
+      "text": "마하 1.4",
+      "big": true,
+      "t": 1.2,
+      "color": "cyan"
+     }
+    ],
+    "y0": 160
+   },
+   "caption": "목표는 약 16.8km 높이에서 마하 1.4",
+   "hl": "마하 1.4",
+   "sfx": [
+    [
+     0.3,
+     "tick"
+    ],
+    [
+     1.2,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "nwave",
+   "title": "쾅→쿵",
+   "dur": 4.8,
+   "args": {
+    "mode": "thump",
+    "draw": [
+     0,
+     0.01
+    ],
+    "soft_t": 0.4,
+    "soft_text": "약 6m 밖 차 문 소리",
+    "base_text": "평소 압력"
+   },
+   "caption": "땅에선 약 6m 밖 차 문 닫는 소리 정도",
+   "hl": "차 문",
+   "sfx": [
+    [
+     0.4,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "boomsky",
+   "title": "질문",
+   "dur": 4.4,
+   "args": {
+    "mach": 1.6,
+    "x0": 120,
+    "speed": 30,
+    "t0": 0,
+    "houses": 5,
+    "carpet": true
+   },
+   "caption": "여러분은 '쾅' 소리를 들어 본 적 있나요?",
+   "hl": "들어 본 적",
+   "labels": [
+    {
+     "text": "댓글로 알려주세요",
+     "at": [
+      78,
+      328
+     ],
+     "t": 0.8,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.8,
+     "jingle_up"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia 'Sonic boom' https://en.wikipedia.org/wiki/Sonic_boom — 음속 돌파 순간만이 아니라 초음속인 동안 계속, boom carpet, 마하 원뿔, N파형이 두 번의 '쾅', 갑작스러운 압력 변화, 고도가 높을수록 지상 과압 감소, 크기·모양이 세기에 영향",
+  "NASA Glenn 'Mach Angle' https://www.grc.nasa.gov/www/k-12/airplane/machang.html — 마하각 sin(mu)=1/M (원뿔 각도)",
+  "Wikipedia 'Bell X-1' https://en.wikipedia.org/wiki/Bell_X-1 — 1947년 10월 14일 첫 유인 초음속 비행, 척 예거, 마하 1.06",
+  "NASA Quesst 블로그 2026-10-28 https://www.nasa.gov/blogs/quesst/2026/10/28/nasa-celebrates-a-year-of-progress-since-first-x-59-flight/ — X-59 첫 비행 2025년 10월 28일, 55,000피트·마하 1.4에서 약 20피트 밖 차 문 닫는 소리 같은 'thump'",
+  "NASA Quesst https://www.nasa.gov/mission/quesst/ — 조용한 초음속 'thump'에 대한 주민 반응을 규제 기관과 공유",
+  "14 CFR 91.817 (Cornell LII) https://www.law.cornell.edu/cfr/text/14/91.817 — 미국에서 민간기는 §91.818 허가 없이 마하 1 초과 운항 금지"
+ ],
+ "verified": "2026-12-17 web-fetch로 en.wikipedia Sonic boom·Bell X-1, NASA Glenn Mach Angle, NASA Quesst 미션·블로그(2026-10-28), Cornell LII 14 CFR 91.817 원문 대조. 55,000피트=약 16.8km, 20피트=약 6m 환산. 음파 원이 뒤에 쌓이는 설명(MD86)과 마하 정의는 반복하지 않음. 띠 폭·과압 수치는 기준이 달라 넣지 않음",
+ "note": "원리를 설명하는 개략 그림입니다(실제 기체·충격파 모양과 다름). 소닉붐 세기는 고도·속도·기체 크기와 모양·날씨에 따라 달라집니다.",
+ "tags": [
+  "#밀리도트",
+  "#소닉붐",
+  "#초음속",
+  "#음속돌파",
+  "#X59",
+  "#과학",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "'쾅'은 음속을 넘는 순간 한 번만? 소닉붐의 진짜 모습 #shorts",
+  "body": "소닉붐은 음속을 넘는 순간 한 번만 나는 소리가 아닙니다.\n\n초음속으로 나는 비행기 뒤에는 원뿔 모양 충격파가 따라오고 이 원뿔이 땅에 닿는 곳마다 '쾅' 소리가 납니다. 초음속으로 나는 동안 계속 생기기 때문에 땅 위에는 '쾅'의 띠가 길게 깔립니다.\n\n'쾅'의 정체는 갑자기 바뀌는 공기 압력입니다. 압력이 N자처럼 확 올랐다가 내려간 뒤 확 돌아오기 때문에 '쾅쾅' 두 번 들립니다. 높이 날수록 땅에 닿는 압력은 약해지고 비행기 크기와 모양도 세기를 바꿉니다.\n\n사람이 탄 비행기가 처음 소리를 넘은 건 1947년 10월 14일, 로켓기 벨 X-1(조종사 척 예거, 마하 1.06)입니다. 미국은 지금도 민간기가 허가 없이 마하 1을 넘지 못하게 합니다. 그래서 NASA는 조용한 초음속 실험기 X-59(2025년 10월 첫 비행)를 만들었습니다. 약 16.8km 높이에서 마하 1.4로 날 때 땅에서는 약 6m 밖에서 차 문 닫는 정도의 '쿵' 소리가 나는 게 목표입니다.\n\n※ 원리 설명용 개략 그림입니다.",
+  "insta": "소닉붐 '쾅', 음속 넘는 순간 딱 한 번일까? 💥\n\n아니에요. 초음속으로 나는 내내 원뿔 모양 충격파가 땅을 쓸고 지나가요.\n압력이 N자로 확 바뀌어 '쾅쾅' 두 번!\n높이 날수록 약해지고 크기·모양도 영향을 줘요.\n\nNASA X-59는 이 '쾅'을 차 문 닫는 '쿵' 정도로 줄이려는 실험기예요.",
+  "question": "💬 여러분은 소닉붐 소리를 들어 본 적 있나요?"
+ }
+}

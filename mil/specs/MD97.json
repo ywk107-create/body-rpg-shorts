@@ -1,0 +1,633 @@
+{
+ "id": "MD97",
+ "series": "비교·랭킹",
+ "sub": "전차 3종 비교",
+ "title": "셋 중 하나만 3명이 탄다? K2 vs 에이브럼스 vs 레오파르트2",
+ "thumb": {
+  "lines": [
+   "K2·에이브럼스",
+   "레오파르트2",
+   "뭐가 다를까?"
+  ],
+  "hl": "뭐가 다를까?",
+  "beat": 0,
+  "t": 2.6
+ },
+ "beats": [
+  {
+   "scene": "tank3",
+   "title": "3대",
+   "dur": 4.4,
+   "args": {
+    "mode": "crew",
+    "items": [
+     {
+      "name": "K2",
+      "crew": 3
+     },
+     {
+      "name": "에이브럼스",
+      "crew": 4
+     },
+     {
+      "name": "레오파르트2",
+      "crew": 4
+     }
+    ],
+    "auto_t": 0,
+    "hl": 0,
+    "hl_t": 1.6
+   },
+   "caption": "세 전차 중 하나만 3명이 탄다?",
+   "hl": "3명",
+   "bgm": "battle2",
+   "sfx": [
+    [
+     0.3,
+     "launch_roar"
+    ],
+    [
+     1.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "주인공",
+   "dur": 4.6,
+   "args": {
+    "mode": "lineup",
+    "items": [
+     {
+      "name": "K2",
+      "sub": "한국"
+     },
+     {
+      "name": "에이브럼스",
+      "sub": "미국"
+     },
+     {
+      "name": "레오파르트2",
+      "sub": "독일"
+     }
+    ],
+    "t0": 0.2,
+    "gap": 0.5
+   },
+   "caption": "한국 K2, 미국 에이브럼스, 독일 레오파르트2",
+   "hl": "K2",
+   "sfx": [
+    [
+     0.2,
+     "whoosh_soft"
+    ],
+    [
+     0.7,
+     "whoosh_soft"
+    ],
+    [
+     1.2,
+     "whoosh_soft"
+    ]
+   ]
+  },
+  {
+   "scene": "tri3",
+   "title": "같은 점",
+   "dur": 4.6,
+   "args": {
+    "mode": "table",
+    "heads": [
+     "K2",
+     "에이브럼스",
+     "레오파르트"
+    ],
+    "rows": [
+     {
+      "k": "주포",
+      "v": [
+       "120mm",
+       "120mm",
+       "120mm"
+      ],
+      "t": 0.4
+     },
+     {
+      "k": "엔진 힘",
+      "v": [
+       "1,500마력",
+       "1,500마력",
+       "1,500마력"
+      ],
+      "t": 1.4
+     }
+    ]
+   },
+   "caption": "주포 120mm, 엔진 1,500마력은 셋이 같다",
+   "hl": "같다",
+   "sfx": [
+    [
+     0.4,
+     "tick"
+    ],
+    [
+     1.4,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "다른 점",
+   "dur": 4.2,
+   "args": {
+    "mode": "lineup",
+    "items": [
+     {
+      "name": "K2"
+     },
+     {
+      "name": "에이브럼스"
+     },
+     {
+      "name": "레오파르트2"
+     }
+    ],
+    "t0": -1,
+    "chips": [
+     {
+      "text": "① 사람 ② 포신 ③ 엔진",
+      "t": 0.4,
+      "y": 98,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "다른 점은 셋, 마지막이 가장 의외다",
+   "hl": "마지막",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "① 사람",
+   "dur": 4.4,
+   "args": {
+    "mode": "crew",
+    "items": [
+     {
+      "name": "K2",
+      "crew": 3
+     },
+     {
+      "name": "에이브럼스",
+      "crew": 4
+     },
+     {
+      "name": "레오파르트2",
+      "crew": 4
+     }
+    ],
+    "auto_t": 99,
+    "hl": 0,
+    "hl_t": 99
+   },
+   "caption": "에이브럼스와 레오파르트2는 4명이 탄다",
+   "hl": "4명",
+   "sfx": [
+    [
+     0.4,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "장전수",
+   "dur": 4.4,
+   "args": {
+    "mode": "crew",
+    "items": [
+     {
+      "name": "K2",
+      "crew": 3
+     },
+     {
+      "name": "에이브럼스",
+      "crew": 4
+     },
+     {
+      "name": "레오파르트2",
+      "crew": 4
+     }
+    ],
+    "auto_t": 99,
+    "loader_t": 0.6
+   },
+   "caption": "넷째 자리는 포탄을 손으로 넣는 장전수",
+   "hl": "장전수",
+   "sfx": [
+    [
+     0.6,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "자동장전",
+   "dur": 4.6,
+   "args": {
+    "mode": "crew",
+    "items": [
+     {
+      "name": "K2",
+      "crew": 3
+     },
+     {
+      "name": "에이브럼스",
+      "crew": 4
+     },
+     {
+      "name": "레오파르트2",
+      "crew": 4
+     }
+    ],
+    "auto_t": 0.6,
+    "loader_t": 0,
+    "hl": 0,
+    "hl_t": 0.6
+   },
+   "caption": "K2는 자동장전장치가 그 일을 해 3명",
+   "hl": "자동장전장치",
+   "sfx": [
+    [
+     0.6,
+     "lock_beep"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "② 포신",
+   "dur": 4.4,
+   "args": {
+    "mode": "gun",
+    "items": [
+     {
+      "name": "K2",
+      "cal": 55
+     },
+     {
+      "name": "에이브럼스",
+      "cal": 44
+     },
+     {
+      "name": "레오파르트2",
+      "cal": 55
+     }
+    ],
+    "ruler_t": 0.6
+   },
+   "caption": "포신 길이도 다르다, 55 대 44",
+   "hl": "포신 길이",
+   "sfx": [
+    [
+     0.6,
+     "whoosh_rise"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "구경장",
+   "dur": 4.8,
+   "args": {
+    "mode": "gun",
+    "items": [
+     {
+      "name": "K2",
+      "cal": 55,
+      "gun_text": "약 6.6m"
+     },
+     {
+      "name": "에이브럼스",
+      "cal": 44
+     },
+     {
+      "name": "레오파르트2",
+      "cal": 55,
+      "gun_text": "약 6.6m"
+     }
+    ],
+    "ruler_t": 0.2,
+    "hl": 1,
+    "hl_t": 0,
+    "chips": [
+     {
+      "text": "120mm × 55 = 6,600mm",
+      "t": 0.8,
+      "y": 98,
+      "color": "cyan"
+     }
+    ]
+   },
+   "caption": "55구경장은 포신이 구경의 55배, 약 6.6m",
+   "hl": "55배",
+   "sfx": [
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "44구경장",
+   "dur": 4.4,
+   "args": {
+    "mode": "gun",
+    "items": [
+     {
+      "name": "K2",
+      "cal": 55
+     },
+     {
+      "name": "에이브럼스",
+      "cal": 44,
+      "gun_text": "약 5.3m"
+     },
+     {
+      "name": "레오파르트2",
+      "cal": 55
+     }
+    ],
+    "ruler_t": 0.2,
+    "hl": 1,
+    "hl_t": 0.2,
+    "chips": [
+     {
+      "text": "120mm × 44 = 5,280mm",
+      "t": 0.8,
+      "y": 98,
+      "color": "cyan"
+     }
+    ]
+   },
+   "caption": "에이브럼스의 44구경장은 약 5.3m",
+   "hl": "약 5.3m",
+   "sfx": [
+    [
+     0.8,
+     "blip"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "③ 엔진",
+   "dur": 4.6,
+   "args": {
+    "mode": "engine",
+    "items": [
+     {
+      "name": "K2",
+      "engine": "디젤"
+     },
+     {
+      "name": "에이브럼스",
+      "engine": "가스터빈"
+     },
+     {
+      "name": "레오파르트2",
+      "engine": "디젤"
+     }
+    ],
+    "hl": 1,
+    "hl_t": 0.8
+   },
+   "caption": "에이브럼스만 가스터빈 엔진을 쓴다",
+   "hl": "가스터빈",
+   "sfx": [
+    [
+     0.8,
+     "launch_roar"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "디젤",
+   "dur": 4.4,
+   "args": {
+    "mode": "engine",
+    "items": [
+     {
+      "name": "K2",
+      "engine": "디젤"
+     },
+     {
+      "name": "에이브럼스",
+      "engine": "가스터빈"
+     },
+     {
+      "name": "레오파르트2",
+      "engine": "디젤"
+     }
+    ],
+    "hl": 1,
+    "hl_t": 99,
+    "chips": [
+     {
+      "text": "셋 다 1,500마력",
+      "t": 0.8,
+      "y": 98,
+      "color": "gold"
+     }
+    ]
+   },
+   "caption": "K2와 레오파르트2는 디젤, 힘은 똑같다",
+   "hl": "디젤",
+   "sfx": [
+    [
+     0.8,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "scene": "tri3",
+   "title": "한눈에",
+   "dur": 5.6,
+   "args": {
+    "mode": "table",
+    "heads": [
+     "K2",
+     "에이브럼스",
+     "레오파르트"
+    ],
+    "rows": [
+     {
+      "k": "승무원",
+      "v": [
+       "3명",
+       "4명",
+       "4명"
+      ],
+      "t": 0.3
+     },
+     {
+      "k": "포신",
+      "v": [
+       "55구경장",
+       "44구경장",
+       "55구경장"
+      ],
+      "t": 0.8
+     },
+     {
+      "k": "엔진",
+      "v": [
+       "디젤",
+       "가스터빈",
+       "디젤"
+      ],
+      "t": 1.3
+     },
+     {
+      "k": "무게",
+      "v": [
+       "56t",
+       "약 66.8t",
+       "69t 미만"
+      ],
+      "t": 2.0,
+      "hi": true
+     }
+    ],
+    "foot": "M1A2 SEPv3·2A7V 공개 제원 기준"
+   },
+   "caption": "무게는 K2가 56t로 가장 가볍다",
+   "hl": "56t",
+   "sfx": [
+    [
+     0.3,
+     "tick"
+    ],
+    [
+     0.8,
+     "tick"
+    ],
+    [
+     1.3,
+     "tick"
+    ],
+    [
+     2.0,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "등장",
+   "dur": 4.6,
+   "args": {
+    "mode": "year",
+    "items": [
+     {
+      "name": "K2",
+      "year": 2014
+     },
+     {
+      "name": "에이브럼스",
+      "year": 1980
+     },
+     {
+      "name": "레오파르트2",
+      "year": 1979
+     }
+    ],
+    "hl": 0,
+    "hl_t": 1.0
+   },
+   "caption": "K2는 2014년, 두 전차보다 30여 년 늦다",
+   "hl": "2014년",
+   "sfx": [
+    [
+     1.0,
+     "pop_8bit"
+    ]
+   ]
+  },
+  {
+   "scene": "tank3",
+   "title": "질문",
+   "dur": 4.4,
+   "args": {
+    "mode": "lineup",
+    "items": [
+     {
+      "name": "K2"
+     },
+     {
+      "name": "에이브럼스"
+     },
+     {
+      "name": "레오파르트2"
+     }
+    ],
+    "t0": -1
+   },
+   "caption": "여러분이라면 어떤 전차에 타 볼까요?",
+   "hl": "어떤 전차",
+   "labels": [
+    {
+     "text": "댓글로 알려주세요",
+     "at": [
+      78,
+      328
+     ],
+     "t": 0.8,
+     "color": "gold"
+    }
+   ],
+   "sfx": [
+    [
+     0.8,
+     "jingle_up"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "현대로템 K2 전차 제원 https://www.hyundai-rotem.co.kr/ko/business/defense/details.do?productNm=K2+%EC%A0%84%EC%B0%A8 — 전투중량 56t, 승무원 3명, 120mm 55구경장 활강포, 자동장전, 1,500마력 디젤",
+  "General Dynamics Land Systems Abrams https://www.gdls.com/abrams/ — SEPv3 1,500마력 터빈 엔진, 120mm 활강포, 1980년 데뷔",
+  "Wikipedia 'M1 Abrams' https://en.wikipedia.org/wiki/M1_Abrams — M1A2 SEPv3 73.6 short tons(66.8t), 승무원 4명(장전수 포함), 120mm L/44 M256, AGT1500 가스터빈 1,500shp",
+  "KNDS Leopard 2 A7 https://knds.com/en/products/systems/leopard-2-a7 — <69t, 120mm L55 활강포, 1,500HP",
+  "Wikipedia 'Leopard 2' https://en.wikipedia.org/wiki/Leopard_2 — 승무원 4명, MTU MB 873 V12 트윈터보 디젤 1,500hp, 1979년부터 운용",
+  "Wikipedia 'K2 Black Panther' https://en.wikipedia.org/wiki/K2_Black_Panther — 승무원 3명(전차장·포수·조종수), 자동장전, 2014년 6월 첫 6대 육군 인도"
+ ],
+ "verified": "2026-12-17 web-fetch로 현대로템 K2 제원, GDLS Abrams, KNDS Leopard 2 A7, en.wikipedia M1 Abrams·Leopard 2·K2 Black Panther 원문 대조. 레오파르트 무게는 제조사 표기(69t 미만, A7V)만, 에이브럼스 무게는 short ton이 아닌 미터톤 66.8t. 포신 길이는 120mm×구경장 계산. 장갑·방호 성능, 탄약 적재 발수, 속도 순위·'가장 센 전차' 판정은 넣지 않음",
+ "note": "제원은 공개 자료 기준(K2: 현대로템, 에이브럼스: M1A2 SEPv3, 레오파르트2: 2A7V 제조사 표기)입니다. 어느 전차가 더 강한지 순위를 매기는 영상이 아닙니다. 그림은 이해를 돕는 개략도이며 실제 모양과 다릅니다.",
+ "tags": [
+  "#밀리도트",
+  "#K2전차",
+  "#에이브럼스",
+  "#레오파르트2",
+  "#전차",
+  "#비교",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "셋 중 하나만 3명이 탄다? K2 vs 에이브럼스 vs 레오파르트2 #shorts",
+  "body": "K2, 에이브럼스, 레오파르트2. 세 전차는 120mm 주포와 1,500마력 엔진을 똑같이 달고 있습니다.\n\n다른 점은 세 가지입니다.\n① 사람: 에이브럼스와 레오파르트2는 장전수까지 4명이 탑니다. K2는 자동장전장치가 장전을 맡아 3명이 탑니다.\n② 포신: K2와 레오파르트2는 55구경장(약 6.6m), 에이브럼스는 44구경장(약 5.3m)입니다. 구경장은 포신 길이가 구경의 몇 배인지 나타냅니다.\n③ 엔진: K2와 레오파르트2는 디젤이고 에이브럼스만 가스터빈입니다.\n\n무게는 K2가 56t으로 가장 가볍습니다. 에이브럼스(M1A2 SEPv3)는 약 66.8t, 레오파르트2(2A7V)는 제조사 표기로 69t 미만입니다.\n\n※ 공개 제원 기준이며 성능 순위를 매기는 영상이 아닙니다.",
+  "insta": "셋 중 하나만 3명이 탄다? 🛡️\n\nK2·에이브럼스·레오파르트2\n같은 점: 120mm 주포, 1,500마력\n① 사람: K2는 자동장전이라 3명, 나머지는 4명\n② 포신: 55구경장 vs 44구경장\n③ 엔진: 에이브럼스만 가스터빈\n\n무게는 K2가 56t으로 가장 가벼워요.",
+  "question": "💬 여러분이라면 어떤 전차에 타 보고 싶나요?"
+ }
+}
