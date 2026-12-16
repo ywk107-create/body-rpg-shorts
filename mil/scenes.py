@@ -72,6 +72,7 @@ import kit_79_80; SCENES.update(kit_79_80.KIT)  # 79편 저체온증(coldman·th
 import kit_81_82; SCENES.update(kit_81_82.KIT)  # 81편 군견 후각(sniff·nosecut·nosefront·pies), 82편 KT-1(turboprop·tandem)
 import kit_85_86; SCENES.update(kit_85_86.KIT)  # 85편 지진 대피(quake·quakebld·quakeout·quakecoast), 86편 가장 빠른 전투기(speedrank·soundjet·foxbat)
 import kit_83_84; SCENES.update(kit_83_84.KIT)  # 83편 사격장 귀마개(shooter·cochlea·headtop·plugroll·earcut·cupcheck), 84편 오두산 통일전망대(oduview·oduhill)
+import kit_91; SCENES.update(kit_91.KIT)  # 91편 포 안정장치(stab·hen)
 
 def takes_args(name): return SCENES[name][0].__code__.co_argcount >= 2
 
