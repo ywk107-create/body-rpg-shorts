@@ -4,7 +4,7 @@ import sys, os, json, math, random, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, f"{ROOT}/mil", f"{ROOT}/audio"]
 from PIL import Image, ImageDraw
-import ui, fx as FX
+import ui, fx as FX, look
 from ui import W, H, S, INK, CREAM, GOLD, RED, HUD, CYAN
 from mix import mix
 
@@ -20,8 +20,11 @@ class Shot:
         self.pal = None  # 포스터라이즈 모드 (ui.shot_palette 로 고정 팔레트 모드 전환 가능)
     def at(self, t):
         i = min(len(self.files) - 1, int(t * 15))  # 3D는 15fps → 픽셀아트 리듬
-        if i not in self.cache: self.cache[i] = ui.pixelize(Image.open(f"{self.d}/{self.files[i]}").convert("RGBA"), pal=self.pal)
-        return self.cache[i], self.anch[i]
+        k = (i, look.ON)
+        if k not in self.cache:
+            im = Image.open(f"{self.d}/{self.files[i]}").convert("RGBA")
+            self.cache[k] = ui.pixelize(look.shot(im) if look.ON else im, pal=self.pal)
+        return self.cache[k], self.anch[i]
 
 def comp(bg, shot_img, dy=0):
     bg.paste(shot_img, (0, dy), shot_img); return bg
@@ -336,6 +339,7 @@ def inv_map(a, sm):
 
 def render(ep):
     ui.HI["on"] = True  # 하단 자막은 최종 해상도에서 갈무리14로
+    look.ON = ep.get("look") == "hq"; G = look.grade if look.ON else (lambda x: x)
     od = f"{ROOT}/out/{ep['id']}"; os.makedirs(od, exist_ok=True)
     fxs = [(b[7]() if callable(b[7]) else b[7]) if len(b) > 7 else {} for b in ep["beats"]]
     base = [max(b[1], ui.read_time(b[2]) + 0.3) for b in ep["beats"]]
@@ -347,14 +351,14 @@ def render(ep):
         if any(o[0] is not im for o in ui.REC["ops"]):  # 글자 찍은 그림을 다른 그림에 합성한 장면 → 이 프레임만 예전처럼 저해상도 글자
             ui.REC["on"] = False; im = b[0](st); ui.REC["on"] = rec
         sc = ui.REC["ops"]; ui.REC["ops"] = []; ui.DEFER["on"] = False
-        im = ui.vignette(FX.apply(im, f, lt, st), 0.35); ops = ui.rec_ops(sc, FX.CAM["last"])
+        im = ui.vignette(G(FX.apply(im, f, lt, st)), 0.35); ops = ui.rec_ops(sc, FX.CAM["last"])
         if ui.DEFER["last"]: im = ui.title_card(im, *ui.DEFER["last"])
         ui.HI["ops"] = []; im = overlay(im, ep, b, lt); ui.REC["on"] = False
         return im, ops + ui.rec_ops(ui.REC["ops"]) + ui.HI["ops"]  # 화면 글자·자막은 확대 후 그림(ui.hitext)
     TR = 0.35; files, segs, fx, t0, thumbs = [], [], [], 0.0, []
     for i, b in enumerate(ep["beats"]):
         dur = durs[i]; tn = int(TR * FPS) if i else 0
-        if i: A, Aops = frame(i - 1, durs[i - 1] - 0.01, rec=False); B = FX.apply(b[0](0), fxs[i], 0, 0)
+        if i: A, Aops = frame(i - 1, durs[i - 1] - 0.01, rec=False); B = G(FX.apply(b[0](0), fxs[i], 0, 0))
         path = f"{od}/b{i}.mp4"
         pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-f", "mp4", path + ".tmp"], stdin=subprocess.PIPE)

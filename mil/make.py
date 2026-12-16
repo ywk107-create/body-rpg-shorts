@@ -36,7 +36,7 @@ def to_episode(spec):
                       b.get("bgm", bgm0), [(t, pick(SFX_ALT[x], k) if x in SFX_ALT else x) for t, x in b.get("sfx", [])],
                       b.get("trans", "iris" if i == n - 1 else "dither"), f, b.get("labels", [])))
     return dict(id=spec["id"], series=spec["series"], sub=spec["sub"], title=spec["title"], beats=beats,
-                sources=spec["sources"], note=spec["note"], tags=spec.get("tags"), upload_text=upload_text(spec))
+                sources=spec["sources"], note=spec["note"], tags=spec.get("tags"), upload_text=upload_text(spec), look=spec.get("look"))
 
 IMPACT = {"boom", "hit_crunch"}
 
