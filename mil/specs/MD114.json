@@ -1,0 +1,134 @@
+{
+ "id": "MD114",
+ "series": "군대 공감 원리",
+ "sub": "행군 근육통",
+ "title": "행군 끝, 근육통은 왜 하루 뒤에 올까? 지연성 근육통의 정체",
+ "format": "픽셀 v2",
+ "script": "mil/px_md114.py",
+ "thumb": {
+  "lines": [
+   "행군 근육통,",
+   "왜 하루 뒤에?"
+  ],
+  "hl": "하루 뒤",
+  "t": 2.0
+ },
+ "sources": [
+  "위키백과 'Delayed onset muscle soreness' https://en.wikipedia.org/wiki/Delayed_onset_muscle_soreness — 24~72시간에 정점, 신장성(늘어나며 하는) 수축이 원인으로 여겨짐, 근섬유 미세 손상(Z선)과 염증, 젖산 이론은 대체로 기각·젖산은 운동 후 1시간 안에 정상, 반복 효과(repeated-bout effect), 가벼운 활동이 도움",
+  "신시내티대 UC Health Line 2011-10 'Delayed Onset Muscle Soreness a Real Pain After Exercise' https://www.uc.edu/news/articles/legacy/healthnews/2011/10/uc-health-line--delayed-onset-muscle-sorenessa-real-pain-after-exercise.html — 72시간 안에 정점, 근섬유 수준의 미세 손상과 염증 회복 과정, 젖산과 무관(15~20분 안에 빠짐), 가벼운 걷기가 도움",
+  "Geisler 외, Biol Sport 1996;13(1):13-20 (PMC7034258) https://pmc.ncbi.nlm.nih.gov/articles/PMC7034258 — DOMS는 보통 24~48시간에 정점·72시간까지 지속, 신장성 운동이 주된 원인, 젖산 기전은 배제됨",
+  "Bontemps 외, Sports Medicine 2020 'Downhill Running: What Are The Effects and How Can We Adapt? A Narrative Review' (PMC7674385) https://pmc.ncbi.nlm.nih.gov/articles/PMC7674385 — 내리막 달리기는 신장성 근수축·운동성 근손상을 연구하는 모델, 지연성 근육통으로 평가, 미리 내리막을 겪어 본 것이 가장 효과적인 예방",
+  "Sports(Basel) 2024 'Repeated Bout Effect of Downhill Running on ... Perception of Soreness in Trained Female Distance Runners' (PMC11209549) https://pmc.ncbi.nlm.nih.gov/articles/PMC11209549 — 내리막 달리기를 3주 뒤 반복하자 대퇴사두근 등 근육통이 줄어듦",
+  "TheScientificWorldJournal 2013 'Exercise-induced muscle damage and running economy in humans' (PMC3575608) https://pmc.ncbi.nlm.nih.gov/articles/PMC3575608 — 익숙하지 않은 운동이 지연성 근육통을 일으키고, 한 번의 내리막 달리기가 다음 근손상 변화를 줄임(반복 효과)"
+ ],
+ "verified": "2026-12-19 web-fetch(위키백과·UC 원문)와 Europe PMC 초록 API(PMC 3편)로 원문 확인, 2곳 이상 일치한 것만. 정점 24~72시간=1~3일(위키백과 24~72·UC 72시간 안·Geisler 24~48 정점 72까지), 젖산은 원인이 아님·운동 후 1시간 안에 정상(위키백과 1시간 안·UC 15~20분·Geisler 배제), 원인은 근섬유 미세 손상과 고치는 염증(위키백과·UC), 늘어나며 힘쓰는 신장성 수축(위키백과·Geisler)과 내리막(Sports Med 2020 리뷰·2024 연구), 같은 운동을 반복하면 덜 아픔(위키백과·2024 연구·2013 리뷰·2020 리뷰), 가벼운 걷기가 회복에 도움(UC·위키백과). 뺀 것: 사라지는 기간 '7일 안'(위키백과 안에서도 표현이 엇갈리고 다른 원문 미확인), 반복 효과 지속 기간(1곳), 콜라색 소변 등 병원 경고 신호(원문 미확인), 계단 내려가기·중량 내리기 예시(원문 미확인, 계단 장면은 다음날 모습으로만 씀), ACSM·클리블랜드 클리닉(열리지 않음). 병사는 표식 없는 실루엣, 근섬유·세포 크기와 그래프 곡선 모양은 설명용",
+ "note": "근섬유·세포는 설명을 위해 크게 그렸고, 그래프 곡선은 모양만 보여 주는 그림입니다. 통증이 심하거나 오래가면 의무대·병원 진료를 받으세요.",
+ "tags": [
+  "#밀리도트",
+  "#근육통",
+  "#행군",
+  "#군대",
+  "#운동",
+  "#과학",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "행군 끝, 근육통은 왜 하루 뒤에 올까? 지연성 근육통의 정체 #shorts",
+  "body": "행군이 끝난 날보다 다음 날, 그다음 날이 더 아픈 이유가 있습니다. 이런 지연성 근육통은 보통 운동 후 24~72시간 사이에 가장 심합니다.\n\n흔히 젖산 때문이라고 하지만 젖산은 운동 후 1시간 안에 정상 수준으로 돌아옵니다. 진짜 원인은 근육이 늘어나면서 힘을 쓸 때, 예를 들어 내리막을 걸을 때 근섬유에 생기는 아주 작은 손상입니다. 이걸 고치는 염증 반응이 통증을 만듭니다.\n\n다행히 같은 운동을 한 번 겪고 나면 근육이 적응해서 다음번엔 덜 아픕니다. 가벼운 걷기도 회복에 도움이 됩니다.\n\n※ 통증이 심하거나 오래가면 의무대나 병원 진료를 받으세요.",
+  "insta": "행군 근육통, 왜 하루 뒤에 올까요? 🥾\n\n범인은 젖산이 아니에요. 젖산은 1시간 안에 빠지거든요.\n내리막에서 근육이 늘어나며 버틸 때 생긴 작은 상처,\n그걸 고치는 염증이 1~3일 뒤 통증으로 와요.\n두 번째 행군부터는 덜 아파요!",
+  "question": "💬 행군 며칠째가 제일 아팠나요?"
+ },
+ "beats": [
+  {
+   "scene": "px_v2",
+   "t": [
+    0,
+    2.6
+   ],
+   "caption": "행군 끝, 근육통은 왜 하루 뒤에 올까?",
+   "hl": "하루 뒤"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    2.6,
+    5.2
+   ],
+   "caption": "가장 아픈 때는 보통 24~72시간 뒤",
+   "hl": "24~72시간"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    5.2,
+    8.0
+   ],
+   "caption": "흔히 젖산 때문이라고들 하지만",
+   "hl": "젖산"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    8.0,
+    10.6
+   ],
+   "caption": "젖산은 운동 후 1시간 안에 정상으로",
+   "hl": "1시간"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    10.6,
+    13.4
+   ],
+   "caption": "진짜 원인은 근육이 늘어나며 버틸 때",
+   "hl": "늘어나며"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    13.4,
+    17.0
+   ],
+   "caption": "근섬유에 아주 작은 손상이 생긴다",
+   "hl": "작은 손상"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    17.0,
+    20.8
+   ],
+   "caption": "고치는 염증 반응이 통증을 만든다",
+   "hl": "염증"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    20.8,
+    25.0
+   ],
+   "caption": "그래서 근육통은 늦게, 1~3일 사이 정점",
+   "hl": "1~3일"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    25.0,
+    29.6
+   ],
+   "caption": "같은 행군을 또 하면 덜 아프다",
+   "hl": "덜 아프다"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    29.6,
+    34.0
+   ],
+   "caption": "행군 며칠째가 제일 아팠나요?",
+   "hl": "며칠째"
+  }
+ ],
+ "dur": 34.0
+}
