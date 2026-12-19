@@ -123,6 +123,8 @@
 | MD106 | 148 | 62년 만에 넓힌 하늘의 선? 방공식별구역(KADIZ) (픽셀 v2) | 방어망 시뮬레이션 | 34.0초 |
 | MD109 | 257 | 셋 중 하나만 총알이 다르다? K2 vs M4 vs AK-74 (픽셀 v2) | 비교·랭킹 | 34.0초 |
 | MD110 | 178 | 사방이 포위된 마을, 사흘을 버티다: 1951 지평리 전투 (픽셀 v2) | 그날의 기록 | 35.0초 |
+| MD111 | 451 | 바다 위 76m 철탑, 발밑에 섬이 없다? 이어도 해양과학기지 (픽셀 v2) | 최전방 지도 | 34.0초 |
+| MD112 | 322 | 비행기 뒤 하얀 줄, 연기일까? 비행운의 정체 (픽셀 v2) | 원리 과학 | 34.0초 |
 
 ## 시간이 지나면 바뀌는 사실 (업로드·재사용 전 확인)
 - MD15 병사 월급(2026년 기준) / MD26 수출국 지도(새 계약) / MD36 방탄헬멧(2026.7 구매 공고 결과) / MD42 병 계급 3단계 축소(2026.6 검토 발표, 확정 전) / MD48 공중급유기 2차 사업(2026.9 기종 미정) / MD66 민통선 조정(2026.6 발표, 2027년부터 단계적)
@@ -143,6 +145,7 @@
 - 픽셀 v2 대포병탐지레이더 `assets_px_radar.py`(px_bpy.render 재사용, 출력 `out/px107`): rd_34(뒤 왼쪽 3/4, 평판 면 보임)·rd_side(옆) — 바퀴 8개 트럭+세운 평판(개략), 앵커 face·top·cab·wheel·shelter·front·rear·gnd — MD107. MD108 나침반은 2D(지도·나침반·북극 위 지구·걷는 사람, `px_md108.py` 안 부품). 두 편 모두 간판·칩을 카메라 뒤 고정층(편 안 `overlay()`)에 그려 줌으로 글자가 잘리지 않음
 - 픽셀 v2 홍상어 `assets_px_shark.py`(px_bpy.render 재사용, 출력 `out/px105`): rs_side·rs_34(앞 경어뢰+낙하산 통+로켓, 앵커 nose·band·tmid·ttail·sep·chute·motor·fin·tail), rs_torp(경어뢰만) — MD105. MD106 방공식별구역은 3D 없이 2D(민항기·레이더 돔·상황판 지도·달력, `px_md106.py` 안 부품)
 - 픽셀 v2 MD109 소총 3종·MD110 지평리는 3D 없이 2D(`px_md109.py` 소총 옆모습 스프라이트·탄·가스 작동 단면 / `px_md110.py` 분지 마을·상황판 지도·참호 단면·추모비). 간판·칩은 카메라 뒤 고정층
+- 픽셀 v2 MD111 이어도·MD112 비행운은 3D 없이 2D(`px_md111.py` 기지 철탑 `station()`·물속 단면·태풍 나선·남해 지도 / `px_md112.py` 개략 제트기 스프라이트·`trail()` 비행운 디더 띠·배기 입자 단면·초소 병사 입김). 간판·칩은 카메라 뒤 고정층
 - 해군 소형 `assets_navy.py`(시트 `out/shots/contact_navy.png`): pkm_hook·pkm_run(참수리 고속 항주), pkg_hook·pkg_fire(윤영하급 해성 발사), haesung_hook(윤영하급 갑판 발사관에서 발사)·haesung_skim(해면 저공), torp_hook·torp_run(물속 주행), kaav_hook·kaav_land(물 위→상륙), mcm_hook·mcm_rov(소해함 무인잠수정 내림) — topics 47·49·50·51·53·131·429·430
 - 항공 2 `assets_air2.py`(시트 `out/shots/contact_air2.png`): f15k_hook·f15k_arm(무장 가득 근접 통과), kf16_hook·kf16_roll(한 바퀴 롤), e737_hook·e737_radar(등 위 레이더 주사 빛), p8_hook·p8_sea(바다 위 저공), c130_hook·c130_drop(뒤 램프 열고 화물 투하), kt1_hook·kt1_takeoff(활주로 이륙) — topics 60·61·63·436·437·439
 - 대본에서 쓰려면 그 샷을 그리는 장면이 `mil/scenes.py`에 등록돼 있어야 함(현재 K9·TEL·VLS만). 새 장비 장면은 편 만들 때 추가
