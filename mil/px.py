@@ -320,3 +320,28 @@ def publish(spec_path):
     pub = f"{ROOT}/../milidot_out/episodes/{sid}_{s['sub'].replace(' ', '_')}"; _os.makedirs(pub, exist_ok=True)
     for f in (f"{sid}.mp4", "contact.png", "upload.txt"): shutil.copy2(f"{od}/{f}", f"{pub}/{f}")
     return pub
+
+# ======== MD103·MD104에서 추가: 2D 도형을 3단 명암 픽셀 스프라이트로 ========
+def sprite(w, h, parts, sh=4, hi=1):
+    """parts = [(도형, 램프), ...] 도형은 점 목록(다각형) 또는 ("e", 상자)(타원)·("r", 상자)(사각). 뒤에 그린 것이 위.
+    각 도형마다 기본색 + 아래쪽 sh px 그림자 + 그 위 디더 띠 + 위·왼쪽 1px 하이라이트, 전체 실루엣에 INK 외곽선 → RGBA"""
+    out = np.zeros((h, w, 4), np.uint8); uni = np.zeros((h, w), bool)
+    ys, xs = np.mgrid[0:h, 0:w]; bt = B4[ys % 4, xs % 4]
+    for shp, rp in parts:
+        m = Image.new("L", (w, h)); md = ImageDraw.Draw(m)
+        if shp and shp[0] == "e": md.ellipse(shp[1], fill=255)
+        elif shp and shp[0] == "r": md.rectangle(shp[1], fill=255)
+        else: md.polygon(shp, fill=255)
+        M = np.asarray(m) > 0
+        if not M.any(): continue
+        low = M & ~np.roll(M, -sh, 0); band = M & ~np.roll(M, -sh * 2, 0) & (bt < 0.5)
+        top = M & (~np.roll(M, hi, 0) | ~np.roll(M, hi, 1))
+        out[M, :3] = rp[1]; out[band, :3] = rp[0]; out[low, :3] = rp[0]; out[top & ~low, :3] = rp[2]; out[M, 3] = 255
+        edge = M & uni & ~np.roll(M, 1, 0)  # 앞 도형 윗변이 뒤 도형과 맞닿는 곳에 선
+        out[edge, :3] = INK; uni |= M
+    sil = np.zeros_like(uni)
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)): sil |= np.roll(np.roll(uni, dy, 0), dx, 1)
+    e = sil & ~uni; out[e, :3] = INK; out[e, 3] = 255
+    return Image.fromarray(out)
+
+def mirror(spr): return spr.transpose(Image.FLIP_LEFT_RIGHT)
