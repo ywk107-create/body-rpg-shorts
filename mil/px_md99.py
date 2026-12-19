@@ -1,7 +1,8 @@
 """MD99 비룡 해부 (픽셀 v2, 36초) → out/MD99/MD99.mp4 + contact.png
 사용: python mil/px_md99.py [--preview]   (먼저 px_bpy.py로 pkmr_side·pkmr_pod·rk_side·rk_cmp를 out/px99에 렌더)
-흐름: 0~2초 간판(20km·130mm) → 실제 속도 발사 → 발사대 칸으로 줌 → 로켓 → 머리 단면 → 열영상(데이터링크→자기 눈, 동시 3표적)
-→ 비궁 70mm vs 비룡 130mm → 1척에 12발 → 질문. 카메라·입자 30fps, 오브젝트 12fps 스텝."""
+흐름: 0~2초 간판(20km·130mm) → 실제 속도 발사 → 발사대로 줌 → 로켓 → 머리 단면 → 열영상(여러 척을 한 번에)
+→ 비궁 70mm vs 비룡 130mm → 왜 만들었나(빠른 공기부양정) → 질문.
+사실은 방사청·국방일보·주요 언론 원문 2곳 이상 확인된 것만(발수·데이터링크·길이·무게·동시 표적 수는 뺌). 카메라·입자 30fps, 오브젝트 12fps 스텝."""
 import math, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
@@ -10,7 +11,7 @@ import px
 from px import (W, H, INK, NIGHT, STEEL, CREAM, GOLD, SEA, HAZE, DECKR, GLASSR, HOT, panel, screw, text, big, sign, tag, leader,
                 seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, arc_pts, point_on, rocket2d, burst, draw_parts,
                 smoke, star, oval_shadow, waves)
-FPS, T = 30, 36.0
+FPS, T = 30, 33.0
 SRC, OUT = "out/px99", "out/MD99"
 RAMPS = [((174, 177, 181), HAZE), ((111, 114, 117), DECKR), ((48, 50, 52), (INK, DECKR[0], DECKR[1])), ((80, 82, 85), (INK, DECKR[0], DECKR[1])),
          ((229, 226, 215), CREAM), ((238, 238, 234), CREAM), ((39, 84, 111), GLASSR), ((63, 111, 130), GLASSR), ((194, 173, 79), GOLD)]
@@ -123,8 +124,8 @@ def launch(t):
     y = int(-8 + 8 * out_back(seg(ts, 0.0, 0.3)))
     s = sign(im, [30, 26 + y, 330, 156 + y], "비룡 (130mm 유도로켓)")
     n = 20; bx = big(im, (150, 88 + y), f"{n}", GOLD[1], scale=3); text(s, (bx[2] + 6, bx[3] - 16), "km", INK, px.FB11)
-    text(s, (260, 72 + y), "밖의 배를", INK, px.FB11, "mt"); text(s, (260, 90 + y), "혼자 찾아간다?", INK, px.FB11, "mt")
-    if t > 1.5: text(s, (180, 134 + y), "쏘고 나면 스스로 표적을 찾는 로켓", INK, px.FB11, "mt")
+    text(s, (260, 72 + y), "밖의 배를", INK, px.FB11, "mt"); text(s, (260, 90 + y), "눈으로 찾는다?", INK, px.FB11, "mt")
+    if t > 1.5: text(s, (180, 134 + y), "머리에 적외선 눈을 단 로켓", INK, px.FB11, "mt")
     return im
 
 # ---------------- 2) 로켓 전체 (작업 갑판) ----------------
@@ -137,11 +138,9 @@ def whole(t):
     n = int(130 * out_cubic(seg(t, 6.9, 7.9))); bx = big(im, (150, 92 + y), f"{n}", GOLD[1], scale=3); text(s, (bx[2] + 6, bx[3] - 16), "mm", INK, px.FB11)
     text(s, (262, 84 + y), "지름", INK, px.FB11, "mt")
     hx, hy_ = A(RK, "head", 0, RDY); tx, _ = A(RK, "tail", 0, RDY)
-    if ts >= 7.6:  # 길이 줄자
-        L = out_cubic(seg(ts, 7.6, 8.4)); x1 = tx + int((hx - tx) * L); yy = hy_ + 34
-        d.rectangle([tx, yy, x1, yy + 6], fill=GOLD[1], outline=INK)
-        for x in range(tx + 4, x1 - 2, 10): d.line([x, yy + 1, x, yy + (4 if (x // 10) % 2 else 3)], fill=INK)
-        if L >= 1: chip(im, ((tx + hx) // 2, yy + 12), "길이 3m 넘게", anchor="m")
+    if ts >= 7.8:  # 지름 표시: 몸통 위아래 괄호
+        x = (tx + hx) // 2 - 40; d.line([x, hy_ - 14, x, hy_ + 14], fill=GOLD[1]); d.line([x - 4, hy_ - 14, x + 4, hy_ - 14], fill=GOLD[1]); d.line([x - 4, hy_ + 14, x + 4, hy_ + 14], fill=GOLD[1])
+        chip(im, (x, hy_ + 26), "지름 130mm", anchor="m")
     if ts >= 8.4:
         d = ImageDraw.Draw(im); leader(d, [hx - 6, hy_ - 4, hx - 30, hy_ - 60]); tag(im, (hx - 30, hy_ - 76), "머리 = 눈", anchor="r")
     canister_fg(im)
@@ -210,7 +209,7 @@ def thermal(t):
     for k in range(5): d.rectangle([30 + k * 70, HY4 - 30 - k % 2 * 8, 33 + k * 70, HY4 - 27 - k % 2 * 8], fill=HOT[1])  # 먼 불빛
     for y in range(HY4 + 10, 560, 14):
         for x in range(int((t * 18 + y * 7) % 40) - 40, W, 40): d.line([x, y, x + 8 + (y - HY4) // 20, y], fill=HOT[0])
-    jx = int(3 * math.sin(t * 7)) if ts < 18.0 else 0  # 데이터링크 구간은 살짝 흔들리며 찾는 중
+    jx = int(3 * math.sin(t * 7)) if ts < 17.0 else 0  # 잡기 전엔 화면이 살짝 흔들리며 찾는 중
     for i, (x, y, s) in enumerate(BOATS): hot_boat(d, x + jx, y, s, 0 if i == 0 else 1)
     # HUD: 가운데 십자, 모서리 괄호, 상태 칩
     cx, cy = W // 2, HY4
@@ -218,87 +217,93 @@ def thermal(t):
     for sx, sy in ((14, 170), (W - 14, 170), (14, 520), (W - 14, 520)):
         d.line([sx, sy, sx + (10 if sx < 100 else -10), sy], fill=HOT[1], width=2); d.line([sx, sy, sx, sy + (10 if sy < 300 else -10)], fill=HOT[1], width=2)
     chip(im, (20, 180), "IR", HOT)
-    if ts < 18.0:
-        chip(im, (W - 20, 180), "중간: 함정 데이터링크", anchor="r")
-        bl = int(t * 4) % 2; d = ImageDraw.Draw(im)
-        for k in range(3): d.arc([W - 64 - k * 6, 206 - k * 6, W - 52 + k * 6, 218 + k * 6], 200, 340, fill=GOLD[2] if (bl or k == 0) else GOLD[0])
-        u = out_cubic(seg(t, 15.6, 17.4)); mx, my = 200 + (BOATS[0][0] - 200) * u, 250 + (BOATS[0][1] - 250) * u  # 받은 위치 표시가 표적 쪽으로
-        d.polygon([(mx, my - 6), (mx + 6, my), (mx, my + 6), (mx - 6, my)], outline=GOLD[1]); text(d, (mx + 8, my - 16), "받은 위치", GOLD[1], px.FB11)
-    else:
-        chip(im, (W - 20, 180), "끝: 자기 눈", anchor="r")
+    chip(im, (W - 20, 180), "찾는 중" if ts < 17.0 else "잡았다", anchor="r")
     d = ImageDraw.Draw(im)
-    for i, t0 in enumerate((18.0, 20.4, 20.8)):
+    for i, t0 in enumerate((17.0, 18.2, 18.5)):
         if ts < t0: continue
         x, y, s = BOATS[i]; b = out_back(seg(ts, t0, t0 + 0.4)); r = int((24 * s) * (2.2 - 1.2 * b))
-        c = GOLD[1] if i == 0 or ts >= 20.4 else GOLD[1]
-        d.rectangle([x - r, y - r * 0.7, x + r, y + r * 0.6], outline=c, width=2)
-        text(d, (x - r, y - r * 0.7 - 15), f"{i + 1}번 탄", GOLD[2], px.FB11)
+        d.rectangle([x - r, y - r * 0.7, x + r, y + r * 0.6], outline=GOLD[1], width=2)
+        if i == 0 and ts < 18.2: text(d, (x - r, y - r * 0.7 - 15), "열로 잡음", GOLD[2], px.FB11)
     # 전경: 탐색기 창 테두리(크게 잘린 원 가장자리)
     ring = ((px._XS - W / 2) ** 2 / (W * 0.62) ** 2 + (px._YS - 340) ** 2 / (H * 0.5) ** 2) > 1
     im = px.dither_mask(im, ring, DECKR[0], 1.01); im = px.dither_mask(im, ring & ~(((px._XS - W / 2) ** 2 / (W * 0.66) ** 2 + (px._YS - 340) ** 2 / (H * 0.53) ** 2) > 1), DECKR[1], 1.01)
-    if ts >= 20.4:
-        y = int(-120 + 120 * out_back(seg(ts, 20.4, 20.9)))
-        s = sign(im, [60, 34 + y, 300, 140 + y], "동시에")
-        n = 1 + int(2 * out_cubic(seg(t, 20.4, 21.0))); bx = big(im, (150, 92 + y), f"{n}", GOLD[1], scale=3); text(s, (bx[2] + 6, bx[3] - 16), "표적", INK, px.FB11)
+    if ts >= 18.2:
+        y = int(-120 + 120 * out_back(seg(ts, 18.2, 18.7)))
+        s = sign(im, [50, 34 + y, 310, 130 + y], "한 번에")
+        text(s, (180, 64 + y), "여러 척", INK, px.FB22, "mt")
     return im
 
 # ---------------- 5) 비궁 70mm vs 비룡 130mm ----------------
 def compare(t):
     im = WS.copy(); ts = step(t); CDY = 64
     im = oval_shadow(im, 176, 412, 176, 10, 0.45); im = paste(im, CMP, 0, CDY); d = ImageDraw.Draw(im)
-    y = int(-160 + 160 * out_back(seg(ts, 23.0, 23.6)))
+    y = int(-160 + 160 * out_back(seg(ts, 21.0, 21.6)))
     s = sign(im, [20, 30 + y, 340, 168 + y], "굵기 비교 (지름)")
-    a = int(70 * out_cubic(seg(t, 23.4, 24.2))); b = int(130 * out_cubic(seg(t, 24.4, 25.4)))
+    a = int(70 * out_cubic(seg(t, 21.4, 22.2))); b = int(130 * out_cubic(seg(t, 22.4, 23.4)))
     bx = big(im, (88, 100 + y), f"{a}", GOLD[1], scale=2); text(s, (bx[2] + 2, bx[3] - 14), "mm", INK, px.FB11); text(s, (88, 128 + y), "비궁", INK, px.FB11, "mt")
     d2 = ImageDraw.Draw(im); d2.line([150, 100 + y, 186, 100 + y], fill=INK, width=3); d2.polygon([(192, 100 + y), (182, 93 + y), (182, 107 + y)], fill=INK)
     bx = big(im, (252, 100 + y), f"{b}", GOLD[1], scale=2); text(s, (bx[2] + 2, bx[3] - 14), "mm", INK, px.FB11); text(s, (252, 128 + y), "비룡", INK, px.FB11, "mt")
-    if ts >= 25.8: text(s, (180, 146 + y), "굵기 거의 2배", INK, px.FB11, "mt")
+    if ts >= 23.8: text(s, (180, 146 + y), "굵기 거의 2배", INK, px.FB11, "mt")
     d = ImageDraw.Draw(im)
-    if ts >= 24.0: bh = A(CMP, "bg_top", 0, CDY); leader(d, [bh[0], bh[1] - 2, bh[0] - 20, bh[1] + 50], GOLD[1] if ts < 25.0 else NIGHT[2]); tag(im, (bh[0] - 20, bh[1] + 50), "비궁 70mm", on=ts < 25.0, anchor="r")
-    if ts >= 25.0: d = ImageDraw.Draw(im); th = A(CMP, "by_top", 40, CDY); leader(d, [th[0], th[1] - 2, th[0] + 10, th[1] - 40]); tag(im, (th[0] - 4, th[1] - 56), "비룡 130mm")
+    if ts >= 22.0: bh = A(CMP, "bg_top", 0, CDY); leader(d, [bh[0], bh[1] - 2, bh[0] - 20, bh[1] + 50], GOLD[1] if ts < 23.0 else NIGHT[2]); tag(im, (bh[0] - 20, bh[1] + 50), "비궁 70mm", on=ts < 23.0, anchor="r")
+    if ts >= 23.0: d = ImageDraw.Draw(im); th = A(CMP, "by_top", 40, CDY); leader(d, [th[0], th[1] - 2, th[0] + 10, th[1] - 40]); tag(im, (th[0] - 4, th[1] - 56), "비룡 130mm")
     canister_fg(im, "br")
     return im
 
-# ---------------- 6) 1척에 12발 ----------------
-BG6 = px.seascape(250, seed=3, islands=True, moon=False)
-def twelve(t):
-    im = BG6.copy(); d = ImageDraw.Draw(im); ts = step(t); waves(d, 250, t)
-    im = paste(im, POD, 0, 40); d = ImageDraw.Draw(im)
-    n = min(12, int(12 * seg(t, 29.6, 31.8)) + (1 if t >= 29.6 else 0)) if t >= 29.6 else 0
-    for i in range(12):
-        x, y = A(POD, f"c{i}", 0, 40); on = i < n
-        if on:
-            d.rectangle([x - 24, y - 19, x + 24, y + 19], outline=GOLD[1], width=3); d.rectangle([x - 20, y - 15, x - 16, y - 11], fill=GOLD[2])
-            text(d, (x, y - 6), str(i + 1), GOLD[2], px.FB11, "mt")
-            if i == n - 1 and t < 31.9: star(d, x, y, 16)
-    # 전경: 크게 잘린 난간(관찰자 쪽)
-    for x in range(-10, W, 46): panel(d, [x, 520, x + 8, H], DECKR, bevel=1)
-    d.rectangle([0, 520, W, 530], fill=DECKR[1], outline=INK); d.line([0, 522, W, 522], fill=DECKR[2])
-    y = int(-160 + 160 * out_back(seg(ts, 29.0, 29.6)))
-    s = sign(im, [40, 30 + y, 320, 150 + y], "고속정 1척에")
-    bx = big(im, (160, 92 + y), f"{n}", GOLD[1], scale=3); text(s, (bx[2] + 6, bx[3] - 16), "발", INK, px.FB11)
-    if ts >= 32.6:  # 대비 숫자 한 줄
-        u = out_back(seg(ts, 32.6, 33.1)); yy = int(470 + 60 * (1 - u))
-        s2 = sign(im, [14, yy, 346, yy + 40], None, chains=False); text(s2, (180, yy + 13), "지름 70→130mm · 12발 · 약 20km", INK, px.FB11, "mt")
+# ---------------- 6) 왜 만들었나: 빠른 공기부양정 ----------------
+BG6 = px.seascape(290, seed=3, islands=True, moon=True)
+SPRAY6 = [b for i in range(14) for b in burst(80 + i, 27.0 + i * 0.45, 8, 0, 0, 90, -150, 25, 200, 0.8)]
+def hovercraft(d, x, y, s=1.0):
+    """공기부양정(일반형 실루엣, 단순화): 고무 치마 + 선실 + 뒤쪽 프로펠러 덮개 2개"""
+    R_ = (INK, SEA[0], SEA[2])
+    d.rounded_rectangle([x - 120 * s, y - 10 * s, x + 120 * s, y + 22 * s], radius=int(14 * s), fill=DECKR[0], outline=INK)  # 치마
+    d.line([x - 110 * s, y - 6 * s, x + 110 * s, y - 6 * s], fill=DECKR[1], width=2)
+    panel(d, [x - 70 * s, y - 40 * s, x + 80 * s, y - 10 * s], HAZE, bevel=2); d.rectangle([x + 30 * s, y - 34 * s, x + 70 * s, y - 24 * s], fill=GLASSR[1], outline=INK)
+    for k in (-1, 1):
+        cx = x - 96 * s; cy = y - 40 * s + k * 0
+        d.ellipse([cx - 26 * s + k * 10, cy - 30 * s, cx + 26 * s + k * 10, cy + 22 * s], outline=HAZE[1], width=4); d.line([cx + k * 10, cy - 24 * s, cx + k * 10, cy + 16 * s], fill=DECKR[1], width=2)
+def purpose(t):
+    im = BG6.copy(); d = ImageDraw.Draw(im); ts = step(t); waves(d, 290, t, speed=50)
+    hx = int(-180 + 360 * out_cubic(seg(ts, 27.0, 29.0))); hy = 400 + int(round(2 * math.sin(ts * 5)))
+    im = oval_shadow(im, hx, hy + 24, 130, 8, 0.6); im = px.dither(im, [hx - 200, hy + 14, hx - 110, hy + 26], CREAM[0], 0.5); d = ImageDraw.Draw(im)
+    hovercraft(d, hx, hy)
+    for t0, x, y, vx, vy, g, life, sz in SPRAY6:  # 치마 뒤로 튀는 물보라
+        u = t - t0
+        if 0 <= u <= life: X, Y = hx - 110 + vx * u, hy + 16 + vy * u + 0.5 * g * u * u; d.rectangle([X - sz, Y - sz, X + sz, Y + sz], fill=CREAM[1] if u < life / 2 else SEA[2])
+    for k in range(6): yy = 360 + k * 12; xx = hx - 140 - ((t * 300 + k * 50) % 160); d.line([xx, yy, xx + 30, yy], fill=SEA[2])  # 속도선
+    if ts >= 29.2:  # 비룡이 노린다: 점선 + 괄호
+        P = arc_pts((-10, 250), (hx + 10, hy - 20), 80, 30); u = out_cubic(seg(t, 29.2, 30.0)); dotted(d, P, u, GOLD[1])
+        if u >= 1:
+            b = out_back(seg(t, 30.0, 30.3)); r = int(140 * (1.3 - 0.3 * b))
+            for sx in (-1, 1):
+                for sy in (-1, 1): cx, cy = hx + sx * r, hy - 10 + sy * r * 0.35; d.line([cx, cy, cx - sx * 12, cy], fill=GOLD[2], width=2); d.line([cx, cy, cx, cy - sy * 10], fill=GOLD[2], width=2)
+    if ts >= 29.0: d = ImageDraw.Draw(im); leader(d, [hx + 40, hy - 44, hx + 60, hy - 90]); tag(im, (hx + 60, hy - 106), "공기부양정", anchor="r")
+    wave_fg(im, t)
+    y = int(-160 + 160 * out_back(seg(ts, 27.0, 27.5)))
+    s = sign(im, [30, 30 + y, 330, 150 + y], "왜 만들었을까")
+    text(s, (180, 70 + y), "물 위를 떠서", INK, px.FB11, "mt"); text(s, (180, 92 + y), "빠르게 오는 배", INK, px.FB22, "mt")
+    if ts >= 30.4:  # 대비 숫자 한 줄
+        u = out_back(seg(ts, 30.4, 30.9)); yy = int(500 + 60 * (1 - u))
+        s2 = sign(im, [14, yy, 346, yy + 40], None, chains=False); text(s2, (180, yy + 13), "비궁 70mm → 비룡 130mm · 약 20km", INK, px.FB11, "mt")
     return im
 
 # ---------------- 타임라인 ----------------
-CAPS = [(0, 2.4, "20km 밖 배를 혼자 찾아간다?", "20km"), (2.4, 4.6, "실제 속도: 눈으로 못 따라간다", "실제 속도"),
-        (4.6, 6.4, "발사대 안, 다음 한 발", None), (6.4, 9.0, "지름 130mm, 길이 3m 넘는 로켓", "130mm"),
-        (9.0, 10.4, "비밀은 머리에 있다", "머리"), (10.4, 12.6, "머리 안엔 적외선 카메라", "적외선"),
-        (12.6, 15.0, "배의 열을 영상으로 본다", "열"), (15.0, 18.0, "날아가는 중엔 함정이 위치를 보정", "보정"),
-        (18.0, 20.4, "마지막엔 자기 눈으로 잡는다", "자기 눈"), (20.4, 23.0, "3발이 1척씩, 동시에 3표적", "3표적"),
-        (23.0, 25.8, "비궁 70mm, 비룡 130mm", "130mm"), (25.8, 29.0, "굵기는 거의 2배", "2배"),
-        (29.0, 33.4, "고속정 1척에 12발", "12발"), (33.4, T, "미사일일까, 로켓일까?", "로켓")]
-SHAKES = [(FIRE, 3), (18.0, 2), (31.8, 2)]
-SFX = [(0.0, "whoosh_soft"), (0.55, "pop_low")] + [(0.3 + i * 0.055, "tick") for i in range(20)] + \
+CAPS = [(0, 2.4, "로켓에 눈을 달았다? 20km 비룡", "20km"), (2.4, 4.6, "실제 속도: 눈으로 못 따라간다", "실제 속도"),
+        (4.6, 6.4, "발사대 안, 다음 한 발", None), (6.4, 9.0, "지름 130mm 유도로켓", "130mm"),
+        (9.0, 10.4, "비밀은 머리에 있다", "머리"), (10.4, 12.6, "머리 안엔 적외선 영상탐색기", "적외선"),
+        (12.6, 15.0, "배의 열을 영상으로 본다", "열"), (15.0, 17.0, "열영상으로 표적을 찾고", "찾고"),
+        (17.0, 18.2, "스스로 붙잡는다", "붙잡는다"), (18.2, 21.0, "한 번에 여러 척을 노린다", "여러 척"),
+        (21.0, 23.8, "비궁 70mm, 비룡 130mm", "130mm"), (23.8, 27.0, "굵기는 거의 2배", "2배"),
+        (27.0, 30.4, "왜 만들었을까? 빠른 공기부양정", "공기부양정"), (30.4, T, "미사일일까, 로켓일까?", "로켓")]
+SHAKES = [(FIRE, 3), (17.0, 2), (30.0, 2)]
+SFX = [(0.0, "whoosh_soft"), (0.05, "pop_low")] + \
       [(FIRE, "launch_roar"), (FIRE + 0.02, "boom"), (3.6, "blip"), (4.4, "lock_beep"), (5.0, "whoosh_rise"), (6.6, "pop_low")] + \
-      [(6.9 + i * 0.077, "tick") for i in range(13)] + [(7.6, "clank"), (8.4, "blip"), (9.2, "whoosh_rise"), (10.4, "pop_low"), (10.8, "clank"),
-       (11.6, "blip"), (12.4, "zap"), (12.6, "blip"), (14.4, "whoosh_rise"), (15.0, "radar_ping"), (16.0, "radar_ping"), (17.0, "radar_ping"),
-       (18.0, "lock_beep"), (20.4, "lock_beep"), (20.8, "lock_beep"), (20.5, "pop_low"), (23.0, "pop_low")] + \
-      [(23.4 + i * 0.11, "tick") for i in range(7)] + [(24.4 + i * 0.077, "tick") for i in range(13)] + [(24.0, "blip"), (25.0, "blip"), (25.8, "coin_get"),
-       (28.6, "whoosh_soft"), (29.0, "pop_low")] + [(29.6 + i * 0.2, "clank" if i == 11 else "tick") for i in range(12)] + [(32.6, "coin_get"), (33.4, "jingle_up")]
-SILENT = [(FIRE - 0.2, FIRE), (17.8, 18.0)]
+      [(6.9 + i * 0.077, "tick") for i in range(13)] + [(7.8, "blip"), (8.4, "blip"), (9.2, "whoosh_rise"), (10.4, "pop_low"), (10.8, "clank"),
+       (11.6, "blip"), (12.4, "zap"), (12.6, "blip"), (14.4, "whoosh_rise"), (15.0, "radar_ping"), (16.0, "radar_ping"),
+       (17.0, "lock_beep"), (18.2, "lock_beep"), (18.5, "lock_beep"), (18.3, "pop_low"), (21.0, "pop_low")] + \
+      [(21.4 + i * 0.11, "tick") for i in range(7)] + [(22.4 + i * 0.077, "tick") for i in range(13)] + [(22.0, "blip"), (23.0, "blip"), (23.8, "coin_get"),
+       (26.6, "whoosh_soft"), (27.0, "pop_low"), (27.2, "whoosh_rise"), (29.0, "blip"), (29.2, "launch_roar"), (30.0, "lock_beep"), (30.4, "coin_get"), (31.0, "jingle_up")]
+SILENT = [(FIRE - 0.2, FIRE), (16.8, 17.0)]
 
 def scene_at(t):
     if t < 6.4:   # 발사 → 발사대 칸으로 파고듦
@@ -311,14 +316,14 @@ def scene_at(t):
     if t < 15.0:  # 머리 단면 → 탐색기 렌즈로 줌
         u = in_out(seg(t, 14.2, 15.0)); z = 1 + 1.2 * (1 - out_cubic(seg(t, 10.4, 11.2))) + 0.05 * seg(t, 11.2, 14.2) + 6 * in_cubic(seg(t, 14.2, 15.0))
         return head_cut(t), 180 + (285 - 180) * u, 320 + (CY - 320) * u, z
-    if t < 23.0:
-        z = 1 + 1.0 * (1 - out_cubic(seg(t, 15.0, 15.8))) + 0.08 * in_out(seg(t, 15.8, 23.0))
+    if t < 21.0:
+        z = 1 + 1.0 * (1 - out_cubic(seg(t, 15.0, 15.8))) + 0.08 * in_out(seg(t, 15.8, 21.0))
         return thermal(t), 180, 330, z
-    if t < 29.0:
-        z = 1.12 - 0.12 * out_cubic(seg(t, 23.0, 25.0)); return compare(t), 180, 300, z
-    z = 1.0 + 0.1 * in_out(seg(t, 29.0, 33.0)); return twelve(t), 180, 300, z
+    if t < 27.0:
+        z = 1.12 - 0.12 * out_cubic(seg(t, 21.0, 23.0)); return compare(t), 180, 300, z
+    z = 1.0 + 0.06 * in_out(seg(t, 27.0, 33.0)); return purpose(t), 180, 320, z
 
-BOUNDS = [(6.1, 6.4), (10.1, 10.4), (14.7, 15.0), (22.7, 23.0), (28.7, 29.0)]
+BOUNDS = [(6.1, 6.4), (10.1, 10.4), (14.7, 15.0), (20.7, 21.0), (26.7, 27.0)]
 def frame(t):
     im, cx, cy, z = scene_at(t); out = px.cam(im, cx, cy, z)
     for a, b in BOUNDS:
@@ -326,5 +331,5 @@ def frame(t):
     return px.hud(px.shake(out, t, SHAKES), t, CAPS)
 
 if __name__ == "__main__":
-    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD99", SFX, SILENT, only=[0, 2, 3.0, 5, 8.5, 10, 12.8, 16.5, 20, 22, 26, 31, 35.9])
+    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD99", SFX, SILENT, only=[0, 2, 5, 8.5, 10, 12.8, 16, 19, 24, 28, 30.2, 32.9])
     else: px.render_video(frame, T, OUT, "MD99", SFX, SILENT, bgm="battle2"); print("done")

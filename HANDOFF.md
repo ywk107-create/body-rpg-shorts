@@ -111,8 +111,8 @@
 | MD96 | 279 | 불도 없는데 40도? 핫팩 속에선 쇠가 녹슬고 있다 | 군대 공감 원리 | 54.1초 |
 | MD97 | 244 | 셋 중 하나만 3명이 탄다? K2 vs 에이브럼스 vs 레오파르트2 | 비교·랭킹 | 73.1초 |
 | MD98 | 128 | '쾅'은 음속을 넘는 순간 한 번만? 소닉붐의 진짜 모습 | 원리 과학 | 78.4초 |
-| MD99 | 467 | 20km 밖 배를 혼자 찾아간다? 130mm 유도로켓 비룡 (픽셀 v2) | 병기 해부 | 36.0초 |
-| MD100 | 468 | 고속정이 20km 밖을 때리는 법, 검독수리-B와 비룡 (픽셀 v2) | 병기 해부 | 37.0초 |
+| MD99 | 467 | 로켓에 눈을 달았다? 130mm 유도로켓 비룡 (픽셀 v2) | 병기 해부 | 33.0초 |
+| MD100 | 468 | 고속정이 20km 밖을 때리는 법, 검독수리-B와 비룡 (픽셀 v2) | 병기 해부 | 31.0초 |
 
 ## 시간이 지나면 바뀌는 사실 (업로드·재사용 전 확인)
 - MD15 병사 월급(2026년 기준) / MD26 수출국 지도(새 계약) / MD36 방탄헬멧(2026.7 구매 공고 결과) / MD42 병 계급 3단계 축소(2026.6 검토 발표, 확정 전) / MD48 공중급유기 2차 사업(2026.9 기종 미정) / MD66 민통선 조정(2026.6 발표, 2027년부터 단계적)
@@ -127,7 +127,7 @@
 - 해상 `assets_sea.py`: ddg_sail·ddg_hook·ddg_vls, sub_hook·sub_dive·sub_surface, lph_hook·lph_heli
 - 항공 `assets_air.py`: fa50_hook·fa50_fly·fa50_takeoff, kf21_hook·kf21_front, surion_hook·surion_land, msl_fly·msl_launch·msl_cut
 - 방공·지상 D `assets_ad.py`(시트 `out/shots/contact_ad.png`): biho_hook·biho_fire, chunma_hook·chunma_fire, shingung_hook·shingung_aim, hyungung_hook·hyungung_top(상부 공격 궤적), pac3_hook·pac3_raise, k10_hook·k10_feed(K9에 컨베이어 급탄), redback_hook·redback_ramp, kltv_hook·kltv_drive(둔덕 넘기), k105_hook·k105_deploy — topics 15·18·16·17·68·8·10·79·425
-- 픽셀 v2 해군 `assets_px_navy.py`(px_bpy.py SHOTS, 출력 `out/px99`): pkmr_open·pkmr_side·pkmr_stern·pkmr_pod(검독수리-B, 앵커 c0~c11=발사대 12칸), rk_side(비룡), rk_cmp(비룡+비궁) — MD99·MD100
+- 픽셀 v2 해군 `assets_px_navy.py`(px_bpy.py SHOTS, 출력 `out/px99`): pkmr_open·pkmr_side·pkmr_stern·pkmr_pod(검독수리-B, 발사대 앞면은 칸 없는 덮개(발수 비공개), 앵커 c0~c11=발사 위치 점), rk_side(비룡), rk_cmp(비룡+비궁) — MD99·MD100
 - 해군 소형 `assets_navy.py`(시트 `out/shots/contact_navy.png`): pkm_hook·pkm_run(참수리 고속 항주), pkg_hook·pkg_fire(윤영하급 해성 발사), haesung_hook(윤영하급 갑판 발사관에서 발사)·haesung_skim(해면 저공), torp_hook·torp_run(물속 주행), kaav_hook·kaav_land(물 위→상륙), mcm_hook·mcm_rov(소해함 무인잠수정 내림) — topics 47·49·50·51·53·131·429·430
 - 항공 2 `assets_air2.py`(시트 `out/shots/contact_air2.png`): f15k_hook·f15k_arm(무장 가득 근접 통과), kf16_hook·kf16_roll(한 바퀴 롤), e737_hook·e737_radar(등 위 레이더 주사 빛), p8_hook·p8_sea(바다 위 저공), c130_hook·c130_drop(뒤 램프 열고 화물 투하), kt1_hook·kt1_takeoff(활주로 이륙) — topics 60·61·63·436·437·439
 - 대본에서 쓰려면 그 샷을 그리는 장면이 `mil/scenes.py`에 등록돼 있어야 함(현재 K9·TEL·VLS만). 새 장비 장면은 편 만들 때 추가

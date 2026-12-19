@@ -21,7 +21,9 @@ def canvas(c=NIGHT[0]): return Image.new("RGB", (W, H), c)
 
 def dither(im, box, c, density):
     """box 영역에 c를 density(0~1)만큼 점 패턴으로"""
-    x0, y0, x1, y1 = map(int, box); x0, x1 = max(0, x0), min(W, x1); y0, y1 = max(0, y0), min(H, y1); a = np.array(im)
+    x0, y0, x1, y1 = map(int, box); x0, x1 = max(0, x0), min(W, x1); y0, y1 = max(0, y0), min(H, y1)
+    if x1 <= x0 or y1 <= y0: return im
+    a = np.array(im)
     ys, xs = np.mgrid[y0:y1, x0:x1]; m = B4[ys % 4, xs % 4] < density
     a[y0:y1, x0:x1][m] = c; return Image.fromarray(a)
 

@@ -1,4 +1,4 @@
-"""픽셀 v2 해군 3D — 검독수리-B급 고속정(PKMR, 길이 44m·폭 7m·76mm 함포·함미 130mm 12셀 발사대) + 130mm 유도로켓 비룡(·비교용 70mm 비궁). px_bpy.py의 SHOTS에서 렌더.
+"""픽셀 v2 해군 3D — 검독수리-B급 고속정(PKMR, 길이 44m·폭 7m·76mm 함포·130mm 유도로켓 발사대) + 130mm 유도로켓 비룡(·비교용 70mm 비궁). px_bpy.py의 SHOTS에서 렌더.
 모든 형상은 공개 사진 수준의 단순화(내부 구조·비공개 제원 아님). 축척: 함정 1단위=10m(assets_navy와 같음), 로켓 1단위=1m.
 px.toon()이 Workbench 평면색으로 재질을 나누므로 재질마다 밝기를 뚜렷하게 다르게 둔다(회색 선체·짙은 갑판·검정 기계류·흰 구명뗏목).
 선체는 물 아래를 만들지 않는다(흘수 0): 바다·항적은 2D로 그린다. 그림자 캐처(z=0)가 물 위 그림자가 된다."""
@@ -38,17 +38,18 @@ def build_pkmr(launcher_yaw=-90, launcher_el=24):
     box("g_f", (gx + 0.17, 0, gz + 0.11), (0.1, 0.24, 0.11), N, gun, rot=(0, R(35), 0), bevel=0.02)
     cyl("g_br", (gx + 0.44, 0, gz + 0.14), 0.016, 0.46, M["DK"], "X", gun, verts=10)
     muzzle = empty("muzzle", (gx + 0.68, 0, gz + 0.14), gun)
-    # 함미 유도로켓 발사대: 회전 받침 + 12셀 상자(3줄 x 4칸), 옆(카메라 쪽 -Y)을 향해 들어 올림
+    # 유도로켓 발사대(위치·형상 단순화): 회전 받침 + 상자, 옆(카메라 쪽 -Y)을 향해 들어 올림
     lx = -1.45; lz = zd(lx); base = empty("lbase", (lx, 0, lz), root)
     cyl("lb_c", (lx, 0, lz + 0.05), 0.2, 0.1, M["DECK"], "Z", base, verts=16)
     box("lb_y", (lx, 0, lz + 0.16), (0.16, 0.36, 0.14), N, base, bevel=0.02)
     pod = empty("pod", (lx, 0, lz + 0.3), base)
     box("pod_b", (lx, 0, lz + 0.3), (0.56, 0.5, 0.34), N, pod, bevel=0.03)
+    # 앞면은 한 장 덮개로만(발수는 공식 자료에서 가려져 있어 칸을 나눠 그리지 않음). cp* 빈 점은 발사 위치 표시용
+    box("pod_face", (lx, -0.252, lz + 0.3), (0.5, 0.01, 0.28), M["CELL"], pod, bevel=0)
     cells = []
     for r in range(3):
         for c in range(4):
             x = lx - 0.195 + c * 0.13; z = lz + 0.2 + r * 0.1
-            box(f"cell{r}{c}", (x, -0.252, z), (0.105, 0.01, 0.08), M["CELL"], pod, bevel=0)
             cells.append(empty(f"cp{r}{c}", (x, -0.26, z), pod))
     pod.rotation_euler = (R(-launcher_el), 0, 0)  # 셀 면(-Y)이 위로 들림
     base.rotation_euler[2] = R(launcher_yaw + 90)
