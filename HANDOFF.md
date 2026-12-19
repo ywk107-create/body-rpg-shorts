@@ -117,6 +117,8 @@
 | MD104 | 356 | 오후 6시 땡, 병사 폰은 언제부터 됐을까? (픽셀 v2) | 군대 공감 원리 | 33.0초 |
 | MD101 | 116 | 마하 5를 넘으면 공기가 변한다? 극초음속의 진짜 뜻 (픽셀 v2) | 원리 과학 | 35.0초 |
 | MD102 | 175 | 영하 30도 아래 포위된 산길, 1950 장진호 전투 (픽셀 v2) | 그날의 기록 | 35.0초 |
+| MD105 | 50 | 어뢰를 하늘로 쏜다? 대잠어뢰 홍상어 해부 (픽셀 v2) | 병기 해부 | 35.0초 |
+| MD106 | 148 | 62년 만에 넓힌 하늘의 선? 방공식별구역(KADIZ) (픽셀 v2) | 방어망 시뮬레이션 | 34.0초 |
 
 ## 시간이 지나면 바뀌는 사실 (업로드·재사용 전 확인)
 - MD15 병사 월급(2026년 기준) / MD26 수출국 지도(새 계약) / MD36 방탄헬멧(2026.7 구매 공고 결과) / MD42 병 계급 3단계 축소(2026.6 검토 발표, 확정 전) / MD48 공중급유기 2차 사업(2026.9 기종 미정) / MD66 민통선 조정(2026.6 발표, 2027년부터 단계적)
@@ -134,6 +136,7 @@
 - 픽셀 v2 2D 동물·소품: `px.sprite(w, h, [(도형, 램프)...])`가 다각형·타원을 3단 명암+디더+외곽선 RGBA로 만듦(장비 없는 편용, 예시 `px_md103.py` 두루미·산양·곰, `px_md104.py` 폰·달력)
 - 픽셀 v2 해군 `assets_px_navy.py`(px_bpy.py SHOTS, 출력 `out/px99`): pkmr_open·pkmr_side·pkmr_stern·pkmr_pod(검독수리-B, 발사대 앞면은 칸 없는 덮개(발수 비공개), 앵커 c0~c11=발사 위치 점), rk_side(비룡), rk_cmp(비룡+비궁) — MD99·MD100
 - 픽셀 v2 극초음속 `assets_px_hyper.py`(px_bpy.render 재사용, 출력 `out/px101`): hx_34·hx_side(X-43A 단순화, 앵커 nose·tail·top·belly·inlet·fin·noz) — MD101. MD102 장진호는 3D 없이 2D(눈 능선·트럭·걷는 사람·지도판·골짜기 단면, `px_md102.py` 안 부품)
+- 픽셀 v2 홍상어 `assets_px_shark.py`(px_bpy.render 재사용, 출력 `out/px105`): rs_side·rs_34(앞 경어뢰+낙하산 통+로켓, 앵커 nose·band·tmid·ttail·sep·chute·motor·fin·tail), rs_torp(경어뢰만) — MD105. MD106 방공식별구역은 3D 없이 2D(민항기·레이더 돔·상황판 지도·달력, `px_md106.py` 안 부품)
 - 해군 소형 `assets_navy.py`(시트 `out/shots/contact_navy.png`): pkm_hook·pkm_run(참수리 고속 항주), pkg_hook·pkg_fire(윤영하급 해성 발사), haesung_hook(윤영하급 갑판 발사관에서 발사)·haesung_skim(해면 저공), torp_hook·torp_run(물속 주행), kaav_hook·kaav_land(물 위→상륙), mcm_hook·mcm_rov(소해함 무인잠수정 내림) — topics 47·49·50·51·53·131·429·430
 - 항공 2 `assets_air2.py`(시트 `out/shots/contact_air2.png`): f15k_hook·f15k_arm(무장 가득 근접 통과), kf16_hook·kf16_roll(한 바퀴 롤), e737_hook·e737_radar(등 위 레이더 주사 빛), p8_hook·p8_sea(바다 위 저공), c130_hook·c130_drop(뒤 램프 열고 화물 투하), kt1_hook·kt1_takeoff(활주로 이륙) — topics 60·61·63·436·437·439
 - 대본에서 쓰려면 그 샷을 그리는 장면이 `mil/scenes.py`에 등록돼 있어야 함(현재 K9·TEL·VLS만). 새 장비 장면은 편 만들 때 추가
