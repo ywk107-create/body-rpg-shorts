@@ -1,0 +1,174 @@
+{
+ "id": "MD101",
+ "series": "원리 과학",
+ "sub": "극초음속",
+ "title": "마하 5를 넘으면 공기가 변한다? 극초음속의 진짜 뜻",
+ "format": "픽셀 v2",
+ "script": "mil/px_md101.py",
+ "dur": 35.0,
+ "thumb": {
+  "lines": [
+   "마하 5를 넘으면",
+   "공기가 변한다"
+  ],
+  "hl": "마하 5",
+  "t": 2.0
+ },
+ "beats": [
+  {
+   "scene": "px_v2",
+   "t": [
+    0,
+    2.6
+   ],
+   "caption": "마하 5를 넘으면 공기가 변한다?",
+   "hl": "마하 5"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    2.6,
+    5.0
+   ],
+   "caption": "음속의 5배부터 '극초음속'",
+   "hl": "5배"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    5.0,
+    7.6
+   ],
+   "caption": "마하 1은 시속 약 1,220km",
+   "hl": "1,220km"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    7.6,
+    10.0
+   ],
+   "caption": "마하 5면 시속 약 6,100km",
+   "hl": "6,100km"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    10.0,
+    12.0
+   ],
+   "caption": "빨라질수록 충격파는 뒤로 눕는다",
+   "hl": "충격파"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    12.0,
+    14.6
+   ],
+   "caption": "앞쪽 공기가 눌려 달아오르고",
+   "hl": "달아오르고"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    14.6,
+    17.4
+   ],
+   "caption": "분자가 쪼개져 플라스마가 된다",
+   "hl": "플라스마"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    17.4,
+    20.0
+   ],
+   "caption": "기체를 감싼 전기 띤 기체층",
+   "hl": "전기"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    20.0,
+    22.6
+   ],
+   "caption": "이 막이 전파를 막아",
+   "hl": "전파"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    22.6,
+    25.4
+   ],
+   "caption": "잠깐 교신이 끊기기도 한다",
+   "hl": "끊기기도"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    25.4,
+    27.8
+   ],
+   "caption": "2004년, 무인 시험기 X-43A",
+   "hl": "X-43A"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    27.8,
+    30.4
+   ],
+   "caption": "B-52에서 떨어져 로켓으로 가속",
+   "hl": "로켓"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    30.4,
+    32.6
+   ],
+   "caption": "스크램제트로 마하 9.6",
+   "hl": "마하 9.6"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    32.6,
+    35.0
+   ],
+   "caption": "다음 기록은 마하 몇일까?",
+   "hl": "마하 몇"
+  }
+ ],
+ "sources": [
+  "NASA Glenn 'Low Hypersonic' https://www.grc.nasa.gov/www/K-12/airplane/lowhyper.html — 마하 5 이상이 극초음속(M > 5), 분자가 쪼개져 기체 주위에 전기를 띤 플라스마가 생김, 마하 5 넘으면 공기 마찰열이 커짐",
+  "NASA Glenn 'Mach Number' https://www.grc.nasa.gov/www/k-12/airplane/mach.html — 아음속 M<1, 초음속 1<M<3, 극초음속 M>5",
+  "서울신문 2018-02-27 https://seoul.co.kr/news/plan/2018/02/27/20180227500140 — 마하 1은 시속 1224km, 극초음속은 마하 5 이상(시속 6120km)",
+  "NASA Glenn 속도 안내 https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/speed-of-sound-interactive/ — 해면 음속 약 761mph(시속 약 1,225km)",
+  "CU Boulder 극초음속 연구실 https://www.colorado.edu/lab/ngpdl/research/hypersonics/radio-communications-blackout — 높은 속도의 강한 가열이 기체 둘레에 플라스마 층을 만들고 전파 송수신을 방해(블랙아웃)",
+  "Scientific American 2009 https://www.scientificamerican.com/article/piercing-the-plasma/ — 빠른 비행체가 앞 공기를 가열해 플라스마로 이온화, 이것이 무선 전송을 막음",
+  "NASA X-43A https://www.nasa.gov/reference/x-43a/ — 2004년 11월 16일 마지막 비행에서 마하 9.6, 시속 약 7,000마일",
+  "NASA 보도자료 https://www.nasa.gov/news-release/nasas-x-43a-scramjet-breaks-speed-record/ — 스크램제트(초음속 연소 램제트), B-52에서 발사, 부스터 로켓으로 고도까지",
+  "Al Jazeera(로이터) 2004-11-17 https://www.aljazeera.com/news/2004/11/17/nasa-test-flight-sets-new-speed-record — 무인 시험기, 약 마하 9.6, 개조 B-52가 시험기와 부스터를 싣고 올라감",
+  "기네스 세계기록 https://www.guinnessworldrecords.com/world-records/fastest-aircraft-air-breathing-engine — 2004년 11월 16일, 무인기, 스크램제트, 페가수스 부스터, B-52에서 발사, 시속 약 1만 800km"
+ ],
+ "verified": "2026-12-19 web-fetch·브라우저로 원문 직접 확인(NASA는 한 기관으로 셈하고 다른 기관 1곳 이상 더). 마하 5 이상=극초음속(NASA·서울신문), 마하 1 시속 약 1,220km(NASA 761mph·서울신문 1224km), 마하 5 시속 약 6,100km(서울신문 6120km), 가열·플라스마(NASA·CU Boulder·Scientific American), 전파 방해·교신 두절(CU Boulder·Scientific American), X-43A 2004년·무인·스크램제트·B-52·로켓 부스터·마하 9.6(NASA·Al Jazeera·기네스; 기네스는 9.68이라 '마하 9.6'은 NASA 표기), 시속 1만km 넘게(NASA 약 7,000mph·기네스 1만 800km). 뺀 것: 엔진 작동 시간(NASA·기네스 약 10초, Al Jazeera 20초로 다름), 2004년 3월 마하 6.8(NASA만), 표면 온도 수치(한 곳), 특정 국가 무기·요격 이야기(민감·주제 밖)",
+ "note": "원리를 설명하는 개략 그림입니다. 시험기 X-43A와 B-52·부스터는 공개 사진 수준으로 단순화했고, 충격파·분자·플라스마는 개념 그림입니다. 마하별 시속은 해면 기준 근삿값입니다.",
+ "tags": [
+  "#밀리도트",
+  "#극초음속",
+  "#마하",
+  "#X43A",
+  "#스크램제트",
+  "#항공과학",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "마하 5를 넘으면 공기가 변한다? 극초음속의 진짜 뜻 #shorts",
+  "body": "보통 음속의 5배, 마하 5를 넘으면 '극초음속'이라고 부릅니다. 마하 1이 시속 약 1,220km이니 마하 5는 시속 약 6,100km쯤 됩니다.\n\n이 속도에서는 기체 앞 공기가 충격파에 눌려 아주 뜨거워지고, 공기 분자가 쪼개지면서 전기를 띤 플라스마가 기체를 감쌉니다. 이 플라스마 막이 전파를 가로막아 잠깐 교신이 끊기기도 합니다.\n\n2004년 미국 NASA의 무인 시험기 X-43A는 B-52에서 떨어진 뒤 로켓으로 가속했고, 스크램제트 엔진으로 마하 9.6을 냈습니다. 시속으로는 1만km가 넘습니다.\n\n※ 원리 설명용 개략 그림입니다.",
+  "insta": "마하 5를 넘으면 공기가 변한다? ✈️ 극초음속\n\n음속의 5배부터 '극초음속'이라고 불러요.\n앞쪽 공기는 눌려서 달아오르고, 분자가 쪼개져 플라스마가 돼요.\n이 막이 전파를 가로막아 교신이 잠깐 끊기기도 해요.\n2004년 무인 시험기 X-43A는 마하 9.6을 찍었어요.",
+  "question": "💬 다음 속도 기록은 마하 몇이 될까요?"
+ }
+}
