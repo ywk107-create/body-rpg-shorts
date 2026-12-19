@@ -1,5 +1,5 @@
 """MD100 검독수리-B 운용 (+비룡-II) (픽셀 v2, 31초) → out/MD100/MD100.mp4 + contact.png
-사용: python mil/px_md100.py [--preview]   (먼저 px_bpy.py로 pkmr_open·pkmr_side·pkmr_pod를 out/px99에 렌더)
+사용: python mil/px_md100.py [--preview]   (먼저 px_bpy.py로 pkmr_open·pkmr_side·pkmr_pod를 out/MD99/3d에 렌더)
 흐름: 0~2초 간판(20km) → 달리며 실제 속도 발사 → 230톤급·45m·약 40노트 → 발사대로 줌, 연달아 발사 → 여러 척 부채꼴
 → 차량 탑재 비룡-II(2023 개발 계약) → 질문. 배경·부품은 px_md99와 같은 것을 씀.
 사실은 방사청·국방일보·주요 언론 원문 2곳 이상 확인된 것만(발수·발사대 위치·해성 비교는 뺌)."""

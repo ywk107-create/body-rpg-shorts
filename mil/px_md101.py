@@ -1,5 +1,5 @@
 """MD101 극초음속이란 (픽셀 v2, 35초) → out/MD101/MD101.mp4 + contact.png
-사용: python mil/px_md101.py [--preview]   (먼저 assets_px_hyper.py로 hx_34·hx_side를 out/px101에 렌더)
+사용: python mil/px_md101.py [--preview]   (먼저 assets_px_hyper.py로 hx_34·hx_side를 out/MD101/3d에 렌더)
 흐름: 0초부터 날아드는 시험기 + 간판(마하 5) → 마하 1→5 카운터, 충격파 각이 좁아짐(원리) → 코끝으로 줌인 단면:
 공기 분자가 눌려 달아오르고 쪼개져 플라스마 → 전파가 막혀 교신이 끊김 → 2004년 X-43A(B-52에서 떨어져 로켓 가속, 마하 9.6) → 대비 숫자.
 사실은 NASA·서울신문·Al Jazeera(로이터)·기네스·CU Boulder·Scientific American 원문 2곳 이상 확인된 것만.
@@ -13,7 +13,7 @@ from px import (W, H, INK, NIGHT, STEEL, CREAM, GOLD, SEA, HAZE, DECKR, GLASSR, 
                 seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, arc_pts, point_on, burst, draw_parts,
                 smoke, star, oval_shadow)
 FPS, T = 30, 35.0
-SRC, OUT = "out/px101", "out/MD101"
+SRC, OUT = "out/MD101/3d", "out/MD101"
 SPACE = (INK, (14, 18, 30), (26, 34, 52))         # 성층권 밤하늘
 PLASMA = ((90, 60, 120), (170, 120, 210), (236, 214, 250))  # 전기 띤 기체(보라)
 RAMPS = [((170, 173, 178), STEEL), ((236, 236, 232), CREAM), ((111, 114, 117), (INK, DECKR[0], DECKR[1])), ((63, 63, 66), (INK, INK, DECKR[0]))]

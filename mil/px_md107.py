@@ -1,5 +1,5 @@
 """MD107 대포병탐지레이더-II (픽셀 v2, 34초, 병기 해부) → out/MD107/MD107.mp4 + contact.png
-사용: python mil/px_md107.py [--preview]   (먼저 assets_px_radar.py로 rd_34·rd_side를 out/px107에 렌더)
+사용: python mil/px_md107.py [--preview]   (먼저 assets_px_radar.py로 rd_34·rd_side를 out/MD107/3d에 렌더)
 흐름: 0초 밤 골짜기, 레이더 빔이 날아오는 포탄을 잡음 → 옆 단면: 포물선 궤도를 재고 거꾸로 따라가 쏜 곳(원점) → 좌표 자동 전송
 → 레이더 판으로 줌인 → 판 단면: 송수신 모듈이 판을 돌리지 않고 전파 방향을 바꿈 → 탐지거리 비교(아서-K 약 40km / 60km 넘게) + 2018년 첫 전력화.
 사실은 아시아경제·코리아타임스·시대신문·세계일보·LIG넥스원 논문(한국전자파학회지) 2곳 이상 확인된 것만. 배치 지역·동시 표적 수·사업비는 뺌.
@@ -12,7 +12,7 @@ import px
 from px import (W, H, S, INK, NIGHT, STEEL, CREAM, GOLD, OLIVE, SEA, HAZE, DECKR, GLASSR, panel, screw, text, big, sign, tag, leader,
                 seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, arc_pts, point_on, burst, draw_parts, star, sprite)
 FPS, T = 30, 34.0
-SRC, OUT = "out/px107", "out/MD107"
+SRC, OUT = "out/MD107/3d", "out/MD107"
 HILL = ((18, 24, 18), (32, 42, 30), (54, 66, 46))      # 밤 능선·풀
 SKY = (INK, (16, 20, 28), (30, 38, 50))                 # 밤하늘
 RED = ((110, 26, 22), (190, 44, 34), (236, 96, 72))

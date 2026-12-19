@@ -1,5 +1,5 @@
 """MD105 홍상어 대잠어뢰 해부 (픽셀 v2, 35초, 병기 해부) → out/MD105/MD105.mp4 + contact.png
-사용: python mil/px_md105.py [--preview]   (먼저 assets_px_shark.py로 rs_side·rs_34·rs_torp를 out/px105에 렌더)
+사용: python mil/px_md105.py [--preview]   (먼저 assets_px_shark.py로 rs_side·rs_34·rs_torp를 out/MD105/3d에 렌더)
 흐름: 0초 구축함 갑판에서 수직으로 솟는 홍상어 + 간판(사거리 약 20km) → 하늘길 비행(구축함→잠수함 해역 경로판)
 → 몸통으로 줌인 단면: 앞 경어뢰·가운데 낙하산·뒤 로켓 → 목표 해역 위에서 분리, 낙하산으로 내려가 입수(직전 0.2초 무음)
 → 물속에서 낙하산을 떼고 잠수함을 쫓음 → 처음 구축함으로 돌아와 '9년'(2000년 착수·2009년 개발 완료) + 질문.
@@ -14,7 +14,7 @@ from px import (W, H, INK, NIGHT, STEEL, CREAM, GOLD, SEA, HAZE, DECKR, panel, s
                 seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, arc_pts, point_on, burst, draw_parts,
                 smoke, star, oval_shadow, sprite)
 FPS, T = 30, 35.0
-SRC, OUT = "out/px105", "out/MD105"
+SRC, OUT = "out/MD105/3d", "out/MD105"
 DEEP = (INK, (10, 26, 34), (22, 48, 58))                  # 깊은 물속
 FOAM = (HAZE[1], HAZE[2], (236, 240, 236))                 # 물보라
 RAMPS = [((228, 228, 222), CREAM), ((110, 113, 117), (INK, DECKR[0], DECKR[1])), ((170, 172, 176), STEEL),

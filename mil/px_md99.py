@@ -1,5 +1,5 @@
 """MD99 비룡 해부 (픽셀 v2, 36초) → out/MD99/MD99.mp4 + contact.png
-사용: python mil/px_md99.py [--preview]   (먼저 px_bpy.py로 pkmr_side·pkmr_pod·rk_side·rk_cmp를 out/px99에 렌더)
+사용: python mil/px_md99.py [--preview]   (먼저 px_bpy.py로 pkmr_side·pkmr_pod·rk_side·rk_cmp를 out/MD99/3d에 렌더)
 흐름: 0~2초 간판(20km·130mm) → 실제 속도 발사 → 발사대로 줌 → 로켓 → 머리 단면 → 열영상(여러 척을 한 번에)
 → 비궁 70mm vs 비룡 130mm → 왜 만들었나(빠른 공기부양정) → 질문.
 사실은 방사청·국방일보·주요 언론 원문 2곳 이상 확인된 것만(발수·데이터링크·길이·무게·동시 표적 수는 뺌). 카메라·입자 30fps, 오브젝트 12fps 스텝."""
@@ -12,7 +12,7 @@ from px import (W, H, INK, NIGHT, STEEL, CREAM, GOLD, SEA, HAZE, DECKR, GLASSR, 
                 seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, arc_pts, point_on, rocket2d, burst, draw_parts,
                 smoke, star, oval_shadow, waves)
 FPS, T = 30, 33.0
-SRC, OUT = "out/px99", "out/MD99"
+SRC, OUT = "out/MD99/3d", "out/MD99"
 RAMPS = [((174, 177, 181), HAZE), ((111, 114, 117), DECKR), ((48, 50, 52), (INK, DECKR[0], DECKR[1])), ((80, 82, 85), (INK, DECKR[0], DECKR[1])),
          ((229, 226, 215), CREAM), ((238, 238, 234), CREAM), ((39, 84, 111), GLASSR), ((63, 111, 130), GLASSR), ((194, 173, 79), GOLD)]
 
