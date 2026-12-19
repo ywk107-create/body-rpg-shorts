@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import assets_bpy as A
 A.RW, A.RH = 360, 640
 import assets_ground as G
+import assets_px_navy as PN
 G.camo = lambda *a, **k: A.mat(A.OLIVE, 0.75)
 R = math.radians
 
@@ -14,10 +15,18 @@ def k2_fire(k, t):  # 0.2초에 발사: 포신 후퇴(빠르게)·복귀(천천�
     k["bar"].location = (1.6 - G.recoil(t, (0.2,), 0.8, 0.6), 0, 2.0)
     u = max(0.0, t - 0.2); k["body"].rotation_euler[1] = -R(2.2) * math.exp(-u * 5) * math.sin(u * 14) if t >= 0.2 else 0
 
+CELLS = tuple(f"c{i}" for i in range(12))
 SHOTS = {  # 이름: (빌드, 카메라 위치, 바라볼 점, 렌즈, 조명, 앵커 키, 길이(초, 0=정지 1장), 애니)
     "k2_side": (G.build_k2, (2.6, -12.5, 1.0), (2.6, 0, 2.0), 17, "day", ("muzzle", "tur"), 0, None),
     "k2_open": (G.build_k2, (6.6, -5.2, 0.85), (0.6, 0.4, 1.9), 20, "day", ("muzzle", "tur"), 0, None),
     "k2_fire": (G.build_k2, (6.6, -5.2, 0.85), (0.6, 0.4, 1.9), 20, "day", ("muzzle", "tur"), 1.2, k2_fire),
+    # MD99·MD100 검독수리-B(PKMR)·비룡 (assets_px_navy.py)
+    "pkmr_open": (PN.build_pkmr, (3.3, -3.6, 0.75), (-0.1, 0, 0.5), 22, "day", ("pod", "cell", "bow", "stern", "mast", "muzzle") + CELLS, 0, None),
+    "pkmr_side": (PN.build_pkmr, (0.0, -14.0, 1.4), (0.0, 0, 0.55), 55, "day", ("pod", "cell", "bow", "stern", "mast", "muzzle") + CELLS, 0, None),
+    "pkmr_stern": (PN.build_pkmr, (-4.0, -3.4, 1.7), (-1.2, 0, 0.45), 22, "day", ("pod", "cell", "bow", "stern", "mast") + CELLS, 0, None),
+    "pkmr_pod": (PN.build_pkmr, (-1.7, -1.35, 0.9), (-1.42, 0, 0.6), 30, "day", ("pod", "stern", "mast") + CELLS, 0, None),
+    "rk_side": (PN.build_rk_side, (0.0, -9.0, 0.6), (0.0, 0, 0.36), 50, "day", ("head", "mid", "tail", "top"), 0, None),
+    "rk_cmp": (PN.build_rk_cmp, (0.0, -8.0, 3.0), (0.0, 0, 0.2), 46, "day", ("by_head", "by_tail", "by_top", "bg_head", "bg_tail", "bg_top"), 0, None),
 }
 
 def render(name, out, engine):

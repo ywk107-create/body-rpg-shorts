@@ -128,3 +128,193 @@ def in_out(u): return 4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2
 def out_cubic(u): return 1 - (1 - u) ** 3
 def in_cubic(u): return u ** 3
 def step(t, fps=12): return int(t * fps) / fps                                     # 오브젝트 변형은 12fps로 끊기
+
+# ======== 공통 부품 (MD99·MD100에서 추가: 바다·궤적·입자·카메라·영상 출력) ========
+import math as _m, random as _r, os as _os, subprocess as _sp, wave as _wv
+SEA = ((14, 24, 30), (24, 42, 52), (44, 70, 78))          # 밤바다·저녁 하늘
+HAZE = ((44, 50, 54), (100, 108, 112), (162, 168, 166))   # 회색 함정
+DECKR = ((30, 34, 37), (64, 70, 74), (100, 108, 112))    # 짙은 갑판·기계
+GLASSR = (INK, (24, 52, 70), (70, 120, 140))              # 유리·탐색기 창
+HOT = ((70, 72, 68), (170, 172, 164), (248, 248, 238))    # 열영상(검정 바탕 + 흰 열)
+
+def seascape(hy=300, seed=1, islands=True, moon=True):
+    """저녁 바다: 하늘 3단 디더 띠 + 수평선 + 먼 섬 실루엣 + 등대 + 원근 물결 줄"""
+    im = canvas(SEA[0]); d = ImageDraw.Draw(im)
+    for y0, y1, c, dn in ((0, hy, SEA[1], 0.25), (hy - 90, hy, SEA[1], 0.6), (hy - 34, hy, SEA[2], 0.35)):
+        im = dither(im, [0, y0, W, y1], c, dn)
+    d = ImageDraw.Draw(im)
+    if moon:
+        d.ellipse([286, 54, 314, 82], fill=CREAM[1], outline=INK); d.chord([286, 54, 314, 82], 300, 120, fill=CREAM[2]); d.ellipse([292, 64, 298, 70], fill=CREAM[0])
+    if islands:
+        rnd = _r.Random(seed)
+        for x0, w, h in ((-20, 120, 22), (90, 70, 12), (250, 140, 18)):
+            pts = [(x0, hy)] + [(x0 + w * k / 6, hy - h * (0.5 + 0.5 * _m.sin(k + rnd.random()))) for k in range(1, 6)] + [(x0 + w, hy)]
+            d.polygon(pts, fill=SEA[0], outline=INK)
+        d.rectangle([40, hy - 50, 45, hy - 20], fill=CREAM[0], outline=INK); d.rectangle([39, hy - 56, 46, hy - 50], fill=GOLD[1], outline=INK)  # 등대
+    d.rectangle([0, hy, W, H], fill=SEA[1]); d.line([0, hy, W, hy], fill=SEA[2])
+    im = dither(im, [0, hy + 1, W, hy + 40], SEA[0], 0.35); d = ImageDraw.Draw(im)
+    return im
+
+def waves(d, hy, t, seed=2, speed=12.0):
+    """원근 물결 짧은 줄: 아래로 갈수록 길고 성기게, 시간에 따라 흐른다(30fps)"""
+    rnd = _r.Random(seed); y = hy + 6; k = 0
+    while y < H:
+        gap = 3 + int((y - hy) * 0.06); ln = 3 + int((y - hy) * 0.08); sp = 26 + int((y - hy) * 0.3)
+        off = (rnd.random() * sp + t * speed * (1 + (y - hy) / 120)) % sp
+        for x in range(-sp, W + sp, sp):
+            xx = int(x + off + (k % 2) * sp / 2); d.line([xx, y, xx + ln, y], fill=SEA[2] if k % 3 else SEA[0])
+        y += gap; k += 1
+
+def arc_pts(p0, p1, h, n=40):
+    """p0→p1 포물선(꼭대기 h px 위) 점 목록"""
+    (x0, y0), (x1, y1) = p0, p1
+    return [(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - h * 4 * u * (1 - u)) for u in (i / n for i in range(n + 1))]
+
+def dotted(d, pts, u=1.0, c=GOLD[1], on=3, off=3, phase=0.0):
+    """점선 궤적: 경로 길이의 u만큼만 그림. phase로 점이 흐름"""
+    seglen = [_m.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]; tot = sum(seglen) * u; s = -phase % (on + off); acc = 0.0
+    for i, L in enumerate(seglen):
+        if acc > tot: break
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]; k = 0.0
+        while k < L and acc + k < tot:
+            if (acc + k + s) % (on + off) < on: d.rectangle([int(x0 + (x1 - x0) * k / L), int(y0 + (y1 - y0) * k / L)] * 2, fill=c)
+            k += 1.0
+        acc += L
+
+def point_on(pts, u):
+    seglen = [_m.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]; tot = sum(seglen) * clamp(u); acc = 0.0
+    for i, L in enumerate(seglen):
+        if acc + L >= tot and L > 0:
+            k = (tot - acc) / L; (x0, y0), (x1, y1) = pts[i], pts[i + 1]; return (x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, _m.atan2(y1 - y0, x1 - x0))
+        acc += L
+    (x0, y0), (x1, y1) = pts[-2], pts[-1]; return (x1, y1, _m.atan2(y1 - y0, x1 - x0))
+
+def chip(im, xy, s, ramp=GOLD, anchor="l"):
+    """HUD 숫자 칩: 짙은 판 + 강조색 글자 + 왼쪽 띠 (숫자를 남겨 두는 용도)"""
+    d = ImageDraw.Draw(im); w = int(FB11.getlength(s)) + 12; x, y = xy
+    if anchor == "r": x -= w
+    elif anchor == "m": x -= w // 2
+    d.rectangle([x + 2, y + 2, x + w + 2, y + 17], fill=INK); panel(d, [x, y, x + w, y + 15], NIGHT); d.rectangle([x, y, x + 2, y + 15], fill=ramp[1])
+    text(d, (x + 7, y + 2), s, ramp[2], FB11); return (x, y, x + w, y + 15)
+
+def rocket2d(d, x, y, L, D, ang=0.0, ramp=CREAM, flame=False, t=0.0):
+    """옆에서 본 작은 로켓(몸통·머리 창·날개) — 회전각 ang(라디안). 멀리 나는 로켓·발사 순간용"""
+    ca, sa = _m.cos(ang), _m.sin(ang); P = lambda a, b: (x + a * ca - b * sa, y + a * sa + b * ca); r = D / 2
+    if flame:
+        fl = L * (0.5 + 0.25 * _m.sin(t * 60))
+        d.polygon([P(-L / 2, -r), P(-L / 2 - fl, 0), P(-L / 2, r)], fill=GOLD[1]); d.polygon([P(-L / 2, -r * 0.5), P(-L / 2 - fl * 0.5, 0), P(-L / 2, r * 0.5)], fill=GOLD[2])
+    d.polygon([P(-L / 2, -r), P(L / 2 - r, -r), P(L / 2, 0), P(L / 2 - r, r), P(-L / 2, r)], fill=ramp[1], outline=INK)
+    d.line([P(-L / 2 + 1, -r + 1), P(L / 2 - r, -r + 1)], fill=ramp[2]); d.point(P(L / 2 - 1, 0), fill=GLASSR[2])
+    d.polygon([P(-L / 2, -r), P(-L / 2 - 2, -r - 3), P(-L / 2 + 3, -r)], fill=INK); d.polygon([P(-L / 2, r), P(-L / 2 - 2, r + 3), P(-L / 2 + 3, r)], fill=INK)
+
+def burst(seed, t0, n, x, y, spd, ang, spread, g=60.0, life=1.0):
+    r = _r.Random(seed)
+    return [(t0, x, y, _m.cos(a) * v, _m.sin(a) * v, g, life * r.uniform(0.6, 1.0), r.choice((1, 2, 2, 3)))
+            for a, v in ((_m.radians(ang + r.uniform(-spread, spread)), spd * r.uniform(0.4, 1.0)) for _ in range(n))]
+
+def draw_parts(d, parts, t, ramp, streak=True):
+    for t0, x, y, vx, vy, g, life, sz in parts:
+        u = t - t0
+        if u < 0 or u > life: continue
+        X, Y = x + vx * u, y + vy * u + 0.5 * g * u * u
+        if streak: d.line([X - vx * 0.03, Y - (vy + g * u) * 0.03, X, Y], fill=ramp[0])
+        c = ramp[2] if u < life * 0.3 else ramp[1] if u < life * 0.7 else ramp[0]
+        d.rectangle([X - sz // 2, Y - sz // 2, X + sz // 2, Y + sz // 2], fill=c)
+
+_YS, _XS = np.mgrid[0:H, 0:W]
+def smoke(im, puffs, t, c=NIGHT[2], c2=None):
+    """연기 (t0, x, y, r0, r1, vx, vy, life): 커지며 옅어지는 디더 원"""
+    for t0, x, y, r0, r1, vx, vy, life in puffs:
+        u = (t - t0) / life
+        if not 0 <= u <= 1: continue
+        r = r0 + (r1 - r0) * out_cubic(u); cx, cy = x + vx * u * life, y + vy * u * life
+        mm = (_XS - cx) ** 2 + (_YS - cy) ** 2 < r * r
+        im = dither_mask(im, mm, c, 0.75 * (1 - u) + 0.1)
+        if c2: im = dither_mask(im, mm & (_YS < cy - r * 0.3), c2, 0.4 * (1 - u))
+    return im
+
+def star(d, cx, cy, r, cols=None):
+    cols = cols or (GOLD[0], GOLD[1], GOLD[2])
+    for k, c in zip((1.0, 0.7, 0.36), cols):
+        rr = r * k; d.polygon([(cx + _m.cos(i * _m.pi / 6) * (rr if i % 2 else rr * 0.42), cy + _m.sin(i * _m.pi / 6) * (rr if i % 2 else rr * 0.42)) for i in range(12)], fill=c)
+
+def oval_shadow(im, cx, cy, rx, ry, dn=0.6):
+    return dither_mask(im, ((_XS - cx) / rx) ** 2 + ((_YS - cy) / ry) ** 2 < 1, INK, dn)
+
+def cam(im, cx, cy, z):
+    """카메라: 3배 확대 후 (cx,cy) 중심 z배 줌. z<1은 가운데 두고 둘레 어둡게"""
+    big_ = up(im); cw, ch = W * S / z, H * S / z
+    if z <= 1:
+        out = Image.new("RGB", (W * S, H * S), NIGHT[0]); sm = big_.resize((int(W * S * z), int(H * S * z)), Image.NEAREST)
+        out.paste(sm, ((W * S - sm.width) // 2, (H * S - sm.height) // 2)); return out
+    x0 = clamp(cx * S - cw / 2, 0, W * S - cw); y0 = clamp(cy * S - ch / 2, 0, H * S - ch)
+    return big_.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W * S, H * S), Image.NEAREST)
+
+def dissolve(a, b, u):
+    m = np.repeat(np.repeat(BT < u, S, 0), S, 1); A_ = np.asarray(a).copy(); A_[m] = np.asarray(b)[m]; return Image.fromarray(A_)
+
+def shake(out, t, shakes, fps=30):
+    for st, n in shakes:
+        k = int((t - st) * fps)
+        if 0 <= k < n:
+            dx, dy = ((3, -2), (-2, 2), (1, -1))[k]; return Image.fromarray(np.roll(np.roll(np.asarray(out), dy * S, 0), dx * S, 1))
+    return out
+
+def hud(out, t, caps):
+    """하단 자막 1줄을 최종 해상도 위에 얹음(카메라 줌과 무관하게 고정)"""
+    h = Image.new("RGB", (W, H), (255, 0, 255))
+    for a, b, s_, hl in caps:
+        if a <= t < b: caption(h, s_, hl)
+    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(up(h))
+    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+def _load(p):
+    with _wv.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32767.0
+
+def audio(path, T, sfx, silent, bgm="battle", vol=0.3):
+    sr = 44100; N = int(T * sr); bg = _load(f"{ROOT}/audio/bgm/{bgm}.wav"); bg = np.tile(bg, N // len(bg) + 1)[:N] * vol
+    env = np.ones(N)
+    for a, b in silent: env[int(a * sr):int(b * sr)] = 0
+    k = int(1.5 * sr); env[N - k:] *= np.linspace(1, 0, k); fx = np.zeros(N)
+    for t, nm in sfx:
+        s_ = _load(f"{ROOT}/audio/sfx/{nm}.wav") * (0.45 if nm == "tick" else 0.9); a = int(t * sr); b = min(N, a + len(s_))
+        if a < N: fx[a:b] += s_[:b - a]
+    out = np.tanh(bg * env + fx) * 0.9
+    with _wv.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
+
+def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None):
+    """frame(t)→1080x1920 그림. mp4 + contact.png(0·2·5·10·20초·마지막). only=[초...]면 contact만 빠르게"""
+    _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []
+    if only is None:
+        pr = _sp.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(fps), "-i", "-",
+                        "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "16", f"{out_dir}/silent.mp4"], stdin=_sp.PIPE)
+        pk = {int(round(s * fps)): s for s in picks}
+        for i in range(int(T * fps)):
+            f = frame(i / fps); pr.stdin.write(f.tobytes())
+            if i in pk: shots.append((pk[i], f))
+        pr.stdin.close(); pr.wait(); audio(f"{out_dir}/audio.wav", T, sfx, silent, bgm)
+        _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out_dir}/silent.mp4", "-i", f"{out_dir}/audio.wav", "-map", "0:v", "-map", "1:a",
+                 "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", f"{out_dir}/{name}.mp4"], check=True)
+        _os.remove(f"{out_dir}/silent.mp4"); _os.remove(f"{out_dir}/audio.wav")
+    else: shots = [(s, frame(s)) for s in only]
+    sw, sh_ = 270, 480; sheet = Image.new("RGB", (sw * len(shots) + 10 * (len(shots) + 1), sh_ + 40), INK); dd = ImageDraw.Draw(sheet)
+    for k, (s_, f) in enumerate(shots):
+        sheet.paste(f.resize((sw, sh_), Image.NEAREST), (10 + k * (sw + 10), 30)); dd.text((10 + k * (sw + 10), 8), f"{s_:.1f}s", fill=CREAM[1], font=FB11)
+    sheet.save(f"{out_dir}/contact.png" if only is None else f"{out_dir}/preview.png")
+
+DISCLAIMER = "※ 공개 자료만 사용합니다. 이 채널은 개인 채널이며 군 공식 채널이 아닙니다."
+def publish(spec_path):
+    """픽셀 v2 편 마무리: 대본(specs/<ID>.json)으로 out/<ID>/upload.txt를 쓰고 mp4·contact·upload를 ../milidot_out/episodes/<ID>_<부제>/에 복사.
+    upload.txt 형식은 make.py upload_text와 같다(자막 원고는 beats의 caption)."""
+    import json, shutil
+    s = json.load(open(spec_path, encoding="utf-8")); sid = s["id"]; od = f"{ROOT}/out/{sid}"; p = s.get("post") or {}
+    tags = " ".join(s.get("tags") or []); src = "\n".join(f"- {x}" for x in s["sources"]); q = p.get("question", "")
+    script = "\n".join(f"{i + 1}. {b.get('caption', '')}" for i, b in enumerate(s["beats"]))
+    txt = (f"[유튜브 제목]\n{p.get('yt_title', s['title'])}\n\n[유튜브 설명]\n{p.get('body', '')}\n\n{q}\n\n출처\n{src}\n\n{DISCLAIMER}\n{tags}\n\n"
+           f"[인스타 캡션]\n{p.get('insta', p.get('body', ''))}\n\n{q}\n\n{tags}\n\n[고정댓글]\n📌 {s['note']}\n출처: {' / '.join(s['sources'])}\n\n"
+           f"[자막 원고]\n{script}\n\n[길이] {s.get('dur', '')}s\n")
+    open(f"{od}/upload.txt", "w", encoding="utf-8").write(txt)
+    pub = f"{ROOT}/../milidot_out/episodes/{sid}_{s['sub'].replace(' ', '_')}"; _os.makedirs(pub, exist_ok=True)
+    for f in (f"{sid}.mp4", "contact.png", "upload.txt"): shutil.copy2(f"{od}/{f}", f"{pub}/{f}")
+    return pub
