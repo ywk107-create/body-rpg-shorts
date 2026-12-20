@@ -60,6 +60,7 @@ def big(im, xy, s, c, scale=2, f=FB22, shadow=INK, anchor="mm"):
 
 def sign(im, box, title=None, chains=True, ramp=CREAM, frame=STEEL):
     """천장에 매단 명판: 금속 테두리 + 크림 판 + 나사 4개 + 드롭 그림자 + 사슬"""
+    if BRAND: return brand_card(im, box, title, ramp)
     d = ImageDraw.Draw(im); x0, y0, x1, y1 = box
     d.rectangle([x0 + 3, y0 + 3, x1 + 3, y1 + 3], fill=INK)  # 드롭 그림자
     if chains:
@@ -267,6 +268,7 @@ def hud(out, t, caps):
     h = Image.new("RGB", (W, H), (255, 0, 255))
     for a, b, s_, hl in caps:
         if a <= t < b: caption(h, s_, hl)
+    if BRAND: brand_bar(h)
     key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(up(h))
     K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
 
@@ -355,3 +357,49 @@ def limit(im, n=18):
     keep = np.argsort(-cnt)[:n]; kc = cols[keep].astype(np.int32)
     near = np.argmin(((cols[:, None, :].astype(np.int32) - kc[None]) ** 2).sum(-1), 1)
     return Image.fromarray(kc[near][inv.reshape(-1)].reshape(a.shape).astype(np.uint8))
+
+# ======== 밀리도트 브랜드 층 (2026-12-20): 예전 편의 HUD 정체성을 v2 위에 얹음 ========
+# 시리즈·부제 칩(왼쪽 위) + 조준경 로고(오른쪽 위) + 간판 = 작전 문서 카드(번호 탭·금색 모서리 괄호).
+# 기본으로 켜짐(사용자 확정 2026-12-20). MIL_BRAND=0 이면 끔. 편 정보는 실행 스크립트 이름 px_mdNN → mil/specs/MDNN.json
+import json as _js, sys as _sys
+BRAND = _os.environ.get("MIL_BRAND", "1") != "0"
+_SPEC = {}
+def _spec():
+    if not _SPEC:
+        n = _os.path.basename(_sys.argv[0]).replace(".py", "")
+        p = f"{ROOT}/mil/specs/{n.replace('px_md', 'MD')}.json"
+        _SPEC.update(_js.load(open(p, encoding="utf-8")) if n.startswith("px_md") and _os.path.exists(p) else {"series": "", "sub": ""})
+    return _SPEC
+def memorial(): return _spec().get("series") == "그날의 기록"
+
+def brackets(d, box, c, L=7, g=3):
+    """예전 편 제목의 모서리 괄호 ⌜ ⌟ (상자 바깥 g px)"""
+    x0, y0, x1, y1 = box[0] - g, box[1] - g, box[2] + g, box[3] + g
+    for x, y, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        d.line([x, y, x + sx * L, y], fill=c, width=2); d.line([x, y, x, y + sy * L], fill=c, width=2)
+
+_NUM = {}
+def brand_card(im, box, title=None, ramp=CREAM):
+    """작전 문서 카드: 크림 종이 + 외곽선 + 드롭 그림자 + 금색 모서리 괄호 + 번호 탭(01, 02…)"""
+    d = ImageDraw.Draw(im); x0, y0, x1, y1 = box; mem = memorial()
+    d.rectangle([x0 + 3, y0 + 3, x1 + 3, y1 + 3], fill=INK)
+    panel(d, box, ramp, bevel=1)
+    brackets(d, box, STEEL[2] if mem else GOLD[1])
+    if not mem:
+        k = _NUM.setdefault(title or f"{x0},{x1}", len(_NUM) + 1); s = f"{k:02d}"
+        w = int(FB11.getlength(s)) + 6; d.rectangle([x0 + 4, y0 + 4, x0 + 4 + w, y0 + 17], fill=GOLD[1], outline=INK); text(d, (x0 + 7, y0 + 5), s, INK, FB11)
+    if title: text(d, ((x0 + x1) // 2, y0 + 14), title, INK, FB11, "mt")   # 제목 위치는 예전 명판과 같게(편 스크립트 배치 유지)
+    return d
+
+def crosshair(d, cx, cy, r, c):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=c); d.line([cx - r - 2, cy, cx + r + 2, cy], fill=c); d.line([cx, cy - r - 2, cx, cy + r + 2], fill=c)
+
+def brand_bar(h):
+    """맨 위 띠: [시리즈] [부제]  ……  ⌖ 밀리도트 (카메라와 무관하게 고정)"""
+    sp = _spec(); d = ImageDraw.Draw(h); mem = memorial(); x = 4; y = 0   # 간판(y0≥14)과 안 겹치게 맨 위 12px 띠
+    for s, bg, fg in ((sp.get("series", ""), STEEL[1] if mem else GOLD[1], INK), (sp.get("sub", ""), NIGHT[1], CREAM[1])):
+        if not s: continue
+        w = int(FB11.getlength(s)) + 8; d.rectangle([x, y, x + w, y + 13], fill=bg, outline=INK)
+        text(d, (x + 4, y + 1), s, fg, FB11); x += w + 2
+    lw = int(FB11.getlength("밀리도트")); lx = W - 5 - lw
+    crosshair(d, lx - 8, y + 7, 3, STEEL[2] if mem else GOLD[1]); text(d, (lx, y + 1), "밀리도트", CREAM[1], FB11)

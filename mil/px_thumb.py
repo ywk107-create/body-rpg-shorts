@@ -24,7 +24,7 @@ def lines_of(spec):
 
 def scene(sid, t):
     """편 스크립트의 frame(t)를 자막·고정층 간판 없이 그려 360x640 격자로 되돌린다(제목은 썸네일 명판 하나만)"""
-    if not hasattr(px, "BRAND"): px.BRAND = False   # 다른 세션이 px.py를 고치는 중이어도 기본 모양으로
+    px.BRAND = False   # 장면만: 맨 위 브랜드 띠는 썸네일 명판과 겹치니 끔(로고는 명판에 따로)
     m = importlib.import_module(f"px_{sid.lower()}"); m.CAPS = []
     if hasattr(m, "overlay"): m.overlay = lambda out, t_, fn: out
     return m.frame(t).convert("RGB").resize((W, H), Image.NEAREST)
@@ -49,11 +49,9 @@ def make(spec):
     x0, x1, y0 = 8, W - 8, 14
     ty = 108; y1 = max(196, ty + sum(h for _, _, h in rows) + 14)
     d = ImageDraw.Draw(im)
-    for cx in (x0 + 30, x1 - 30):
-        for yy in range(0, y0, 4): d.rectangle([cx - 1, yy, cx + 1, yy + 2], outline=STEEL[1] if (yy // 4) % 2 else STEEL[0])
+    # 밀리도트 HUD 카드(영상의 브랜드 층과 같은 모양): 짙은 판 + 외곽선 + 모서리 괄호(추모 편은 회색)
     d.rectangle([x0 + 4, y0 + 4, x1 + 4, y1 + 4], fill=INK)
-    panel(d, [x0, y0, x1, y1], STEEL, bevel=2); panel(d, [x0 + 5, y0 + 5, x1 - 5, y1 - 5], NIGHT, bevel=1)
-    for sx, sy in ((x0 + 10, y0 + 10), (x1 - 10, y0 + 10), (x0 + 10, y1 - 10), (x1 - 10, y1 - 10)): screw(d, sx, sy)
+    panel(d, [x0, y0, x1, y1], NIGHT, bevel=1); px.brackets(d, [x0, y0, x1, y1], STEEL[2] if mem else GOLD[1], L=12)
     # 채널 표시(명판 윗부분: 9:16 전체 화면에서만 보임)
     nm = "밀리도트"; nw = int(px.FB11.getlength(nm))
     if mem: text(d, ((W - nw) // 2, 42), nm, CREAM[1])
