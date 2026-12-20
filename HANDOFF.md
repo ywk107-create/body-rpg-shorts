@@ -170,6 +170,7 @@
 - 해군 소형 `assets_navy.py`(시트 `out/shots/contact_navy.png`): pkm_hook·pkm_run(참수리 고속 항주), pkg_hook·pkg_fire(윤영하급 해성 발사), haesung_hook(윤영하급 갑판 발사관에서 발사)·haesung_skim(해면 저공), torp_hook·torp_run(물속 주행), kaav_hook·kaav_land(물 위→상륙), mcm_hook·mcm_rov(소해함 무인잠수정 내림) — topics 47·49·50·51·53·131·429·430
 - 항공 2 `assets_air2.py`(시트 `out/shots/contact_air2.png`): f15k_hook·f15k_arm(무장 가득 근접 통과), kf16_hook·kf16_roll(한 바퀴 롤), e737_hook·e737_radar(등 위 레이더 주사 빛), p8_hook·p8_sea(바다 위 저공), c130_hook·c130_drop(뒤 램프 열고 화물 투하), kt1_hook·kt1_takeoff(활주로 이륙) — topics 60·61·63·436·437·439
 - 대본에서 쓰려면 그 샷을 그리는 장면이 `mil/scenes.py`에 등록돼 있어야 함(현재 K9·TEL·VLS만). 새 장비 장면은 편 만들 때 추가
+- **픽셀 v2 3D 비축 샷** `assets_px_stock.py`(2026-12-21, 예전 빌더 재사용: 위장무늬→단색, 바다 평면·애프터버너 제거, 비행 샷은 높이 띄워 그림자 화면 밖. 출력 `out/3d_stock`, 점검 시트 `stock_sheet.png`): k1_34·k1_side(K1, 앵커 muzzle·tur) / k9_34·k9_side(K9) / ddg_34·ddg_side(세종대왕급 외형, 앵커 gun·radar·hatch·uptake·bridge) / fa50_34(착륙장치)·fa50_fly(옆 비행, 앵커 nose·cockpit·tail). 대기 소재 K1(5·73·74)·K9(7·95)·구축함(41·42·159)·FA-50(58·59·247)에 바로 쓴다. K2는 `px_bpy.py`의 k2_side·k2_open·k2_fire. 편에서 램프는 `px_md115.py` RAMPS처럼 평면색별로 지정
 - GPU RTX 2060 → `MIL_GPU=OPTIX`, 10샷 약 5분. 렌더 로그는 `<출력폴더>/bpy.log`
 
 ## 다음 할 일
