@@ -1,0 +1,153 @@
+{
+ "id": "MD118",
+ "series": "원리 과학",
+ "sub": "낙하산",
+ "title": "시속 200km로 떨어지는 몸, 낙하산은 어떻게 속도를 줄일까",
+ "format": "픽셀 v2",
+ "script": "mil/px_md118.py",
+ "dur": 34.0,
+ "thumb": {
+  "lines": [
+   "시속 200km로",
+   "떨어지는 몸"
+  ],
+  "hl": "200km",
+  "t": 2.0
+ },
+ "beats": [
+  {
+   "scene": "px_v2",
+   "t": [
+    0,
+    2.6
+   ],
+   "caption": "시속 200km로 떨어지는 몸, 어떻게 멈출까?",
+   "hl": "시속 200km"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    2.6,
+    5.2
+   ],
+   "caption": "낙하산을 펴면 시속 20km대까지 느려진다",
+   "hl": "20km대"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    5.2,
+    8.0
+   ],
+   "caption": "떨어질수록 공기가 세게 밀어 올린다",
+   "hl": "공기"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    8.0,
+    10.8
+   ],
+   "caption": "속도가 2배면 공기 저항은 4배",
+   "hl": "4배"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    10.8,
+    13.6
+   ],
+   "caption": "저항이 무게와 같아지면 더 빨라지지 않는다",
+   "hl": "같아지면"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    13.6,
+    16.4
+   ],
+   "caption": "이게 종단속도, 엎드리면 시속 약 200km",
+   "hl": "종단속도"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    16.4,
+    19.4
+   ],
+   "caption": "낙하산이 펴지면 공기를 받는 면적이 커진다",
+   "hl": "면적"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    19.4,
+    22.0
+   ],
+   "caption": "넓을수록 낮은 속도에서 힘이 같아진다",
+   "hl": "넓을수록"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    22.0,
+    25.0
+   ],
+   "caption": "군 강하용 낙하산은 1초에 약 6~7m",
+   "hl": "6~7m"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    25.0,
+    28.0
+   ],
+   "caption": "새 낙하산은 면적을 28% 넓혀 더 천천히",
+   "hl": "28%"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    28.0,
+    31.0
+   ],
+   "caption": "펴질 때 덜 흔들리게도 설계됐다",
+   "hl": "덜 흔들리게"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    31.0,
+    34.0
+   ],
+   "caption": "하늘에서 뛰어내린다면, 몇 초 만에 펴고 싶나요?",
+   "hl": "몇 초"
+  }
+ ],
+ "sources": [
+  "NASA Glenn Research Center 'The Drag Equation' https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/ — 항력은 공기 밀도·속도의 제곱·기준 면적에 비례(D = Cd·ρ·V²·A/2)",
+  "NASA Glenn Research Center 'Terminal Velocity' https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/termv.html — 항력이 무게와 같아지면 알짜 힘이 없어 일정한 속도(종단속도), 단면적이 크면 더 느리게 떨어짐",
+  "위키백과 'Terminal velocity' https://en.wikipedia.org/wiki/Terminal_velocity — 엎드린 자세 스카이다이버 종단속도 약 55m/s(약 시속 198km), 투영 면적이 큰 낙하산은 종단속도가 낮음",
+  "EBSCO Research Starters 'Mathematics of skydiving' https://ebsco.com/research-starters/sports-and-leisure/mathematics-skydiving — 엎드린 자세 종단속도 약 시속 122마일(약 196km), 낙하산은 단면적과 항력 계수를 키워 종단속도를 낮춤",
+  "미 육군 army.mil 2012-03-30 'XVIII Airborne Corps leaders jump with Army's new T-11 parachute' https://www.army.mil/article/76976/xviii_airborne_corps_leaders_jump_with_armys_new_t_11_parachute — 하강 속도 초당 22피트(T-10)→19.1피트(T-11), 더 넓은 면적",
+  "미 육군 army.mil 2007-03-23 'PEO Soldier Tests Improved Parachute System' https://www.army.mil/article/2382/peo_soldier_tests_improved_parachute_system — T-11 평균 초당 18피트, T-10보다 면적 28% 넓음, 펼친 뒤 흔들림 최소화",
+  "위키백과 'T-11 parachute' https://en.wikipedia.org/wiki/T-11_parachute — T-11 초당 19피트(5.8m/s) 대 T-10C 24피트(7.3m/s), 면적 28% 증가, 여는 충격·흔들림 줄이는 전개 방식 / 'T-10 parachute' https://en.wikipedia.org/wiki/T-10_parachute — T-10 초당 22~24피트(6.7~7.3m/s)"
+ ],
+ "verified": "2026-12-20 web-fetch로 원문 직접 확인(2곳 이상 일치한 것만). 공기 저항은 속도 제곱·면적에 비례해 속도 2배면 4배(NASA 항력 방정식 두 쪽·위키백과), 저항이 무게와 같아지면 일정한 속도=종단속도(NASA·위키백과·EBSCO), 엎드린 자세 시속 약 200km(위키백과 55m/s≈198km/h·EBSCO 122mph≈196km/h, Indiana Public Media 110mph는 더 낮아 '약'으로 표기), 면적이 넓을수록 낮은 속도에서 힘이 같아짐(NASA·위키백과·EBSCO), 군 강하용 둥근 낙하산 초속 약 6~7m(army.mil T-10 22피트·T-11 19.1피트, 위키백과 T-11 5.8m/s·T-10 6.7~7.3m/s), 시속 20~25km(같은 값 환산), 새 낙하산(미 육군 T-11) 면적 28% 넓음(army.mil 2007·위키백과), 덜 흔들리게 설계(army.mil 2007·위키백과). 뺀 것: 착지 충격 25% 감소(army.mil 2007 한 곳만), 낙하산 꼭대기 구멍(위키백과 영·한판뿐), 최초 낙하산 강하 인물·연도(출처마다 '최초' 기준 다름), 한국군 강하 낙하산 제원(공개 원문 미확보), 강하 고도·절차(민감). 사람·낙하산은 특정 장비가 아닌 개략 그림, 공기 알갱이·화살표 크기는 설명용",
+ "note": "사람과 낙하산은 특정 장비가 아닌 개략 그림이고, 공기 알갱이와 힘 화살표는 설명을 위해 크게 그렸습니다. 속도는 몸무게·자세·공기 밀도에 따라 달라집니다.",
+ "tags": [
+  "#밀리도트",
+  "#낙하산",
+  "#공수부대",
+  "#과학",
+  "#종단속도",
+  "#원리",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "시속 200km로 떨어지는 몸, 낙하산은 어떻게 속도를 줄일까 #shorts",
+  "body": "하늘에서 엎드린 자세로 떨어지는 사람은 시속 약 200km에서 더 빨라지지 않습니다. 떨어질수록 공기가 몸을 세게 밀어 올리기 때문입니다. 공기 저항은 속도의 제곱에 비례해서 속도가 2배가 되면 4배로 커집니다. 저항이 몸무게와 같아지는 순간부터는 속도가 일정한데, 이를 종단속도라고 합니다.\n\n낙하산은 공기를 받는 면적을 크게 키웁니다. 면적이 넓을수록 훨씬 낮은 속도에서 저항과 무게가 같아집니다. 군 강하용 둥근 낙하산은 1초에 약 6~7m, 시속으로 20~25km 정도로 내려옵니다.\n\n미 육군의 새 낙하산 T-11은 이전 T-10보다 면적이 28% 넓어 더 천천히 내려오고 펴질 때 덜 흔들리도록 설계됐습니다.\n\n※ 사람과 낙하산은 개략 그림입니다.",
+  "insta": "시속 200km로 떨어지던 몸이 시속 20km대로 🪂\n\n떨어질수록 공기가 세게 밀어 올리고\n그 힘이 몸무게와 같아지면 더는 빨라지지 않아요(종단속도).\n낙하산은 공기를 받는 면적을 키워서\n훨씬 낮은 속도에서 힘이 같아지게 만들어요.",
+  "question": "💬 하늘에서 뛰어내린다면, 몇 초 만에 낙하산을 펴고 싶나요?"
+ }
+}
