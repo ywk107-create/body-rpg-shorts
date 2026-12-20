@@ -138,6 +138,7 @@
 - MD15 병사 월급(2026년 기준) / MD26 수출국 지도(새 계약) / MD36 방탄헬멧(2026.7 구매 공고 결과) / MD42 병 계급 3단계 축소(2026.6 검토 발표, 확정 전) / MD48 공중급유기 2차 사업(2026.9 기종 미정) / MD66 민통선 조정(2026.6 발표, 2027년부터 단계적) / MD113 LAMD 시제품 전력화 목표(2026.4 2031→2029, 일정 변경 가능)
 
 ## 장면 팁
+- 픽셀 v2 썸네일: 렌더·publish 뒤 `python mil/px_thumb.py <ID>` → out·milidot_out 두 곳에 thumb.png(MD99~120은 2026-12-20 일괄 생성, 모음 `out/thumbs_v2.png`). 대표 프레임은 대본 `thumb.t`
 - 장면 목록은 `python mil/scenes.py`. 병기 해부 범용 `kit_arms`: arms(3D 샷+콜아웃·사격·카운터)·susp·hpunit·cycle·specs
 - k9_cut anchors.json은 그림과 어긋남 → 콜아웃은 `hold: 0` + `xy` 좌표로. sub_* 샷은 `zoom 1.15, center [135,250]`
 

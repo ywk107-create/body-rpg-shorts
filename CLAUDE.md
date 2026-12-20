@@ -26,7 +26,7 @@
 - 글자: 제목·숫자는 간판·명판 소품으로(테두리·그림자·나사), 숫자는 크게·단위는 작게·카운터·게이지, 라벨은 지시선+명판 하나씩, 하단 자막 1줄
 - 효과음은 동작에 싱크(숫자 틱·금속음·충격 직전 0.2초 무음)
 - 점검은 contact.png 1장(0·2·5·10·20초·마지막 프레임)으로: 빈 배경 / 접지 그림자 / 명암 3단계 / 전경 / 카메라 움직임 / 큰 숫자 / 블러 여부
-- 출력은 `out/<ID>/`(mp4·contact.png·upload.txt)와 `../milidot_out/episodes/<ID>_<부제>/`에 직접 복사(make.py 미연결). 대본·사실 기록은 그대로 `mil/specs/<ID>.json`에 `verified`·`sources`·`post`
+- 출력은 `out/<ID>/`(mp4·contact.png·upload.txt·thumb.png)와 `../milidot_out/episodes/<ID>_<부제>/`에 직접 복사(make.py 미연결). 렌더·`px.publish` 뒤 **썸네일 `python mil/px_thumb.py <ID>`** 필수(대본 `thumb`의 `lines`·`hl`·`t`=대표 프레임 초, 두 곳에 thumb.png. 옛 `mil/thumb.py`는 MD98까지용). 대본·사실 기록은 그대로 `mil/specs/<ID>.json`에 `verified`·`sources`·`post`
 
 ## 사실 확인 (세션이 끝까지 책임, 사용자에게 넘기지 않음)
 - 자막·라벨·업로드 글의 숫자·날짜·이름·제원 하나하나를 원문으로 확인: 국방부·합참·각 군·방사청·보훈부·제조사 원문 > 주요 언론 원문 > 백과사전. 검색 요약만 보고 확정 금지(web-fetch로 원문 열기)
