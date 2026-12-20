@@ -345,3 +345,13 @@ def sprite(w, h, parts, sh=4, hi=1):
     return Image.fromarray(out)
 
 def mirror(spr): return spr.transpose(Image.FLIP_LEFT_RIGHT)
+
+# ======== MD119·MD120에서 추가: 장면 색 수 제한 ========
+def limit(im, n=18):
+    """장면 그림의 색을 n개 이하로: 적게 쓰인 색을 가장 가까운 많이 쓰인 색으로 바꾼다(디더 점은 그대로 남는다)"""
+    a = np.asarray(im.convert("RGB")); flat = a.reshape(-1, 3)
+    cols, inv, cnt = np.unique(flat, axis=0, return_inverse=True, return_counts=True)
+    if len(cols) <= n: return im
+    keep = np.argsort(-cnt)[:n]; kc = cols[keep].astype(np.int32)
+    near = np.argmin(((cols[:, None, :].astype(np.int32) - kc[None]) ** 2).sum(-1), 1)
+    return Image.fromarray(kc[near][inv.reshape(-1)].reshape(a.shape).astype(np.uint8))
