@@ -1,0 +1,152 @@
+{
+ "id": "MD128",
+ "series": "방어망 시뮬레이션",
+ "sub": "EMP",
+ "title": "1,000km 밖 가로등이 꺼졌다? 보이지 않는 파동, EMP 공격이란",
+ "format": "픽셀 v2",
+ "script": "mil/px_md128.py",
+ "dur": 34.0,
+ "thumb": {
+  "lines": [
+   "1,000km 밖",
+   "가로등이 꺼졌다?"
+  ],
+  "hl": "1,000km",
+  "t": 2.2
+ },
+ "beats": [
+  {
+   "scene": "px_v2",
+   "t": [
+    0,
+    2.8
+   ],
+   "caption": "1,000km 넘게 떨어진 가로등이 꺼졌다?",
+   "hl": "1,000km"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    2.8,
+    5.6
+   ],
+   "caption": "1962년 7월 9일, 태평양 한가운데",
+   "hl": "1962년"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    5.6,
+    8.4
+   ],
+   "caption": "미국이 고도 400km에서 핵실험을 했다",
+   "hl": "400km"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    8.4,
+    11.2
+   ],
+   "caption": "이름은 스타피시 프라임, 1.4메가톤",
+   "hl": "1.4메가톤"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    11.2,
+    14.0
+   ],
+   "caption": "감마선이 높은 하늘 공기에서 전자를 떼어낸다",
+   "hl": "전자"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    14.0,
+    16.8
+   ],
+   "caption": "흐르는 전자가 강한 전자기 파동을 만든다",
+   "hl": "파동"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    16.8,
+    19.6
+   ],
+   "caption": "높이 터지면 넓은 땅을 한꺼번에 덮는다",
+   "hl": "넓은 땅"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    19.6,
+    22.4
+   ],
+   "caption": "1초도 안 되는 아주 짧은 순간이다",
+   "hl": "1초"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    22.4,
+    25.2
+   ],
+   "caption": "긴 전선이 안테나처럼 그 힘을 받는다",
+   "hl": "안테나"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    25.2,
+    28.0
+   ],
+   "caption": "가로등 약 300개가 꺼지고 경보기가 울렸다",
+   "hl": "약 300개"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    28.0,
+    31.0
+   ],
+   "caption": "전화도 한동안 끊겼다, 이것이 EMP",
+   "hl": "EMP"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    31.0,
+    34.0
+   ],
+   "caption": "전기가 다 끊기면 뭘 먼저 챙길까요?",
+   "hl": "뭘 먼저"
+  }
+ ],
+ "sources": [
+  "위키백과 'Starfish Prime' https://en.wikipedia.org/wiki/Starfish_Prime — 1962년 7월 9일(UTC), 존스턴 환초에서 발사, 고도 400km, 1.4메가톤, 하와이 가로등 약 300개 꺼짐·도난경보기 다수 울림·전화 회사 마이크로파 중계 손상(카우아이섬 통화 끊김)",
+  "위키백과 'Nuclear electromagnetic pulse' https://en.wikipedia.org/wiki/Nuclear_electromagnetic_pulse — 하와이까지 1,445km, 감마선이 공기에 부딪혀 전자를 떼어내고 지구 자기장에 휘며 파동을 냄, 긴 전선이 안테나처럼 작용, 대륙 크기 지역까지 퍼질 수 있음, 첫 파동은 수 나노초 만에 최고",
+  "OSTI(미국 에너지부) Operation Fishbowl 보고서 https://www.osti.gov/biblio/1896391 · 검색 초록 https://www.osti.gov/search/semantic:Starfish%20Prime — 1962년 7월 9일, 1.4메가톤, 존스턴섬 상공 고도 400km",
+  "atomicarchive.com 'Electromagnetic Pulse' https://www.atomicarchive.com/science/effects/emp.html — 감마선이 공기에 흡수되며 생기는 2차 반응, 1초의 작은 일부 만에 사라지는 단일 파동, 전선·안테나처럼 긴 선에 연결된 전기·전자 장비가 손상, 하와이 오아후 가로등 300개 꺼짐",
+  "IEEE Spectrum 'One Atmospheric Nuclear Explosion Could Take Out the Power Grid' https://spectrum.ieee.org/one-atmospheric-nuclear-explosion-could-take-out-the-power-grid — 1,000마일 넘게 떨어진 하와이 일부 정전·전화 한동안 끊김, 전자 흐름이 자기장을 만들어 땅에 전류를 유도",
+  "nuclearweaponarchive.org 'Operation Dominic' https://nuclearweaponarchive.org/Usa/Tests/Dominic.html — 오아후 가로등 꺼짐·퓨즈와 차단기 끊김·도난경보기 울림"
+ ],
+ "verified": "2026-12-20 web-fetch로 원문 직접 확인(2곳 이상 일치한 것만). 날짜 1962.7.9(위키백과·OSTI·nuclearweaponarchive), 고도 400km(위키백과·OSTI·atomicarchive 250마일), 1.4메가톤(위키백과·OSTI), 미국 핵실험(OSTI Operation Fishbowl·위키백과), 하와이까지 1,000km 넘게(위키백과 1,445km·atomicarchive 740마일·nuclearweaponarchive 800마일·IEEE 1,000마일 이상 → 모두 1,000km 이상이라 '넘게'로), 가로등 약 300개(위키백과·atomicarchive), 도난경보기(위키백과·nuclearweaponarchive), 전화 한동안 끊김(위키백과 마이크로파 중계·IEEE), 감마선이 공기에서 전자를 떼어냄(위키백과·atomicarchive 공기 흡수 2차 반응), 전자 흐름이 파동을 만듦(위키백과·IEEE), 넓은 땅을 한꺼번에(위키백과 대륙 크기·atomicarchive 고고도 폭발 영향 범위), 1초도 안 되는 순간(atomicarchive·위키백과 나노초), 긴 전선=안테나(위키백과·atomicarchive). 뺀 것: 하와이까지 정확한 거리(출처마다 다름), 파동 세기 V/m·나노초 숫자, 지구 자기장(설명 단순화), 위성 손상(방사선대 영향이라 EMP와 구분), 1963년 조약(한 곳뿐), 차폐 방법(원문 미확보), 특정 국가의 위협·대비 태세(민감·정치). 마을·섬·로켓·지도는 개략 그림",
+ "note": "하와이 마을·태평양 지도·로켓·공기 분자는 실제 모습이 아닌 개략 그림이고, 높이·거리 비율은 설명을 위해 단순하게 그렸습니다. 1962년 미국의 고고도 핵실험 기록을 바탕으로 EMP의 원리를 설명합니다.",
+ "tags": [
+  "#밀리도트",
+  "#EMP",
+  "#전자기펄스",
+  "#스타피시프라임",
+  "#방어망",
+  "#과학",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "1,000km 밖 가로등이 꺼졌다? 보이지 않는 파동, EMP 공격이란 #shorts",
+  "body": "1962년 7월 9일, 미국은 태평양 존스턴섬 상공 고도 400km에서 1.4메가톤 핵실험을 했습니다. 이름은 스타피시 프라임. 그런데 1,000km 넘게 떨어진 하와이에서 가로등 약 300개가 꺼지고 도난경보기가 울렸습니다. 전화도 한동안 끊겼습니다.\n\n범인은 EMP(전자기 펄스)입니다. 감마선이 높은 하늘의 공기에서 전자를 떼어내고 그 전자가 흐르며 강한 전자기 파동을 만듭니다. 높은 곳에서 터질수록 아주 넓은 땅을 한꺼번에 덮습니다. 1초도 안 되는 짧은 순간입니다. 땅에서는 길게 늘어선 전선이 안테나처럼 이 힘을 받아 전기·전자 장비로 흘려보냅니다.\n\n※ 그림은 개략도입니다.",
+  "insta": "1,000km 넘게 떨어진 가로등이 꺼졌다? ⚡ 1962년 고도 400km 핵실험이 만든 보이지 않는 파동, EMP예요. 감마선이 공기에서 전자를 떼어내고 그 흐름이 전자기 파동을 만들어요. 긴 전선이 안테나처럼 받아서 하와이 가로등 약 300개가 꺼졌어요.",
+  "question": "💬 전기가 다 끊기면 뭘 먼저 챙길까요?"
+ }
+}
