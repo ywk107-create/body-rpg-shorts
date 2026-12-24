@@ -63,6 +63,14 @@ class Proto:
     def __exit__(s, *e):
         upd(); s.o = [(o, o.matrix_world.copy()) for o in bpy.data.objects if o not in s.b and o.data]; s.n = 0; dg = bpy.context.evaluated_depsgraph_get(); s.m = [(bpy.data.meshes.new_from_object(o.evaluated_get(dg)), q) for o, q in s.o]
         for o in [o for o in bpy.data.objects if o not in s.b]: bpy.data.objects.remove(o, do_unlink=True)
+        if s.j: s.merge()
+    def __init__(s, join=False): s.j = join                                                       # join=재질별로 한 덩이로 합침(수백 번 찍을 건물용)
+    def merge(s):
+        G_ = {}
+        for d, w in s.m:
+            nm = d.materials[0].name if d.materials else ""; g = G_.setdefault(nm, ([], [], d.materials[0] if d.materials else None)); b = len(g[0]); g[0].extend(tuple(w @ v.co) for v in d.vertices); g[1].extend(tuple(b + i for i in f.vertices) for f in d.polygons)
+        s.m = []
+        for nm, (v, f, mt) in G_.items(): d = bpy.data.meshes.new("j" + nm); d.from_pydata(v, [], f); d.update(); mt and d.materials.append(mt); s.m.append((d, Matrix.Identity(4)))
     def at(s, loc, rot=0.0, k=1.0):
         q = Matrix.Translation(loc) @ Matrix.Rotation(rot, 4, "Z") @ Matrix.Scale(k, 4)
         for d, w in s.m: o = bpy.data.objects.new(f"{d.name}_{s.n}", d); s.n += 1; o.matrix_world = q @ w; bpy.context.collection.objects.link(o)

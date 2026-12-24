@@ -3,7 +3,7 @@
  "series": "병기 해부",
  "sub": "대포병탐지레이더",
  "title": "날아온 포탄으로 쏜 포를 찾는다? 대포병탐지레이더-II",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md107.py",
  "dur": 34.0,
  "thumb": {
