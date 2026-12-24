@@ -4,426 +4,125 @@
  "sub": "피스아이",
  "look": "hq",
  "title": "등에 판을 얹은 여객기? 하늘의 감시탑 피스아이",
+ "format": "픽셀 v3",
+ "script": "mil/px_md92.py",
+ "dur": 36.0,
  "thumb": {
   "lines": [
    "등에 판 얹은",
    "여객기?"
   ],
   "hl": "여객기",
-  "beat": 1,
-  "t": 2.0
+  "t": 1.8
  },
  "beats": [
   {
-   "scene": "arms",
-   "title": "피스아이",
-   "dur": 4.6,
-   "args": {
-    "shot": "e737_hook",
-    "bg": "day",
-    "zoom": [
-     1.0,
-     1.12
-    ],
-    "center": [
-     150,
-     240
-    ],
-    "zoom_t": [
-     0,
-     4
-    ],
-    "chip": {
-     "text": "E-737 피스아이",
-     "at": [
-      120,
-      110
-     ],
-     "t": 0.5,
-     "color": "gold"
-    }
-   },
-   "caption": "등에 긴 판을 얹은 여객기?",
-   "hl": "여객기",
-   "sfx": [
-    [
-     0.2,
-     "whoosh_rise"
-    ],
-    [
-     0.5,
-     "pop_8bit"
-    ]
-   ]
-  },
-  {
-   "scene": "arms",
-   "title": "바탕",
-   "dur": 4.8,
-   "args": {
-    "shot": "e737_hook",
-    "bg": "day",
-    "callouts": [
-     {
-      "anchor": "cockpit",
-      "text": "보잉 737 여객기",
-      "at": [
-       150,
-       140
-      ],
-      "t": 0.4,
-      "color": "cyan",
-      "num": 1
-     },
-     {
-      "anchor": "radar",
-      "text": "등 위 레이더",
-      "at": [
-       20,
-       170
-      ],
-      "t": 1.6,
-      "color": "gold",
-      "num": 2
-     }
-    ]
-   },
-   "caption": "바탕은 보잉 737 여객기다",
-   "hl": "737",
-   "sfx": [
-    [
-     0.4,
-     "pop_8bit"
-    ],
-    [
-     1.6,
-     "pop_8bit"
-    ]
-   ]
-  },
-  {
-   "scene": "horizon",
-   "title": "문제",
-   "dur": 5.4,
-   "args": {
-    "radar_text": "지상 레이더",
-    "hidden_text": "안 보이는 구역",
-    "low_text": "낮게",
-    "t0": 0.4,
-    "t1": 5.0,
-    "foot": "곡률 과장된 개념도"
-   },
-   "caption": "땅 위 레이더는 지평선 아래가 안 보인다",
-   "hl": "지평선",
-   "sfx": [
-    [
-     0.4,
-     "radar_ping"
-    ]
-   ]
-  },
-  {
-   "scene": "horizon",
-   "title": "해법",
-   "dur": 5.0,
-   "args": {
-    "radar_text": "지상 레이더",
-    "detect_text": "이제 발견",
-    "low_text": "낮게",
-    "high": true,
-    "high_text": "높이 뜨면 멀리 보임",
-    "t0": 0.4,
-    "t1": 4.6,
-    "foot": "곡률 과장된 개념도"
-   },
-   "caption": "그래서 레이더를 하늘로 띄웠다",
-   "hl": "하늘",
-   "sfx": [
-    [
-     0.4,
-     "radar_ping"
-    ],
-    [
-     4.0,
-     "lock_beep"
-    ]
-   ]
-  },
-  {
-   "scene": "arms",
-   "title": "MESA",
-   "dur": 4.8,
-   "args": {
-    "shot": "e737_radar",
-    "bg": "day",
-    "zoom": [
-     1.0,
-     1.2
-    ],
-    "center": [
-     135,
-     229
-    ],
-    "zoom_t": [
-     0,
-     4
-    ],
-    "callouts": [
-     {
-      "anchor": "radar",
-      "text": "MESA 레이더",
-      "at": [
-       60,
-       150
-      ],
-      "t": 0.6,
-      "color": "gold",
-      "num": 1
-     }
-    ]
-   },
-   "caption": "등 위의 판이 레이더, 이름은 MESA",
-   "hl": "MESA",
-   "sfx": [
-    [
-     0.6,
-     "pop_8bit"
-    ]
-   ]
-  },
-  {
-   "scene": "bigtext",
-   "title": "고정식",
-   "dur": 4.8,
-   "args": {
-    "text": "안 돈다",
-    "top": "MESA 안테나",
-    "sub": "전파 방향을 전자식으로 바꿈",
-    "color": "gold"
-   },
-   "caption": "옛 조기경보기 접시처럼 돌지 않는다",
-   "hl": "돌지",
-   "sfx": [
-    [
-     0.3,
-     "blip"
-    ]
-   ]
-  },
-  {
-   "scene": "arms",
-   "title": "탑햇",
-   "dur": 5.4,
-   "args": {
-    "shot": "e737_radar",
-    "bg": "day",
-    "callouts": [
-     {
-      "anchor": "radar",
-      "text": "옆면 판 2개",
-      "at": [
-       30,
-       150
-      ],
-      "t": 0.4,
-      "color": "cyan",
-      "num": 1
-     },
-     {
-      "anchor": "radar",
-      "text": "위쪽 '탑햇': 앞·뒤",
-      "at": [
-       120,
-       120
-      ],
-      "t": 1.8,
-      "color": "gold",
-      "num": 2
-     }
-    ]
-   },
-   "caption": "옆면은 두 판이, 앞뒤는 위쪽 '탑햇'이 맡는다",
-   "hl": "탑햇",
-   "sfx": [
-    [
-     0.4,
-     "pop_8bit"
-    ],
-    [
-     1.8,
-     "pop_8bit"
-    ]
-   ]
-  },
-  {
-   "scene": "bignum",
-   "title": "사방",
-   "dur": 4.6,
-   "args": {
-    "value": 360,
-    "unit": "도",
-    "top": "MESA 감시 방향",
-    "sub": "노스롭그러먼 공개 자료",
-    "color": "gold",
-    "count": 1.6,
-    "bg": "sky"
-   },
-   "caption": "그래서 360도, 사방을 본다",
-   "hl": "360도",
-   "sfx": [
-    [
-     0.2,
-     "blip"
-    ]
-   ]
-  },
-  {
-   "scene": "milestones",
-   "title": "도입",
-   "dur": 4.6,
-   "args": {
-    "top": "피스아이 도입",
-    "items": [
-     {
-      "year": "2006",
-      "text": "보잉과 4대 계약",
-      "t": 0.3
-     },
-     {
-      "year": "2011",
-      "text": "1호기 인수(김해)",
-      "t": 999
-     },
-     {
-      "year": "2012",
-      "text": "4호기 인도",
-      "t": 999
-     }
-    ]
-   },
-   "caption": "2006년, 4대를 들여오기로 계약했다",
-   "hl": "4대",
-   "sfx": [
-    [
-     0.3,
-     "blip"
-    ]
-   ]
-  },
-  {
-   "scene": "milestones",
-   "title": "1호기",
-   "dur": 4.8,
-   "args": {
-    "top": "피스아이 도입",
-    "items": [
-     {
-      "year": "2006",
-      "text": "보잉과 4대 계약",
-      "t": 0
-     },
-     {
-      "year": "2011",
-      "text": "1호기 인수(김해)",
-      "t": 0.3
-     },
-     {
-      "year": "2012",
-      "text": "4호기 인도",
-      "t": 1.6
-     }
-    ]
-   },
-   "caption": "2011년 9월 1호기, 2012년 4대째가 왔다",
-   "hl": "1호기",
-   "sfx": [
-    [
-     0.3,
-     "blip"
-    ],
-    [
-     1.6,
-     "blip"
-    ]
-   ]
-  },
-  {
-   "scene": "stamp",
-   "title": "이름",
-   "dur": 4.6,
-   "args": {
-    "doc": "이름 공모",
-    "lines": [
-     "E-737 조기경보통제기",
-     "국민 공모로 선정"
-    ],
-    "stamp": "피스아이",
-    "color": "gold"
-   },
-   "caption": "이름은 국민 공모로 정한 '피스아이'",
-   "hl": "피스아이",
-   "sfx": [
-    [
-     0.6,
-     "pop_8bit"
-    ]
-   ]
-  },
-  {
-   "scene": "bigtext",
-   "title": "뜻",
-   "dur": 4.4,
-   "args": {
-    "text": "PEACE EYE",
-    "top": "피스아이",
-    "sub": "평화를 지키는 감시자",
-    "color": "cyan"
-   },
-   "caption": "한반도 평화를 지키는 감시자라는 뜻",
-   "hl": "감시자",
-   "sfx": [
-    [
-     0.3,
-     "blip"
-    ]
-   ]
-  },
-  {
-   "scene": "arms",
-   "title": "질문",
-   "dur": 5.0,
-   "args": {
-    "shot": "e737_hook",
-    "bg": "day",
-    "chip": {
-     "text": "여러분이라면?",
-     "at": [
-      120,
-      110
-     ],
-     "t": 0.4,
-     "color": "gold"
-    }
-   },
-   "caption": "여러분이라면 어떤 이름을 붙일까요?",
-   "hl": "이름",
-   "labels": [
-    {
-     "text": "댓글로 남겨주세요",
-     "at": [
-      70,
-      336
-     ],
-     "t": 1.6,
-     "color": "gold"
-    }
+   "scene": "px_v2",
+   "t": [
+    0,
+    2.8
    ],
-   "sfx": [
-    [
-     0.4,
-     "pop_8bit"
-    ]
-   ]
+   "caption": "등에 긴 판을 얹은 여객기?",
+   "hl": "여객기"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    2.8,
+    5.6
+   ],
+   "caption": "바탕은 보잉 737 여객기다",
+   "hl": "737"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    5.6,
+    9.2
+   ],
+   "caption": "땅 위 레이더는 지평선 아래가 안 보인다",
+   "hl": "지평선"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    9.2,
+    12.6
+   ],
+   "caption": "그래서 레이더를 하늘로 띄웠다",
+   "hl": "하늘"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    12.6,
+    15.4
+   ],
+   "caption": "등 위의 판이 레이더, 이름은 MESA",
+   "hl": "MESA"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    15.4,
+    18.6
+   ],
+   "caption": "옛 조기경보기 접시처럼 돌지 않는다",
+   "hl": "돌지"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    18.6,
+    22.2
+   ],
+   "caption": "옆면은 두 판이, 앞뒤는 위쪽 '탑햇'이 맡는다",
+   "hl": "탑햇"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    22.2,
+    24.8
+   ],
+   "caption": "그래서 360도, 사방을 본다",
+   "hl": "360도"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    24.8,
+    28.2
+   ],
+   "caption": "2006년 4대 계약, 2011년 9월 1호기 인수",
+   "hl": "4대"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    28.2,
+    30.6
+   ],
+   "caption": "2012년에 4대째까지 왔다",
+   "hl": "4대째"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    30.6,
+    33.2
+   ],
+   "caption": "이름은 국민 공모로 정한 '피스아이'",
+   "hl": "피스아이"
+  },
+  {
+   "scene": "px_v2",
+   "t": [
+    33.2,
+    36.0
+   ],
+   "caption": "여러분이라면 어떤 이름을 붙일까요?",
+   "hl": "이름"
   }
  ],
  "sources": [
