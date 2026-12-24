@@ -3,7 +3,7 @@
  "series": "군대 공감 원리",
  "sub": "나침반 편각",
  "title": "나침반 N은 진짜 북쪽이 아니다? 서울에선 9도 어긋나는 편각",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md108.py",
  "dur": 34.0,
  "thumb": {
