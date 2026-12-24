@@ -3,7 +3,7 @@
  "series": "원리 과학",
  "sub": "낙하산",
  "title": "시속 200km로 떨어지는 몸, 낙하산은 어떻게 속도를 줄일까",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md118.py",
  "dur": 34.0,
  "thumb": {

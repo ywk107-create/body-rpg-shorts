@@ -1,276 +1,156 @@
-"""MD118 낙하산은 어떻게 속도를 줄일까 (원리 과학, 픽셀 v2, 34초) → out/MD118/MD118.mp4 + contact.png
-사용: python mil/px_md118.py [--preview]
-흐름: 0초 구름 위 엎드린 자세로 떨어지는 사람 + 속도계 간판(시속 약 200km) → 몸 아래 공기로 줌인한 단면: 공기 알갱이가 몸을 밀어 올림,
-무게 화살표(고정)와 공기 저항 화살표(속도 제곱으로 커짐), 속도 2배 → 저항 4배, 같아지면 더는 안 빨라짐(종단속도 그래프 평평)
-→ 다시 밖: 낙하산이 펴짐(충격 전 0.2초 무음, squash & stretch) → 넓어진 면적, 낮은 속도에서 힘이 같아짐 → 해 질 녘 강하장: 군 강하용 둥근 낙하산
-초속 약 6~7m, 새 낙하산 면적 28% 더 넓게·덜 흔들리게 → 착지 + 대비 한 줄.
-사실: NASA Glenn(항력 방정식·종단속도), 위키백과(Terminal velocity·T-10·T-11), EBSCO Research Starters(Mathematics of skydiving),
-미 육군(army.mil 2007·2012) 중 2곳 이상 일치한 것만. 낙하산·사람은 특정 장비가 아닌 개략 그림(표식 없음). 사출좌석·수송기 투하 순서는 다루지 않음(MD01·MD73).
-간판·칩은 카메라 뒤 고정층(overlay)에 그린다. 카메라·입자 30fps, 물체 12fps 스텝."""
-import math, os, sys
+"""MD118 낙하산은 어떻게 속도를 줄일까 (원리 과학, 픽셀 v3, 34초) → out/MD118/MD118.mp4 + contact.png
+사용: python mil/px_md118.py [--preview 초 초 …]   (3D 층은 mil/assets_px_chute.py → out/px3_md118)
+흐름: 노을 구름바다 위 엎드려 떨어지는 강하병 → 몸 옆에서 본 공기 흐름(빠를수록 배 밑이 눌려 밝아짐, 무게 = 저항이면 종단속도)
+→ 천이 풀려 뻗고 꼭대기부터 부푸는 낙하산(68장 슬로 모션) → 하늘 가득 군 강하 낙하산, 더 넓은 덮개 → 다시 떨어지는 사람 + 속도 대비(첫 장면으로 이어짐)
+사실·출처는 mil/specs/MD118.json. 사람·낙하산은 특정 장비가 아닌 개략 그림. 글자는 모두 px.overlay 고정층."""
+import json, math, os, sys
+from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px
-from px import (W, H, S, INK, NIGHT, STEEL, CREAM, GOLD, OLIVE, panel, screw, text, big, sign, tag, leader,
-                seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, burst, draw_parts, star, oval_shadow, sprite)
-FPS, T = 30, 34.0
-OUT = "out/MD118"
-SKY = ((26, 30, 52), (52, 58, 88), (104, 104, 128))    # 해 질 녘 높은 하늘
-DUSK = ((120, 70, 52), (190, 112, 70), (236, 170, 104))  # 지평선 노을
-FIELD = ((24, 32, 20), (44, 58, 32), (72, 90, 50))     # 들판
-SKIN = ((92, 70, 56), (150, 112, 88), (196, 156, 124))
-RED = ((110, 26, 22), (190, 44, 34), (236, 96, 72))
-_YS, _XS = np.mgrid[0:H, 0:W]
-
-def paste(im, spr, x, y): im.paste(spr, (int(x), int(y)), spr); return im
-
-# ---------------- 사람(엎드린 자세, 아래에서 올려다봄) ----------------
-SUIT = (INK, OLIVE[0], OLIVE[1])
-DIVER = sprite(200, 150, [
-    ([(70, 70), (8, 40), (2, 54), (64, 88)], SUIT), ([(130, 70), (192, 40), (198, 54), (136, 88)], SUIT),     # 팔
-    ([(80, 100), (40, 146), (56, 150), (94, 112)], SUIT), ([(120, 100), (160, 146), (144, 150), (106, 112)], SUIT),  # 다리
-    (("e", (66, 50, 134, 118)), SUIT),                                                                        # 몸통
-    (("r", (84, 96, 116, 104)), (INK, STEEL[0], STEEL[1])),                                                   # 허리 끈
-    (("e", (82, 14, 118, 56)), (INK, NIGHT[2], STEEL[1])),                                                    # 헬멧
-    (("e", (88, 30, 112, 50)), GOLD), ], sh=4)                                                                 # 고글
-DSMALL = DIVER.resize((100, 75), Image.NEAREST)
-
-def canopy_spr(w, h, ramp=OLIVE, vent=True, cross=False):
-    """둥근 낙하산(돔) 스프라이트. cross=True면 가장자리가 넓게 퍼진 모양(개략)"""
-    if cross: pts = [(0, h * 0.82), (w * 0.08, h * 0.30), (w * 0.30, h * 0.04), (w * 0.70, h * 0.04), (w * 0.92, h * 0.30), (w, h * 0.82), (w * 0.80, h * 0.70), (w * 0.62, h), (w * 0.38, h), (w * 0.20, h * 0.70)]
-    else: pts = [(0, h), (w * 0.04, h * 0.45), (w * 0.22, h * 0.10), (w * 0.5, 0), (w * 0.78, h * 0.10), (w * 0.96, h * 0.45), (w, h)]
-    sp = sprite(w + 4, h + 4, [([(x + 2, y + 2) for x, y in pts], ramp)], sh=max(3, h // 6))
-    d = ImageDraw.Draw(sp)
-    for k in range(1, 6):  # 천 조각(gore) 솔기
-        x = 2 + w * k / 6; d.line([w / 2 + 2, 4, x, h + 1], fill=ramp[0])
-    return sp
-
-# ---------------- 1) 구름 위 자유낙하 (0~5.2초, 16.4~22초) ----------------
-def sky_bg(t, spd=1.0, seed=4):
-    im = px.canvas(SKY[0]); im = px.dither(im, [0, 120, W, H], SKY[1], 0.4); im = px.dither(im, [0, 380, W, H], SKY[2], 0.3)
-    d = ImageDraw.Draw(im); r = np.random.RandomState(seed)
-    # 아래 먼 땅(밭 격자)이 천천히 커짐
-    gy = 520; d.rectangle([0, gy, W, H], fill=FIELD[1])
-    for k in range(-4, 12): x = 180 + (k * 50 - 180) * (1 + 0.04 * t); d.line([180 + (k * 50 - 180) * 0.6, gy, x, H], fill=FIELD[0])
-    for y in (540, 568, 606): d.line([0, y, W, y], fill=FIELD[2] if y == 540 else FIELD[0])
-    im = px.dither(im, [0, gy, W, gy + 20], SKY[2], 0.5); d = ImageDraw.Draw(im)
-    # 구름 덩이: 위로 지나감(30fps, 낙하 속도만큼)
-    for k in range(7):
-        x = r.randint(-40, 320); y0 = r.randint(0, 800); w_ = r.randint(80, 150)
-        y = (y0 - t * 260 * spd) % 900 - 160
-        d.ellipse([x, y, x + w_, y + w_ * 0.4], fill=CREAM[0], outline=INK); d.ellipse([x + 10, y + 4, x + w_ - 20, y + w_ * 0.25], fill=CREAM[1])
-        im = px.dither(im, [x, int(y + w_ * 0.28), x + w_, int(y + w_ * 0.4)], SKY[2], 0.5); d = ImageDraw.Draw(im)
-    # 속도선(30fps)
-    for k in range(26):
-        x = r.randint(0, W); y = (r.randint(0, 700) - t * 900 * spd) % 700 - 30; L = 20 + 30 * spd
-        d.line([x, y, x, y + L], fill=CREAM[1] if k % 3 else SKY[2])
+import px, px_ppl as PP
+from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
+L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
+px.SAFE = True
+FPS, T, OUT, D = 30, 34.0, "out/MD118", "out/px3_md118"
+B0, C0, D0, D1, E0 = 5.2, 16.4, 22.0, 25.0, 31.0
+anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
+def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im
+sky = lru_cache(None)(lambda hz, drift, sun=330: L.sky(hz, 3, drift=drift, sun=(sun, None)))
+def wisps(im, t, spd, seed, n, cols, r=(12, 26), dens=.8, side=False):
+    """아래에서 위로 스쳐 지나가는 구름 조각(떨어지는 느낌)"""
+    rn = np.random.RandomState(seed)
+    for k in range(n):
+        x, y0, q, v = rn.uniform(-20, W + 20), rn.uniform(0, 1), rn.uniform(*r), rn.uniform(.8, 1.3); y = H + 90 - ((y0 * 900 + spd * v) % 900)
+        if side: x = x * .22 - 30 if k % 2 else W + 30 - x * .22
+        im = L.smoke(im, [(x + j * q * .8 - q, y + (j % 2) * q * .35, q * (1 - .18 * abs(j - 1))) for j in range(3)], seed + k, cols, dens, 11, t=t * .4)
+    return im
+def rush(im, off, n, seed, ln, cols=(K[4], S[1], CREAM[1])):
+    d = ImageDraw.Draw(im); rn = np.random.RandomState(seed)
+    for k in range(n):
+        x = rn.randint(0, W); v = rn.uniform(.8, 1.5); y = H + 60 - (rn.uniform(0, 760) + off * v) % 760; d.line([x, y, x, y + ln * v], fill=cols[k % 3])
     return im
 
-HIT = 17.0
-CX, CY = 180, 330
-def freefall(t):
-    ts = step(t); opened = t >= HIT
-    spd = 1.0 if not opened else 0.15 + 0.85 * (1 - out_cubic(seg(t, HIT, HIT + 1.2)))
-    im = sky_bg(t if not opened else HIT + (t - HIT) * 0.2, spd)
-    wob = int(3 * math.sin(ts * 9)) if not opened else 0
-    if opened:  # 낙하산: 펴지며 넘쳤다 제자리(squash & stretch)
-        u = seg(ts, HIT, HIT + 0.5); k = out_back(u, 2.6)
-        w_ = int(40 + 250 * k); h_ = int(30 + 110 * k * (1.25 if u < 0.25 else 1.0))
-        cy = CY - 40 - int(150 * min(1, k)); cp = canopy_spr(max(20, w_), max(16, h_))
-        d = ImageDraw.Draw(im)
-        for sx in (0.04, 0.3, 0.7, 0.96): d.line([CX - w_ / 2 + w_ * sx, cy + h_, CX + (sx - 0.5) * 30, CY - 20], fill=CREAM[1])
-        im = paste(im, cp, CX - cp.width / 2, cy)
-    im = paste(im, DIVER, CX - 100, CY - 75 + wob)
+# ---------------- A) 자유낙하 (0~5.2초, 31~34초) ----------------
+def scene_a(t):
+    im = sky(330, int(t * 5)).copy(); im = L.cloudsea(im, 330, t * 26, 20, True, 5 * math.sin(t * .9)); im = wisps(im, t, t * 420, 3, 4, (K[1], K[2], K[3], K[4]), (9, 17), .75); im = rush(im, t * 1000, 20, 4, 24)
+    i = int(t * 12) % 16; im = over(im, PP.seq(D, "dive", i), 4 + 5 * math.sin(t * 1.1), 72 + 6 * math.sin(t * 1.7))
+    im = wisps(im, t, t * 900, 8, 4, (K[0], K[1], K[2], K[3]), (22, 38), .9, True); return rush(im, t * 1500, 8, 9, 40)
+
+# ---------------- B) 공기 흐름 (5.2~16.4초) ----------------
+CX, CY, AX, AY, DY = 176, 286, 158, 46, 96
+def vfun(t): return .22 + .78 * (1 - (1 - seg(t, B0 + .2, 12.6)) ** 2.0)
+@lru_cache(None)
+def paths(n=54):
+    """몸(타원)을 돌아가는 공기 길: 아래에서 올라와 배 밑에서 느려지고 양옆으로 빠져나간다"""
+    out = []
+    for j in range(n):
+        x, y = -70 + (W + 140) * (j + .5) / n, H + 20.; p = []
+        for _ in range(420):
+            X, Y = (x - CX) / AX, (y - CY) / AY; r2 = max(1.02, X * X + Y * Y); q = r2 * r2; vx, vy = -(-2 * X * Y / q) * -1, -(1 - (Y * Y - X * X) / q); p.append((x, y)); x += vx * 2.2 * (AX / AY) ** .5 * -1; y += vy * 2.2
+            if y < -20: break
+        out.append(p)
+    return out
+def scene_b(t):
+    v = vfun(t); im = sky(470, 60 + int(t * 3)).copy(); im = L.cloudsea(im, 474, t * 14 + 200, 27, True); im = wisps(im, t, t * 500 * v, 5, 3, (K[1], K[2], K[2], K[3]), (10, 18), .6)
+    lay = PP.seq(D, "dside", int(t * 12) % 16); a = np.asarray(lay)[..., 3] > 0; body = np.roll(a, DY, 0); low = np.where(body.any(0), H - 1 - body[::-1].argmax(0), 0)
+    ok = low > 0; base = np.where(ok, low, CY + 10).astype(np.float32); base = np.convolve(np.pad(base, 12, "edge"), np.ones(25) / 25, "valid"); dx = np.abs(XS - CX) / AX; g = YS - base[None]; n = L.flow(0, 26, 26, 31); rise = (t * 90 * v) % 512
+    press = np.where(g > -6, np.exp(-np.maximum(g, 0) / (26 + 40 * v)) * np.clip(1.15 - dx ** 2, 0, 1), 0) * v * v * (1.05 + (L.fbm(XS / 16, (YS + rise) / 24, 6, 3) - .5) * 1.3); im = L.put(im, L.steps(np.clip(press, 0, 1), (K[2], K[3], K[4], K[5], CREAM[2]), .6), press > .10 + BT * .30)
     d = ImageDraw.Draw(im)
-    if HIT <= t < HIT + 0.15: star(d, CX, CY - 120, 30, (CREAM[0], CREAM[1], CREAM[2]))
-    if opened and ts >= 19.4:   # 면적 지시선
-        leader(d, [CX + 110, CY - 150, 300, 160]); tag(im, (W - 10, 150), "넓어진 면적", anchor="r")
-    if not opened and ts >= 2.6: leader(d, [CX - 70, CY - 30, 50, 200]); tag(im, (14, 186), "엎드린 자세")
-    # 전경: 크게 잘린 구름 가장자리(위로 빠르게)
-    fy = (-(t * 520 * spd)) % 1200 - 300
-    d.ellipse([-120, fy, 140, fy + 120], fill=CREAM[1], outline=INK); d.ellipse([240, fy + 600, 480, fy + 720], fill=CREAM[1], outline=INK)
-    im = px.dither(im, [0, int(fy + 80), 140, int(fy + 120)], CREAM[0], 0.5)
-    return im
+    for j, p in enumerate(paths()):
+        for q in range(3):
+            m = len(p); u = (t * (60 + 250 * v) + q * m / 3 + j * 37) % m; i = int(u); x, y = p[i]; tail = p[max(0, i - 4 - int(13 * v))]; near = np.clip(press[int(clamp(y, 0, H - 1)), int(clamp(x, 0, W - 1))], 0, 1); c = (S[1], CREAM[1], CREAM[2])[min(2, int(near * 3 + v * 1.2))]
+            d.line([*tail, x, y], fill=(K[2], S[1], K[4])[min(2, int(v * 1.6 + near * 2))]); d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=c); d.point((x + 1, y + 2), fill=INK)
+    im = L.smoke(im, [(70 + k * 38 + 6 * math.sin(t * 3 + k), CY - 54 - (k % 3) * 15 - (t * 60 * v + k * 13) % 34, 9 + 5 * v) for k in range(6)], 12, (K[0], K[1], K[2], K[3]), .55 * v, 9, t=t)   # 등 뒤 소용돌이
+    im = over(im, lay, 0, DY + 2 * math.sin(t * 9) * v)
+    if t >= 6.0: arrow(im, 104, CY + 34, 112, 1, ((92, 24, 22), L.RED, (232, 112, 78)))
+    dr = v * v * (1.0 + .03 * math.sin(t * 14))
+    if t >= 6.4: arrow(im, 220, CY + 146 + 0 * dr, max(14, 112 * dr), -1, (GOLD[0], GOLD[1], GOLD[2]))
+    return L.dust(im, t, 24, 7, 340, 620, -14, (K[4], S[1], K[5]))
+def arrow(im, x, y, ln, s, c, w=9):
+    """입체 화살표(3단 명암 + 외곽선): (x, y)에서 시작, s=1 아래 / -1 위"""
+    d = ImageDraw.Draw(im); y1 = y + s * ln; hh = 17; b = y1 - s * hh
+    d.polygon([(x - w - 1, y), (x + w + 1, y), (x + w + 1, b), (x + w + 10, b), (x, y1 + s * 3), (x - w - 10, b), (x - w - 1, b)], fill=INK); d.rectangle([x - w + 1, min(y, b) + 1, x + w - 1, max(y, b) - 1], fill=c[1]) if abs(b - y) > 3 else None
+    if abs(b - y) > 3: d.rectangle([x + w - 5, min(y, b) + 1, x + w - 1, max(y, b) - 1], fill=c[2]); d.rectangle([x - w + 1, min(y, b) + 1, x - w + 4, max(y, b) - 1], fill=c[0])
+    d.polygon([(x + w + 7, b + s), (x, y1), (x - w - 7, b + s)], fill=c[1]); d.polygon([(x + w + 7, b + s), (x, y1), (x + 2, b + s)], fill=c[2]); d.polygon([(x - w - 7, b + s), (x, y1), (x - w + 1, b + s)], fill=c[0])
 
-def ov_free(o, t):
-    ts = step(t); y = int(-6 * (1 - out_back(seg(ts, 0.0, 0.3))))
-    if ts < 16.4:
-        s = sign(o, [80, 14 + y, 280, 120 + y], "떨어지는 속도")
-        if ts < 0.3: bx = big(o, (170, 80 + y), "?", CREAM[0], scale=3)
-        else:
-            n = int(200 * out_cubic(seg(ts, 0.3, 1.6))); bx = big(o, (166, 80 + y), f"{n}", GOLD[1] if n == 200 else CREAM[0], scale=2)
-        text(s, (bx[2] + 3, bx[3] - 26), "km/h", INK, px.FB11); text(s, (bx[2] + 3, bx[3] - 13), "약", INK, px.FB11)
-        if ts >= 2.6: chip(o, (W - 14, 130), "펴면 시속 20km대", anchor="r")
+# ---------------- C) 펴지는 낙하산 (16.4~22초) ----------------
+def fi(t): return int(clamp((t - C0) * 12, 0, 67))
+def speed(t): return int(round(200 - 178 * in_out(seg(t, 18.3, 20.7))))
+@lru_cache(None)
+def fallen():                                                                     # 누적 낙하 거리(빠르다가 느려짐)
+    o, a = [], 0.
+    for i in range(0, 200): o.append(a); a += speed(C0 + i / 30) / 200 / 30
+    return o
+def scene_c(t):
+    s = fallen()[int(clamp((t - C0) * 30, 0, 199))]; im = sky(372, 30 + int(t * 4)).copy(); im = L.cloudsea(im, 372, t * 18, 23, True, 4 * math.sin(t)); im = wisps(im, t, s * 760 + t * 20, 3, 4, (K[1], K[2], K[3], K[4]), (9, 17), .75); im = rush(im, s * 1700, int(4 + 20 * speed(t) / 200), 4, 6 + 26 * speed(t) / 200)
+    im = over(im, PP.seq(D, "open", fi(t)), 0, 30 + 2 * math.sin(t * 2.2)); return wisps(im, t, s * 1100 + t * 30, 8, 3, (K[0], K[1], K[2], K[3]), (22, 36), .9, True)
+
+# ---------------- D) 하늘 가득 (22~31초) ----------------
+FARS = [(40, 150, 1, 0), (300, 128, .5, 3), (246, 232, .5, 7), (18, 262, .5, 5), (118, 116, .5, 9), (318, 236, 1, 2), (82, 316, .5, 1), (206, 330, .5, 4), (286, 330, .5, 8), (150, 262, .5, 6)]
+@lru_cache(None)
+def farspr(i, s):
+    a = PP.seq(D, "far", i); a = a.crop((120, 240, 240, 400)); return a if s == 1 else a.resize((60, 80), Image.NEAREST)
+@lru_cache(None)
+def dz_back(n, hz, drift): im = L.sky(hz, 3, drift=drift, sun=(322, None)); im = L.ridge(im, hz, 46, 5, (K[1], K[2], K[3])); return L.ridge(im, hz, 22, 11, (K[0], K[1], K[2]), 40, 40)
+def scene_d(t):
+    second = t >= D1; n = "field2" if second else "field"; u = seg(t, D0, D1) if not second else seg(t, D1, E0); hz = 352 if not second else 366
+    im = dz_back(n, hz, int(t * 3)).copy(); f = PP.land(D, n); h0 = anc(n)["hz"][1]; im = over(im, f, 0, hz - h0)
+    for k, (x, y, s, ph) in enumerate(FARS):
+        if second and k in (0, 5): continue
+        yy = y + (t - D0) * (9 if s == 1 else 5) - (30 if second else 0); im = over(im, farspr((int(t * 12) + ph) % 12, s), x - 60 * s + 3 * math.sin(t * .7 + ph), yy - 80 * s)
+    i = int(t * 12) % 24 if not second else int(t * 8) % 24
+    im = over(im, PP.seq(D, "wide" if second else "drop", i), 0, 34 + 3 * math.sin(t * 1.3)); im = L.dust(im, t, 22, 5, 400, 620)
+    return L.meadow(im, t, 690 - 130 * in_out(seg(t, 27.5, E0)), 3, t * 6) if second else wisps(im, t, t * 60, 12, 2, (K[1], K[2], K[3], K[4]), (16, 26), .7, True)
+
+# ---------------- 카메라 ----------------
+def scene_at(t):
+    if t < B0: u = in_cubic(seg(t, 4.3, B0)); return scene_a, 180 + 10 * u, 330 + 50 * u, 1.0 + .06 * in_out(seg(t, 0, 4.3)) + 2.6 * u, ov_a
+    if t < C0: return scene_b, 180, 330, 1.5 - .5 * out_cubic(seg(t, B0, B0 + .8)) + .05 * in_out(seg(t, 9, C0)), ov_b
+    if t < D0: return scene_c, 180, 330, 1.0 + .04 * math.sin(seg(t, C0, D0) * 3.14), ov_c
+    if t < E0: return scene_d, 180, 320, (1.07 - .07 * out_cubic(seg(t, D0, D0 + 1.2))) if t < D1 else 1.0 + .05 * seg(t, D1, E0), ov_d
+    return scene_a, 180, 330, 1.08 - .08 * in_out(seg(t, E0, T)), ov_e
+def at(t, p):
+    _, cx, cy, z, _ = scene_at(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (p[0] - x0) * z, (p[1] - y0) * z
+
+# ---------------- 글자(고정층) ----------------
+def pop(t, t0, h=26): return max(0, int(round(h * (1 - out_back(seg(t, t0, t0 + .35))))))
+def unit(h, b, s="km/h", pre="약"): d = ImageDraw.Draw(h); text(d, (b[2] + 7, b[3] - 27), pre, INK, FB11); text(d, (b[2] + 7, b[3] - 14), s, INK, FB11)
+def ov_a(h, t):
+    if t > 4.7: return
+    sign(h, [62, 104, 298, 196], "떨어지는 몸의 속도"); n = int(200 * out_cubic(seg(t, 0, 1.1))) if t > 1 / 15 else 200; unit(h, big(h, (166, 162), str(max(n, 40)), GOLD[1], scale=2))
+    if t >= 2.6: chip(h, (180 - 58, 206 + pop(t, 2.6, 10)), "펴면 시속 20km대")
+def ov_b(h, t):
+    d = None
+    if t < 8.0: y = pop(t, B0); d = sign(h, [50, 104 + y, 310, 180 + y], "몸 밑으로 몰리는 공기"); text(d, (180, 138 + y), "빠를수록 세게 민다", INK, FB22, "mt")
+    elif t < 10.8:
+        y = pop(t, 8.0); d = sign(h, [50, 104 + y, 310, 190 + y], "속도가 2배면 공기 저항은"); big(h, (104, 156 + y), "×2", INK, scale=2); d = ImageDraw.Draw(h); d.line([146, 158 + y, 186, 158 + y], fill=INK, width=3); d.polygon([(194, 158 + y), (184, 151 + y), (184, 165 + y)], fill=INK); big(h, (244, 156 + y), "×4" if t >= 9.0 else "?", GOLD[1], scale=2)
+    elif t < 13.6: y = pop(t, 10.8); d = sign(h, [50, 104 + y, 310, 180 + y], "저항 = 무게가 되면"); text(d, (180, 138 + y), "더 빨라지지 않는다", INK, FB22, "mt")
+    elif t < C0 - .1: y = pop(t, 13.6); sign(h, [62, 104 + y, 298, 190 + y], "종단속도(엎드린 자세)"); unit(h, big(h, (166, 156 + y), "200", GOLD[1], scale=2))
+    if t >= 6.0: tag(h, (at(t, (104, 0))[0] - 16, 446), "무게")
+    if t >= 6.4: tag(h, (at(t, (220, 0))[0] - 26, 446), "공기 저항")
+def ov_c(h, t):
+    r = title(h, 156, 108, str(speed(t)), GOLD[1] if t > 20.7 else CREAM[2], 3, w=3); title(h, r[2] + 34, r[3] - 22, "km/h", CREAM[1], 1)
+    if 20.4 <= t < D0 - .2: a = anc(f"open{fi(t):03d}"); p, q = at(t, (a["skl"][0], a["skl"][1] + 32)), at(t, (a["sk"][0], a["sk"][1] + 32)); y = 300; d = ImageDraw.Draw(h); x0, x1 = max(20, p[0]), min(294, q[0]); d.line([x0, y, x1, y], fill=INK, width=4); d.line([x0, y, x1, y], fill=GOLD[1], width=2); [d.line([x, y - 6, x, y + 6], fill=GOLD[1], width=2) for x in (x0, x1)]; tag(h, (118, 308), "넓어진 면적")
+def ov_d(h, t):
+    if t < D1: y = pop(t, D0); sign(h, [70, 104 + y, 290, 176 + y], None); d = ImageDraw.Draw(h); text(d, (102, 112 + y), "군 강하용, 1초에", INK, FB11); b = big(h, (176, 148 + y), "6~7", GOLD[1], scale=2); text(d, (b[2] + 6, b[3] - 24), "m", INK, FB22); text(d, (b[0] - 5, b[3] - 14), "약", INK, FB11, "ra")
     else:
-        s = sign(o, [80, 14, 280, 120], "떨어지는 속도")
-        if ts < HIT: n = 200
-        else: n = int(200 - 178 * out_cubic(seg(ts, HIT, HIT + 1.4)))
-        bx = big(o, (166, 80), f"{n}", GOLD[1] if ts >= HIT + 1.4 else CREAM[0], scale=2)
-        text(s, (bx[2] + 3, bx[3] - 26), "km/h", INK, px.FB11); text(s, (bx[2] + 3, bx[3] - 13), "약", INK, px.FB11)
-
-# ---------------- 2) 몸 아래 공기 단면 (5.2~16.4초) ----------------
-def arrow_v(d, x, y0, y1, c, w=10):
-    up = y1 < y0; d.rectangle([x - w // 2, min(y0, y1 + (8 if up else -8)), x + w // 2, max(y0, y1 + (8 if up else -8))], fill=c[1], outline=INK)
-    d.line([x - w // 2 + 2, min(y0, y1), x - w // 2 + 2, max(y0, y1)], fill=c[2])
-    tip = y1; d.polygon([(x - w - 4, tip + (14 if up else -14)), (x, tip), (x + w + 4, tip + (14 if up else -14))], fill=c[1], outline=INK)
-
-def vfun(ts):
-    """설명용 속도(0~1): 5.6초부터 빨라지다 12.4초 근처에서 평평(종단속도)"""
-    u = seg(ts, 5.6, 12.4); return 1 - (1 - u) ** 2.2
-
-def section(t):
-    ts = step(t); im = px.canvas(SKY[0]); im = px.dither(im, [0, 0, W, H], SKY[1], 0.35); d = ImageDraw.Draw(im)
-    v = vfun(ts)
-    # 몸 아랫면(크게 잘린 실루엣, 위쪽) — 배·팔 일부
-    d.polygon([(0, 0), (W, 0), (W, 150), (290, 176), (220, 196), (140, 198), (70, 182), (0, 160)], fill=OLIVE[1], outline=INK)
-    im = px.dither(im, [0, 150, W, 200], OLIVE[0], 0.5); d = ImageDraw.Draw(im)
-    d.line([(0, 162), (70, 184), (140, 200), (220, 198), (290, 178), (W, 152)], fill=INK, width=2)
-    d.rectangle([120, 120, 240, 134], fill=STEEL[0], outline=INK); d.rectangle([170, 116, 190, 138], fill=STEEL[2], outline=INK)  # 버클(소품)
-    # 공기 알갱이: 아래에서 위로 몰려와 몸에 부딪혀 옆으로 흩어짐. 속도·개수 ∝ v
-    r = np.random.RandomState(6); n = 24 + int(40 * v)
-    for i in range(n):
-        x0 = r.uniform(30, 330); ph = r.uniform(0, 1); sp = 0.6 + 1.6 * v
-        u = (ph + t * sp * 0.5) % 1.0; y = 620 - 430 * u
-        x = x0 + (x0 - 180) * 0.6 * max(0, (u - 0.8) / 0.2)
-        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=CREAM[1], outline=INK); d.point((x - 1, y - 2), fill=CREAM[2])
-        if v > 0.3: d.line([x, y + 6, x, y + 6 + 14 * v], fill=SKY[2])
-    # 힘 화살표: 무게(아래, 고정), 공기 저항(위, v^2)
-    drag = v * v
-    arrow_v(d, 120, 210, 210 + 150, RED); arrow_v(d, 240, 360, 360 - 150 * drag, GOLD) if drag > 0.03 else None
-    tag(im, (120, 384), "무게", anchor="l") if ts >= 6.0 else None
-    if ts >= 6.4: tag(im, (W - 20, 384), "공기 저항", anchor="r")
-    # 소품: 손목 고도계(왼쪽 아래)·그래프 판(오른쪽 아래)
-    d = ImageDraw.Draw(im); gx, gy = 66, 520
-    d.rounded_rectangle([gx - 34, gy - 34, gx + 34, gy + 34], 8, fill=STEEL[1], outline=INK); d.ellipse([gx - 26, gy - 26, gx + 26, gy + 26], fill=INK)
-    for k in range(8): g = k * math.pi / 4; d.point((gx + math.sin(g) * 20, gy - math.cos(g) * 20), fill=CREAM[1])
-    a = -t * 1.6; d.line([gx, gy, gx + math.sin(a) * 18, gy - math.cos(a) * 18], fill=GOLD[1], width=2)
-    panel(d, [190, 440, 346, 588], STEEL, bevel=2); d.rectangle([200, 452, 336, 576], fill=INK)
-    for sx, sy in ((194, 444), (342, 444), (194, 584), (342, 584)): screw(d, sx, sy)
-    d.line([208, 568, 330, 568], fill=STEEL[1]); d.line([208, 568, 208, 460], fill=STEEL[1])
-    pts = []; nn = int(40 * seg(ts, 5.6, 13.6))
-    for k in range(nn + 1): q = k / 40; pts.append((208 + 120 * q, 566 - 96 * (1 - (1 - q) ** 2.2)))
-    if len(pts) > 1: d.line(pts, fill=GOLD[1], width=2)
-    text(d, (212, 456), "속도", CREAM[1], px.F11); text(d, (330, 570), "시간", CREAM[1], px.F11, "rb")
-    if ts >= 12.4: d.line([208, 470, 330, 470], fill=CREAM[0]); text(d, (330, 474), "종단속도", CREAM[2], px.F11, "ra")
-    if ts >= 10.8: im = px.dither_mask(im, ((_XS - 180) ** 2 + (_YS - 285) ** 2 < 70 ** 2), GOLD[0], 0.06 * (1 + math.sin(t * 6)))
-    return im
-
-def ov_sec(o, t):
-    ts = step(t)
-    if ts < 8.0:
-        y = int(-150 + 150 * out_back(seg(ts, 5.2, 5.6)))
-        s = sign(o, [60, 14 + y, 300, 96 + y], "몸 아래 공기를 잘라 보면"); text(s, (180, 54 + y), "빠를수록 세게 밀어 올린다", INK, px.FB11, "mt")
-    elif ts < 10.8:
-        y = int(-150 + 150 * out_back(seg(ts, 8.0, 8.4)))
-        s = sign(o, [40, 14 + y, 320, 110 + y], "속도 2배면 공기 저항")
-        big(o, (90, 70 + y), "×2", CREAM[0], scale=2); d_ = ImageDraw.Draw(o); d_.line([140, 70 + y, 190, 70 + y], fill=INK, width=3); d_.polygon([(196, 70 + y), (186, 63 + y), (186, 77 + y)], fill=INK)
-        big(o, (250, 70 + y), "×4", GOLD[1] if ts >= 9.0 else CREAM[0], scale=2)
-    elif ts < 13.6:
-        y = int(-150 + 150 * out_back(seg(ts, 10.8, 11.2)))
-        s = sign(o, [60, 14 + y, 300, 96 + y], "저항 = 무게가 되면"); text(s, (180, 54 + y), "더는 빨라지지 않는다", INK, px.FB11, "mt")
-    else:
-        y = int(-150 + 150 * out_back(seg(ts, 13.6, 14.0)))
-        s = sign(o, [60, 14 + y, 300, 120 + y], "종단속도(엎드린 자세)")
-        bx = big(o, (160, 80 + y), "200", GOLD[1], scale=2); text(s, (bx[2] + 3, bx[3] - 26), "km/h", INK, px.FB11); text(s, (bx[2] + 3, bx[3] - 13), "약", INK, px.FB11)
-
-# ---------------- 3) 해 질 녘 강하장 (22~34초) ----------------
-DOME = canopy_spr(110, 60); DOME_S = canopy_spr(70, 38); WIDE = canopy_spr(140, 66, ramp=(INK, OLIVE[1], OLIVE[2]), cross=True)
-TROOP = sprite(30, 50, [([(3, 2), (8, 2), (11, 18), (7, 20)], SUIT), ([(27, 2), (22, 2), (19, 18), (23, 20)], SUIT),   # 들어 올린 팔
-                        ([(10, 32), (14, 32), (13, 49), (8, 49)], SUIT), ([(16, 32), (20, 32), (22, 49), (17, 49)], SUIT),   # 다리
-                        (("e", (9, 14, 21, 36)), SUIT), (("e", (10, 4, 20, 15)), (INK, NIGHT[2], STEEL[1])),                  # 몸통·헬멧
-                        (("r", (10, 26, 20, 29)), (INK, STEEL[0], STEEL[1]))], sh=2)
-def hanging(im, cp, cx, top, sway):
-    d = ImageDraw.Draw(im); w_, h_ = cp.width, cp.height; py = top + h_ + 44
-    for sx in (0.05, 0.35, 0.65, 0.95): d.line([cx - w_ / 2 + w_ * sx, top + h_ - 2, cx + sway, py], fill=CREAM[1])
-    im = paste(im, cp, cx - w_ / 2, top); im = paste(im, TROOP, cx + sway - 15, py - 4); return im
-
-def dropzone(t):
-    ts = step(t); im = px.canvas(SKY[0]); im = px.dither(im, [0, 100, W, 360], SKY[1], 0.5)
-    im = px.dither(im, [0, 300, W, 420], DUSK[0], 0.35); im = px.dither(im, [0, 370, W, 430], DUSK[1], 0.3); d = ImageDraw.Draw(im)
-    d.chord([210, 380, 300, 470], 180, 360, fill=DUSK[2], outline=INK)   # 지는 해
-    d.polygon([(0, 430), (60, 404), (130, 420), (200, 398), (280, 416), (360, 400), (360, 440), (0, 440)], fill=FIELD[0], outline=INK)  # 먼 산
-    d.rectangle([0, 440, W, H], fill=FIELD[1]); im = px.dither(im, [0, 440, W, 470], FIELD[0], 0.5); im = px.dither(im, [0, 520, W, H], FIELD[2], 0.15); d = ImageDraw.Draw(im)
-    # 소품: 풍향 자루·착지 표지판·먼 트럭 실루엣
-    d.line([300, 520, 300, 456], fill=STEEL[1], width=3); fl = 3 * math.sin(t * 5)
-    d.polygon([(300, 458), (342, 462 + fl), (340, 474 + fl), (300, 472)], fill=RED[1], outline=INK); d.line([316, 459, 316, 473], fill=CREAM[2], width=3)
-    d.rectangle([30, 496, 92, 510], fill=CREAM[1], outline=INK); d.rectangle([56, 510, 64, 528], fill=STEEL[1], outline=INK)
-    d.polygon([(110, 452), (150, 452), (156, 442), (176, 442), (182, 452), (186, 462), (110, 462)], fill=FIELD[0], outline=INK)
-    for x in (122, 170): d.ellipse([x - 5, 458, x + 5, 468], fill=INK)
-    # 내려오는 낙하산들(12fps로 내려옴, 30fps 흔들림)
-    rate = 26
-    for k, (x, y0, sp, ph) in enumerate(((70, 40, DOME_S, 0.0), (300, -20, DOME_S, 1.3), (250, 150, DOME_S, 2.1))):
-        y = y0 + (ts - 22.0) * rate * 0.7; im = hanging(im, sp, x, y, 3 * math.sin(t * 1.4 + ph))
-    lead = 200 + (ts - 22.0) * rate
-    cp = DOME if ts < 25.0 else WIDE
-    sway = 6 * math.sin(t * 1.6) if ts < 25.0 else 2 * math.sin(t * 1.6)
-    if ts < 31.0: im = hanging(im, cp, 160, lead - 170, sway)
-    else:  # 착지: 사람은 땅에, 낙하산은 천천히 꺼짐
-        u = seg(ts, 31.0, 32.0); im = oval_shadow(im, 170, 556, 30, 5, 0.7)
-        flat = canopy_spr(140, max(10, int(66 * (1 - u) + 10)), ramp=(INK, OLIVE[1], OLIVE[2]), cross=u < 0.5)
-        im = paste(im, flat, 200, 556 - flat.height); im = paste(im, TROOP, 156, 512)
-    d = ImageDraw.Draw(im)
-    if 22.6 <= ts < 25.0: leader(d, [160, lead - 140, 90, 176]); tag(im, (20, 162), "둥근 낙하산")
-    if 25.4 <= ts < 31.0: leader(d, [130, lead - 120, 60, 420]); tag(im, (14, 418), "더 넓은 덮개")
-    # 전경: 크게 잘린 풀숲
-    r = np.random.RandomState(8)
-    for k in range(40):
-        x = r.randint(-10, W + 10); h_ = r.randint(40, 110); sw = 4 * math.sin(t * 2 + k)
-        d.polygon([(x - 6, H), (x + sw, H - h_), (x + 6, H)], fill=FIELD[0] if k % 2 else FIELD[2], outline=INK)
-    return im
-
-def ov_dz(o, t):
-    ts = step(t)
-    if ts < 25.0:
-        y = int(-150 + 150 * out_back(seg(ts, 22.0, 22.4)))
-        s = sign(o, [70, 14 + y, 290, 120 + y], "군 강하용, 1초에"); bx = big(o, (168, 80 + y), "6~7", GOLD[1], scale=2); text(s, (bx[2] + 3, bx[3] - 22), "m", INK, px.FB22)
-        text(s, (bx[0] - 4, bx[3] - 13), "약", INK, px.FB11, "ra")
-    elif ts < 31.0:
-        y = int(-150 + 150 * out_back(seg(ts, 25.0, 25.4)))
-        s = sign(o, [60, 14 + y, 300, 120 + y], "새 낙하산(미 육군 T-11)"); bx = big(o, (196, 76 + y), "+28%", GOLD[1], scale=2); text(s, (bx[0] - 6, bx[3] - 22), "면적", INK, px.FB22, "ra")
-        if ts >= 28.0: chip(o, (W - 14, 560), "덜 흔들리게 설계", ramp=STEEL, anchor="r")
-    else:
-        u = out_back(seg(ts, 31.0, 31.5)); yy = int(14 - 200 * (1 - u))
-        s = sign(o, [14, yy, 346, yy + 150], "같은 사람, 떨어지는 속도")
-        big(o, (150, yy + 62), "약 200", CREAM[0], scale=2); text(s, (262, yy + 56), "km/h", INK, px.FB22, "lm"); text(s, (262, yy + 78), "자유낙하", INK, px.FB11, "lm")
-        big(o, (150, yy + 120), "20~25", GOLD[1], scale=2); text(s, (262, yy + 114), "km/h", INK, px.FB22, "lm"); text(s, (262, yy + 136), "낙하산", INK, px.FB11, "lm")
+        y = pop(t, D1); sign(h, [62, 104 + y, 298, 176 + y], None); d = ImageDraw.Draw(h); text(d, (94, 112 + y), "새 낙하산(미 육군 T-11)", INK, FB11); text(d, (80, 138 + y), "면적", INK, FB22); big(h, (206, 148 + y), "+28%", GOLD[1], scale=2)
+        if t >= 28.2: chip(h, (30, 446), "덜 흔들리게 설계")
+def ov_e(h, t):
+    y = pop(t, E0); sign(h, [24, 104 + y, 336, 220 + y], "같은 사람, 떨어지는 속도"); d = ImageDraw.Draw(h); big(h, (150, 150 + y), "약 200", INK, scale=2, shadow=CREAM[0]); text(d, (246, 140 + y), "km/h", INK, FB11); text(d, (246, 154 + y), "자유낙하", INK, FB11); big(h, (150, 194 + y), "20~25", GOLD[1], scale=2); text(d, (246, 184 + y), "km/h", INK, FB11); text(d, (246, 198 + y), "낙하산", INK, FB11)
 
 # ---------------- 타임라인 ----------------
-CAPS = [(0, 2.6, "시속 200km로 떨어지는 몸, 어떻게 멈출까?", "시속 200km"), (2.6, 5.2, "낙하산을 펴면 시속 20km대까지 느려진다", "20km대"),
-        (5.2, 8.0, "떨어질수록 공기가 세게 밀어 올린다", "공기"), (8.0, 10.8, "속도가 2배면 공기 저항은 4배", "4배"),
-        (10.8, 13.6, "저항이 무게와 같아지면 더 빨라지지 않는다", "같아지면"), (13.6, 16.4, "이게 종단속도, 엎드리면 시속 약 200km", "종단속도"),
-        (16.4, 19.4, "낙하산이 펴지면 공기를 받는 면적이 커진다", "면적"), (19.4, 22.0, "넓을수록 낮은 속도에서 힘이 같아진다", "넓을수록"),
-        (22.0, 25.0, "군 강하용 낙하산은 1초에 약 6~7m", "6~7m"), (25.0, 28.0, "새 낙하산은 면적을 28% 넓혀 더 천천히", "28%"),
-        (28.0, 31.0, "펴질 때 덜 흔들리게도 설계됐다", "덜 흔들리게"), (31.0, T, "하늘에서 뛰어내린다면, 몇 초 만에 펴고 싶나요?", "몇 초")]
-SHAKES = [(HIT, 3)]
-SFX = [(0.0, "whoosh_rise"), (0.05, "pop_low")] + [(0.3 + i * 0.1, "tick") for i in range(13)] + [(1.6, "clank"), (2.6, "blip"), (4.2, "whoosh_rise"), (5.2, "pop_low"), (5.6, "whoosh_soft"), (6.0, "pop_8bit"), (6.4, "pop_8bit")] + \
-      [(8.0, "pop_low"), (8.6, "blip"), (9.0, "coin_get"), (10.8, "pop_low"), (12.4, "lock_beep"), (13.6, "pop_low"), (14.0, "clank"), (16.2, "whoosh_rise")] + \
-      [(HIT, "hit_crunch"), (HIT + 0.02, "whoosh_soft")] + [(HIT + 0.1 + i * 0.1, "tick") for i in range(12)] + [(19.4, "pop_8bit"), (21.8, "whoosh_soft"), (22.0, "pop_low"), (22.6, "pop_8bit")] + \
-      [(25.0, "pop_low"), (25.4, "pop_8bit"), (28.0, "blip"), (31.0, "clank"), (31.5, "jingle_up")]
-SILENT = [(HIT - 0.2, HIT)]
-
-ZIN = (4.2, 5.2)
-def scene_at(t):
-    if t < ZIN[0]:
-        z = 1.0 + 0.08 * in_out(seg(t, 0, ZIN[0])); return freefall(t), 180, 330, z, ov_free
-    if t < ZIN[1]:  # 몸 아랫면으로 파고듦(연속 줌 → 공기 단면)
-        u = in_cubic(seg(t, ZIN[0], ZIN[1])); return freefall(t), 180, 330 + 40 * u, 1.08 + 3.6 * u, ov_free
-    if t < 16.4:
-        z = 1 + 0.5 * (1 - out_cubic(seg(t, ZIN[1], ZIN[1] + 0.8))) + 0.06 * in_out(seg(t, 10.8, 13.6)); return section(t), 180, 320, z, ov_sec
-    if t < 22.0:
-        z = 1.12 - 0.12 * out_cubic(seg(t, HIT, HIT + 1.0)) if t >= HIT else 1.12; cy = 300 if t >= HIT else 330
-        return freefall(t), 180, cy - 30 * out_cubic(seg(t, HIT, HIT + 1.0)), z, ov_free
-    z = 1.0 + 0.06 * in_out(seg(t, 22.0, 31.0)) - 0.04 * out_cubic(seg(t, 31.0, 32.0)); return dropzone(t), 180, 330, z, ov_dz
-
-overlay = px.overlay
-
-BOUNDS = [(16.1, 16.4), (21.7, 22.0)]
+CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD118.json", encoding="utf-8"))["beats"]]
+SFX = [(0.0, "whoosh_rise"), (0.05, "pop_low")] + [(0.1 + i * 0.1, "tick") for i in range(10)] + [(1.1, "clank"), (2.6, "blip"), (4.3, "whoosh_rise"), (5.2, "pop_low"), (5.6, "whoosh_soft"), (6.0, "pop_8bit"), (6.4, "pop_8bit"), (8.0, "pop_low"), (9.0, "coin_get"), (10.8, "pop_low"), (12.6, "lock_beep"), (13.6, "pop_low"), (14.0, "clank"),
+       (16.4, "whoosh_rise"), (17.6, "whoosh_soft"), (19.6, "hit_crunch"), (19.62, "whoosh_soft")] + [(18.4 + i * 0.12, "tick") for i in range(18)] + [(20.7, "clank"), (22.0, "whoosh_soft"), (22.3, "pop_low"), (25.0, "pop_low"), (25.5, "pop_8bit"), (28.2, "blip"), (31.0, "clank"), (31.4, "jingle_up")]
+BOUNDS = [(C0 - .3, C0), (D0 - .3, D0), (D1 - .25, D1), (E0 - .3, E0)]
 def frame(t):
-    im, cx, cy, z, ov = scene_at(t); out = px.cam(im, cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 20), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: nim, ncx, ncy, nz, _ = scene_at(b + 0.001); out = px.dissolve(out, px.cam(nim, ncx, ncy, nz), seg(t, a, b))
-    out = px.shake(out, t, SHAKES); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 20), ncx, ncy, nz), seg(t, a, b))
+    out = px.shake(out, t, [(19.6, 3)]); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":
-    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD118", SFX, SILENT, only=[0, 2, 4.8, 5.4, 7, 9.5, 12, 15, 16.95, 17.3, 20, 23, 27, 30, 33.9])
-    else: px.render_video(frame, T, OUT, "MD118", SFX, SILENT, bgm="horizon"); print("done")
+    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD118", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]] or [.5, 4.9, 7, 9.6, 13, 17, 18.6, 19.6, 21.5, 23.5, 26.5, 30, 33])
+    else: px.render_video(frame, T, OUT, "MD118", SFX, (), bgm="horizon"); print("done")
