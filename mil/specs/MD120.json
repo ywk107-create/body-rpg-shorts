@@ -3,7 +3,7 @@
  "series": "방어망 시뮬레이션",
  "sub": "3축 체계",
  "title": "미사일 위협에 대비하는 세 개의 축? 한국형 3축 체계",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md120.py",
  "dur": 34.0,
  "thumb": {
