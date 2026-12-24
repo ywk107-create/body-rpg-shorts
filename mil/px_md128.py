@@ -122,17 +122,19 @@ def cover(t):
 
 # ---------------- 오실로스코프 ----------------
 SC_, SR, ST_ = A("scope")["c"], A("scope")["r"], A("scope")["t"]
+@lru_cache(None)
+def obs():
+    """관측실(3D): 계기 선반·책상 소품·갓등 불빛"""
+    im = ep.over(Image.new("RGB", (W, H), K[0]), "scope", night=True); dl = ep.spr("scopeG"); im = L.firelight(im, dl[0], dl[3], .62); return put(im, CREAM[2], ep.mask("scope") & (ep.spr("scope")[2] == "lamp") & (YS < 260) & (XS < 120))
 def scope(t):
-    f = t - 19.6; im = Image.new("RGB", (W, H), K[0]); d = ImageDraw.Draw(im)
-    for x in range(-10, W, 46): px.panel(d, [x, 0, x + 45, 470], (INK, K[0], K[1])); [d.point((x + 6, y), fill=K[2]) for y in range(10, 470, 60)]
-    for x0, y0, w in ((8, 190, 60), (296, 210, 56)):                                          # 벽 선반의 계측기
-        px.panel(d, [x0, y0, x0 + w, y0 + 120], (K[0], C3["teal"][0], C3["teal"][1])); [d.ellipse([x0 + 8 + (q % 2) * 24, y0 + 12 + (q // 2) * 36, x0 + 26 + (q % 2) * 24, y0 + 30 + (q // 2) * 36], outline=S[1], fill=INK) for q in range(6)]; [d.line([x0 + 17 + (q % 2) * 24, y0 + 21 + (q // 2) * 36, x0 + 17 + (q % 2) * 24 + 6 * math.cos(t * (1 + q * .3) + q), y0 + 21 + (q // 2) * 36 - 6], fill=K[4]) for q in range(6)]
-    im = ep.over(im, "scope", night=True); hit = seg(f, .55, .60); fl = .55 + .5 * math.exp(-max(0, f - .58) * 3) * hit + .03 * math.sin(t * 30); dl = ep.spr("scopeF"); im = L.firelight(im, dl[0], dl[3], fl); d = ImageDraw.Draw(im); cx, cy = SC_; rx, ry = SR[0] - cx, cy - ST_[1]; q = np.hypot((XS - cx) / (rx - 3), (YS - cy) / (ry - 3)) < 1; G1, G2, G3 = (18, 44, 34), (58, 150, 92), (190, 244, 178)
+    f = t - 19.6; im = obs().copy()
+    hit = seg(f, .55, .60); fl = .55 + .5 * math.exp(-max(0, f - .58) * 3) * hit + .03 * math.sin(t * 30); dl = ep.spr("scopeF"); im = L.firelight(im, dl[0], dl[3], fl); d = ImageDraw.Draw(im); cx, cy = SC_; rx, ry = SR[0] - cx, cy - ST_[1]; q = np.hypot((XS - cx) / (rx - 3), (YS - cy) / (ry - 3)) < 1; G1, G2, G3 = (18, 44, 34), (58, 150, 92), (190, 244, 178)
     im = put(im, G1, q); im = put(im, (28, 70, 50), q & ((np.abs((XS - cx) % 20) < 1) | (np.abs((YS - cy) % 20) < 1))); m = Image.new("L", (W, H)); md = ImageDraw.Draw(m); P = []
     for i in range(0, 161):                                                                   # 파형: 순식간에 솟았다 길게 가라앉음
-        x = cx - rx + i * rx * 2 / 160; u = i / 160; w = 2.2 * math.sin(u * 60 + t * 24) * (1 - hit * .5); z = max(0, u - .26); y = cy + 34 + w - hit * 96 * (1 - math.exp(-z * 90)) * math.exp(-z * 5.2) * (1 + .05 * math.sin(t * 40)); P.append((x, y))
-    k = int(160 * min(1, (t * 1.6) % 1 * 1.35)) if hit < 1 else 160; md.line(P[:max(2, k)], fill=255, width=4); g = np.asarray(m) > 0; im = put(im, G2, q & g); m2 = Image.new("L", (W, H)); ImageDraw.Draw(m2).line(P[:max(2, k)], fill=255, width=2); im = put(im, G3, q & (np.asarray(m2) > 0))
-    im = put(im, G2, q & (np.abs(XS - (cx - rx + ((t * 140) % (2 * rx)))) < 1) & (BT < .6)); d = ImageDraw.Draw(im); d.arc([cx - rx + 6, cy - ry + 6, cx + rx - 6, cy + ry - 6], 205, 250, fill=(28, 70, 50) if hit < 1 else G2); return L.dust(im, t, 16, 6, 60, 600, -8, (K[3], S[1]))
+        x = cx - rx + i * rx * 2 / 160; u = i / 160; w = 2.2 * math.sin(u * 60 + t * 24) * (1 - hit * .5); z = max(0, u - .26); y = cy + .42 * ry + w - hit * 1.18 * ry * (1 - math.exp(-z * 90)) * math.exp(-z * 5.2) * (1 + .05 * math.sin(t * 40)); P.append((x, y))
+    ph = (f - .30) * 1.15 % 1; k = max(2, int(160 * ph)); md.line(P, fill=255, width=2); g = np.asarray(m) > 0; im = put(im, G2, q & g & (BT < .3 + .45 * hit))   # 앞선 줄은 잔광, 밝은 점이 훑으며 새로 그림
+    m2 = Image.new("L", (W, H)); ImageDraw.Draw(m2).line(P[:k], fill=255, width=3); im = put(im, G3, q & (np.asarray(m2) > 0)); bx, by = P[min(160, k)]; r = np.hypot(XS - bx, YS - by); im = put(im, G2, q & (r < 9) & (BT < .5)); im = put(im, CREAM[2], q & (r < 3.4)); im = L.light_splash(im, q, bx, by, 26, G2, G3, .4) if hit else im
+    d = ImageDraw.Draw(im); d.arc([cx - rx + 6, cy - ry + 6, cx + rx - 6, cy + ry - 6], 205, 250, fill=(28, 70, 50) if hit < 1 else G2); return L.dust(im, t, 16, 6, 60, 600, -8, (K[3], S[1]))
 
 # ---------------- 전선 = 안테나 / 마을 / 경보기 / 전화 ----------------
 HP = A("pole")["hz"][1] + 1
