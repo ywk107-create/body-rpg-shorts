@@ -310,3 +310,14 @@ def airbub(im, pts, t, cols=(Q[2], Q[3], CREAM[2])):
 def wet(spr, depth=.5):
     """물속 색으로: 따뜻한 빛을 줄이고 청록 쪽으로(외곽선은 유지)"""
     a = np.array(spr); f = a[..., :3].astype(np.float32); y = f.mean(-1, keepdims=True); g = f * (1 - depth) + depth * (y * np.array([.45, .92, .95]) + np.array([4, 16, 22])); a[..., :3] = np.clip(g, 0, 255); return Image.fromarray(a)
+
+# ---------------- 비행운 (MD112에서 추가) ----------------
+def contrail(im, p0, p1, w0, w1, t, sp=160.0, dens=1.0, u0=0.0, u1=1.0, seed=6, cols=(K[2], S[1], CREAM[1], CREAM[2]), sc=1.0, ragged=1.0, mask=None):
+    """엔진 p0에서 p1까지 곧게 뻗는 비행운: 굵기 w0→w1, 결이 뒤로 sp칸/초 흐름. u0~u1만 그림(양 끝은 뜯겨 사라짐), dens=짙기"""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]; Ln = math.hypot(dx, dy)
+    if Ln < 2 or dens <= 0: return im
+    c, s = dx / Ln, dy / Ln; a = (XS - p0[0]) * c + (YS - p0[1]) * s; b = -(XS - p0[0]) * s + (YS - p0[1]) * c; q = a / Ln; w = np.maximum(w0 + (w1 - w0) * np.clip(q, 0, 1.4), 1.2); sel = (q > u0 - .03) & (q < u1 + .03) & (np.abs(b) < w * 1.7)
+    if not sel.any(): return im
+    A, B, Wd, q = a[sel], b[sel], w[sel], q[sel]; f = lambda o: fbm((A - t * sp) / (13 * sc) + 200, (B + o) / (6 * sc) + 50, seed, 4) - .5
+    n = f(0); d = 1 - np.abs(B) / Wd + n * 1.5 * ragged; end = np.clip((q - u0) / .06, 0, 1) * np.clip((u1 - q) / .14, 0, 1); d = d - (1 - end) * 1.3; up = -1 if c < 0 else 1
+    lit = .52 - up * B / Wd * .42 + (n - f(3 * up)) * 1.5 + n * .5; bt = BT[sel]; on = (d > .12) & (np.clip(d * 2.2, 0, 1) * dens > bt); o = np.array(im); idx = np.where(sel); o[idx[0][on], idx[1][on]] = steps(np.clip(lit, 0, 1), cols, .5, bt)[on]; return Image.fromarray(o)
