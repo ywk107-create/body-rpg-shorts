@@ -67,13 +67,18 @@ class Proto:
         q = Matrix.Translation(loc) @ Matrix.Rotation(rot, 4, "Z") @ Matrix.Scale(k, 4)
         for d, w in s.m: o = bpy.data.objects.new(f"{d.name}_{s.n}", d); s.n += 1; o.matrix_world = q @ w; bpy.context.collection.objects.link(o)
 def render(name, k, out, spp=48):
-    """한 번만 만들어 3패스를 뽑는다(명암 → 재질 색 → 부품 색). k: cam, a(앵커), lights={층이름: [(위치, 세기, 반지름)]}(해 없이 등불만 켠 명암 → <샷><층>_lit), amb=주변광"""
+    """한 번만 만들어 3패스를 뽑는다(명암 → 재질 색 → 부품 색). k: cam, a(앵커), lights={층이름: [(위치, 세기, 반지름)]}(해 없이 등불만 켠 명암 → <샷><층>_lit), amb=주변광
+    k["anim"]=[(이름, fn)]: 한 번 만든 장면을 fn()으로 움직여 가며 여러 장(fn이 앵커 dict를 돌려줌)"""
+    if "anim" in k:
+        for n, fn in k["anim"]: a = fn(); upd(); render(n, {**{q: v for q, v in k.items() if q != "anim"}, "a": a}, out, spp)
+        return
     import assets_bpy as A, shutil
     sc = bpy.context.scene
     for l in [o for o in sc.objects if o.type == "LIGHT"]: bpy.data.objects.remove(l, do_unlink=True)
     w = sc.world; w.node_tree.links.clear(); bg = w.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (1, 1, 1, 1); bg.inputs["Strength"].default_value = k.get("amb", .16)
     bpy.ops.object.light_add(type="SUN"); s = bpy.context.object; s.rotation_euler = SC.SUN.to_track_quat("Z", "Y").to_euler(); s.data.energy = k.get("sun", 3.0); s.data.angle = R(.6)
     sc.cycles.samples = spp; sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0; vl = sc.view_layers[0]; vl.material_override = mat((.8, .8, .8), 1.0)
+    sc.render.engine = "CYCLES"; [bpy.data.objects.remove(o, do_unlink=True) for o in list(sc.objects) if o.type == "CAMERA"]
     cam, _ = A.camera(*k["cam"]); cam.data.clip_end = 20000; upd()
     def go(tag): sc.render.filepath = f"{out}/{name}{tag}.png"; bpy.ops.render.render(write_still=True)
     go("_lit")
@@ -92,4 +97,6 @@ def main(shots, spp=48):
     import assets_bpy as A
     A.RW, A.RH = 360, 640; A.ENGINE = "CYCLES"; out = os.path.abspath(sys.argv[-1]); os.makedirs(out, exist_ok=True)
     names = [n for q in sys.argv[-2].split(",") for n in (sorted(k for k in shots if k.startswith(q[:-1])) if q.endswith("*") else [q])]
-    for n in names: A.reset("day"); render(n, shots[n](), out, spp)
+    for n in names:
+        if n not in shots: continue
+        A.reset("day"); render(n, shots[n](), out, spp)

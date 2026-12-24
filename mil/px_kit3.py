@@ -17,7 +17,9 @@ def shifted(q, dx, dy):
 def pop(t, t0, d=.35, h=26): return max(0, int(round(h * .25 * (out_back(seg(t, t0, t0 + d)) - 1)))) if t < t0 + d else 0
 def tag(h, p, q, s):
     """p(그림 속 자리)에서 q(명판 자리)로 지시선"""
+    y = clamp(p[1], 90, 506); p = (clamp(p[0], 20, 290 if y > 284 else 338), y)                 # 지시선 끝도 앱 안전 영역 안으로
     d = ImageDraw.Draw(h); px.leader(d, [*p, q[0] + 8, q[1] + (0 if p[1] < q[1] else 14)], GOLD[1]); px.tag(h, q, s)
+def foam(im, pts, t, seed=5, r=7, dens=1.0): return L.foam(im, [(x, y, r * (.8 + .4 * ((i * 7) % 5) / 4)) for i, (x, y) in enumerate(pts)], t, seed, dens=dens)
 def lines(h, t, t0, small, large, c=GOLD[1], y=112, sc=2):
     """하늘에 얹는 두 줄: 작은 크림 줄 + 큰 금색 줄"""
     k = pop(t, t0); title(h, 180, y + k, small, CREAM[1], 1); return title(h, 180, y + 30 + k, large, c, sc)
