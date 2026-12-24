@@ -3,7 +3,7 @@
  "series": "최전방 지도",
  "sub": "DMZ 생태계",
  "title": "사람이 못 들어간 땅에 4,873종? DMZ 생태계",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md103.py",
  "dur": 34.0,
  "thumb": {
