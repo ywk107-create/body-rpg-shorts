@@ -3,7 +3,7 @@
  "series": "방어망 시뮬레이션",
  "sub": "장사정포요격체계",
  "title": "떨어지는 포탄 떼, 미사일로 막는다? 한국형 아이언돔 LAMD",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md113.py",
  "thumb": {
   "lines": [

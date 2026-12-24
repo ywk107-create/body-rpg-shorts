@@ -124,6 +124,7 @@ def s_mol(i):
     """공기 분자(원자 2개)"""
     r = empty("mo", (0, 0, 0)); [ball(f"a{s}", (s * .52, 0, 0), .78, "teal", r) for s in (-1, 1)]; torus("rg", (0, 0, 0), .56, .05, "sec", r, (0, R(90), 0)); r.rotation_euler = (R(20 * i), R(30 * i + 15), R(24 * i)); upd(); return dict(cam=((0, -20, 2), (0, 0, 0), 18), a=dict(c=Vector((0, 0, 0))))
 def s_scope():
+    import assets_px_fast as F; F.use(globals())
     """옛 오실로스코프: 둥근 화면·손잡이·통풍구, 나무 책상"""
     box("desk", (0, .4, -1.75), (9, 4.4, .3), m("bag"), bevel=.05)
     for k in range(4): box(f"dk{k}", (0, -1.1 + k * .85, -1.59), (9, .03, .02), m("dark"), bevel=0)
@@ -133,7 +134,20 @@ def s_scope():
     for i in range(7): box(f"vt{i}", (1.77, .1 + i * .28, .2), (.04, .12, 1.6), m("burnt"), bevel=0)
     tube("hd", [(-.9, .9, 1.55), (-.8, .9, 1.95), (.8, .9, 1.95), (.9, .9, 1.55)], .08, "sec"); tube("cable", [(-1.0, -.7, -1.02), (-1.3, -1.1, -1.3), (-2.0, -1.3, -1.56), (-3.4, -1.0, -1.56), (-4.4, -.2, -1.56)], .05, "burnt")
     box("bk", (2.9, -.2, -1.42), (1.3, 1.0, .22), m("red"), rot=(0, 0, R(14)), bevel=.02); box("bk2", (2.85, -.15, -1.22), (1.2, .95, .18), m("navy"), rot=(0, 0, R(-6)), bevel=.02); cyl("mug", (-2.6, -.4, -1.32), .26, .55, m("white"), verts=18); torus("mh", (-2.9, -.4, -1.3), .16, .04, "white", rot=(R(90), 0, 0))
-    a = dict(c=Vector((0, -.77, .42)), r=Vector((.9, -.77, .42)), t=Vector((0, -.77, 1.32))); return dict(cam=((1.1, -10, 1.6), (.05, 0, -.1), 47), a=a, lights={"F": [(Vector((0, -2.0, .5)), 90, .3)]}, amb=.10, sun=2.2)
+    # 관측실: 뒤 벽과 계기 선반 둘, 갓등 하나, 책상 서랍·공책·헤드폰·의자 등받이
+    box("ww", (0, 5.0, 0), (22, .2, 18), m("navy"), bevel=0); [box(f"wp{q}", (-9 + q * 1.8, 4.88, 0), (.07, .06, 18), m("dark"), bevel=0) for q in range(11)]; [rod(f"cd{q}", (-11, 4.7, 3.0 + q * .24), (11, 4.7, 3.0 + q * .24), .07, ("steel", "copper")[q]) for q in range(2)]; rn = random.Random(4)
+    for s, x in ((0, -3.55), (1, 3.75)):
+        box(f"rk{s}", (x, 3.7, .4), (3.0, 1.6, 5.2), m("dark"), bevel=.04)
+        for u in range(4):
+            z = -1.45 + u * 1.24; box(f"un{s}{u}", (x, 2.86, z), (2.75, .12, 1.12), m(("conc", "teal", "steel", "brick")[(u + s) % 4]), bevel=.03); [cyl(f"us{s}{u}{q}", (x + (q % 2 * 2 - 1) * 1.28, 2.78, z + (q // 2 * 2 - 1) * .46), .05, .05, m("dark"), "Y", verts=8) for q in range(4)]
+            if (u + s) % 3 == 0: [(cyl(f"dl{s}{u}{q}", (x - .85 + q * .85, 2.76, z + .12), .34, .10, m("dark"), "Y", verts=24), cyl(f"df{s}{u}{q}", (x - .85 + q * .85, 2.70, z + .12), .28, .05, m("white"), "Y", verts=24), rod(f"dn{s}{u}{q}", (x - .85 + q * .85, 2.66, z + .02), (x - .98 + q * .85 + .12 * q, 2.66, z + .32), .02, "red", verts=5)) for q in range(3)]
+            elif (u + s) % 3 == 1: [(cyl(f"rl{s}{u}{q}", (x - .66 + q * 1.32, 2.72, z), .48, .10, m("burnt"), "Y", verts=28), cyl(f"rh{s}{u}{q}", (x - .66 + q * 1.32, 2.66, z), .20, .06, m("white"), "Y", verts=18)) for q in range(2)]; rod(f"tp{s}{u}", (x - .66, 2.66, z - .47), (x + .66, 2.66, z - .47), .02, "burnt", verts=5)
+            else: [box(f"sw{s}{u}{q}", (x - 1.05 + (q % 8) * .3, 2.76, z + .24 - (q // 8) * .42), (.12, .08, .20), m(rn.choice(("lamp", "red", "white", "dark", "lamp"))), bevel=0) for q in range(16)]
+    o = lathe("lsh", [(0, .14), (.30, .26), (.80, .80), (.84, .80)], "red", None, n=26, caps=False); o.rotation_euler = (0, R(90), 0); o.location = (-2.35, .6, 3.05); ball("lbb", (-2.35, .6, 2.25), .24, "lamp"); rod("lwr", (-2.35, .6, 3.0), (-2.35, .6, 9), .035, "dark")
+    box("dfr", (0, -1.72, -3.4), (9, .2, 3.0), m("brick"), bevel=0); [(box(f"dw{q}", (-3 + q * 2.0, -1.86, -2.75), (1.8, .10, 1.1), m("copper"), bevel=.04), box(f"dh{q}", (-3 + q * 2.0, -1.96, -2.7), (.5, .08, .10), m("steel"), bevel=.02)) for q in range(4)]
+    prism("nb", [(-2.55, -1.55, -1.585), (-1.25, -1.45, -1.585), (-1.35, -.62, -1.585), (-2.6, -.75, -1.585)], (0, 0, .07), "white"); rod("pen", (-1.75, -1.25, -1.47), (-1.05, -1.0, -1.47), .035, "expl", verts=6); torus("hp", (1.75, -1.15, -1.50), .34, .06, "dark"); [cyl(f"he{s}", (1.75 + s * .34, -1.2, -1.46), .17, .16, m("dark"), verts=16) for s in (-1, 1)]
+    rod("ch0", (-.2, -4.2, -2.55), (3.0, -4.2, -2.45), .16, "bag"); [rod(f"ch{q + 1}", (.1 + q * .65, -4.2, -2.6), (.15 + q * .62, -4.1, -6), .09, "bag") for q in range(5)]
+    a = dict(c=Vector((0, -.77, .42)), r=Vector((.9, -.77, .42)), t=Vector((0, -.77, 1.32))); return dict(cam=((1.1, -10, 1.9), (.0, 0, .15), 34), a=a, lights={"F": [(Vector((0, -2.0, .5)), 90, .3)], "G": [(Vector((-2.35, .1, 1.9)), 420, .3), (Vector((-1.5, -3.5, 4)), 160, .6)]}, amb=.12, sun=1.6)
 def s_phone():
     """다이얼 전화기와 창가 탁자"""
     box("tb", (0, .5, -.95), (9, 4.2, .28), m("bag"), bevel=.05); [box(f"tk{k}", (0, -1.2 + k * .8, -.80), (9, .03, .02), m("dark"), bevel=0) for k in range(5)]
