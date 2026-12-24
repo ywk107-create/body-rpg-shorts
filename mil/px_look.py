@@ -161,6 +161,52 @@ def title(im, x, y, s, c=CREAM[2], scale=2, f=FB22, w=2):
         for dy in range(-w, w + 3): im.paste(INK, (x0 + dx, y0 + dy), m)
     im.paste(c, (x0, y0), m); return x0, y0, x0 + m.width, y0 + m.height
 
+# ======== 밤 장면(MD124에서 추가): 달빛 층(night)과 불빛 층(<샷>F)을 섞어 점화 순간 주변이 물든다 ========
+NMAP = {E[0]: K[0], E[1]: K[1], E[2]: K[2], O[0]: K[0], O[1]: O[0], O[2]: O[1], S[1]: K[2], CREAM[1]: S[1], CREAM[2]: CREAM[1], K[1]: K[0], K[2]: K[1], K[3]: K[2], K[4]: K[3], K[5]: S[1]}
+def night(rgba):
+    """노을 색 도트를 달밤 색으로 한 단계씩 내린다"""
+    a = np.array(rgba); o = a.copy()
+    for c, n in NMAP.items(): o[(a[..., :3] == c).all(-1), :3] = n
+    return Image.fromarray(o)
+
+def night_sky(hz, seed=3, drift=0.0, moon=(300, 236, 15), stars=90, t=0.0):
+    """달밤 하늘: 별·구름 결·달무리(단계), 지평선만 희미하게 붉다"""
+    v = np.clip(YS / hz, 0, 1.2); n = fbm((XS + drift) / 95, YS / 13, seed); q = np.hypot(XS - moon[0], YS - moon[1]) if moon else XS * 0 + 999
+    base = .16 + .34 * v ** 3 + .42 * np.exp(-(q / 62) ** 2) + .10 * (n - .5); a = steps(base, K[:3], .5); rn = random.Random(seed)
+    for i in range(stars):
+        x, y = rn.randrange(W), int(rn.randrange(4, max(5, int(hz) - 24)) ** 1.0); on = math.sin(t * rn.uniform(1.5, 4) + i) > -.55; a[y, x] = (S[1], CREAM[1], K[2])[i % 3] if on else K[1]
+    cl = np.clip((n - .54) * 5, 0, 1) * (v > .10); up = np.clip(.18 + .30 * v + .75 * np.exp(-(q / 80) ** 2) + np.where(fbm((XS + drift + 3) / 95, (YS - 3) / 13, seed) < n, .16, -.10), 0, 1)
+    m = cl > BT + .05; a[m] = steps(up, (K[0], K[1], K[2], S[1]), .45)[m]
+    if moon:
+        d = q < moon[2]; a[d] = steps(np.clip(.95 - ((XS - moon[0] + 5) ** 2 + (YS - moon[1] - 4) ** 2) ** .5 / moon[2] * .25 + (fbm(XS / 5, YS / 5, 9) - .5) * .7, 0, 1), (S[1], CREAM[1], CREAM[2]), .4)[d]
+        veil = d & (cl > .55 + BT * .4); a[veil] = K[2]
+    h = np.clip((v - .86) / .14, 0, 1) * .42; a[(h > BT) & (YS < hz)] = K[3] if not moon else K[2]; a[YS >= hz] = K[0]; return Image.fromarray(a)
+
+def firelight(im, day, lit, k, mask=None):
+    """im(밤 그림) 위에 불빛에 드러난 색을 얹는다. day=toon3(<샷>F)의 RGBA, lit=그 밝기 배열, k=세기(0~1.5, 깜박임)"""
+    if k <= 0: return im
+    d = np.asarray(day); ob = d[..., 3] > 0 if mask is None else mask & (d[..., 3] > 0); q = np.clip(lit, 0, 1.2) * k; a = np.array(im); m = ob & (q > .10 + BT * .42); a[m] = d[..., :3][m]
+    ink = (d[..., :3] == INK).all(-1); a[m & ~ink & (q > .66 + BT * .5)] = K[4]; a[m & ~ink & (q > .98 + BT * .5)] = K[5]; return Image.fromarray(a)
+
+SEA = ((14, 24, 34), (26, 48, 62), (52, 88, 98))
+def under(im, hy, t, glow=0.0, gx=180):
+    """물속: 깊을수록 어두운 3단 + 비스듬한 빛줄기 + 수면 물결(밝은 마루). glow=수면에 번지는 불빛"""
+    wv = hy + 2.4 * np.sin(XS[0] / 17 + t * 1.6) + 1.6 * np.sin(XS[0] / 7.3 - t * 2.3); u = YS - wv[None]; dp = np.clip(u / (H - hy), 0, 1)
+    ray = np.clip(np.sin((XS + u * .55) / 23 + math.sin(t * .3) + 3 * fbm((XS + u * .55) / 60, XS * 0 + t * .12, 4)) - .15, 0, 1) * (1 - dp) ** 1.6
+    v = .62 * (1 - dp) ** 1.5 + .34 * ray + .16 * (fbm(XS / 30 + t * .1, YS / 11, 7) - .5); im = put(im, steps(np.clip(v, 0, 1), SEA, .6), u >= 0); far = (u < 0) & (u > -16)
+    crest = (u >= 0) & (u < 2 + 2 * (fbm(XS / 9 + t * .5, XS * 0, 5) > .5)); im = put(im, CREAM[1], crest); im = put(im, S[1], (u >= 3) & (u < 5) & (BT < .5))
+    if glow > 0: q = glow * (1 - np.abs(XS - gx) / 150) * np.clip(1 - u / 60, 0, 1); im = put(im, K[4], (u >= 0) & (q * .9 > BT + .1)); im = put(im, K[5], (u >= 0) & (u < 6) & (q > BT + .25))
+    return im
+
+def bubbles(im, t, x, y0, y1, n=26, w=16, seed=4, sp=60, cols=(CREAM[1], S[1], SEA[2])):
+    """솟는 거품: y0(아래)→y1(위)로 흔들리며 올라간다"""
+    d = ImageDraw.Draw(im); rn = random.Random(seed)
+    for i in range(n):
+        p = (t * sp * rn.uniform(.7, 1.4) / max(1, y0 - y1) + rn.random()) % 1; r = rn.choice((1, 1, 2, 3)); X = x + rn.uniform(-w, w) * (.5 + p * .7) + 3 * math.sin(t * 5 + i); Y = y0 + (y1 - y0) * p; c = cols[i % 3]
+        if r == 1: d.point((X, Y), fill=c)
+        else: d.ellipse([X - r, Y - r, X + r, Y + r], outline=c); d.point((X + 1, Y - 1), fill=CREAM[2])
+    return im
+
 # ---------------- 구름바다 (MD101에서 추가) ----------------
 from functools import lru_cache as _lru
 @_lru(48)
