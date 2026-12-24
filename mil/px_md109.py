@@ -1,332 +1,119 @@
-"""MD109 K2 vs M4 vs AK-74 (픽셀 v2, 34초, 비교·랭킹) → out/MD109/MD109.mp4 + contact.png
-사용: python mil/px_md109.py [--preview]
-흐름: 0초 총기 거치대의 세 소총 + 간판(?) → 탄 세 발이 떨어지며 5.56 / 5.56 / 5.45 → AK-74에 '1974' 도장
-→ 작업대의 M4 가스 구멍으로 줌인 → 단면: M4는 가스가 관을 타고 노리쇠를 직접 민다 / K2는 가스가 피스톤을 밀고 피스톤이 노리쇠를 민다
-→ AK-74도 피스톤 → K2는 M16A1을 대신하려고 국방과학연구소가 개발 → 비교판 + 질문.
-사실: 탄(위드뉴스·modernfirearms·FirearmBlog / American Rifleman·위키 / Small Arms Survey·American Rifleman·Forces News),
-'74'=1974년 채택(Forces News·modernfirearms), M4 직접 가스(American Rifleman 'Specs of MilSpec'·위드뉴스·위키),
-K2 장행정 가스피스톤(세계일보·위드뉴스·modernfirearms·FirearmBlog), AK-74 장행정 가스피스톤(American Rifleman·위드뉴스),
-K2는 M16A1 대체·국방과학연구소 개발(세계일보·위드뉴스·modernfirearms). 무게·길이·채택 연도는 출처·형식마다 달라 뺌.
-장비 단순화 2D(px.sprite). 분해·개조 방법은 다루지 않는다(작동 원리만 개략). 간판·칩은 카메라 뒤 고정층."""
-import math, os, sys
+"""MD109 K2 vs M4 vs AK-74 (비교·랭킹, 픽셀 v3 재제작, 34초) → out/MD109/MD109.mp4 + contact.png
+사용: python mil/px_md109.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_rifle.py → out/px3_md109)
+흐름: 공구판에 걸린 소총 3정, 작업등이 차례로 비춤 → 작업대의 탄 세 발(5.56·5.56·5.45) → AK-74(1974년) → M4 가스 구멍으로 줌인
+→ 단면: 가스가 관을 타고 노리쇠를 직접 민다 / 가스가 피스톤을, 피스톤이 노리쇠를 민다(끊기지 않는 슬로 모션) → AK-74도 피스톤
+→ M16A1 → K2(국방과학연구소) → 공구판에서 한눈에 비교 → 질문.
+사실은 대본 sources에서 2곳 이상 일치한 것만. 겉모습은 개략, 단면은 작동 순서만 보이는 개념도(분해·개조 방법·치수 없음)."""
+import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import numpy as np
-from PIL import Image, ImageDraw
-import px
-from px import (W, H, S, INK, NIGHT, STEEL, CREAM, GOLD, DECKR, OLIVE, panel, screw, text, big, sign, tag, leader,
-                seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, burst, draw_parts, smoke, star, oval_shadow, sprite)
-FPS, T = 30, 34.0
-OUT = "out/MD109"
-WOOD = ((64, 34, 20), (112, 62, 34), (160, 100, 58))
-RED = ((110, 26, 22), (190, 44, 34), (236, 96, 72))
-POLY = DECKR
-_YS, _XS = np.mgrid[0:H, 0:W]
+from px_kit3 import *
+px.SAFE = True
+D = "out/px3_md109"; ep = Ep("MD109", 34.0, D); A = ep.anc
+NAME = ("K2", "M4", "AK-74")
+@lru_cache(None)
+def room(n, k=.5, dim=.0):
+    im = ep.over(Image.new("RGB", (W, H), K[0]), n, grime=.05); im = L.night(im.convert("RGBA")).convert("RGB"); return im
+def lit(n, k, mask=None): s, _, _, _ = ep.spr(n, grime=.05); return L.firelight(room(n).copy(), s, ep.spr(n + "F", grime=.05)[3], k, mask)
+@lru_cache(None)
+def litc(n, k): return lit(n, k)
+def glow(im, n, t):
+    """등갓 아래 빛줄기 + 떠다니는 먼지"""
+    m = ep.spr(n, grime=.05)[2] == "lamp"; im = put(im, CREAM[2], m); ys, xs = np.where(m)
+    if len(xs) and n != "rack": cx = xs.mean(); y0 = ys.max(); w = 24 + (YS - y0) * .5; im = put(im, K[5], (YS > y0) & (np.abs(XS - cx) < w) & (.13 * (1 - (YS - y0) / 420) > BT) & ~np.isin(ep.spr(n, grime=.05)[2], ("dark", "steel", "copper", "expl")))
+    return L.dust(L.dust(im, t, 40, 5, 120, 460, -8, (K[4], K[5], CREAM[1])), t * 1.4, 26, 9, 200, 560, 9, (K[5], CREAM[2], K[4]))
+def band(y0, y1): return (YS >= y0) & (YS < y1)
+R0 = A("rack"); RY = [R0[f"c{q}"][1] for q in range(3)]
+def rack(t, hot=None, alt=False):
+    """공구판: hot=비출 총 번호들(나머지는 어둡게)"""
+    im = room("rack").copy(); full = litc("rack", .55); h = (RY[1] - RY[0]) / 2
+    for q in range(3):
+        on = hot is None or q in hot; m = band(RY[q] - h if q else 0, RY[q] + h if q < 2 else H); a = np.array(im); b = np.asarray(full); mm = m & (BT < (1.1 if on else .28)); a[mm] = b[mm]; im = Image.fromarray(a)
+    s, m, cls, _ = ep.spr("rack", grime=.05); w = (XS + YS * .5 - t * 150) % 420; im = put(im, CREAM[2], m & np.isin(cls, ("steel", "dark", "copper")) & (w < 14) & (BT < .40)); return glow(im, "rack", t)
+def hook(t): k = int(t / .85) if t < 2.4 else 2; return rack(t, None if t < .15 else (min(2, k),) if t < 2.3 else (2,))
+def ammo(t):
+    im = litc("ammo", .55).copy(); s, m, cls, _ = ep.spr("ammo", grime=.05); a = A("ammo"); w = (XS + YS * .4 - t * 110) % 260; im = put(im, CREAM[2], m & np.isin(cls, ("expl", "copper")) & (w < 9) & (BT < .7))
+    if t > 3.9: x, y = a["b2"]; d = ImageDraw.Draw(im); q = 34 + 3 * math.sin(t * 6); px.brackets(d, [x - q, y - 120, x + q, y + 62], L.RED, 9, 0)
+    return glow(im, "ammo", t)
+def one(n, sp=120):
+    def f(t):
+        im = litc(n, .55).copy(); s, m, cls, _ = ep.spr(n, grime=.05); w = (XS + YS * .5 - t * sp) % 380; im = put(im, CREAM[2], m & np.isin(cls, ("steel", "dark", "copper", "burnt")) & (w < 12) & (YS < 430) & (BT < .42)); return glow(im, n, t)
+    return f
+ak, m4, k2, m16 = one("ak"), one("m4"), one("k2"), one("m16")
+def gasin(t):
+    im = m4(t); x, y = A("m4")["gas"]; d = ImageDraw.Draw(im); q = 18 + 3 * math.sin(t * 8); px.brackets(d, [x - q, y - q, x + q, y + q], GOLD[1], 7, 0); return im
+# ---------------- 단면 ----------------
+S0 = A("shM"); PX_ = S0["bolt"][0]; U = (S0["muz"][0] - S0["cham"][0]) / 4.6                          # 1단위 = U 픽셀
+@lru_cache(None)
+def table():
+    """단면 뒤: 어두운 도면판"""
+    im = ep.over(Image.new("RGB", (W, H), K[0]), "wall", grime=.05, night=True); dl = ep.spr("wallF", grime=.05); return L.firelight(im, dl[0], dl[3], .11)
+CY = 4.0
+def cyc(t, t0):
+    """한 발의 느린 주기: 탄 위치, 가스 앞머리(0~1), 뭉치가 물러난 정도(0~1)"""
+    f = (t - t0) % CY; b = seg(f, .25, 1.35); g = seg(f, 1.0, 2.0); c = in_out(seg(f, 1.75, 2.75)) * (1 - in_out(seg(f, 3.1, 3.9))); return f, b, g, c
+GC = (K[3], K[4], K[5], CREAM[2])
+def gas(im, x0, x1, y0, y1, t, k, seed=3):
+    """칸(x0~x1, y0~y1)을 채우는 뜨거운 가스"""
+    if k <= .03 or x1 - x0 < 2: return im
+    n = L.flow(-t * 60, 13, 7, seed); m = (XS >= x0) & (XS < x1) & (YS >= y0) & (YS < y1) & (n * .8 + .35 * k + .1 > BT * .7 + .25); return put(im, L.steps(np.clip(n * .8 + .25 * k, 0, 1), GC, .5), m)
+def section(t, t0, pist):
+    f, b, g, c = cyc(t, t0); im = table().copy(); sh, ca = ("shK", "caK") if pist else ("shM", "caM"); dy = 26; pt, p2, cy, key, tb = S0["port"], S0["port2"], S0["cham"][1] + dy, S0["key"], S0["tube"][1] + dy; r = .15 * U; mv = -1.55 * U * c; mz = S0["muz"][0]; bx = S0["cham"][0] - 6 + b * (mz + 90 - S0["cham"][0]); hot = 1 - seg(f, 2.0, 3.0)
+    im = ep.over(im, sh, 0, dy, grime=.04); s, m, cls, _ = ep.spr(sh, grime=.04); im = L.hatch(im, shifted(m & (cls == "sec"), 0, dy), S[1], 1, 6)
+    if 0 < b: im = gas(im, S0["cham"][0] - 4, min(bx, mz + 4), cy - r, cy + r + 1, t, hot, 3)           # 총열 속 가스
+    if b < .97: q = A("blt"); im = ep.over(im, "blt", bx - q["c"][0], dy, grime=0)
+    if g > 0:                                                                                 # 구멍 → 위쪽 관
+        up = seg(g, 0, .25); im = gas(im, pt[0] - 7, pt[0] + 7, cy - r - (cy - r - tb) * up, cy - r + 2, t, hot, 5); end = A(ca)["pist"][0] + mv if pist else A(ca)["key"][0] + mv + 34; x1 = pt[0] + 8; x0 = x1 - (x1 - end) * seg(g, .2, .75); h = .22 * U if pist else .07 * U; im = gas(im, x0, x1 + (8 if pist else 0), tb - h, tb + h + 1, t, hot, 7)
+    im = ep.over(im, ca, mv, dy, grime=.04); d = ImageDraw.Draw(im); hit = seg(g, .7, .8) * (1 - seg(f, 2.2, 2.7))
+    if hit > 0: x, y = (A(ca)["pist"] if pist else A(ca)["key"]); im = L.light_splash(im, ep.mask(ca, mv, dy, grime=.04), x + mv, y + dy, 46, K[4], CREAM[2], .8 * hit); px.star(ImageDraw.Draw(im), x + mv + 6, y + dy, 9)
+    if b > .8 and f < 2.1: im = fire(im, [(mz + 6 + 9 * q, cy, max(2, (11 - 1.6 * q) * (1 - seg(f, 1.3, 2.1)))) for q in range(5)], 3, 8, t=t * 4)
+    if 0 < c and f < 2.9:                                                                     # 뒤로 미는 화살표
+        for q in range(3): x = A(ca)["c"][0] + mv - 10 - ((t * 60 + q * 22) % 66); y = cy + .80 * U + 44; d = ImageDraw.Draw(im); d.polygon([(x + 8, y - 9), (x - 6, y), (x + 8, y + 9), (x + 2, y)], fill=(GOLD[1], CREAM[2], GOLD[0])[q], outline=INK)
+    return L.dust(im, t, 30, 6, 140, 560, -14, (K[4], K[5], CREAM[1]))
+def born(t): return m16(t) if t < 23.3 else k2(t)
 
-def paste(im, spr, x, y): im.paste(spr, (int(x), int(y)), spr); return im
-
-# ---------------- 소총 스프라이트 (옆모습, 총구 오른쪽, 표식 없음, 개략) ----------------
-def rifle(kind, k=1.0):
-    P = lambda pts: [(x * k, y * k) for x, y in pts]
-    R = lambda b: ("r", tuple(int(v * k) for v in b))
-    if kind == "M4":
-        parts = [(P([(4, 30), (50, 30), (50, 42), (42, 60), (4, 60)]), POLY), (R((46, 33, 86, 41)), STEEL),
-                 (P([(84, 30), (150, 30), (150, 46), (84, 46)]), STEEL), (P([(96, 46), (110, 46), (104, 76), (90, 74)]), POLY),
-                 (P([(126, 46), (146, 46), (150, 86), (130, 88)]), STEEL), (R((80, 20, 162, 32)), STEEL), (R((82, 15, 160, 20)), POLY),
-                 (P([(160, 20), (232, 20), (232, 42), (160, 42)]), POLY), (P([(225, 4), (231, 4), (235, 26), (221, 26)]), STEEL),
-                 (R((232, 30, 296, 36)), STEEL), (R((292, 27, 310, 39)), STEEL)]
-    elif kind == "K2":
-        parts = [(P([(4, 26), (60, 30), (60, 50), (4, 64)]), POLY), (R((58, 22, 172, 44)), STEEL), (R((72, 13, 92, 22)), STEEL),
-                 (P([(86, 44), (100, 44), (94, 74), (80, 72)]), POLY), (P([(120, 44), (140, 44), (148, 84), (128, 86)]), STEEL),
-                 (P([(172, 22), (250, 22), (250, 42), (172, 42)]), POLY), (R((250, 22, 270, 30)), STEEL),
-                 (P([(262, 4), (268, 4), (270, 24), (258, 24)]), STEEL), (R((250, 32, 306, 38)), STEEL), (R((302, 27, 322, 41)), STEEL)]
-    else:  # AK-74
-        parts = [(P([(4, 32), (72, 26), (72, 44), (4, 66)]), WOOD), (R((70, 24, 172, 44)), STEEL), (R((80, 17, 172, 25)), STEEL),
-                 (P([(88, 44), (102, 44), (96, 74), (82, 72)]), WOOD), (P([(120, 44), (142, 44), (162, 86), (138, 92)]), WOOD),
-                 (R((172, 30, 234, 46)), WOOD), (R((172, 20, 240, 30)), STEEL), (R((174, 20, 226, 29)), WOOD),
-                 (R((234, 17, 248, 33)), STEEL), (P([(258, 8), (264, 8), (266, 30), (256, 30)]), STEEL),
-                 (R((240, 32, 292, 38)), STEEL), (R((288, 27, 318, 41)), STEEL)]
-    spr = sprite(int(330 * k), int(96 * k), parts, sh=max(2, int(4 * k)))
-    d = ImageDraw.Draw(spr)
-    if kind != "AK":  # 손잡이 덮개 숨구멍
-        x0 = 166 if kind == "M4" else 178
-        for i in range(6): d.rectangle([int((x0 + i * 10) * k), int(28 * k), int((x0 + i * 10 + 4) * k), int(34 * k)], fill=INK + (255,))
-    return spr
-RIF = {k: rifle(k) for k in ("K2", "M4", "AK")}
-NAME = {"K2": "K2", "M4": "M4", "AK": "AK-74"}
-
-def cartridge(h=70, slim=False):
-    """세운 탄 한 발: 황동 탄피 + 목 + 탄두. slim=True면 탄두가 가늘고 길다(5.45 개략)"""
-    w = 16; bw = 5 if slim else 7; bl = int(h * (0.40 if slim else 0.33)); ch = h - bl
-    parts = [(("r", (1, h - ch, w - 2, h - 1)), GOLD), ([(1, h - ch), (w // 2 - bw // 2 - 1, h - ch - 6), (w // 2 + bw // 2 + 1, h - ch - 6), (w - 2, h - ch)], GOLD),
-             ([(w // 2 - bw // 2, h - ch - 5), (w // 2 - bw // 2, 6), (w // 2, 0), (w // 2 + bw // 2, 6), (w // 2 + bw // 2, h - ch - 5)], WOOD)]
-    spr = sprite(w + 2, h + 2, parts, sh=2); d = ImageDraw.Draw(spr); d.line([2, h - 6, w - 3, h - 6], fill=GOLD[0] + (255,))
-    return spr
-C556, C545 = cartridge(84), cartridge(84, slim=True)
-
-# ---------------- 배경: 병기고 ----------------
-def armory(seed=3):
-    im = px.canvas(NIGHT[0]); im = px.dither(im, [0, 0, W, 470], NIGHT[1], 0.5); d = ImageDraw.Draw(im)
-    for y in range(40, 470, 24):  # 타공판 구멍
-        for x in range(12 + (y // 24 % 2) * 12, W, 24): d.point((x, y), fill=INK)
-    for x in (0, 120, 240): d.line([x, 0, x, 470], fill=INK)
-    d.rectangle([0, 470, W, H], fill=WOOD[0]); im = px.dither(im, [0, 470, W, 500], WOOD[1], 0.4); d = ImageDraw.Draw(im)
-    d.line([0, 470, W, 470], fill=INK); d.line([0, 472, W, 472], fill=WOOD[2])
-    for y in range(500, H, 18): d.line([0, y, W, y], fill=INK if y % 36 else WOOD[1])   # 바닥 널
-    # 천장 등(흔들리지 않는 갓등 2개)
-    for x in (90, 270):
-        d.line([x, 0, x, 26], fill=STEEL[0]); d.polygon([(x - 20, 40), (x - 8, 26), (x + 8, 26), (x + 20, 40)], fill=STEEL[1], outline=INK)
-        d.rectangle([x - 6, 40, x + 6, 44], fill=GOLD[2], outline=INK); im = px.dither(im, [x - 50, 44, x + 50, 140], GOLD[0], 0.08); d = ImageDraw.Draw(im)
-    return im
-
-def rack(im, t, highlight=None):
-    """총기 거치대(세로 막대 3쌍)에 세 소총을 옆으로 걸어 둠: 위 K2, 가운데 M4, 아래 AK-74"""
-    d = ImageDraw.Draw(im)
-    panel(d, [16, 150, 26, 470], STEEL); panel(d, [334, 150, 344, 470], STEEL)
-    for i, kd in enumerate(("K2", "M4", "AK")):
-        y = 176 + i * 98; panel(d, [10, y + 58, 350, y + 64], STEEL)
-        for hx in (60, 280): panel(d, [hx, y + 40, hx + 8, y + 64], STEEL)
-        im = px.dither(im, [24, y + 66, 336, y + 74], INK, 0.5)
-        im = paste(im, RIF[kd], 14, y - 6); d = ImageDraw.Draw(im)
-        lb = [292, y + 66, 346, y + 82]; panel(d, lb, CREAM if highlight in (None, kd) else NIGHT); screw(d, lb[0] + 4, lb[1] + 4)
-        text(d, (319, y + 68), NAME[kd], INK if highlight in (None, kd) else NIGHT[2], px.FB11, "mt")
-    return im
-
-def fg_bench(im, t, y=556):
-    """전경: 화면 아래를 가로지르는 작업대 모서리(크게 잘림) + 탄통·기름병·꽂을대"""
-    d = ImageDraw.Draw(im)
-    d.polygon([(0, y), (W, y - 10), (W, H), (0, H)], fill=WOOD[1], outline=INK); d.line([0, y + 2, W, y - 8], fill=WOOD[2])
-    im = px.dither(im, [0, y + 16, W, H], WOOD[0], 0.5); d = ImageDraw.Draw(im)
-    box = sprite(90, 56, [(("r", (0, 10, 88, 54)), POLY), (("r", (4, 0, 84, 12)), POLY)], sh=4); im = paste(im, box, -18, y - 40)
-    d = ImageDraw.Draw(im); d.rectangle([10, y - 24, 40, y - 14], fill=CREAM[1], outline=INK); text(d, (25, y - 25), "5.56", INK, px.F11, "mt")
-    can = sprite(30, 50, [(("r", (2, 12, 27, 48)), RED), (("r", (10, 0, 18, 13)), STEEL)], sh=3); im = paste(im, can, 304, y - 54)
-    d = ImageDraw.Draw(im); d.line([100, y - 4, 280, y - 22], fill=STEEL[2], width=3); d.line([100, y - 3, 280, y - 21], fill=INK)
-    return im
-
-# ---------------- 1) 0~5.2초: 거치대 세 소총 + 탄 세 발 ----------------
-BG = armory()
-DROP = 1.4
-def hook(t):
-    ts = step(t); hl = "AK" if ts >= 2.6 else None
-    im = rack(BG.copy(), t, hl); d = ImageDraw.Draw(im)
-    if ts >= DROP:  # 탄 세 발이 받침 위로 떨어짐(12fps, overshoot·squash)
-        for i, kd in enumerate(("K2", "M4", "AK")):
-            t0 = DROP + i * 0.18; u = seg(ts, t0, t0 + 0.35); y = 380 - 300 * (1 - out_back(u, 2.0)) if u < 1 else 380
-            if ts < t0: continue
-            x = 80 + i * 100; im = oval_shadow(im, x + 9, 470, 14, 4, 0.7)
-            c = C545 if kd == "AK" else C556; sq = 0.86 if t0 + 0.3 <= ts < t0 + 0.42 else 1.0
-            c2 = c.resize((c.width, int(c.height * sq)), Image.NEAREST); im = paste(im, c2, x, 470 - c2.height); d = ImageDraw.Draw(im)
-            if t0 + 0.3 <= t < t0 + 0.4: star(d, x + 9, 468, 12, GOLD)
-            pc = [400, 470, 34, 16]; panel(d, [x - 10, 474, x + 28, 490], RED if (kd == "AK" and ts >= 2.6) else CREAM)
-            text(d, (x + 9, 476), "5.45" if kd == "AK" else "5.56", INK, px.FB11, "mt")
-    if ts >= 2.6:
-        d = ImageDraw.Draw(im); leader(d, [289, 430, 300, 360], RED[1]); tag(im, (346, 344), "탄이 다르다", ramp=RED, anchor="r")
-    return fg_bench(im, t)
-
-def ov_hook(o, t):
-    ts = step(t); y = int(-6 * (1 - out_back(seg(ts, 0.0, 0.3))))
-    s = sign(o, [70, 14 + y, 290, 120 + y], "셋 중 탄이 다른 하나")
-    if ts < DROP + 0.4: big(o, (180, 80 + y), "?", CREAM[0], scale=3)
-    else:
-        big(o, (180, 80 + y), "5.45", RED[1] if ts >= 2.6 else CREAM[0], scale=2)
-        text(s, (248, 92 + y), "mm", INK, px.FB11)
-    if ts >= 3.4: chip(o, (W - 14, 128), "K2·M4 = 5.56mm", ramp=STEEL, anchor="r")
-
-# ---------------- 2) 5.2~8.4초: AK-74 클로즈업 + 1974 도장 ----------------
-STAMP = 6.0
-AKBIG = rifle("AK", 1.05)
-def ak_close(t):
-    im = armory(7); d = ImageDraw.Draw(im); ts = step(t)
-    panel(d, [0, 330, W, 352], STEEL); im = px.dither(im, [0, 352, W, 362], INK, 0.6)
-    im = paste(im, AKBIG, 8, 250); d = ImageDraw.Draw(im)
-    if ts >= 6.5: leader(d, [120, 290, 90, 190], GOLD[1]); tag(im, (30, 174), "5.45×39mm")
-    if ts >= 7.0: d = ImageDraw.Draw(im); leader(d, [176, 300, 250, 420], GOLD[1]); tag(im, (190, 420), "1974년형")
-    if ts >= STAMP:  # 도장이 쾅
-        k = out_back(seg(ts, STAMP, STAMP + 0.25), 3.0); sc = 1.7 - 0.7 * k; sq = 0.75 if STAMP <= ts < STAMP + 0.17 else 1.0
-        w_, h_ = int(130 * sc), int(50 * sc * sq); stp = sprite(w_ + 2, h_ + 2, [(("r", (0, 0, w_, h_)), RED)], sh=3).rotate(-7, expand=True)
-        im = paste(im, stp, 250 - stp.width // 2, 510 - stp.height // 2); d = ImageDraw.Draw(im)
-        if sc < 1.05: big(im, (250, 510), "1974", CREAM[2], scale=1)
-        if STAMP <= t < STAMP + 0.15: star(d, 250, 510, 40, RED)
-    return fg_bench(im, t, 580)
-
-def ov_ak(o, t):
-    ts = step(t); y = int(-150 + 150 * out_back(seg(ts, 5.2, 5.6)))
-    s = sign(o, [14, 14 + y, 346, 110 + y], "AK-74의 74")
-    if ts >= STAMP: big(o, (180, 74 + y), "1974년", GOLD[1], scale=2)
-    else: big(o, (180, 74 + y), "74 = ?", CREAM[0], scale=2)
-    if ts >= 6.6: chip(o, (14, 118), "소련군 채택 연도", ramp=RED)
-
-# ---------------- 3) 8.4~11초: 작업대 위 M4 → 가스 구멍으로 줌인 ----------------
-M4BIG = rifle("M4", 1.05)
-GP = (8 + 226 * 1.05, 300 + 30 * 1.05)   # 가스 구멍 근처(앞 가늠자 아래)
-def bench(t):
-    im = armory(9); d = ImageDraw.Draw(im); ts = step(t)
-    panel(d, [0, 380, W, 400], WOOD); im = px.dither(im, [0, 400, W, 410], INK, 0.6)
-    im = oval_shadow(im, 180, 392, 150, 6, 0.6); im = paste(im, M4BIG, 8, 300); d = ImageDraw.Draw(im)
-    if ts >= 8.8:
-        r = 18 + 3 * math.sin(t * 8); d.ellipse([GP[0] - r, GP[1] - r, GP[0] + r, GP[1] + r], outline=GOLD[2], width=2)
-        leader(d, [GP[0] - 14, GP[1] - 14, 200, 230], GOLD[1]); tag(im, (110, 214), "총열 위 가스 구멍")
-    return fg_bench(im, t, 560)
-
-def ov_bench(o, t):
-    ts = step(t); y = int(-150 + 150 * out_back(seg(ts, 8.4, 8.8)))
-    sign(o, [40, 14 + y, 320, 96 + y], "진짜 차이는 총 속에"); text(ImageDraw.Draw(o), (180, 54 + y), "쏠 때 생긴 가스를 어디로?", INK, px.FB11, "mt")
-
-# ---------------- 4) 11~22.2초: 단면 — 직접 가스 vs 피스톤 ----------------
-def lane(im, y, t, t0, kind, active):
-    """한 줄 단면: 총열(오른쪽) + 약실 + 노리쇠 뭉치(왼쪽). kind='M4'(가스관→노리쇠) / 'K2'(가스 실린더→피스톤 막대→노리쇠)"""
-    d = ImageDraw.Draw(im); ts = step(t)
-    panel(d, [8, y - 86, 352, y + 92], NIGHT, bevel=2); im = px.dither(im, [12, y + 40, 348, y + 88], NIGHT[2], 0.25); d = ImageDraw.Draw(im)
-    # 몸통(리시버) 단면 벽 + 총열
-    panel(d, [24, y - 26, 170, y + 34], STEEL); d.rectangle([30, y - 18, 164, y + 26], fill=NIGHT[0])
-    panel(d, [166, y - 4, 344, y + 14], STEEL); d.rectangle([166, y + 2, 344, y + 8], fill=INK)
-    port = 286; d.rectangle([port - 2, y - 4, port + 2, y + 2], fill=INK)
-    # 사이클: 0~0.25 탄 이동, 0.25~0.9 가스 이동, 0.9~1.6 노리쇠 뒤로·되돌아옴
-    cyc = 1.8; u = ((ts - t0) % cyc) / cyc * 1.8 if active and ts >= t0 else -1
-    back = 0.0
-    if 0.9 <= u < 1.6: back = 34 * math.sin(math.pi * seg(u, 0.9, 1.6))
-    if kind == "M4":
-        d.rectangle([port - 2, y - 20, port + 2, y - 4], fill=STEEL[1], outline=INK)            # 가스 블록 세로
-        d.rectangle([92, y - 22, port + 2, y - 17], fill=STEEL[1], outline=INK)                   # 가스관(뒤로)
-        px0 = 92
-    else:
-        panel(d, [port - 34, y - 26, port + 10, y - 6], STEEL); d.rectangle([port - 2, y - 8, port + 2, y - 4], fill=STEEL[1])  # 가스 실린더
-        px0 = port - 30
-    # 노리쇠 뭉치(뒤로 밀림)
-    bx = 96 - back; panel(d, [bx, y - 14, bx + 66, y + 22], (STEEL[0], GOLD[0], GOLD[1])); d.rectangle([bx + 58, y - 2, bx + 70, y + 10], fill=STEEL[2], outline=INK)
-    if kind == "K2":  # 피스톤 막대(노리쇠와 함께 뒤로)
-        rx = px0 - back; d.rectangle([bx + 30, y - 22, rx + 8, y - 16], fill=STEEL[2], outline=INK); panel(d, [rx, y - 24, rx + 14, y - 10], (STEEL[0], STEEL[2], CREAM[2]))
-    else:
-        d.rectangle([bx + 40, y - 18, bx + 50, y - 14], fill=STEEL[2], outline=INK)               # 노리쇠 위 가스 받는 키
-    # 탄두 이동
-    if 0 <= u < 0.3:
-        x = 172 + (344 - 172) * (u / 0.3); d.rectangle([x, y + 3, x + 10, y + 7], fill=GOLD[2])
-    # 가스(금빛 디더 점): 구멍에서 뒤로
-    if 0.25 <= u < 1.1:
-        g = seg(u, 0.25, 0.9)
-        if kind == "M4":
-            gx = port - (port - 92) * g; im = px.dither(im, [gx - 8, y - 24, port + 2, y - 15], GOLD[1], 0.7)
-            im = px.dither(im, [port - 3, y - 20, port + 3, y - 2], GOLD[2], 0.8)
-            if g >= 0.95: im = px.dither(im, [bx + 30, y - 16, bx + 60, y + 10], GOLD[0], 0.35)   # 몸통 안으로 들어온 가스
-        else:
-            im = px.dither(im, [port - 30 + int(back), y - 22, port + 8, y - 8], GOLD[1], 0.75 * (1 - seg(u, 0.9, 1.1)))
-            im = px.dither(im, [port - 3, y - 10, port + 3, y - 2], GOLD[2], 0.8)
-    d = ImageDraw.Draw(im)
-    if 0 <= u < 0.08: star(d, 168, y + 5, 10, GOLD)
-    return im, bx
-
-LANE1, LANE2 = 214, 440
-CUT = 11.0
-def cutaway(t):
-    im = px.canvas(INK); im = px.dither(im, [0, 0, W, H], NIGHT[0], 0.6); ts = step(t)
-    im, _ = lane(im, LANE1, t, 11.6, "M4", ts < 22.2)
-    im, _ = lane(im, LANE2, t, 15.6, "K2", ts >= 15.0)
-    d = ImageDraw.Draw(im)
-    for y, nm, on in ((LANE1, "M4", True), (LANE2, "K2", ts >= 15.0)):
-        panel(d, [16, y - 64, 70, y - 46], CREAM if on else NIGHT); text(d, (43, y - 62), nm, INK if on else NIGHT[2], px.FB11, "mt")
-    if ts >= 12.4: leader(d, [286, LANE1 - 20, 300, LANE1 - 52]); tag(im, (336, LANE1 - 62), "가스 구멍", anchor="r")
-    if ts >= 13.2: d = ImageDraw.Draw(im); leader(d, [180, LANE1 - 20, 170, LANE1 + 54]); tag(im, (110, LANE1 + 52), "가스관 → 노리쇠", anchor="l")
-    if ts >= 16.4: d = ImageDraw.Draw(im); leader(d, [262, LANE2 - 26, 230, LANE2 - 56], RED[1]); tag(im, (160, LANE2 - 64), "피스톤", ramp=RED)
-    if ts >= 17.4: d = ImageDraw.Draw(im); leader(d, [140, LANE2 - 20, 150, LANE2 + 54], RED[1]); tag(im, (110, LANE2 + 52), "막대가 노리쇠를 민다", ramp=RED)
-    if ts >= 19.2:  # AK-74도 피스톤: 아래 칩 + K2 줄에 표시
-        d = ImageDraw.Draw(im); panel(d, [240, LANE2 + 60, 334, LANE2 + 76], RED); text(d, (287, LANE2 + 62), "AK-74도 이쪽", CREAM[2], px.FB11, "mt")
-    return im
-
-def ov_cut(o, t):
-    ts = step(t); y = int(-150 + 150 * out_back(seg(ts, 11.0, 11.4)))
-    if ts < 15.0:
-        s = sign(o, [14, 14 + y, 346, 96 + y], "M4: 직접 가스"); text(s, (180, 54 + y), "가스가 노리쇠를 바로 민다", INK, px.FB11, "mt")
-    elif ts < 19.0:
-        y = int(-150 + 150 * out_back(seg(ts, 15.0, 15.4)))
-        s = sign(o, [14, 14 + y, 346, 96 + y], "K2: 가스 피스톤"); text(s, (180, 54 + y), "가스 → 피스톤 → 노리쇠", INK, px.FB11, "mt")
-    else:
-        y = int(-150 + 150 * out_back(seg(ts, 19.0, 19.4)))
-        s = sign(o, [14, 14 + y, 346, 96 + y], "피스톤 2 : 직접 1"); text(s, (180, 54 + y), "K2·AK-74 / M4", INK, px.FB11, "mt")
-    if ts >= 13.6: chip(o, (14, 560), "몸통 안으로 가스가 들어옴", ramp=GOLD)
-
-# ---------------- 5) 22.2~27초: K2 — M16A1을 대신하려고 ----------------
-K2BIG = rifle("K2", 1.05)
-M16 = rifle("M4", 0.62)
-def k2story(t):
-    im = armory(13); d = ImageDraw.Draw(im); ts = step(t)
-    panel(d, [0, 380, W, 400], WOOD); im = px.dither(im, [0, 400, W, 410], INK, 0.6)
-    # 뒤로 물러나는 옛 총(M16A1 자리, 개략 실루엣) → 앞으로 들어오는 K2(12fps)
-    u = out_back(seg(ts, 22.4, 23.0)); im = paste(im, M16, 160 + 60 * seg(ts, 22.4, 23.0), 180)
-    im = oval_shadow(im, 180, 392, 150, 6, 0.6); im = paste(im, K2BIG, -360 + 368 * u, 300); d = ImageDraw.Draw(im)
-    if ts >= 22.6: leader(d, [260, 200, 300, 160]); tag(im, (346, 146), "M16A1 (면허 생산)", ramp=STEEL, anchor="r")
-    if ts >= 24.8:  # 개발 기관 명판
-        k = out_back(seg(ts, 24.8, 25.2)); yy = int(480 + 60 * (1 - k))
-        sg = sign(im, [40, yy, 320, yy + 50], None, chains=False); text(sg, (180, yy + 18), "개발: 국방과학연구소", INK, px.FB11, "mt")
-    return fg_bench(im, t, 566)
-
-def ov_k2(o, t):
-    ts = step(t); y = int(-150 + 150 * out_back(seg(ts, 22.2, 22.6)))
-    s = sign(o, [14, 14 + y, 346, 96 + y], "K2가 태어난 이유"); text(s, (180, 54 + y), "M16A1 → K2", INK, px.FB11, "mt")
-    if ts >= 25.6: chip(o, (W - 14, 104), "탄은 같은 5.56mm", ramp=STEEL, anchor="r")
-
-# ---------------- 6) 27~34초: 비교판 + 질문 ----------------
-def board(t):
-    im = rack(BG.copy(), t); ts = step(t); d = ImageDraw.Draw(im)
-    im = px.dither(im, [0, 140, W, 470], INK, 0.55); d = ImageDraw.Draw(im)
-    x0, y0 = 20, 200; cw = [80, 80, 80, 80]; rows = [("", "K2", "M4", "AK-74"), ("탄", "5.56", "5.56", "5.45"), ("가스", "피스톤", "직접", "피스톤")]
-    panel(d, [x0 - 6, y0 - 8, x0 + 326, y0 + 3 * 52 + 4], STEEL, bevel=2)
-    for r, row in enumerate(rows):
-        if ts < 27.4 + r * 0.5: continue
-        for c, s_ in enumerate(row):
-            bx = x0 + c * 82; by = y0 + r * 52; on = not (r == 1 and c == 3) and not (r == 2 and c == 2)
-            rp = CREAM if (r == 0 or c == 0) else (GOLD if on else RED)
-            panel(d, [bx, by, bx + 78, by + 46], rp); text(d, (bx + 39, by + 16), s_, INK, px.FB11, "mt")
-    return fg_bench(im, t)
-
-def ov_board(o, t):
-    ts = step(t); y = int(-150 + 150 * out_back(seg(ts, 27.0, 27.4)))
-    s = sign(o, [40, 14 + y, 320, 110 + y], "한눈에")
-    big(o, (180, 74 + y), "2 : 1", GOLD[1], scale=2)
-    if ts >= 30.6:
-        u = out_back(seg(ts, 30.6, 31.0)); yy = int(380 + 60 * (1 - u))
-        s2 = sign(o, [14, yy, 346, yy + 40], None, chains=False); text(s2, (180, yy + 13), "탄은 AK-74만, 가스는 M4만 다르다", INK, px.FB11, "mt")
-
-# ---------------- 타임라인 ----------------
-CAPS = [(0, 2.6, "셋 중 하나만 총알이 다르다?", "하나만"), (2.6, 5.2, "K2·M4는 5.56mm, AK-74만 5.45mm", "5.45mm"),
-        (5.2, 8.4, "AK-74의 74는 1974년, 소련군 채택", "1974년"), (8.4, 11.0, "진짜 차이는 총 속 가스 길에 있다", "가스 길"),
-        (11.0, 15.0, "M4는 가스가 노리쇠를 직접 민다", "직접"), (15.0, 19.0, "K2는 가스가 피스톤을, 피스톤이 노리쇠를", "피스톤"),
-        (19.0, 22.2, "AK-74도 피스톤 쪽이다", "피스톤"), (22.2, 24.8, "K2는 M16A1을 대신하려고 만들었다", "M16A1"),
-        (24.8, 27.0, "개발은 국방과학연구소", "국방과학연구소"), (27.0, 30.6, "탄은 AK-74만, 가스는 M4만 다르다", "M4만"),
-        (30.6, T, "당신이 쏴 본 총은 어느 쪽?", "어느 쪽")]
-SHAKES = [(DROP + 0.66, 2), (STAMP, 3), (23.0, 2)]
-SFX = [(0.0, "whoosh_soft"), (0.05, "pop_low")] + [(DROP + 0.3 + i * 0.18, "clank") for i in range(3)] + [(2.6, "buzz_down"), (3.4, "blip")] + \
-      [(5.0, "whoosh_soft"), (5.2, "pop_low"), (STAMP, "hit_crunch"), (STAMP + 0.02, "boom"), (6.6, "blip"), (7.0, "pop_8bit"), (8.2, "whoosh_soft"), (8.4, "pop_low"), (8.8, "radar_ping"), (9.6, "whoosh_rise")] + \
-      [(11.0, "pop_low")] + [(11.6 + k * 1.8, "zap") for k in range(6)] + [(11.6 + k * 1.8 + 0.6, "clank") for k in range(6)] + \
-      [(15.0, "pop_low")] + [(15.6 + k * 1.8, "zap") for k in range(4)] + [(15.6 + k * 1.8 + 0.6, "clank") for k in range(4)] + \
-      [(19.0, "pop_low"), (19.2, "blip"), (22.0, "whoosh_soft"), (22.2, "pop_low"), (23.0, "clank"), (24.8, "pop_8bit"), (25.6, "blip"), (26.8, "whoosh_soft"), (27.0, "pop_low")] + \
-      [(27.4 + r * 0.5, "tick") for r in range(3)] + [(29.0, "coin_get"), (30.6, "pop_low"), (31.0, "jingle_up")]
-SILENT = [(STAMP - 0.2, STAMP)]
-
-ZIN = (9.6, 11.0)
-def scene_at(t):
-    if t < 5.2:
-        z = 1.0 + 0.06 * in_out(seg(t, 0, 5.2)); return hook(t), 180, 330 + 40 * in_out(seg(t, 2.4, 3.4)), z, ov_hook
-    if t < 8.4:
-        z = 1.08 - 0.08 * out_cubic(seg(t, 5.2, 6.0)) + 0.1 * in_out(seg(t, 6.6, 8.4)); return ak_close(t), 180, 380, z, ov_ak
-    if t < ZIN[0]:
-        z = 1.0 + 0.05 * seg(t, 8.4, ZIN[0]); return bench(t), 180, 330, z, ov_bench
-    if t < ZIN[1]:  # 가스 구멍으로 파고듦(연속 줌) — 줌 중에도 총·구멍 고리가 화면을 채움
-        u = in_cubic(seg(t, ZIN[0], ZIN[1])); return bench(t), 180 + (GP[0] - 180) * u, 330 + (GP[1] - 330) * u, 1.05 + 4.5 * u, ov_bench
-    if t < 22.2:
-        z = 1.0 + 0.8 * (1 - out_cubic(seg(t, ZIN[1], ZIN[1] + 0.7))) + 0.05 * in_out(seg(t, 15.0, 15.6)) * (1 - in_out(seg(t, 19.0, 19.6)))
-        return cutaway(t), 180, 330 + 30 * in_out(seg(t, 15.0, 15.6)) * (1 - in_out(seg(t, 19.0, 19.6))), z, ov_cut
-    if t < 27.0:
-        z = 1.06 - 0.06 * out_cubic(seg(t, 22.2, 23.0)) + 0.06 * in_out(seg(t, 24.8, 27.0)); return k2story(t), 180, 340, z, ov_k2
-    z = 1.04 - 0.04 * out_cubic(seg(t, 27.0, 27.8)) + 0.04 * in_out(seg(t, 31.0, T)); return board(t), 180, 330, z, ov_board
-
-overlay = px.overlay
-
-BOUNDS = [(4.9, 5.2), (8.1, 8.4), (10.7, 11.0), (21.9, 22.2), (26.7, 27.0)]
-def frame(t):
-    im, cx, cy, z, ov = scene_at(t); out = px.cam(im, cx, cy, z)
-    for a, b in BOUNDS:
-        if a <= t < b: nim, ncx, ncy, nz, _ = scene_at(b + 0.001); out = px.dissolve(out, px.cam(nim, ncx, ncy, nz), seg(t, a, b))
-    out = px.shake(out, t, SHAKES); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
-
-if __name__ == "__main__":
-    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD109", SFX, SILENT, only=[0, 2, 3.5, 6.4, 9.0, 10.3, 12.5, 16.8, 20, 23.5, 26, 29, 33.9])
-    else: px.render_video(frame, T, OUT, "MD109", SFX, SILENT, bgm="hangar"); print("done")
+z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
+G4 = A("m4")["gas"]
+ep.scenes = [(0, hook, lambda t: (180, 330, z(t, 0, 2.6, 1.2, 1.06))), (2.6, ammo, lambda t: (180 + 30 * in_out(seg(t, 3.8, 4.5)), 340, z(t, 2.6, 5.2, 1.35, 1.16))), (5.2, ak, lambda t: (180, 340, z(t, 5.2, 8.4, 1.3, 1.12))), (8.4, gasin, lambda t: (180 + (G4[0] - 180) * in_out(seg(t, 9.2, 10.4)), 335, z(t, 8.4, 9.4, 1.2, 1.04) + 1.4 * in_cubic(seg(t, 9.4, 11.0)))),
+    (11.0, lambda t: section(t, 11.0, 0), lambda t: (190, 335, z(t, 11, 15, 1.4, 1.04))), (15.0, lambda t: section(t, 15.0, 1), lambda t: (190, 335, z(t, 15, 19, 1.3, 1.04))), (19.0, lambda t: ak(t) if t < 20.4 else section(t, 19.55, 1), lambda t: (180, 340, z(t, 19, 20.4, 1.3, 1.1)) if t < 20.4 else (190, 335, z(t, 20.4, 22.2, 1.3, 1.04))),
+    (22.2, born, lambda t: (180, 340, z(t, 22.2, 23.3, 1.25, 1.1, .5) if t < 23.3 else z(t, 23.3, 27, 1.3, 1.14))), (27.0, lambda t: rack(t, (2,) if t < 28.7 else (1,)), lambda t: (180, 330, z(t, 27, 30.6, 1.25, 1.05))), (30.6, lambda t: rack(t, None if t < 31.2 else (int((t - 31.2) / .9) % 3,)), lambda t: (180, 330, z(t, 30.6, 34, 1.15, 1.2)))]
+# ---------------- 글자(고정층) ----------------
+def names(h, t, q0=(0, 1, 2)):
+    for q in q0: x, y = ep.at(t, *R0[f"c{q}"]); px.tag(h, (24, int(y) + 22), NAME[q])
+def o1(h, t):
+    d = px.sign(h, [34, 104, 326, 190], None); px.text(d, (190, 115), "셋 중 하나만", GOLD[0], FB22, "mt"); px.text(d, (180, 152), "총알이 다르다?", INK, FB22, "mt")
+    if t > .4: names(h, t)
+def o2(h, t):
+    if t < 3.9: lines(h, t, 2.8, "K2·M4는", "5.56mm", CREAM[2])
+    else: lines(h, t, 3.9, "AK-74만", "5.45mm", L.RED)
+    for q in range(3):
+        if t > 2.9 + q * .3: x, y = ep.at(t, *A("ammo")[f"b{q}"]); px.tag(h, (int(clamp(x - 22, 18, 244)), 446), NAME[q])
+def o3(h, t): lines(h, t, 5.4, "AK-74의 74", "1974년", GOLD[1], sc=3); (t > 6.4) and px.tag(h, (112, 462), "소련군 채택 연도")
+def o4(h, t):
+    lines(h, t, 8.6, "진짜 차이는 총 속", "가스 길", GOLD[1])
+    if t > 9.2: tag(h, ep.at(t, *G4), (30, 446), "가스가 나오는 곳")
+def sect(h, t, t0, pist, nm):
+    f, b, g, c = cyc(t, t0); s = lambda n: ep.at(t, S0[n][0], S0[n][1] + 26)
+    if f < 1.6 and g > 0: tag(h, s("port"), (190, 452), "가스 구멍")
+    if 1.6 <= f < 3.9: ca = "caK" if pist else "caM"; p = A(ca)["pist"] if pist else A(ca)["key"]; tag(h, ep.at(t, p[0] - 1.55 * U * c, p[1] + 26), (150 if pist else 60, 214), "피스톤" if pist else "가스가 바로 민다")
+    if 2.2 < f < 3.9: x, y = A("caM")["c"]; tag(h, ep.at(t, x - 1.55 * U * c, y + 26), (40, 452), "노리쇠 뭉치")
+def o5(h, t): lines(h, t, 11.2, "M4: 가스가 노리쇠를", "직접", GOLD[1]); sect(h, t, 11.0, 0, "M4")
+def o6(h, t): lines(h, t, 15.2, "K2: 가스가 먼저 미는 건", "피스톤", GOLD[1]); sect(h, t, 15.0, 1, "K2")
+def o7(h, t):
+    lines(h, t, 19.2, "AK-74도", "피스톤", GOLD[1])
+    if t > 20.5: sect(h, t, 19.55, 1, "AK-74")
+def o8(h, t):
+    if t < 24.8: lines(h, t, 22.4 if t < 23.3 else 23.3, "M16A1을 대신하려고" if t >= 23.3 else "그전에 쓰던", "K2" if t >= 23.3 else "M16A1", GOLD[1] if t >= 23.3 else CREAM[2], sc=3 if t >= 23.3 else 2)
+    else: lines(h, t, 24.9, "K2를 개발한 곳", "국방과학연구소", GOLD[1], sc=1)
+def o9(h, t):
+    names(h, t)
+    if t < 28.7: lines(h, t, 27.2, "탄이 다른 건", "AK-74", L.RED)
+    else: lines(h, t, 28.7, "가스 길이 다른 건", "M4", L.RED)
+    for q, s in enumerate(("5.56mm · 피스톤", "5.56mm · 직접", "5.45mm · 피스톤")): x, y = ep.at(t, *R0[f"c{q}"]); (t > 27.4 + q * .25) and px.tag(h, (170, int(y) + 22), s)
+def o10(h, t):
+    names(h, t)
+    if t > 30.8: k = pop(t, 30.8); d = px.sign(h, [34, 104 + k, 326, 190 + k], None); px.text(d, (190, 115 + k), "당신이 쏴 본 총은", INK, FB22, "mt"); px.text(d, (180, 152 + k), "어느 쪽?", GOLD[0], FB22, "mt")
+ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4, o5, o6, o7, o8, o9, o10))]; ep.shakes = [(11.25, 2), (15.25, 2)]
+def shotfx(t0): return [(t0 + .25, "hit_crunch"), (t0 + .27, "boom"), (t0 + 1.0, "zap"), (t0 + 1.75, "clank"), (t0 + 2.3, "whoosh_soft"), (t0 + 3.1, "buzz_down"), (t0 + 3.8, "clank")]
+SFX = [(0, "clank"), (.85, "tick"), (1.7, "tick"), (2.0, "blip_soft"), (2.6, "clank"), (2.9, "blip"), (3.2, "blip"), (3.5, "blip"), (3.9, "pop_low"), (4.6, "blip_soft"), (5.2, "whoosh_soft"), (5.4, "pop_low"), (6.4, "clank"), (7.4, "blip_soft"), (8.4, "whoosh_soft"), (8.6, "pop_low"), (9.2, "blip"), (9.7, "whoosh_rise")] + shotfx(11.0) + shotfx(15.0) + [(19, "whoosh_soft"), (19.2, "pop_low"), (20.4, "whoosh_soft"), (20.6, "zap"), (21.3, "clank"), (21.9, "whoosh_soft"), (22.4, "pop_low"), (23.3, "clank"), (24, "blip_soft"), (24.9, "pop_low"), (25.8, "clank"), (26.5, "blip_soft"), (27, "whoosh_soft"), (27.2, "pop_low"), (27.4, "blip"), (27.65, "blip"), (27.9, "blip"), (28.7, "pop_low"), (29.6, "blip_soft"), (30.6, "whoosh_soft"), (30.8, "pop_low"), (32.1, "tick"), (33, "tick"), (33.6, "blip_soft")]
+frame = ep.frame
+if __name__ == "__main__": ep.run(SFX, "hangar")

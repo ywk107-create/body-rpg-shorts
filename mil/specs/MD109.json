@@ -3,7 +3,7 @@
  "series": "비교·랭킹",
  "sub": "소총 3종 비교",
  "title": "셋 중 하나만 총알이 다르다? K2 vs M4 vs AK-74",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md109.py",
  "dur": 34.0,
  "thumb": {
