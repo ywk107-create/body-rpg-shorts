@@ -381,7 +381,7 @@ def _load(p):
 def audio(path, T, sfx, silent=(), bgm="battle", vol=0.3):
     sr = 44100; N = int(T * sr); bg = _load(f"{ROOT}/audio/bgm/{bgm}.wav"); bg = np.tile(bg, N // len(bg) + 1)[:N] * vol
     env = np.ones(N)                                              # 배경음악은 끊지 않는다(사용자 지시 2026-12-24). silent는 옛 편 호환용으로 받기만 함
-    k = int(1.5 * sr); env[N - k:] *= np.linspace(1, 0, k); fx = np.zeros(N)
+    k = int(.5 * sr); env[N - k:] *= np.linspace(1, .45, k); fx = np.zeros(N)   # 끝도 0으로 줄이지 않는다(반복 재생 때 끊겨 들림)
     for t, nm in sfx:
         s_ = _load(f"{ROOT}/audio/sfx/{nm}.wav") * (0.45 if nm == "tick" else 0.9); a = int(t * sr); b = min(N, a + len(s_))
         if a < N: fx[a:b] += s_[:b - a]
