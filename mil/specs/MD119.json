@@ -3,7 +3,7 @@
  "series": "최전방 지도",
  "sub": "연평도",
  "title": "어린 조기 25만 마리를 바다에? 조기 파시의 섬 연평도",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md119.py",
  "dur": 34.0,
  "thumb": {
