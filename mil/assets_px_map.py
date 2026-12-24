@@ -47,6 +47,12 @@ class Cam:
     def ll(s): X, Y = s.ground(); return X / (math.cos(math.radians(s.at[1])) * s.k) + s.at[0], Y / s.k + s.at[1]
 
 # ---------------- 편에서 쓰는 2D 쪽 ----------------
+_TX = {}
+def _sea_at(u, v, seed):
+    """px_look._sea_at과 같은 결을 가장 가까운 칸으로 읽는다(결을 4배로 미리 키워 두어 빠름)"""
+    if seed not in _TX:
+        import px_look as L; q = np.arange(2048) / 2; _TX[seed] = L._sea_at(*np.meshgrid(q, q[:1024]), seed).astype(np.float32)
+    return _TX[seed][(v * 2).astype(np.int32) & 1023, (u * 2).astype(np.int32) & 2047]
 class View(Cam):
     def __init__(s, D, name):
         import px_look as L; from PIL import Image
@@ -56,13 +62,13 @@ class View(Cam):
         ix, iy = [np.clip(np.nan_to_num((v - lo) / (hi - lo) * n), 0, n - 1).astype(int) for v, lo, hi in ((s.lon, b[0], b[2]), (s.lat, b[1], b[3]))]; f = n / (b[2] - b[0]) * s.span / 100; s.near = np.clip(blur(M, f * 2.2)[iy, ix] * 1.5, 0, 1) * .6 + np.clip(blur(M, f * 9)[iy, ix] * 1.6, 0, 1) * .4; s.rim = (blur(M, f * .55)[iy, ix] > .10) & ~s.land; s.u, s.v = np.nan_to_num(X), np.nan_to_num(Y)
     def sea(s, t):
         """해안 가까이 밝은 물 + 지도 평면에 붙어 흐르는 잔물결"""
-        L = s.L; a = L._sea_at(s.u * 9 + t * 1.6 + 400, s.v * 26 + t * 2.2 + 300, 31); b = L._sea_at(s.u * 22 - t * 2.4 + 700, s.v * 60 + t * 3 + 200, 44); w = L._sea_at(s.u * 2 + t * .5 + 90, s.v * 3 + 60, 52); lx = np.clip((L.XS + (640 - L.YS) * .25) / 520, 0, 1); v = .13 + .62 * s.near + .22 * lx + (a - .5) * .50 + (b - .5) * .34 + (w - .5) * .45
+        L = s.L; a = _sea_at(s.u * 9 + t * 1.6 + 400, s.v * 26 + t * 2.2 + 300, 31); b = _sea_at(s.u * 22 - t * 2.4 + 700, s.v * 60 + t * 3 + 200, 44); w = _sea_at(s.u * 2 + t * .5 + 90, s.v * 3 + 60, 52); lx = np.clip((L.XS + (640 - L.YS) * .25) / 520, 0, 1); v = .13 + .62 * s.near + .22 * lx + (a - .5) * .50 + (b - .5) * .34 + (w - .5) * .45
         c = L.steps(np.clip(v, 0, 1), (L.Q[0], L.Q[1], L.Q[1], L.Q[2], L.Q[3]), .5); sun = np.clip((L.XS - 150) / 260, 0, 1) * .5 + .08; g = (b + a > 1.50 - sun * .35); c[g] = L.Q[2]; g2 = (b + a > 1.62 - sun * .35); c[g2] = L.K[5]; r = s.rim & ((b > .42) | (L.BT > .5)); c[r] = L.Q[3]; c[s.shade & (L.BT < .85)] = L.Q[0]; return c
     def frame(s, t, clouds=True):
         from PIL import Image
         im = Image.fromarray(s.sea(t)); im.paste(s.rgba, (0, 0), s.rgba)
         if clouds:                                                                                  # 땅 위로 천천히 흐르는 조각구름 + 왼쪽 아래 그림자(깊이·움직임). clouds=양(기본 1)
-            L = s.L; q = lambda ox, oy: (lambda u, v: L._sea_at(u * .8 + t * .30 + 200, v * 1.1 + 90, 63) * .62 + L._sea_at(u * 2.6 + t * .42 + 50, v * 3.6 + 40, 71) * .28 + L._sea_at(u * 8 + t * .6, v * 11, 77) * .16)(s.u + ox, s.v + oy) - (.70 - .05 * float(clouds))
+            L = s.L; wu, wv = s._w = getattr(s, '_w', None) or ((_sea_at(s.u * 5 + 30, s.v * 2.6 + 11, 91) - .5) * 1.5, (_sea_at(s.u * 5 + 77, s.v * 2.6 + 55, 92) - .5) * 1.1); q = lambda ox, oy: (lambda u, v: _sea_at(u * 1.7 + t * .30 + 200, v * 1.0 + 90, 63) * .60 + _sea_at(u * 6 + t * .42 + 50, v * 3.6 + 40, 71) * .28 + _sea_at(u * 19 + t * .6, v * 11, 77) * .18)(s.u + wu + (s.v + wv) * .5 + ox, s.v + wv - s.u * .3 + oy) - (.70 - .05 * float(clouds))
             a = np.array(im); sh = q(.28, .22) > .03; dk = s.land & sh & (L.BT < .55); a[dk] = L.O[0]; a[~s.land & sh & (L.BT < .4)] = L.Q[0]; c = q(0, 0); m = c > L.BT * .03; lit = np.clip((c - q(.10, .05)) * 7 + .55 + c * 1.2, 0, 1); a[m] = L.steps(lit, (L.K[2], L.S[1], L.CREAM[1], L.CREAM[2]), .5)[m]; im = Image.fromarray(a)
         return im
 

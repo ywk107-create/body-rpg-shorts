@@ -3,7 +3,7 @@
  "series": "방어망 시뮬레이션",
  "sub": "방공식별구역",
  "title": "62년 만에 넓힌 하늘의 선? 방공식별구역(KADIZ)",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md106.py",
  "dur": 34.0,
  "thumb": {
