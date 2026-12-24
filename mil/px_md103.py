@@ -91,9 +91,9 @@ def fbgr(): im = L.sky(236, 11).copy(); im = L.ridge(im, 236, 60, 5, (K[1], K[2]
 def only(t): return marsh(t, True, 200, flock(t)) if t < 27.0 else musk(t)
 
 z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
-ep.scenes = [(0, hook, lambda t: (170, 350, z(t, 0, 5, 1.25, 1.12, 1.2))), (5.0, fields, lambda t: (180, 380, z(t, 5, 6.4, 1.2, 1.08, .6))), (6.4, zone, lambda t: (180, 335, z(t, 6.4, 9.2, 1.4, 1.05, 1.1))), (9.2, lambda t: aloft(t, True), lambda t: (180, 335, z(t, 9.2, 12.6, 1.25, 1.05))),
+ep.scenes = [(0, hook, lambda t: (170, 185, z(t, 0, 5, 1.14, 1.05, 1.2))), (5.0, fields, lambda t: (180, 170, z(t, 5, 6.4, 1.14, 1.05, .6))), (6.4, zone, lambda t: (180, 335, z(t, 6.4, 9.2, 1.4, 1.05, 1.1))), (9.2, lambda t: aloft(t, True), lambda t: (180, 335, z(t, 9.2, 12.6, 1.25, 1.05))),
     (12.6, bear, lambda t: (178, 350, z(t, 12.6, 15.4, 1.35, 1.10))), (15.4, goral, lambda t: (178, 330, z(t, 15.4, 17.6, 1.3, 1.10))), (17.6, trio, lambda t: (178, 335, 1.32 - .18 * out_cubic(((t - 17.6) % .6) / .6) if t < 19.38 else 1.14)), (19.4, brook, lambda t: (180, 330 + 20 * in_out(seg(t, 19.6, 21)), z(t, 19.4, 24, 1.05, 1.22))),
-    (24.0, frog, lambda t: (170, 330, z(t, 24, 25.6, 1.3, 1.08, .6))), (25.6, only, lambda t: (178, 345, z(t, 25.6, 28.4, 1.2, 1.12))), (28.4, aloft, lambda t: (180, 335, z(t, 28.4, 31, 1.3, 1.05))), (31, lambda t: marsh(t, True, 250, flock(t)), lambda t: (175, 350, z(t, 31, 34, 1.3, 1.24)))]
+    (24.0, frog, lambda t: (170, 330, z(t, 24, 25.6, 1.3, 1.08, .6))), (25.6, only, lambda t: (178, 170, z(t, 25.6, 28.4, 1.15, 1.07))), (28.4, aloft, lambda t: (180, 335, z(t, 28.4, 31, 1.3, 1.05))), (31, lambda t: marsh(t, True, 250, flock(t)), lambda t: (175, 185, z(t, 31, 34, 1.14, 1.12)))]
 # ---------------- 글자(고정층) ----------------
 def big(h, t, t0, top, n, unit, dur=.8, c=GOLD[1], pre="", sc=3, dec=0):
     k = pop(t, t0); u = out_cubic(seg(t, t0, t0 + dur)); title(h, 180, 110 + k, top, CREAM[2], 1); b = title(h, 176, 138 + k, f"{pre}{int(round(n * u)):,}{unit}", c, sc, w=3); return b
