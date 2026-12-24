@@ -86,10 +86,10 @@ def leader(d, pts, c=GOLD[1]):
 
 def caption(im, s, hl=None):
     """하단 자막 1줄 (화면 맨 아래 명판형 바)"""
-    d = ImageDraw.Draw(im); y = 596
-    d.rectangle([8, y + 2, W - 6, y + 26], fill=INK); panel(d, [6, y, W - 8, y + 24], NIGHT, bevel=1)
-    d.rectangle([6, y, 20, y + 2], fill=GOLD[1])
-    x = 14
+    d = ImageDraw.Draw(im); y, x0, x1 = (SAFE_B - 27, SAFE_L, SAFE_R2 - 3) if safe_on() else (596, 6, W - 8)
+    d.rectangle([x0 + 2, y + 2, x1 + 2, y + 26], fill=INK); panel(d, [x0, y, x1, y + 24], NIGHT, bevel=1)
+    d.rectangle([x0, y, x0 + 14, y + 2], fill=GOLD[1])
+    x = x0 + 8
     if hl and hl in s:
         a, b = s.split(hl, 1)
         for part, c in ((a, CREAM[1]), (hl, GOLD[1]), (b, CREAM[1])):
@@ -121,7 +121,8 @@ def toon(lit, alb, ramps, bands=(0.62, 0.86), dj=0.03):
 
 def up(im): return im.resize((W * S, H * S), Image.NEAREST)
 
-def count(im): return len(np.unique(np.asarray(im.convert("RGB")).reshape(-1, 3), axis=0))
+def _pack(a): a = a.astype(np.int32); return ((a[..., 0] << 16) | (a[..., 1] << 8) | a[..., 2]).reshape(-1)   # RGB → 정수 하나
+def count(im): return len(np.unique(_pack(np.asarray(im.convert("RGB")))))
 
 # ---- 움직임 ----
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
@@ -246,12 +247,16 @@ def oval_shadow(im, cx, cy, rx, ry, dn=0.6):
 
 def cam(im, cx, cy, z):
     """카메라: 3배 확대 후 (cx,cy) 중심 z배 줌. z<1은 가운데 두고 둘레 어둡게"""
-    big_ = up(im); cw, ch = W * S / z, H * S / z
-    if z <= 1:
-        out = Image.new("RGB", (W * S, H * S), NIGHT[0]); sm = big_.resize((int(W * S * z), int(H * S * z)), Image.NEAREST)
+    cw, ch = W * S / z, H * S / z
+    if z == 1: return up(im)
+    if z < 1:
+        big_ = up(im); out = Image.new("RGB", (W * S, H * S), NIGHT[0]); sm = big_.resize((int(W * S * z), int(H * S * z)), Image.NEAREST)
         out.paste(sm, ((W * S - sm.width) // 2, (H * S - sm.height) // 2)); return out
     x0 = clamp(cx * S - cw / 2, 0, W * S - cw); y0 = clamp(cy * S - ch / 2, 0, H * S - ch)
-    return big_.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W * S, H * S), Image.NEAREST)
+    x1, y1 = int(x0 + cw), int(y0 + ch); x0, y0 = int(x0), int(y0)
+    pick = lambda a, b, n: np.asarray(Image.fromarray(np.arange(a, b, dtype=np.int32)[None]).resize((n, 1), Image.NEAREST))[0] // S
+    ix, iy = pick(x0, x1, W * S), pick(y0, y1, H * S)
+    return Image.fromarray(np.asarray(im)[iy][:, ix])
 
 def dissolve(a, b, u):
     m = np.repeat(np.repeat(BT < u, S, 0), S, 1); A_ = np.asarray(a).copy(); A_[m] = np.asarray(b)[m]; return Image.fromarray(A_)
@@ -263,20 +268,49 @@ def shake(out, t, shakes, fps=30):
             dx, dy = ((3, -2), (-2, 2), (1, -1))[k]; return Image.fromarray(np.roll(np.roll(np.asarray(out), dy * S, 0), dx * S, 1))
     return out
 
+# ---- 앱 화면 안전 영역 (사용자 지시 2026-12-24): 릴스·쇼츠의 위 메뉴, 오른쪽 버튼 줄, 아래 제목·설명 칸에 글자가 가리지 않게 ----
+# 일반 릴스·쇼츠용 공식 수치는 공개된 것이 없어 안내 글들의 값보다 넉넉히 잡음: 위 252px / 아래 384px / 오른쪽 버튼 192px(y 870px부터) / 좌우 48px
+SAFE_L, SAFE_T, SAFE_R, SAFE_B, SAFE_Y2, SAFE_R2 = 16, 84, 344, 512, 290, 296   # SAFE_Y2 아래로는 오른쪽 끝이 SAFE_R2
+SAFE = None                      # None = MD131부터 자동으로 켬(이전 편은 예전 배치 그대로), True/False = 직접 지정
+def safe_on():
+    if SAFE is not None: return SAFE
+    n = _os.path.basename(_sys.argv[0]).replace(".py", ""); return n.startswith("px_md") and n[5:].isdigit() and int(n[5:]) >= 131
+def _hidden():
+    m = np.zeros((H, W), bool); m[:SAFE_T] = m[SAFE_B:] = True; m[:, :SAFE_L] = m[:, SAFE_R:] = True; m[SAFE_Y2:, SAFE_R2:] = True; return m
+def safe_check(h):
+    """글자층(자홍 = 투명)이 가려지는 자리에 있으면 렌더를 멈춘다"""
+    bad = (np.asarray(h) != (255, 0, 255)).any(-1) & _hidden()
+    if bad.any(): y, x = np.where(bad); raise ValueError(f"글자가 앱 화면에 가려짐: x {x.min()}~{x.max()}, y {y.min()}~{y.max()} (허용 x {SAFE_L}~{SAFE_R}, y {SAFE_T}~{SAFE_B}, y {SAFE_Y2}부터 x {SAFE_R2}까지)")
+def safe_view(im):
+    """점검용: 앱 화면에 가려지는 자리를 어둡게 하고 버튼·제목 칸 자리를 표시(최종 영상에는 쓰지 않음)"""
+    k = im.width // W; m = np.repeat(np.repeat(_hidden(), k, 0), k, 1); a = np.asarray(im).copy(); a[m] = a[m] // 3; im = Image.fromarray(a); d = ImageDraw.Draw(im); c = (150, 150, 150)
+    for y in range(330, 510, 38): d.ellipse([322 * k, y * k, 342 * k, (y + 20) * k], outline=c, width=k)
+    d.ellipse([16 * k, 530 * k, 34 * k, 548 * k], outline=c, width=k)
+    for y, w in ((536, 90), (560, 230), (574, 180)): d.rectangle([(40 if y == 536 else 16) * k, y * k, ((40 if y == 536 else 16) + w) * k, (y + 5) * k], fill=c)
+    return im
+
+def stamp(out, h):
+    """360x640 글자층 h(자홍 = 투명)를 최종 그림 위에 3배로 얹는다"""
+    if safe_on(): safe_check(h)
+    key = Image.fromarray(((np.asarray(h) != (255, 0, 255)).any(-1) * 255).astype(np.uint8)); out = out.copy(); out.paste(up(h), (0, 0), up(key)); return out
+
+def overlay(out, t, fn):
+    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정. fn(h, t)가 h에 그린다(새 편은 이것을 쓰고 따로 만들지 않는다)"""
+    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t); return stamp(out, h)
+
 def hud(out, t, caps):
     """하단 자막 1줄을 최종 해상도 위에 얹음(카메라 줌과 무관하게 고정)"""
     h = Image.new("RGB", (W, H), (255, 0, 255))
     for a, b, s_, hl in caps:
         if a <= t < b: caption(h, s_, hl)
     if BRAND: brand_bar(h)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+    return stamp(out, h)
 
 ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 def _load(p):
     with _wv.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32767.0
 
-def audio(path, T, sfx, silent, bgm="battle", vol=0.3):
+def audio(path, T, sfx, silent, bgm="battle", vol=0.3, freeze=()):
     sr = 44100; N = int(T * sr); bg = _load(f"{ROOT}/audio/bgm/{bgm}.wav"); bg = np.tile(bg, N // len(bg) + 1)[:N] * vol
     env = np.ones(N)
     for a, b in silent: env[int(a * sr):int(b * sr)] = 0
@@ -284,24 +318,54 @@ def audio(path, T, sfx, silent, bgm="battle", vol=0.3):
     for t, nm in sfx:
         s_ = _load(f"{ROOT}/audio/sfx/{nm}.wav") * (0.45 if nm == "tick" else 0.9); a = int(t * sr); b = min(N, a + len(s_))
         if a < N: fx[a:b] += s_[:b - a]
+    for a, b in freeze: env[int(a * sr):int(b * sr)] = 0; fx[int(a * sr):int(b * sr)] = 0        # 시간 정지: 울리던 효과음까지 뚝
     out = np.tanh(bg * env + fx) * 0.9
     with _wv.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 
-def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None):
+# ---- 병렬 렌더: 프레임은 서로 독립(frame(t)만의 함수). 카드 번호(01, 02…)만 처음 나온 순서에 달려 있어 먼저 훑어 정한다 ----
+JOBS = int(_os.environ.get("MIL_JOBS", "0")) or max(1, min(4, (_os.cpu_count() or 4) // 3))   # 다른 세션도 함께 돌리므로 최대 4
+_FR = None
+def _winit(path):
+    global _FR
+    import importlib.util, sys
+    m = sys.modules.get("__mp_main__")
+    if m is None or not hasattr(m, "frame"):
+        sp = importlib.util.spec_from_file_location("px_episode", path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    _FR = m.frame
+def _wscan(t): _NUM.clear(); _FR(t); return list(_NUM)
+def _wframe(a): _NUM.clear(); _NUM.update(a[1]); return _FR(a[0]).tobytes()
+def frames(frame, T, fps=30, jobs=None):
+    """프레임 바이트를 순서대로 내놓는다. jobs=1이거나 실행 파일의 frame이 아니면 한 줄로"""
+    import sys, multiprocessing as mp
+    jobs = jobs or JOBS; main = sys.modules["__main__"]; ts = [i / fps for i in range(int(T * fps))]
+    if jobs < 2 or getattr(main, "frame", None) is not frame or not getattr(main, "__file__", None):
+        for t in ts: yield frame(t).tobytes()
+        return
+    num = {}
+    with mp.get_context("spawn").Pool(jobs, _winit, (_os.path.abspath(main.__file__),)) as p:
+        if BRAND and not memorial():
+            for keys in p.imap(_wscan, ts[::6], 4):
+                for k in keys: num.setdefault(k, len(num) + 1)
+        yield from p.imap(_wframe, [(t, num) for t in ts], 4)
+
+def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None, freeze=()):
     """frame(t)→1080x1920 그림. mp4 + contact.png(0·2·5·10·20초·마지막). only=[초...]면 contact만 빠르게"""
     _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []
     if only is None:
         pr = _sp.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(fps), "-i", "-",
+                        "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
                         "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "16", f"{out_dir}/silent.mp4"], stdin=_sp.PIPE)
         pk = {int(round(s * fps)): s for s in picks}
-        for i in range(int(T * fps)):
-            f = frame(i / fps); pr.stdin.write(f.tobytes())
-            if i in pk: shots.append((pk[i], f))
-        pr.stdin.close(); pr.wait(); audio(f"{out_dir}/audio.wav", T, sfx, silent, bgm)
+        for i, f in enumerate(frames(frame, T, fps)):
+            pr.stdin.write(f)
+            if i in pk: shots.append((pk[i], Image.frombytes("RGB", (W * S, H * S), f)))
+        pr.stdin.close()
+        if pr.wait(): raise RuntimeError("ffmpeg 인코딩 실패")
+        audio(f"{out_dir}/audio.wav", T, sfx, silent, bgm, freeze=freeze)
         _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out_dir}/silent.mp4", "-i", f"{out_dir}/audio.wav", "-map", "0:v", "-map", "1:a",
                  "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", f"{out_dir}/{name}.mp4"], check=True)
         _os.remove(f"{out_dir}/silent.mp4"); _os.remove(f"{out_dir}/audio.wav")
-    else: shots = [(s, frame(s)) for s in only]
+    else: shots = [(s, safe_view(frame(s)) if safe_on() else frame(s)) for s in only]
     sw, sh_ = 270, 480; sheet = Image.new("RGB", (sw * len(shots) + 10 * (len(shots) + 1), sh_ + 40), INK); dd = ImageDraw.Draw(sheet)
     for k, (s_, f) in enumerate(shots):
         sheet.paste(f.resize((sw, sh_), Image.NEAREST), (10 + k * (sw + 10), 30)); dd.text((10 + k * (sw + 10), 8), f"{s_:.1f}s", fill=CREAM[1], font=FB11)
@@ -351,9 +415,10 @@ def mirror(spr): return spr.transpose(Image.FLIP_LEFT_RIGHT)
 # ======== MD119·MD120에서 추가: 장면 색 수 제한 ========
 def limit(im, n=18):
     """장면 그림의 색을 n개 이하로: 적게 쓰인 색을 가장 가까운 많이 쓰인 색으로 바꾼다(디더 점은 그대로 남는다)"""
-    a = np.asarray(im.convert("RGB")); flat = a.reshape(-1, 3)
-    cols, inv, cnt = np.unique(flat, axis=0, return_inverse=True, return_counts=True)
+    a = np.asarray(im.convert("RGB")); code = _pack(a); u = np.flatnonzero(np.bincount(code >> 8, minlength=65536)); hi = np.zeros(65536, np.int32); hi[u] = np.arange(len(u))
+    cnt = np.bincount((hi[code >> 8] << 8) | (code & 255)); k = np.flatnonzero(cnt); cols = np.stack([u[k >> 8] >> 8, u[k >> 8] & 255, k & 255], 1); cnt = cnt[k]   # 정렬 없이 세기(색 순서는 예전과 같음)
     if len(cols) <= n: return im
+    lut = np.zeros(len(u) << 8, np.int32); lut[k] = np.arange(len(k)); inv = lut[(hi[code >> 8] << 8) | (code & 255)]
     keep = np.argsort(-cnt)[:n]; kc = cols[keep].astype(np.int32)
     near = np.argmin(((cols[:, None, :].astype(np.int32) - kc[None]) ** 2).sum(-1), 1)
     return Image.fromarray(kc[near][inv.reshape(-1)].reshape(a.shape).astype(np.uint8))
@@ -396,10 +461,10 @@ def crosshair(d, cx, cy, r, c):
 
 def brand_bar(h):
     """맨 위 띠: [시리즈] [부제]  ……  ⌖ 밀리도트 (카메라와 무관하게 고정)"""
-    sp = _spec(); d = ImageDraw.Draw(h); mem = memorial(); x = 4; y = 0   # 간판(y0≥14)과 안 겹치게 맨 위 12px 띠
+    sp = _spec(); d = ImageDraw.Draw(h); mem = memorial(); safe = safe_on(); x, y = (SAFE_L, SAFE_T) if safe else (4, 0)   # 간판(y0≥14)과 안 겹치게 맨 위 12px 띠
     for s, bg, fg in ((sp.get("series", ""), STEEL[1] if mem else GOLD[1], INK), (sp.get("sub", ""), NIGHT[1], CREAM[1])):
         if not s: continue
         w = int(FB11.getlength(s)) + 8; d.rectangle([x, y, x + w, y + 13], fill=bg, outline=INK)
-        text(d, (x + 4, y + 1), s, fg, FB11); x += w + 2
-    lw = int(FB11.getlength("밀리도트")); lx = W - 5 - lw
+        text(d, (x + 4, y + 2), s, fg, FB11); x += w + 2
+    lw = int(FB11.getlength("밀리도트")); lx = (SAFE_R if safe else W - 5) - lw
     crosshair(d, lx - 8, y + 7, 3, STEEL[2] if mem else GOLD[1]); text(d, (lx, y + 1), "밀리도트", CREAM[1], FB11)
