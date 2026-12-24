@@ -3,7 +3,7 @@
  "series": "최전방 지도",
  "sub": "DMZ 평화의 길",
  "title": "강화에서 고성까지 걸어서 510km? DMZ 평화의 길",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md126.py",
  "dur": 34.0,
  "thumb": {
