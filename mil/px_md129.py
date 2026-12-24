@@ -23,13 +23,17 @@ def fly(t):
 HR = A("rwy")["hz"][1] + 1
 @lru_cache(None)
 def rwy0():
-    im = L.sky(HR, 9).copy(); im = L.ridge(im, HR, 60, 5, (K[1], K[2], K[3])); im = L.ridge(im, HR, 26, 11, (K[0], K[1], K[2]), 40, 40); im = ep.over(im, "rwy", hz=HR); dl = ep.spr("rwyF"); return L.firelight(im, dl[0], dl[3], .7)
+    im = L.sky(HR, 9).copy(); im = L.ridge(im, HR, 60, 5, (K[1], K[2], K[3])); im = L.ridge(im, HR, 26, 11, (K[0], K[1], K[2]), 40, 40); im = ep.over(im, "rwy", hz=HR); dl = ep.spr("rwyF"); im = L.firelight(im, dl[0], dl[3], .7)
+    g = (YS > HR) & (np.asarray(im).astype(int).sum(-1) < 100); u = np.maximum(YS - HR, 0); n = L.fbm(XS / 46, YS / 7, 12); n2 = L.fbm(XS / 9, YS / 3, 5)          # 아스팔트 결 + 노을 반사 + 타이어 자국
+    im = put(im, L.steps(np.clip(.34 + (n - .5) * 1.1 + (n2 - .5) * .5 + .30 * np.exp(-u / 60), 0, 1), (K[0], K[1], K[2], S[1]), .5), g); w = np.exp(-((XS - 250 + u * .35) / (60 + u * .25)) ** 2) * np.exp(-u / 150)
+    im = put(im, L.steps(np.clip(w * 1.1 + (n - .5) * .5, 0, 1), (K[2], K[3], K[4], K[5]), .5), g & (w * 1.15 + (n - .5) * 1.5 > .42 + BT * .25)); im = put(im, K[0], g & (np.abs(XS - 120 - u * .9 - 5 * np.sin(u / 30)) < 3 + u * .02) & (BT < .6))
+    x = 330 - 150 * np.sin(np.clip(u / 250, 0, 1.25) * 1.45) ** 1.0; v = np.abs(XS - x); lw = 1.2 + u * .018; return put(put(im, INK, (u > 26) & (v < lw + 1.2) & g), GOLD[1], (u > 26) & (v < lw) & (n2 > .33))
 def lamps(im, t):
     m = ep.mask("rwy", hz=HR) & (ep.spr("rwy", hz=HR)[2] == "lamp"); im = put(im, CREAM[2], m); g = np.zeros((H, W), bool)
     for k in (1, 2): g |= shifted(m, k, 0) | shifted(m, -k, 0) | shifted(m, 0, k) | shifted(m, 0, -k)
     return put(im, K[5], g & ~m & (BT < .45 + .25 * math.sin(t * 5)))
 def runway(t):
-    im = lamps(rwy0().copy(), t); g = A("taxi")["wh"]; im = put(im, K[0], (((XS - 176) / 170) ** 2 + ((YS - g[1] + 12) / 20) ** 2 < 1) & (BT < .55)); im = ep.over(im, "taxi", hz=None); m = ep.mask("taxi") & (ep.spr("taxi")[2] == "glass"); q = (XS + YS - t * 90) % 170; im = put(im, CREAM[2], m & (q < 5)); im = put(im, Q[3], m & (q > 8) & (q < 18)); im = L.streaks(im, 350, 330, 180, 20, 3, 10, 200, int(t * 8), (K[4], K[5]))
+    im = lamps(rwy0().copy(), t); g = A("taxi")["wh"]; k = YS - g[1] + 26; sm = ep.mask("taxi")[np.clip(g[1] - 8 - k * 2.6, 0, H - 1).astype(int), np.clip(XS + k * .9, 0, W - 1).astype(int)] & (k > 0); im = put(im, K[0], sm & (BT < .92)); im = put(im, INK, sm & (BT < .35)); im = ep.over(im, "taxi", hz=None); m = ep.mask("taxi") & (ep.spr("taxi")[2] == "glass"); q = (XS + YS - t * 90) % 170; im = put(im, CREAM[2], m & (q < 5)); im = put(im, Q[3], m & (q > 8) & (q < 18)); im = L.streaks(im, 350, 330, 180, 20, 3, 10, 200, int(t * 8), (K[4], K[5]))
     s = L.flow(t * 40, 50, 9, 6); im = put(im, S[1], (YS > HR + 14) & (YS < HR + 90) & (s * (1 - np.abs(YS - HR - 50) / 44) > .40 + BT * .3)); return L.meadow(L.dust(im, t, 26, 5, 200, 600, -30, (K[4], K[5], CREAM[1])), t, 566, 5, t * 8, 170)
 def takeoff(t, t0=5.6, dur=2.8):
     f = (t - t0) / dur; i = int(clamp(f * 1.5) * 4.99); n = f"up{i}"; im = lamps(rwy0().copy(), t); a = A(n); e = in_cubic(clamp(f * 1.15)); x = -96 + 150 * f; y = 60 - 40 * f - 110 * e; g = 440; w = 120 * (1 - .5 * e)

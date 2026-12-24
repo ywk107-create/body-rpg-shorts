@@ -35,7 +35,7 @@ def s_rwy():
     [SC.grass(8 - k * 1.3, -11.4 - (k * 7 % 5) * .5, .4, k, 8) for k in range(14)]
     for q in range(4): x = -60 - q * 26; box(f"hb{q}", (x, 60, 4), (20, 14, 8), m("rock"), bevel=0); cyl(f"ha{q}", (x, 60, 8), 7, 20, m("steel"), "X", verts=24)
     box("tw", (-34, 52, 7), (3.4, 3.4, 14), m("white"), bevel=0); cyl("tw2", (-34, 52, 15.6), 3.4, 3, m("glass"), verts=8, r2=4.2); cyl("tw3", (-34, 52, 17.5), 4.4, .8, m("dark"), verts=8); return dict(cam=CR, a=dict(hz=Vector((-9000 * .80, 9000 * .60, 1.35))), lights={"F": ls})
-def s_taxi(): k = jet(gear=True, Z=1.62); box("gd", (0, 0, .04), (60, 60, .1), m("dark"), bevel=0); return dict(cam=CR, a={**AN(k, 1.62), "wh": Vector((4.2, 0, .1))})
+def s_taxi(): k = jet(gear=True, Z=1.62); return dict(cam=CR, a={**AN(k, 1.62), "wh": Vector((4.2, 0, .1))})
 def s_up(i, n=5):
     """활주로를 박차고 오름(옆 뒤로 지나감)"""
     k = jet(gear=i < 3, arm=False, Z=0); k["ac"].rotation_euler = (R(-3 * i), R(-10 - 2 * i), 0); upd(); return dict(cam=((9.5, -17, -1.5), (.6, 0, .1), 31), a=AN(k, 0))
