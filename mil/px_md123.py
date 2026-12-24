@@ -273,11 +273,7 @@ def scene_at(t):
         return result(t), 180, 320, 1.0, ov_result
     z = 1.06 - 0.06 * out_cubic(seg(t, 29.0, 30.0)); return ending(t), 180, 380, z, ov_end
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(10.7, 11.0), (16.7, 17.0), (22.7, 23.0), (28.7, 29.0)]
 def frame(t):
@@ -288,4 +284,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD123", SFX, SILENT, only=[0, 2, 4.8, 6, 9.5, 12.8, 15.5, 18.5, 21.5, 24.5, 27.5, 30.5, 34.9])
-    else: px.render_video(frame, T, OUT, "MD123", SFX, SILENT, bgm="heal2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD123", SFX, SILENT, bgm="requiem"); print("done")

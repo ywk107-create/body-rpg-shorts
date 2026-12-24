@@ -118,6 +118,53 @@ def track(bpm, root, scale, prog, bars=8, seed=1, lead_rhythm=(2, 2, 4, 2, 2, 4)
     mix = L * vol[0] + A * vol[1] + B * vol[2] + D * vol[3]
     return mix
 
+def soft(x, k):
+    """간단한 저역 통과(이동 평균 k칸): 사각파의 날카로움을 깎는다"""
+    return np.convolve(x, np.ones(k) / k, "same") if k > 1 else x
+
+def song(bpm, root, scale, A, B, seed=1, bars=20, lead=(3, 3, 2, 4, 4), duty=0.25, drums="basic", bass="pulse", arp=2, pad=True, lead_oct=12, echo=0.32, soften=5, vol=(0.17, 0.06, 0.28, 0.42, 0.10), ping=0):
+    """긴 곡(2026-12-24): 도입 2마디(베이스·드럼) → A 8마디 → B 6마디(화음 바뀌고 가락 한 옥타브 위·3도 화음) → A 4마디. 34초 영상에서 반복이 거의 안 들리게 40초 이상으로.
+    가락은 강박에 화음 구성음만, 나머지는 옆 음으로 이동. echo = 가락 메아리 세기, ping = 몇 마디마다 레이더 음"""
+    rn = random.Random(seed); st = 60 / bpm / 4; spb = int(st * 16 * SR); N = spb * bars; L, C, Q, D, P = (np.zeros(N) for _ in range(5)); at = lambda bar, k: bar * spb + int(k * st * SR)
+    pool = scale_notes(root + lead_oct, scale, root + lead_oct - 5, root + lead_oct + 12); mot = {}
+    def motif(tag, ch):
+        if tag not in mot:
+            seq, i, pos = [], None, 0
+            for ln in lead:
+                tones = [j for j, n in enumerate(pool) if (n - root) % 12 in {(c - root) % 12 for c in ch}]
+                if i is None: i = rn.choice(tones[1:-1] or tones)
+                elif pos % 8 == 0: i = min(tones, key=lambda j: abs(j - i))
+                else: i = max(0, min(len(pool) - 1, i + rn.choice((-2, -1, -1, 1, 1, 2))))
+                seq.append((pos, ln, i)); pos += ln
+            mot[tag] = seq
+        return mot[tag]
+    for bar in range(bars):
+        sec = "I" if bar < 2 else "A" if bar < 10 else "B" if bar < 16 else "A2"; prog = B if sec == "B" else A; ch = chord(root, scale, prog[(bar - (10 if sec == "B" else 2)) % len(prog)]); last = bar in (9, 15, bars - 1)
+        if sec != "I" and lead:
+            tones = [j for j, n in enumerate(pool) if (n - root) % 12 in {(c - root) % 12 for c in ch}]
+            for pos, ln, i in motif(sec[0] + str(bar % 2), ch):
+                if last and pos >= 8: break
+                if pos % 8 == 0: i = min(tones, key=lambda j: abs(j - i))
+                n = int(ln * st * SR * .94); oc = 12 if sec == "B" else 0; place(L, pulse(midi(pool[i] + oc), n, duty) * env(n, d=0.12, s=0.45, r=0.05), at(bar, pos))
+                if sec == "B" and i >= 2: place(L, pulse(midi(pool[i - 2] + oc), n, .5) * env(n, d=0.12, s=0.35, r=0.05) * .45, at(bar, pos))
+        if arp and sec != "I":
+            for k in range(0, 16, arp): n = int(arp * st * SR); place(C, pulse(midi((ch + [ch[0] + 12])[(k // arp) % 4] + 12), n, 0.125) * env(n, d=0.05, s=0.25), at(bar, k))
+        if pad: place(P, sum(tri(midi(c), spb) + tri(midi(c) * 1.004, spb) for c in ch) / 6 * env(spb, a=0.12, d=0.3, s=0.85, r=0.12), at(bar, 0))
+        pat = dict(pulse=[(k, 2, 0) for k in range(0, 16, 2)], drive=[(k, 1, 12 if k % 8 == 6 else 0) for k in range(16) if k % 4 != 3], long=[(0, 14, 0)], step=[(0, 3, 0), (3, 3, 0), (6, 2, 7), (8, 3, 0), (11, 3, 0), (14, 2, 12)], half=[(0, 6, 0), (8, 6, 0)])[bass]
+        for k, ln, o in pat: n = int(ln * st * SR * .95); place(Q, tri(midi(ch[0] - 12 + o), n) * env(n, d=0.1, s=0.8), at(bar, k))
+        for k in range(16):
+            t0 = at(bar, k); acc = 1.0 if k % 4 == 0 else .6
+            if drums in ("basic", "march", "drive") and k in ((0, 8) if drums != "drive" else (0, 4, 8, 12)): place(D, kick(), t0)
+            if drums in ("basic", "drive") and k in (4, 12) and sec != "I": place(D, snare(k + bar), t0)
+            if drums == "march" and k in (0, 3, 4, 6, 8, 11, 12, 14, 15): place(D, snare(k + bar) * (.8 if k in (4, 12) else .32), t0)
+            if drums in ("basic", "drive", "hats") and k % 2 == 0: place(D, hat(k + bar) * acc, t0)
+            if drums == "hats" and k == 0 and bar % 2 == 0: place(D, kick() * .7, t0)
+            if last and drums in ("basic", "drive", "march") and k >= 12: place(D, snare(k) * (.4 + .15 * (k - 12)), t0)                      # 마디 끝 채우기
+        if ping and bar % ping == 0: n = int(1.2 * SR); place(L, tri(midi(root + 36), n) * np.exp(-np.linspace(0, 8, n)) * .9, at(bar, 0))
+    L = soft(L, soften); dl = int(3 * st * SR); wet = L.copy()
+    for k in range(1, 4): wet += np.roll(L, dl * k) * echo ** k                                                                    # 메아리는 끝→처음으로 넘어가 이음매가 없다
+    return wet * vol[0] + soft(C, 3) * vol[1] + Q * vol[2] + D * vol[3] + P * vol[4] * 3
+
 def stinger(notes, durs, duty=0.25, hold_chord=None, hold=0.8):
     parts = []
     for n, dsec in zip(notes, durs):
@@ -154,6 +201,15 @@ BGM = {
     "heal2":   lambda: track(66, 60, "major", [0, 5, 3, 4], seed=19, lead_rhythm=(8, 8), arp_rate=4, pad=True, bass="long", drums="none", vol=(0.10, 0.08, 0.22, 0)),
     "heal3":   lambda: track(70, 57, "minor", [0, 5, 2, 6], seed=29, lead_rhythm=(8, 4, 4), arp_rate=4, pad=True, bass="long", drums="none", vol=(0.11, 0.08, 0.22, 0)),
     "battle2": lambda: track(150, 59, "minor", [0, 3, 4, 0], seed=27, lead_rhythm=(2, 2, 4, 2, 2, 4), arp_rate=1, drums="drive", bass="oct"),
+    # 긴 곡 8개(2026-12-24, song()): 픽셀 편은 이쪽을 먼저 쓴다
+    "march":    lambda: song(112, 55, "minor", [0, 5, 3, 4], [5, 6, 0, 4], seed=41, lead=(3, 1, 4, 3, 1, 4), drums="march", bass="half", arp=0),
+    "recon":    lambda: song(92, 52, "minor", [0, 0, 5, 4], [3, 5, 0, 4], seed=47, bars=20, lead=(6, 2, 8), drums="hats", bass="step", arp=4, ping=4, echo=0.42),
+    "hangar":   lambda: song(124, 50, "minor", [0, 5, 6, 0], [3, 5, 6, 4], seed=53, bars=22, lead=(3, 3, 2, 3, 3, 2), drums="drive", bass="drive"),
+    "horizon":  lambda: song(128, 57, "major", [0, 4, 5, 3], [3, 4, 5, 4], seed=59, bars=24, lead=(4, 2, 2, 4, 4), drums="basic", bass="pulse"),
+    "ocean":    lambda: song(88, 50, "minor", [0, 6, 5, 6], [2, 6, 3, 4], seed=61, bars=18, lead=(8, 4, 4), drums="hats", bass="long", arp=2, echo=0.45),
+    "lab":      lambda: song(106, 60, "major", [0, 5, 3, 4], [5, 3, 0, 4], seed=67, bars=20, lead=(2, 2, 4, 2, 2, 4), duty=0.125, drums="basic", bass="step"),
+    "briefing": lambda: song(100, 53, "minor", [0, 3, 5, 4], [5, 3, 6, 4], seed=71, bars=20, lead=(4, 4, 3, 3, 2), duty=0.5, soften=9, drums="basic", bass="half", ping=8),
+    "requiem":  lambda: song(62, 57, "minor", [0, 5, 2, 6], [3, 0, 5, 4], seed=73, bars=18, lead=(8, 4, 4), duty=0.5, soften=13, drums="none", bass="long", arp=4, echo=0.5, vol=(0.10, 0.04, 0.22, 0, 0.13)),
     "clear":   lambda: stinger([60, 64, 67, 72, 67, 72], [0.1, 0.1, 0.1, 0.25, 0.1, 0.15], hold_chord=[72, 76, 79], hold=1.1),
     "levelup": lambda: stinger([72, 76, 79, 84], [0.07, 0.07, 0.07, 0.07], hold_chord=[84, 88], hold=0.5),
 }

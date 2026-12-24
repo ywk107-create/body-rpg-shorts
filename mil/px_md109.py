@@ -318,11 +318,7 @@ def scene_at(t):
         z = 1.06 - 0.06 * out_cubic(seg(t, 22.2, 23.0)) + 0.06 * in_out(seg(t, 24.8, 27.0)); return k2story(t), 180, 340, z, ov_k2
     z = 1.04 - 0.04 * out_cubic(seg(t, 27.0, 27.8)) + 0.04 * in_out(seg(t, 31.0, T)); return board(t), 180, 330, z, ov_board
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(4.9, 5.2), (8.1, 8.4), (10.7, 11.0), (21.9, 22.2), (26.7, 27.0)]
 def frame(t):
@@ -333,4 +329,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD109", SFX, SILENT, only=[0, 2, 3.5, 6.4, 9.0, 10.3, 12.5, 16.8, 20, 23.5, 26, 29, 33.9])
-    else: px.render_video(frame, T, OUT, "MD109", SFX, SILENT, bgm="battle2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD109", SFX, SILENT, bgm="hangar"); print("done")

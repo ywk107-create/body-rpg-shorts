@@ -135,7 +135,7 @@ def map_bg():
     d.ellipse([JX - 4, JY - 3, JX + 4, JY + 3], fill=LAND[2], outline=INK)
     text(d, (HX, HY + 56), "하와이", CREAM[1], px.FB11, "mt"); text(d, (JX, JY + 14), "존스턴섬", CREAM[1], px.FB11, "mt")
     d.polygon([(330, 160), (336, 148), (342, 160)], fill=CREAM[1], outline=INK); text(d, (336, 162), "N", CREAM[1], px.F11, "mt")
-    text(d, (10, 548), "태평양 · 개략도", TAC[2], px.F11)
+    text(d, (18, 236), "태평양 · 개략도", TAC[2], px.F11)
     # 전경: 크게 잘린 상황판 테두리·자
     d.rectangle([-4, 566, W + 4, H], fill=STEEL[1], outline=INK); d.line([0, 568, W, 568], fill=STEEL[2])
     for k in range(0, W, 12): d.line([k, 568, k, 574 if k % 60 else 580], fill=INK)
@@ -320,11 +320,7 @@ def scene_at(t):
     if t < 22.4: return cover(t), 180, 360, 1.0 + 0.04 * in_out(seg(t, 16.8, 22.4)), ov_cover
     return town(t), 180, 330 + 20 * in_out(seg(t, 22.4, 25.2)), 1.04 + 0.04 * in_out(seg(t, 25.2, 31.0)) - 0.08 * out_cubic(seg(t, 31.0, 32.0)), ov_town
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(2.5, 2.8), (5.3, 5.6), (16.5, 16.8), (22.1, 22.4)]
 def frame(t):
@@ -335,4 +331,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD128", SFX, SILENT, only=[0.3, 2.0, 4.8, 7.0, 9.0, 12.9, 15.5, 18.5, 21.5, 23.6, 26.8, 29.5, 33.5])
-    else: px.render_video(frame, T, OUT, "MD128", SFX, SILENT, bgm="stealth2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD128", SFX, SILENT, bgm="recon"); print("done")

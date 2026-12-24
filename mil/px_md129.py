@@ -328,10 +328,7 @@ def scene_at(t):
     if t < 31.0: return board(t), 180, 320, 1.0 + 0.04 * in_out(seg(t, 25.2, 31.0)), ov_board
     return sky(t), 180, 300, 1.05 - 0.05 * out_cubic(seg(t, 31.0, 32.0)), ov_sky
 
-def overlay(out, t, fn):
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(2.5, 2.8), (5.3, 5.6), (8.1, 8.4), (13.7, 14.0), (24.9, 25.2), (30.7, 31.0)]
 def frame(t):
@@ -342,4 +339,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD129", SFX, SILENT, only=[1.8, 4.2, 7.6, 10.0, 12.8, 15.6, 18.6, 21.0, 24.2, 27.4, 30.0, 33.4])
-    else: px.render_video(frame, T, OUT, "MD129", SFX, SILENT, bgm="battle"); print("done")
+    else: px.render_video(frame, T, OUT, "MD129", SFX, SILENT, bgm="horizon"); print("done")

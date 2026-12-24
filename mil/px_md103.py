@@ -210,7 +210,7 @@ def valley(t):
     im = reeds_fg(im, t, (4,), 120, FOREST)
     y = int(-160 + 160 * out_back(seg(ts, 6.4, 6.9)))
     s = sign(im, [24, 24 + y, 336, 146 + y], "DMZ 일원 면적")
-    n = int(1557 * out_cubic(seg(t, 6.6, 7.8))); bx = big(im, (150, 82 + y), f"{n:,}", GOLD[1], scale=3); text(s, (bx[2] + 6, bx[3] - 16), "㎢", INK, px.FB11)
+    n = int(1557 * out_cubic(seg(t, 6.6, 7.8))); bx = big(im, (150, 92 + y), f"{n:,}", GOLD[1], scale=3); text(s, (bx[2] + 6, bx[3] - 16), "㎢", INK, px.FB11)
     if ts >= 9.2:  # 게이지: 한반도 생물종 중 약 20%
         u = out_back(seg(ts, 9.3, 10.3), 2.0); yy = 160
         d = ImageDraw.Draw(im); d.rectangle([28, yy + 3, 336, yy + 47], fill=INK); panel(d, [24, yy, 332, yy + 44], (INK, NIGHT[1], NIGHT[2]), bevel=1)
@@ -341,7 +341,7 @@ def winter(t):
         u2 = out_back(seg(ts, 28.4, 28.9)); yy = int(130 - 40 * (1 - u2)); d = ImageDraw.Draw(im)
         d.rectangle([28, yy + 3, 334, yy + 61], fill=INK); panel(d, [24, yy, 330, yy + 58], (INK, NIGHT[1], NIGHT[2]), bevel=1)
         v = 41 * out_cubic(seg(t, 28.5, 29.4)); panel(d, [34, yy + 34, 34 + int(220 * v / 100), yy + 48], GOLD, bevel=1); d.rectangle([34, yy + 34, 254, yy + 48], outline=INK)
-        text(d, (34, yy + 8), "멸종위기 야생생물 중", CREAM[1], px.FB11); big(im, (296, yy + 30), f"{int(v)}%", GOLD[1], 2, anchor="mm")
+        text(d, (34, yy + 8), "멸종위기 야생생물 중", CREAM[1], px.FB11); big(im, (282, yy + 30), f"{int(v)}%", GOLD[1], 2, anchor="mm")
     if ts >= 31.0:  # 대비 숫자 한 줄
         u3 = out_back(seg(ts, 31.0, 31.5)); yy = int(520 + 60 * (1 - u3))
         s2 = sign(im, [14, yy, 346, yy + 40], None, chains=False); text(s2, (180, yy + 13), "1,557㎢ 안에 멸종위기종 91종", INK, px.FB11, "mt")
@@ -385,4 +385,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD103", SFX, SILENT, only=[0, 2, 2.05, 5, 8, 10.5, 13.25, 18, 20.5, 23, 27.05, 30, 33.9])
-    else: px.render_video(frame, T, OUT, "MD103", SFX, SILENT, bgm="stealth3"); print("done")
+    else: px.render_video(frame, T, OUT, "MD103", SFX, SILENT, bgm="ocean"); print("done")

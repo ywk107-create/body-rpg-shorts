@@ -322,11 +322,7 @@ def scene_at(t):
         return tac(t), 180, 340 + 30 * in_out(seg(t, 25.2, 26.2)), 1.0 + 0.04 * in_out(seg(t, 22.4, 28.0)), ov_tac
     return field(t), 180, 330, 1.06 - 0.06 * out_cubic(seg(t, 31.0, 32.0)), ov_field
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(5.3, 5.6), (22.1, 22.4), (27.7, 28.0)]
 def frame(t):
@@ -337,4 +333,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD127", SFX, SILENT, only=[0.2, 1.8, 4.2, 6.8, 9.6, 12.6, 15.4, 17.3, 20.8, 23.9, 26.8, 29.5, 33.5])
-    else: px.render_video(frame, T, OUT, "MD127", SFX, SILENT, bgm="battle2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD127", SFX, SILENT, bgm="march"); print("done")

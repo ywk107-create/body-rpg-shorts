@@ -118,6 +118,17 @@ def dust(im, t, n=26, seed=5, y0=300, y1=600, wind=-16, cols=(E[2], K[3], K[4]))
         if 0 <= yy < H: a[yy, x:x + (2 if sp > 1.2 else 1)] = c
     return Image.fromarray(a)
 
+def meadow(im, t, y0=560, seed=3, dx=0.0, n=150):
+    """전경 풀숲: 어두운 흙 둔덕 + 바람에 흔들리는 풀잎(해 쪽 잎만 밝게). dx=전경 흐름"""
+    x = np.arange(W); top = y0 + 26 * fbm((x + dx) / 60, x * 0 + seed, seed, 4) - 10 * np.abs(x / W - .45); g = YS >= top[None]
+    v = fbm((XS + dx) / 9, YS / 5, seed + 2) * .9 - (YS - top[None]) / 160; im = put(im, steps(np.clip(v, 0, 1), (INK, E[0], E[1]), .6), g); d = ImageDraw.Draw(im); rn = random.Random(seed); tt = int(t * 12) / 12
+    for _ in range(n):
+        q = rn.uniform(-20, W + 40); X = q - dx % 1 - (dx - dx % 1); h = rn.uniform(12, 44) * (1.25 if rn.random() < .15 else 1); b = top[int(min(W - 1, max(0, X)))] + rn.uniform(2, 26); lean = rn.uniform(-.25, .35) + .16 * math.sin(tt * 2.2 + X * .03 + rn.uniform(0, .8)); c = rn.choice((INK, INK, O[0], O[0], O[1])); px0 = X
+        for k in range(1, 5):
+            u = k / 4; nx, ny = X - lean * h * u * u, b - h * u; d.line([px0, b - h * (k - 1) / 4, nx, ny], fill=c, width=2 if k < 3 else 1); px0 = nx
+        if c == O[1]: d.point((px0, b - h), fill=O[2])
+    return im
+
 def debris(im, t, n, x, y, seed=1, spd=(40, 170), ang=(-170, -10), g=190.0, life=1.4, cols=(INK, K[1], S[1], E[2])):
     """충격 파편: 포물선으로 튀어 떨어지는 2~4칸 조각"""
     if not 0 <= t < life: return im

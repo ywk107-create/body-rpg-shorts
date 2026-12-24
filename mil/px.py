@@ -1,5 +1,6 @@
 """픽셀 v2 도구 — 360x640 격자, 3배 nearest 확대(1080x1920). 안티앨리어싱·블러·그라데이션 없음.
 명암은 3단계(그림자·기본·하이라이트) + 진한 외곽선, 단계 사이는 Bayer 디더. 장면당 12~18색(px.count로 확인)."""
+import math as _math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 W, H, S = 360, 640, 3
@@ -75,6 +76,7 @@ def tag(im, xy, s, on=True, ramp=CREAM, anchor="l"):
     """작은 명판 라벨 (지시선 끝에 붙는 것)"""
     d = ImageDraw.Draw(im); w = int(FB11.getlength(s)) + 10; x, y = xy
     if anchor == "r": x -= w
+    x, y = _fit(x, y, w, 15)
     rp = ramp if on else NIGHT
     d.rectangle([x + 2, y + 2, x + w + 2, y + 17], fill=INK); panel(d, [x, y, x + w, y + 15], rp)
     screw(d, x + 3, y + 3); text(d, (x + 5 + 1, y + 2), s, INK if on else NIGHT[2], FB11)
@@ -198,6 +200,7 @@ def chip(im, xy, s, ramp=GOLD, anchor="l"):
     d = ImageDraw.Draw(im); w = int(FB11.getlength(s)) + 12; x, y = xy
     if anchor == "r": x -= w
     elif anchor == "m": x -= w // 2
+    x, y = _fit(x, y, w, 15)
     d.rectangle([x + 2, y + 2, x + w + 2, y + 17], fill=INK); panel(d, [x, y, x + w, y + 15], NIGHT); d.rectangle([x, y, x + 2, y + 15], fill=ramp[1])
     text(d, (x + 7, y + 2), s, ramp[2], FB11); return (x, y, x + w, y + 15)
 
@@ -247,6 +250,15 @@ def oval_shadow(im, cx, cy, rx, ry, dn=0.6):
 
 def cam(im, cx, cy, z):
     """카메라: 3배 확대 후 (cx,cy) 중심 z배 줌. z<1은 가운데 두고 둘레 어둡게"""
+    cards = _CARDS[:] if 100 <= _ep() <= 106 and legacy() else []; _CARDS.clear()
+    if cards:                                                                               # MD100~106: 간판을 그림에서 떼어 화면에 고정(줌으로 잘리거나 띠를 덮지 않게)
+        a = np.array(im); g = Image.new("RGB", (W, H), (255, 0, 255))
+        for x0, y0, x1, y1 in cards:
+            g.paste(im.crop((x0, y0, x1, y1)), (x0, y0)); c = a[y0:y1, max(0, x0 - 9):max(1, x0 - 1)] if x0 > 9 else a[y0:y1, x1 + 1:x1 + 9]
+            if c.shape[1]: a[y0:y1, x0:x1] = c[:, np.arange(x1 - x0) % c.shape[1]]
+        _CARDS[:] = cards; out = cam2(Image.fromarray(a), cx, cy, z); out.info["cards"] = _lift(g); return out
+    return cam2(im, cx, cy, z)
+def cam2(im, cx, cy, z):
     cw, ch = W * S / z, H * S / z
     if z == 1: return up(im)
     if z < 1:
@@ -259,22 +271,61 @@ def cam(im, cx, cy, z):
     return Image.fromarray(np.asarray(im)[iy][:, ix])
 
 def dissolve(a, b, u):
-    m = np.repeat(np.repeat(BT < u, S, 0), S, 1); A_ = np.asarray(a).copy(); A_[m] = np.asarray(b)[m]; return Image.fromarray(A_)
+    m = np.repeat(np.repeat(BT < u, S, 0), S, 1); A_ = np.asarray(a).copy(); A_[m] = np.asarray(b)[m]; o = Image.fromarray(A_); o.info.update(a.info if u < .5 else b.info); return o
 
 def shake(out, t, shakes, fps=30):
     for st, n in shakes:
         k = int((t - st) * fps)
         if 0 <= k < n:
-            dx, dy = ((3, -2), (-2, 2), (1, -1))[k]; return Image.fromarray(np.roll(np.roll(np.asarray(out), dy * S, 0), dx * S, 1))
+            dx, dy = ((3, -2), (-2, 2), (1, -1))[k]; o = Image.fromarray(np.roll(np.roll(np.asarray(out), dy * S, 0), dx * S, 1)); o.info.update(out.info); return o
     return out
 
 # ---- 앱 화면 안전 영역 (사용자 지시 2026-12-24): 릴스·쇼츠의 위 메뉴, 오른쪽 버튼 줄, 아래 제목·설명 칸에 글자가 가리지 않게 ----
 # 일반 릴스·쇼츠용 공식 수치는 공개된 것이 없어 안내 글들의 값보다 넉넉히 잡음: 위 252px / 아래 384px / 오른쪽 버튼 192px(y 870px부터) / 좌우 48px
 SAFE_L, SAFE_T, SAFE_R, SAFE_B, SAFE_Y2, SAFE_R2 = 16, 84, 344, 512, 290, 296   # SAFE_Y2 아래로는 오른쪽 끝이 SAFE_R2
-SAFE = None                      # None = MD131부터 자동으로 켬(이전 편은 예전 배치 그대로), True/False = 직접 지정
+SAFE = None                      # None = MD100부터 자동으로 켬, True/False = 직접 지정
+def _ep():
+    n = _os.path.basename(_sys.argv[0]).replace(".py", ""); return int(n[5:]) if n.startswith("px_md") and n[5:].isdigit() else 0
+# MD100~130은 자막이 맨 아래·간판이 맨 위인 옛 배치로 그려져 있다 → 그림·글자층을 통째로 LEG_DY만큼 내리고(위는 하늘 무늬로 채움) 라벨·칩은 가려지지 않는 자리로 밀어 넣는다
+LEG_DY = 90
+# 화면 아래까지 쓰는 장면만 그림 이동량을 따로: 편 → [(시작, 끝, 아래로, 오른쪽으로)]. 글자층(간판)은 늘 LEG_DY
+LEG_PAN = {101: [(4.9, 11.9, -45, -42), (20, 25.4, 90, -30)], 104: [(6, 12.9, 80, 0), (12.9, 19.5, 42, 0)], 108: [(0, 7.9, 50, -8), (7.9, 16.9, -45, 0), (16.9, 26.8, -20, 0), (26.8, 99, 46, -8)],
+           109: [(0, 5, -56, -11), (5, 8.3, -40, 0), (19, 22, -28, -18), (22, 99, 60, -20)], 111: [(12, 17.5, -43, 0)], 114: [(20, 25.5, 54, 0)], 116: [(17, 22, 58, 0)], 117: [(8, 11.5, -55, 0), (14, 17.5, -37, 0), (19, 23, -72, 0), (23, 26.5, -55, 0)],
+           107: [(25.2, 99, 90, -18)], 120: [(0, 24, 84, -22), (24, 26.7, 52, -14), (26.7, 99, 84, -22)], 123: [(5, 28.5, 64, 0)], 125: [(5.5, 11, -8, -24), (11, 19, 90, -14), (19, 22, 90, -22), (22, 28.2, 46, -4), (28.2, 99, 90, -14)], 122: [(2.6, 11, 30, 0), (17, 23, 30, 0), (26, 32, 30, 0)], 128: [(2.8, 5.6, -20, 0)], 126: [(8.5, 23, 24, -10), (23, 25.5, -65, -8), (25.5, 99, 24, -10)],
+           129: [(8.4, 11.6, -10, 0), (14, 22.4, -10, 0), (28.5, 31, 46, 0)], 130: [(16.8, 19.6, 70, 0)]}
+_CUR, _INOV = [0.0], [False]                                                                              # 지금 그리는 초 / 글자층을 그리는 중인지
+def _pan(): return next(((dy, dx) for a, b, dy, dx in LEG_PAN.get(_ep(), ()) if a <= _CUR[0] < b), (LEG_DY, 0))
+_PUT, _CARDS = [[], []], []
+def legacy(): return 100 <= _ep() <= 130 and SAFE is None
+def _fit(x, y, w, h):
+    if not legacy(): return x, y
+    dy, dx = (LEG_DY, 0) if _INOV[0] else _pan(); X, Y = x, max(14 if dy > 40 else 200 - dy, min(y, SAFE_B - 29 - dy - h)); X = max(SAFE_L - dx, min(X, (SAFE_R2 if Y + h + 2 + dy > SAFE_Y2 else SAFE_R) - dx - w - 3))
+    put = _PUT[_INOV[0]]
+    if (X, Y) != (x, y):
+        for _ in range(12):                                                                            # 밀려난 라벨끼리 겹치면 위로 쌓는다
+            if not any(X < b + 2 and a < X + w + 2 and Y < d_ + 2 and c < Y + h + 2 for a, c, b, d_ in put): break
+            Y -= h + 4
+    put.append((X, Y, X + w, Y + h)); return X, Y
+def _lift(h):
+    """맨 아래에 있던 카드를 자막 바로 위로 올려 쌓는다(글자층 h)"""
+    lim = SAFE_B - 31 - LEG_DY; low = sorted((c for c in _CARDS if c[3] > lim), key=lambda c: -c[3])
+    if low:
+        cut = [(c, h.crop(c)) for c in low]
+        for c, _ in cut: h.paste((255, 0, 255), c)
+        for (x0, y0, x1, y1), g in cut: h.paste(g, (x0, lim - (y1 - y0))); lim -= y1 - y0 + 1
+    _CARDS.clear(); return h
+def _down(im, k, fill=None, dy=LEG_DY, dx=0):
+    """그림을 dy칸 아래로·dx칸 오른쪽으로(k배) 옮긴다. 빈 곳은 가장자리 8칸 무늬를 되풀이"""
+    a = np.asarray(im); h_, w_ = a.shape[:2]; m = 8 * k
+    t = _CUR[0]; sway = (round(6 * _math.sin(t * .7)), round(15 * _math.sin(t * .52))) if fill is None else (0, 0)   # 그림층은 늘 천천히 흐른다(멈춤 화면 방지). 간판·자막은 고정
+    def idx(n, d, o=0):
+        q = np.arange(n) - d * k - o; return np.where(q < 0, q % m, np.where(q >= n, n - m + (q - n) % m, q))
+    o = a[idx(h_, dy, sway[0])][:, idx(w_, dx, sway[1])]
+    if fill is not None and dy > 0: o[:dy * k] = fill
+    return Image.fromarray(o)
 def safe_on():
     if SAFE is not None: return SAFE
-    n = _os.path.basename(_sys.argv[0]).replace(".py", ""); return n.startswith("px_md") and n[5:].isdigit() and int(n[5:]) >= 131
+    return _ep() >= 100
 def _hidden():
     m = np.zeros((H, W), bool); m[:SAFE_T] = m[SAFE_B:] = True; m[:, :SAFE_L] = m[:, SAFE_R:] = True; m[SAFE_Y2:, SAFE_R2:] = True; return m
 def safe_check(h):
@@ -289,17 +340,34 @@ def safe_view(im):
     for y, w in ((536, 90), (560, 230), (574, 180)): d.rectangle([(40 if y == 536 else 16) * k, y * k, ((40 if y == 536 else 16) + w) * k, (y + 5) * k], fill=c)
     return im
 
-def stamp(out, h):
+def stamp(out, h, check=True):
     """360x640 글자층 h(자홍 = 투명)를 최종 그림 위에 3배로 얹는다"""
-    if safe_on(): safe_check(h)
+    if check and safe_on(): safe_check(h)
     key = Image.fromarray(((np.asarray(h) != (255, 0, 255)).any(-1) * 255).astype(np.uint8)); out = out.copy(); out.paste(up(h), (0, 0), up(key)); return out
+
+def motes(out, t, n=80):
+    """옛 편용: 그림이 0.5초 넘게 그대로 있으면 멈춘 것처럼 보인다(사용자 지시 2026-12-24) → 떠다니는 먼지 도트를 늘 흘린다. 바탕이 밝으면 어둡게, 어두우면 밝게. 글자층 아래"""
+    a = np.array(out)
+    for i in range(n):
+        q = (i * .61803) % 1; near = i % 3 == 0; v = (15 if near else 7) + q * 8
+        x = int((i * 83.7 + t * v) % (W + 8)) - 4; y = int((i * 131.3 - t * v * .45 + 5 * _math.sin(t * .9 + i)) % H); w = 2 if near else 1
+        if x < 0 or x + w > W or y + w > H: continue
+        b = a[y * S:(y + w) * S, x * S:(x + w) * S]; m = int(b.mean()); b[:] = np.clip(b.astype(int) + ((-70 if m > 120 else 78) if near else (-44 if m > 120 else 46)), 0, 255)
+    return Image.fromarray(a)
 
 def overlay(out, t, fn):
     """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정. fn(h, t)가 h에 그린다(새 편은 이것을 쓰고 따로 만들지 않는다)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t); return stamp(out, h)
+    h = Image.new("RGB", (W, H), (255, 0, 255))
+    if legacy(): _CARDS.clear(); _INOV[0] = True; _PUT[1].clear()
+    fn(h, t); _INOV[0] = False
+    if legacy(): dy, dx = _pan(); out = motes(_down(out, S, None, dy, dx), t); h = _down(_lift(h), 1, (255, 0, 255)); out = stamp(out, h, False); out.info["down"] = True; return out
+    return stamp(out, h)
 
 def hud(out, t, caps):
     """하단 자막 1줄을 최종 해상도 위에 얹음(카메라 줌과 무관하게 고정)"""
+    if legacy():
+        _PUT[0].clear(); _PUT[1].clear()
+        if not out.info.get("down"): dy, dx = _pan(); g = out.info.get("cards"); out = motes(_down(out, S, None, dy, dx), t); out = stamp(out, _down(g, 1, (255, 0, 255)), False) if g else out
     h = Image.new("RGB", (W, H), (255, 0, 255))
     for a, b, s_, hl in caps:
         if a <= t < b: caption(h, s_, hl)
@@ -310,15 +378,13 @@ ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 def _load(p):
     with _wv.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32767.0
 
-def audio(path, T, sfx, silent, bgm="battle", vol=0.3, freeze=()):
+def audio(path, T, sfx, silent=(), bgm="battle", vol=0.3):
     sr = 44100; N = int(T * sr); bg = _load(f"{ROOT}/audio/bgm/{bgm}.wav"); bg = np.tile(bg, N // len(bg) + 1)[:N] * vol
-    env = np.ones(N)
-    for a, b in silent: env[int(a * sr):int(b * sr)] = 0
+    env = np.ones(N)                                              # 배경음악은 끊지 않는다(사용자 지시 2026-12-24). silent는 옛 편 호환용으로 받기만 함
     k = int(1.5 * sr); env[N - k:] *= np.linspace(1, 0, k); fx = np.zeros(N)
     for t, nm in sfx:
         s_ = _load(f"{ROOT}/audio/sfx/{nm}.wav") * (0.45 if nm == "tick" else 0.9); a = int(t * sr); b = min(N, a + len(s_))
         if a < N: fx[a:b] += s_[:b - a]
-    for a, b in freeze: env[int(a * sr):int(b * sr)] = 0; fx[int(a * sr):int(b * sr)] = 0        # 시간 정지: 울리던 효과음까지 뚝
     out = np.tanh(bg * env + fx) * 0.9
     with _wv.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 
@@ -332,14 +398,14 @@ def _winit(path):
     if m is None or not hasattr(m, "frame"):
         sp = importlib.util.spec_from_file_location("px_episode", path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
     _FR = m.frame
-def _wscan(t): _NUM.clear(); _FR(t); return list(_NUM)
-def _wframe(a): _NUM.clear(); _NUM.update(a[1]); return _FR(a[0]).tobytes()
+def _wscan(t): _NUM.clear(); _CUR[0] = t; _FR(t); return list(_NUM)
+def _wframe(a): _NUM.clear(); _NUM.update(a[1]); _CUR[0] = a[0]; return _FR(a[0]).tobytes()
 def frames(frame, T, fps=30, jobs=None):
     """프레임 바이트를 순서대로 내놓는다. jobs=1이거나 실행 파일의 frame이 아니면 한 줄로"""
     import sys, multiprocessing as mp
     jobs = jobs or JOBS; main = sys.modules["__main__"]; ts = [i / fps for i in range(int(T * fps))]
     if jobs < 2 or getattr(main, "frame", None) is not frame or not getattr(main, "__file__", None):
-        for t in ts: yield frame(t).tobytes()
+        for t in ts: _CUR[0] = t; yield frame(t).tobytes()
         return
     num = {}
     with mp.get_context("spawn").Pool(jobs, _winit, (_os.path.abspath(main.__file__),)) as p:
@@ -348,7 +414,7 @@ def frames(frame, T, fps=30, jobs=None):
                 for k in keys: num.setdefault(k, len(num) + 1)
         yield from p.imap(_wframe, [(t, num) for t in ts], 4)
 
-def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None, freeze=()):
+def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None):
     """frame(t)→1080x1920 그림. mp4 + contact.png(0·2·5·10·20초·마지막). only=[초...]면 contact만 빠르게"""
     _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []
     if only is None:
@@ -361,7 +427,7 @@ def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, onl
             if i in pk: shots.append((pk[i], Image.frombytes("RGB", (W * S, H * S), f)))
         pr.stdin.close()
         if pr.wait(): raise RuntimeError("ffmpeg 인코딩 실패")
-        audio(f"{out_dir}/audio.wav", T, sfx, silent, bgm, freeze=freeze)
+        audio(f"{out_dir}/audio.wav", T, sfx, silent, bgm)
         _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out_dir}/silent.mp4", "-i", f"{out_dir}/audio.wav", "-map", "0:v", "-map", "1:a",
                  "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", f"{out_dir}/{name}.mp4"], check=True)
         _os.remove(f"{out_dir}/silent.mp4"); _os.remove(f"{out_dir}/audio.wav")
@@ -447,6 +513,7 @@ _NUM = {}
 def brand_card(im, box, title=None, ramp=CREAM):
     """작전 문서 카드: 크림 종이 + 외곽선 + 드롭 그림자 + 금색 모서리 괄호 + 번호 탭(01, 02…)"""
     d = ImageDraw.Draw(im); x0, y0, x1, y1 = box; mem = memorial()
+    if legacy(): b = (max(0, int(x0) - 5), max(0, int(y0) - 5), min(W, int(x1) + 6), min(H, int(y1) + 6)); b not in _CARDS and b[3] > b[1] and _CARDS.append(b)
     d.rectangle([x0 + 3, y0 + 3, x1 + 3, y1 + 3], fill=INK)
     panel(d, box, ramp, bevel=1)
     brackets(d, box, STEEL[2] if mem else GOLD[1])

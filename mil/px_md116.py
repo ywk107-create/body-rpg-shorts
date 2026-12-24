@@ -365,11 +365,7 @@ def scene_at(t):
         z = 1.0 + 0.1 * in_out(seg(t, RU, FIN)); return rust(t), 180, 330, z, ov_rust
     z = 1.06 - 0.06 * out_cubic(seg(t, FIN, 29.8)) + 0.04 * in_out(seg(t, 31.6, T)); return shovel(t), 180, 400, z, ov_shovel
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(6.5, 6.8), (11.3, 11.6), (17.7, 18.0), (21.3, 21.6), (24.9, 25.2), (28.5, 28.8)]
 def frame(t):
@@ -380,4 +376,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD116", SFX, SILENT, only=[0, 1.05, 2, 5, 6.0, 9.6, 13, 16, 19.5, 23, 27, 30, 33.9])
-    else: px.render_video(frame, T, OUT, "MD116", SFX, SILENT, bgm="daily3"); print("done")
+    else: px.render_video(frame, T, OUT, "MD116", SFX, SILENT, bgm="horizon"); print("done")

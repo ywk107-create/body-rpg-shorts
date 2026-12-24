@@ -284,11 +284,7 @@ def scene_at(t):
         z = 1.12 - 0.12 * out_cubic(seg(t, 27.0, 27.8)) + 0.04 * in_out(seg(t, 28.0, 30.0)); return crab(t), 180, 420, z, ov_crab
     z = 1.1 - 0.1 * out_cubic(seg(t, 30.0, 31.0)); return hook(t, hose=False), 180, 380, z, ov_end
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(10.7, 11.0), (23.7, 24.0), (26.7, 27.0), (29.7, 30.0)]
 def frame(t):
@@ -299,4 +295,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD119", SFX, SILENT, only=[0, 2, 4.8, 5.6, 7.6, 9.5, 12.5, 16, 19.5, 22, 25.5, 28.5, 33.9])
-    else: px.render_video(frame, T, OUT, "MD119", SFX, SILENT, bgm="daily2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD119", SFX, SILENT, bgm="ocean"); print("done")

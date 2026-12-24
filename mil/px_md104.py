@@ -296,4 +296,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD104", SFX, SILENT, only=[0, 2, 5, 7, 10, 14.6, 18, 20.5, 23.8, 27, 32.9])
-    else: px.render_video(frame, T, OUT, "MD104", SFX, SILENT, bgm="daily2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD104", SFX, SILENT, bgm="lab"); print("done")

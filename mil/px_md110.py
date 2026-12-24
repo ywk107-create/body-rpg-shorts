@@ -265,11 +265,7 @@ def scene_at(t):
         z = 1.08 - 0.06 * in_out(seg(t, 21.4, 27.0)); return dawnscene(t), 180, 300, z, ov_dawn
     z = 1.0 + 0.05 * in_out(seg(t, 27.0, T)); return memorial(t), 180 - 40 * in_out(seg(t, 27.0, T)), 340, z, ov_mem
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(5.1, 5.4), (12.9, 13.2), (15.7, 16.0), (21.1, 21.4), (26.6, 27.0)]
 def frame(t):

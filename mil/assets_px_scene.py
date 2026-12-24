@@ -171,7 +171,7 @@ def s_end():
     b = Vector(k["era"]["t-111"])
     return dict(cam=((8.8, -10.2, 1.75), (1.55, 0, 2.02), 29), a=dict(hole=b, muzzle=k["muzzle"], plate=Vector((5.55, -7.75, .4)), keep=Vector(k["era"]["t-101"]), hz=Vector((-9000, 9000, 1.75))))
 
-GONE = ("t-111", "t-110"); CUTS = (0, .12, .3, .55, .8, 1.0, 1.25, 1.6, 2.1, 2.8, 3.6)
+GONE = ("t-111", "t-110"); CUTS = [round(k * .04, 2) for k in range(38)] + [round(1.6 + k * .12, 2) for k in range(17)]   # 55단계(cut25 = u 1.0): 멈춤 없이 이어지는 슬로 모션용
 SHOTS = dict(open=s_open, freeze=s_freeze, cut=s_cut, end=s_end, open0=lambda: s_open(False, False), openhit=lambda: s_open(False, False, GONE),
              frz0=lambda: s_freeze("tank"), frzrk=lambda: s_freeze("rk"), **{f"cut{i:02d}": (lambda u=u: s_cut(u)) for i, u in enumerate(CUTS)})
 

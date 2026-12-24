@@ -419,11 +419,7 @@ def scene_at(t):
         z = 1.04 - 0.04 * out_cubic(seg(t, 25.0, 25.8)); return compare(t), 180, 320, z, ov_compare
     z = 1.0 + 0.05 * in_out(seg(t, 29.6, T)); return ending(t), 180, 380, z, ov_end
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(5.0, 5.2), (10.3, 10.6), (13.1, 13.4), (16.7, 17.0), (20.5, 20.8), (24.7, 25.0), (29.3, 29.6)]
 def frame(t):
@@ -434,4 +430,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD113", SFX, SILENT, only=[0, 1.2, 2, 3.5, 4.8, 5, 7, 9.5, 11.5, 12.05, 15, 19, 21.9, 23.5, 27.8, 31, 33.9])
-    else: px.render_video(frame, T, OUT, "MD113", SFX, SILENT, bgm="stealth"); print("done")
+    else: px.render_video(frame, T, OUT, "MD113", SFX, SILENT, bgm="briefing"); print("done")

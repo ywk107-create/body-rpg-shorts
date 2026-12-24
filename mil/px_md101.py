@@ -353,4 +353,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD101", SFX, SILENT, only=[0, 2, 16, 19, 25.6, 26.5, 27.1, 28.5, 31, 34.9])
-    else: px.render_video(frame, T, OUT, "MD101", SFX, SILENT, bgm="stealth"); print("done")
+    else: px.render_video(frame, T, OUT, "MD101", SFX, SILENT, bgm="horizon"); print("done")

@@ -375,4 +375,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD105", SFX, SILENT, only=[0, 2, 4, 7, 10.5, 12, 16.5, 17.5, 19, 21.7, 24.5, 28, 31.5, 34.9])
-    else: px.render_video(frame, T, OUT, "MD105", SFX, SILENT, bgm="battle2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD105", SFX, SILENT, bgm="hangar"); print("done")

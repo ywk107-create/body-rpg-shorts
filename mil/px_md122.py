@@ -105,7 +105,7 @@ def board_bg():
         d.rectangle([x - 4, y - 4, x + 4, y + 4], fill=EARTH[1], outline=INK)
         text(d, (x + 8, y), nm, INK, px.FB11, "lm") if nm not in ("인제",) else text(d, (x - 8, y), nm, INK, px.FB11, "rm")
     d.polygon([(330, 168), (336, 156), (342, 168)], fill=INK); text(d, (336, 170), "N", INK, px.F11, "mt")
-    text(d, (MX0 + 8, MY1 - 16), "개략도", PAPER[0], px.F11)
+    text(d, (MX0 + 8, 262), "개략도", INK, px.F11)
     return im
 BOARD = board_bg()
 
@@ -282,11 +282,7 @@ def scene_at(t):
         z = 1.0 + 0.04 * in_out(seg(t, 26.0, 32.0)); return mapscene(t, "end"), 180, 380, z, ov_map
     z = 1.0 + 0.05 * in_out(seg(t, 32.0, T)); return memorial(t), 180 - 20 * in_out(seg(t, 32.0, T)), 340, z, ov_mem
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(2.3, 2.6), (16.7, 17.0), (22.7, 23.0), (25.7, 26.0), (31.7, 32.0)]
 def frame(t):

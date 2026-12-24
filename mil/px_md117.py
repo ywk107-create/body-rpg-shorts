@@ -353,11 +353,7 @@ def scene_at(t):
         z = 1.08 - 0.06 * in_out(seg(t, HIT, 29.4)); return quiet(t), 180, 320, z, ov_quiet
     z = 1.0 + 0.05 * in_out(seg(t, 29.4, T)); return memorial(t), 180 - 20 * in_out(seg(t, 29.4, T)), 340, z, ov_mem
 
-def overlay(out, t, fn):
-    """간판·칩: 카메라 줌·흔들림과 무관하게 화면에 고정(줌으로 글자가 잘리지 않게)"""
-    h = Image.new("RGB", (W, H), (255, 0, 255)); fn(h, t)
-    key = (np.asarray(h) == (255, 0, 255)).all(-1); O = np.asarray(out).copy(); U = np.asarray(px.up(h))
-    K = np.repeat(np.repeat(~key, S, 0), S, 1); O[K] = U[K]; return Image.fromarray(O)
+overlay = px.overlay
 
 BOUNDS = [(5.1, 5.4), (7.9, 8.2), (19.7, 20.0), (26.5, 26.8), (29.1, 29.4)]
 def frame(t):
@@ -368,4 +364,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD117", SFX, SILENT, only=[0, 2, 5, 7.8, 9.5, 12, 13.6, 15.8, 18.6, 21, 24.5, 26.1, 28, 31, 34.9])
-    else: px.render_video(frame, T, OUT, "MD117", SFX, SILENT, bgm="heal2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD117", SFX, SILENT, bgm="requiem"); print("done")

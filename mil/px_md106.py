@@ -163,7 +163,7 @@ def board_bg():
     jx, jy = g(*JEJU); d.ellipse([jx - 17, jy - 7, jx + 17, jy + 7], fill=OLIVE[1], outline=INK); d.line([jx - 12, jy - 5, jx + 6, jy - 6], fill=OLIVE[2])
     mx, my = g(*MARADO); d.rectangle([mx - 1, my - 1, mx + 1, my + 1], fill=OLIVE[0], outline=INK)
     d.rectangle([MX0, MY0, MX0 + 2, MY1], fill=INK)
-    text(d, (MX1 - 4, MY1 - 16), "선 위치는 개략", PAPER[0], px.F11, "ra")
+    text(d, (MX0 + 10, MY0 + 6), "선 위치는 개략", INK, px.F11)
     return im
 BG3 = board_bg()
 
@@ -290,4 +290,4 @@ def frame(t):
 
 if __name__ == "__main__":
     if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD106", SFX, SILENT, only=[0, 2, 4.5, 7, 9.6, 11, 13.5, 16, 18, 20.5, 23.5, 25, 27.5, 31, 33.9])
-    else: px.render_video(frame, T, OUT, "MD106", SFX, SILENT, bgm="stealth2"); print("done")
+    else: px.render_video(frame, T, OUT, "MD106", SFX, SILENT, bgm="briefing"); print("done")
