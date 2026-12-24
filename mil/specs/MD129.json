@@ -3,7 +3,7 @@
  "series": "병기 해부",
  "sub": "FA-50",
  "title": "훈련기에 무기를 4.5톤? T-50에서 태어난 경공격기 FA-50",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md129.py",
  "dur": 34.0,
  "thumb": {
