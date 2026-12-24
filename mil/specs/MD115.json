@@ -3,7 +3,7 @@
  "series": "병기 해부",
  "sub": "KAAV 상륙돌격장갑차",
  "title": "배에서 바다로 뛰어드는 장갑차? 해병대 KAAV",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md115.py",
  "thumb": {
   "lines": [
