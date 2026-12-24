@@ -3,7 +3,7 @@
  "series": "그날의 기록",
  "sub": "제1연평해전",
  "title": "14분의 교전, 1999.6.15 제1연평해전",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md123.py",
  "dur": 35.0,
  "thumb": {

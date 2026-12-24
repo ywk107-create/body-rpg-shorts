@@ -66,14 +66,23 @@ def tone(im, tab=DUSK, k=None):
     a = np.array(im.convert("RGB")); o = a.copy()
     for c, n in tab.items(): o[(a == c).all(-1)] = n
     return Image.fromarray(o)
-def mist(im, y, h, t, k=.7, c=(150, 146, 142), c2=(196, 192, 182), sp=9, seed=23, sx=70, sy=12):
+FOLK = ("uni", "uni2", "helm", "skin", "hair", "boot", "glove", "gun", "dark", "denim", "khaki", "steel", "cream", "mustard")
+def front(ep, n, also=()):
+    """안개 앞에 남길 사람·소품 자리"""
+    k = (ep.id, n, also, "F")
+    if k not in _C: _, mk, cls, _ = ep.spr(n, grime=.07); _C[k] = np.isin(cls, FOLK + tuple(also)) & mk
+    return _C[k]
+def mist(im, y, h, t, k=.7, c=(150, 146, 142), c2=(196, 192, 182), sp=9, seed=23, sx=70, sy=12, keep=None):
     """골짜기에 깔려 흐르는 안개"""
-    g = np.exp(-((YS - y) / h) ** 2); n = L.flow(t * sp, sx, sy, seed, 4); v = g * (k + (n - .5) * 2.0); im = put(im, c, v > .42 + BT * .32); return put(im, c2, v > .92 + BT * .34)
+    g = np.exp(-((YS - y) / h) ** 2); n = L.flow(t * sp, sx, sy, seed, 4); v = g * (k + (n - .5) * 2.0); v = v if keep is None else np.where(keep, 0, v); im = put(im, c, v > .42 + BT * .32); return put(im, c2, v > .92 + BT * .34)
 def daynight(day, night, u): a = np.array(day.convert("RGB")); b = np.asarray(night.convert("RGB")); m = BT < u; a[m] = b[m]; return Image.fromarray(a)
+@lru_cache(None)
+def _sky(D, n): a = np.asarray(Image.open(f"{D}/{n}_alb.png").convert("RGBA"))[..., 3] > 127; return int(np.percentile(np.where(a.any(0), a.argmax(0), 400), 60))
+def skyline(ep, n): return max(150, _sky(ep.D if hasattr(ep, "D") else ep.d, n))
 def outdoor(ep, n, t, seed=9, sun=322, dx=0.0, night=False, sw=.7, cl=True, k=1.0, water=True, dy=0, moon=(292, 236, 13)):
     """하늘+구름+물+땅 결을 합친 야외 장면"""
-    hz = int(ep.anc(n)["hz"][1]) + 1; q, sh = land(ep, n, hz, night, k); im = L.night_sky(max(hz, 60), seed, drift=t * 4, moon=moon, t=t) if night else L.sky(max(hz, 60), seed, drift=t * 5, sun=(sun, None))
-    if cl: im = L.cloud_row(im, hz - 60, t * 5, 41, 30, 9, 18, (K[0], K[1], K[2], S[1]) if night else (K[1], K[2], K[3], K[4]), 34, 720, 60, -.04)
+    hz = int(ep.anc(n)["hz"][1]) + 1; q, sh = land(ep, n, hz, night, k); sk = skyline(ep, n); im = L.night_sky(max(hz, 60), seed, drift=t * 4, moon=moon, t=t) if night else L.sky(sk + 34, seed, drift=t * 5, sun=(sun, None))
+    if cl: im = L.cloud_row(im, sk - 16, t * 5, 41, 30, 9, 18, (K[0], K[1], K[2], S[1]) if night else (K[1], K[2], K[3], K[4]), 34, 720, 60, -.04)
     if water: im = L.ocean(im, hz, t, dx=dx, sun=sun if not night else moon[0], swell=sw, shade=sh)
     im.paste(q, (0, dy), q); return im
 def arrow(im, P, u, c, w=7, dash=False, t=0.0, head=11):
@@ -97,3 +106,18 @@ def river(im, v, P, c=(88, 146, 158), w=3):
     d = ImageDraw.Draw(im); q = [v.px(*p) for p in P]; r = [q[0]]
     for a, b in zip(q, q[1:]): r += [(a[0] + (b[0] - a[0]) * k / 6 + 1.5 * math.sin(k * 2 + a[0]), a[1] + (b[1] - a[1]) * k / 6 + 1.2 * math.cos(k * 1.7 + a[1])) for k in range(1, 7)]
     d.line(r, fill=(24, 48, 60), width=w + 2, joint="curve"); d.line(r, fill=c, width=w, joint="curve"); d.line(r, fill=(150, 196, 196), width=1); return im
+# ---------------- 눈·불빛 ----------------
+def snow(im, t, n=120, w=-16, seed=4, big=0):
+    """흩날리는 눈: 가까울수록 크고 빠르다"""
+    rn = random.Random(seed); d = ImageDraw.Draw(im)
+    for i in range(n):
+        z = rn.uniform(.4, 1.6); x = (rn.uniform(0, 400) + t * w * z + 9 * math.sin(t * 1.1 * z + i)) % 400 - 20; y = (rn.uniform(0, 660) + t * 46 * z) % 660 - 10; c = (CREAM[2] if z > 1.2 else (200, 206, 210) if z > .8 else (140, 152, 168))
+        if z > 1.35: d.rectangle([x, y, x + 1 + big, y + 1 + big], fill=c)
+        else: d.point((x, y), fill=c)
+    return im
+_LM = {}
+def lamps(ep, im, n, t):
+    """밤에 켜진 창에서 번지는 불빛"""
+    if (ep.id, n) not in _LM:
+        q, mk, cls, _ = ep.spr(n, grime=.07); from scipy.ndimage import distance_transform_edt as edt; w = np.isin(cls, ("winl", "lamp")) & mk; _LM[ep.id, n] = (w, edt(~w), q)
+    w, e, q = _LM[ep.id, n]; g = np.clip(1 - e / 13, 0, 1) * (.62 + .07 * math.sin(t * 4)) * (YS > 150); im = put(im, (150, 104, 66), (g > BT * .9 + .06) & ~w); im = put(im, (214, 158, 92), (g > BT + .42) & ~w); a = np.array(im); a[w] = np.array(q)[..., :3][w]; return Image.fromarray(a)
