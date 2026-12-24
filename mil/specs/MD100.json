@@ -3,7 +3,7 @@
  "series": "병기 해부",
  "sub": "검독수리",
  "title": "고속정이 20km 밖을 때리는 법, 검독수리-B와 비룡",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md100.py",
  "dur": 31.0,
  "thumb": {
