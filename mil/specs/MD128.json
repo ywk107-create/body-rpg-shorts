@@ -3,7 +3,7 @@
  "series": "방어망 시뮬레이션",
  "sub": "EMP",
  "title": "1,000km 밖 가로등이 꺼졌다? 보이지 않는 파동, EMP 공격이란",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md128.py",
  "dur": 34.0,
  "thumb": {

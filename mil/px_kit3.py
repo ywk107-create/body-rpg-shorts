@@ -46,12 +46,12 @@ class Ep:
     def frame(s, t):
         out = s.shot(t); nx = [q[0] for q in s.scenes if q[0] > t]
         if nx and nx[0] - t < s.blend: out = px.dissolve(out, s.shot(nx[0] + .001), 1 - (nx[0] - t) / s.blend)
-        out = px.shake(out, t, s.shakes); out = px.overlay(out, t, s.sc(t)[3]); return px.hud(out, t, s.caps)
+        out = px.shake(out, t, s.shakes); out = px.overlay(out, t, s.sc(t)[3]) if px.BRAND else out; return px.hud(out, t, s.caps)
     def run(s, sfx, bgm):
         a = sys.argv
         if "--still" in a:                                                                   # 장면 그림만 한 장에(글자·검사 없이)
-            ts = [float(x) for x in a[a.index("--still") + 1:]]; sh = Image.new("RGB", (len(ts) * 366, H), INK); os.makedirs(f"out/{s.id}", exist_ok=True)
-            for i, t in enumerate(ts): sh.paste(px.limit(s.sc(t)[1](t), s.colors), (i * 366, 0))
+            ts = [float(x) for x in a[a.index("--still") + 1:]]; c = min(len(ts), 6); sh = Image.new("RGB", (c * 366, (len(ts) + c - 1) // c * (H + 6)), INK); os.makedirs(f"out/{s.id}", exist_ok=True)
+            for i, t in enumerate(ts): sh.paste(px.limit(s.sc(t)[1](t), s.colors), (i % c * 366, i // c * (H + 6)))
             sh.save(f"out/{s.id}/still.png")
         elif "--preview" in a: px.render_video(s.frame, s.T, f"out/{s.id}", s.id, sfx, (), bgm=bgm, only=[float(x) for x in a[a.index("--preview") + 1:]])
         else: px.render_video(s.frame, s.T, f"out/{s.id}", s.id, sfx, (), bgm=bgm); print("done", s.id)

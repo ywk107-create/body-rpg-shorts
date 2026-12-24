@@ -57,6 +57,15 @@ def blob(name, balls, c, par=None, vox=.02, smooth=6, wrinkle=0.0, seed=1):
     o.parent = par; return o
 def snowfield(seed=4, amp=1.0, c="snow", size=90, flat=3.0):
     o = SC.terrain(flat=flat, seed=seed); o.name = "field"; o.data.materials.clear(); o.data.materials.append(m(c)); o.scale[2] = amp; return o
+class Proto:
+    """한 번 만든 소품을 옮겨 찍기(빠름): with Proto() as p: …만들기…  →  p.at((x, y, z), 회전, 크기)"""
+    def __enter__(s): s.b = set(bpy.data.objects); return s
+    def __exit__(s, *e):
+        upd(); s.o = [(o, o.matrix_world.copy()) for o in bpy.data.objects if o not in s.b and o.data]; s.n = 0; dg = bpy.context.evaluated_depsgraph_get(); s.m = [(bpy.data.meshes.new_from_object(o.evaluated_get(dg)), q) for o, q in s.o]
+        for o in [o for o in bpy.data.objects if o not in s.b]: bpy.data.objects.remove(o, do_unlink=True)
+    def at(s, loc, rot=0.0, k=1.0):
+        q = Matrix.Translation(loc) @ Matrix.Rotation(rot, 4, "Z") @ Matrix.Scale(k, 4)
+        for d, w in s.m: o = bpy.data.objects.new(f"{d.name}_{s.n}", d); s.n += 1; o.matrix_world = q @ w; bpy.context.collection.objects.link(o)
 def render(name, k, out, spp=48):
     """한 번만 만들어 3패스를 뽑는다(명암 → 재질 색 → 부품 색). k: cam, a(앵커), lights={층이름: [(위치, 세기, 반지름)]}(해 없이 등불만 켠 명암 → <샷><층>_lit), amb=주변광"""
     import assets_bpy as A, shutil
