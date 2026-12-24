@@ -3,7 +3,7 @@
  "series": "그날의 기록",
  "sub": "지평리 전투",
  "title": "사방이 포위된 마을, 사흘을 버티다: 1951 지평리 전투",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md110.py",
  "dur": 35.0,
  "thumb": {
