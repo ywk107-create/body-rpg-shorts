@@ -88,7 +88,7 @@ def ball(d, x, y, r, c):
 SPLIT = 14.7
 @lru_cache(None)
 def cut_bg():
-    im = skyb(430).copy(); return put(im, K[1], (YS % 40 < 1) & (XS % 6 < 2)) if False else im
+    return skyb(430)
 def cut(t):
     f = t - C0; b, d_, gx, gy, off = field(); hot = .35 + .65 * in_out(seg(t, C0 + .2, 14.4)); pl = in_out(seg(t, SPLIT - .2, SPLIT + 1.6)); im = L.cloudsea(cut_bg().copy(), 470, f * 60 + 400)
     n = L.flow(f * 46, 30, 9, 61, 4); u = d_ / off + (n - .5) * .10; inside = (u < 1) & ~b
@@ -113,7 +113,7 @@ def dish():
 def vpos(t): return 196 + 26 * seg(t, R0, X0), 236 - 8 * seg(t, R0, X0) + 2 * math.sin(t * 2.3)
 CUTOFF = 22.5
 def radio(t):
-    ts = step(t, 15); im = dish().copy(); x, y = vpos(t); dx, dy = x - HC[0], y - HC[1]; m = shifted(spr("hxd")[1], dx, dy); im = L.cloud_row(im, HD - 60, t * 16, 31, 34, 8, 20, (K[1], K[2], K[3], K[4]), 14, 720, 6, -.1) if False else im
+    ts = step(t, 15); im = dish().copy(); x, y = vpos(t); dx, dy = x - HC[0], y - HC[1]; m = shifted(spr("hxd")[1], dx, dy)
     im = L.sheath(im, m, t, 1, 17, 130); im = over(im, "hxd", dx, dy); im = L.light_splash(im, m, x + 40, y - 4, 60, V[1], V[2], .6); im = L.streaks(im, x + 54, y - 12, 172, 26, 8, 6, 70, int(ts * 15), (V[2], K[5])); d = ImageDraw.Draw(im)
     vx, vy = x - 6 - FEED[0], y + 14 - FEED[1]; Dm = math.hypot(vx, vy); base = math.degrees(math.atan2(vy, vx)); lim = Dm - 12
     for k in range(7):                                                                                   # 접시에서 나간 전파: 막에 닿으면 튕겨 흩어진다

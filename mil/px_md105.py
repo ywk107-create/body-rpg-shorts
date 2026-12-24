@@ -1,378 +1,259 @@
-"""MD105 홍상어 대잠어뢰 해부 (픽셀 v2, 35초, 병기 해부) → out/MD105/MD105.mp4 + contact.png
-사용: python mil/px_md105.py [--preview]   (먼저 assets_px_shark.py로 rs_side·rs_34·rs_torp를 out/MD105/3d에 렌더)
-흐름: 0초 구축함 갑판에서 수직으로 솟는 홍상어 + 간판(사거리 약 20km) → 하늘길 비행(구축함→잠수함 해역 경로판)
-→ 몸통으로 줌인 단면: 앞 경어뢰·가운데 낙하산·뒤 로켓 → 목표 해역 위에서 분리, 낙하산으로 내려가 입수(직전 0.2초 무음)
-→ 물속에서 낙하산을 떼고 잠수함을 쫓음 → 처음 구축함으로 돌아와 '9년'(2000년 착수·2009년 개발 완료) + 질문.
-사실은 정책브리핑(국방일보 제공)·연합뉴스(경향 전재)·뉴데일리·데일리안·세계일보 원문 중 공식·주요 언론 2곳 이상 확인된 것만.
-카메라·입자 30fps, 오브젝트 12fps 스텝. 편 전용 부품은 이 파일 안에 둔다(공용 px.py는 건드리지 않음)."""
-import math, json, os, sys
+"""MD105 대잠어뢰 홍상어 (병기 해부, 픽셀 v3 재제작, 35초) → out/MD105/MD105.mp4 + contact.png
+사용: python mil/px_md105.py [--preview 초 …]   (3D 층은 mil/assets_px_sea.py → out/px3_md105)
+흐름: 노을 바다의 구축함에서 수직 발사(사거리 약 20km) → 갑판 가까이, 발사관에서 솟는 슬로 모션 → 물 위·물속을 함께 보는 그림(잠수함이 숨은 바다)
+→ 비행 → 몸통으로 줌인, 껍질이 차례로 떨어지며 어뢰·낙하산·로켓 → 목표 바다 위에서 분리 → 낙하산 → 입수 물기둥 → 낙하산을 떼고 물속으로
+→ 잠수함 추적 → 하늘 한 번, 바다 한 번 → 처음 구축함(9년) + 질문, 다시 발사로 이어짐. 글자는 모두 px.overlay 고정층.
+사실은 대본 sources의 원문 2곳 이상 확인된 것만. 내부 배치·궤적·물속 장면은 개념 그림."""
+import json, math, os, random, sys
+from functools import lru_cache
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 from PIL import Image, ImageDraw
-import px
-from px import (W, H, INK, NIGHT, STEEL, CREAM, GOLD, SEA, HAZE, DECKR, panel, screw, text, big, sign, tag, leader,
-                seg, out_back, in_out, out_cubic, in_cubic, step, clamp, chip, dotted, arc_pts, point_on, burst, draw_parts,
-                smoke, star, oval_shadow, sprite)
-FPS, T = 30, 35.0
-SRC, OUT = "out/MD105/3d", "out/MD105"
-DEEP = (INK, (10, 26, 34), (22, 48, 58))                  # 깊은 물속
-FOAM = (HAZE[1], HAZE[2], (236, 240, 236))                 # 물보라
-RAMPS = [((228, 228, 222), CREAM), ((110, 113, 117), (INK, DECKR[0], DECKR[1])), ((170, 172, 176), STEEL),
-         ((62, 62, 64), (INK, INK, DECKR[0])), ((236, 172, 80), GOLD)]
-_YS, _XS = np.mgrid[0:H, 0:W]
+import px, px_look as L
+from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, brackets, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
+from px_look import K, E, S, Q, XS, YS, BT, put, title
+px.SAFE = True
+FPS, T, OUT, D = 30, 35.0, "out/MD105", "out/px3_md105"
+DK, SP, FL, CU, SE, UW, CH, ZZ, EN = 2.6, 5.0, 8.0, 11.0, 17.0, 23.0, 25.6, 28.4, 30.0      # 갑판 / 물 위아래 / 비행 / 단면 / 분리 / 물속 / 추적 / 정리 / 끝
+SEP, OPEN, SPL = 18.0, 19.1, 21.6
+anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
+@lru_cache(None)
+def spr(n, wet=0.0, bands=(.47, .80)):
+    """(RGBA, 마스크, 물 그림자 마스크)"""
+    t, cls, _ = L.toon3(D, n, bands); a = np.array(t); so = cls == "soil"; sh = so & (a[..., 3] > 0) & (np.asarray(Image.open(f"{D}/{n}_lit.png").convert("RGB")).mean(-1) < 90); a[so, 3] = 0; b = Image.fromarray(a); b = L.wet(b, wet) if wet else b
+    return b, a[..., 3] > 0, sh
+def over(im, n, dx=0, dy=0, wet=0.0, clip=None):
+    """clip=(y0, y1): 화면 이 높이 사이만 보이게"""
+    s = spr(n, wet)[0]; dx, dy = int(round(dx)), int(round(dy))
+    if clip: a = np.array(s); a[:max(0, int(clip[0]) - dy), :, 3] = 0; a[max(0, int(clip[1]) - dy):, :, 3] = 0; s = Image.fromarray(a)
+    im.paste(s, (dx, dy), s); return im
+def shifted(m, dx, dy):
+    o = np.zeros_like(m); dx, dy = int(round(dx)), int(round(dy))
+    if abs(dx) < W and abs(dy) < H: o[max(0, dy):H + min(0, dy), max(0, dx):W + min(0, dx)] = m[max(0, -dy):H + min(0, -dy), max(0, -dx):W + min(0, -dx)]
+    return o
+@lru_cache(None)
+def skyb(hz): return L.sky(hz, 3)
+def sea(hz, t, dx=0.0, shade=None, clouds=True):
+    im = skyb(hz).copy(); im = L.cloud_row(im, hz - 26, dx * .10 + t * 3, 91, 26, 5, 13, (K[1], K[2], K[3], K[4]), 22, 720, 4, -.05) if clouds else im; return L.ocean(im, hz, t, dx, shade=shade)
+def jet(im, x, y, ang, s, t, n=5):
+    """로켓 불꽃: (x, y)=노즐, ang=뿜는 방향(도)"""
+    a = math.radians(ang); return L.fire(im, [(x + math.cos(a) * s * (.7 + i * .95), y + math.sin(a) * s * (.7 + i * .95), s * (1.15 - i * .12), s * (.42 - i * .045), ang) for i in range(n)], 3, max(6, s * .6), t=t * 3)
+WARM = (K[1], K[2], S[1], CREAM[1], CREAM[2])
 
-def shot(n):
-    """3D 2패스 → 툰 RGBA를 물체 크기로 잘라 (그림, 앵커)"""
-    t, _ = px.toon(Image.open(f"{SRC}/{n}_lit.png"), Image.open(f"{SRC}/{n}_alb.png"), RAMPS)
-    an = json.load(open(f"{SRC}/{n}_anchors.json")); bb = t.getbbox(); t = t.crop(bb)
-    return t, {k: (x - bb[0], y - bb[1]) for k, (x, y) in an.items()}
-RS, R34, RT = shot("rs_side"), shot("rs_34"), shot("rs_torp")
-def paste(im, spr, x, y): im.paste(spr, (int(x), int(y)), spr); return im
-def rot(s, k):
-    """90도 단위 회전(무손실). k=1 반시계(코 위), k=3 시계(코 아래). 앵커도 같이 돌림"""
-    img, an = s; w, h = img.size
-    if k == 1: return img.transpose(Image.ROTATE_90), {a: (y, w - 1 - x) for a, (x, y) in an.items()}
-    return img.transpose(Image.ROTATE_270), {a: (h - 1 - y, x) for a, (x, y) in an.items()}
-RSV = rot(RS, 1)                                   # 수직 발사(코가 위)
-TDN = rot(RT, 3)                                   # 물속으로 들어올 때 코가 아래
-TDS = (TDN[0].resize((TDN[0].width * 3 // 5, TDN[0].height * 3 // 5), Image.NEAREST), {k: (x * 3 // 5, y * 3 // 5) for k, (x, y) in TDN[1].items()})  # 낙하산에 매달린 작은 모습
-SEPX = RS[1]["sep"][0]                             # 어뢰부/뒤쪽 분리선(x)
-FRONT = (RS[0].crop((SEPX, 0, RS[0].width, RS[0].height)), None)
-REAR = RS[0].crop((0, 0, SEPX, RS[0].height))
-
-def big_top(im, cx, ytop, s, c, scale=2):
-    """큰 숫자를 위쪽 기준으로 찍음(간판 제목과 겹치지 않게)"""
-    l, t, r, b = px.FB22.getbbox(s); h = (b - t + 2) * scale
-    return big(im, (cx, ytop + h // 2), s, c, scale=scale)
-
-# ---------------- 소품: 구축함(옆, 2D 3단 명암 스프라이트) ----------------
-def destroyer(hatch=True):
-    """600x330 구축함 앞쪽 절반(오른쪽이 함수). 갑판 y=180, 수직발사대 칸은 x 214~326"""
-    parts = [([(0, 180), (600, 164), (600, 330), (0, 330)], HAZE),
-             (("r", (0, 174, 600, 182)), DECKR),
-             (("r", (214, 164, 326, 180)), DECKR),
-             ([(0, 70), (130, 70), (168, 174), (0, 174)], HAZE),
-             (("r", (0, 40, 104, 72)), HAZE),
-             (("r", (34, 0, 46, 42)), STEEL),
-             (("r", (440, 148, 500, 172)), HAZE)]
-    spr = sprite(600, 330, parts); d = ImageDraw.Draw(spr); k = INK + (255,)
-    a = np.array(spr); ys, xs = np.mgrid[0:330, 0:600]; m = (a[..., 3] > 0) & (ys > 240) & (px.B4[ys % 4, xs % 4] < (ys - 240) / 120)
-    a[m & (a[..., :3] == HAZE[1]).all(-1), :3] = HAZE[0]; spr = Image.fromarray(a); d = ImageDraw.Draw(spr)   # 선체 아래로 갈수록 어둡게(디더)
-    for x in range(222, 322, 12): d.line([x, 166, x, 178], fill=k)               # 발사대 칸
-    d.line([216, 172, 324, 172], fill=k)
-    for x in range(12, 100, 20): d.rectangle([x, 50, x + 12, 58], fill=k); d.point((x + 2, 51), fill=GLASS)  # 함교 창
-    d.polygon([(40, 96), (84, 96), (100, 120), (84, 144), (40, 144)], fill=DECKR[0] + (255,), outline=k); d.line([42, 98, 82, 98], fill=DECKR[2] + (255,))  # 레이더 면
-    d.line([10, 14, 70, 14], fill=STEEL[1] + (255,), width=2); d.line([10, 24, 70, 24], fill=STEEL[1] + (255,), width=2)  # 돛대 가로대
-    d.line([498, 156, 590, 148], fill=k, width=4); d.line([498, 155, 588, 147], fill=STEEL[2] + (255,))            # 함포 포신
-    for x in range(160, 600, 48): d.line([x, 200, x, 214], fill=HAZE[0] + (255,))                                    # 선체 판 이음
-    for x in range(380, 560, 26): d.ellipse([x, 206, x + 5, 211], fill=k)                                            # 현창
-    d.line([0, 312, 600, 304], fill=INK + (255,), width=2)                                                            # 흘수선
-    if hatch: d.rectangle([264, 166, 276, 173], fill=k); d.line([264, 165, 258, 154], fill=STEEL[2] + (255,), width=2)  # 열린 칸
-    return spr
-GLASS = px.GLASSR[2] + (255,)
-SHIP, SHIPC = destroyer(True), destroyer(False)
-SX, SY = -40, 300                                  # 화면에 붙일 위치 → 열린 칸 중심 (230, 469)
-CELL = (SX + 270, SY + 169)
-
-def ship_layer(im, t, hatch=True):
-    im = paste(im, SHIP if hatch else SHIPC, SX, SY + int(2 * math.sin(step(t) * 2)))
-    im = px.dither(im, [0, SY + 318, W, SY + 330], SEA[0], 0.6)                # 물에 닿은 선 그림자
+# ---------------- A) 구축함 전경 (0~2.6초, 끝 30~35초) ----------------
+HS = anc("ship")["hz"][1]; VS = anc("ship")["vls"]; US = anc("ups"); LAUNCH = -.12
+@lru_cache(None)
+def waterline():
+    m = spr("ship")[1]; return [(x, H - 1 - int(np.argmax(m[::-1, x]))) for x in range(16, 330, 9)]
+def ship(t, a=None):
+    """a=발사 뒤 흐른 초(None이면 발사 전)"""
+    ts = step(t, 15); dy = 2.2 * math.sin(t * 1.5); im = sea(HS, t, 40 + t * 26, shifted(spr("ship")[2], 0, dy)); x, y = VS[0], VS[1] + dy
+    if a is not None and a > 0:
+        h = 12 + 24 * a + 34 * a * a; ty = y - h; g = min(1, a / .5); n = int(min(22, 3 + h / 11))
+        im = L.smoke(im, [(x - 3 * math.sin(i * 1.7 + ts) - i * i * .06, y - 4 - (h - 6) * i / n, 7 + (n - i) * .75 * g + 2.0 * math.sin(i * 2.3)) for i in range(n)], 6, WARM, 1, 10, t=ts * 3)
+        im = jet(im, x, ty + 2, 90, 13, ts); s = US["tail"]; im = over(im, "ups", x - s[0], ty - s[1])
+    im = over(im, "ship", 0, dy); wl = waterline(); im = L.foam(im, [(q, r + dy + 1, 5 + 2.2 * math.sin(q * .09 - t * 3) + (3 if q > 300 else 0)) for q, r in wl], t); im = L.spray(im, wl[-1][0] + 6, wl[-1][1] + dy + 3, 15, 24, .55 + .4 * math.sin(t * 2.3), t, lean=-.5)
+    if a is not None and a > 0:
+        m = shifted(spr("ship")[1], 0, dy); g = min(1, a / .25); im = L.light_splash(im, m, x, y - 10, 90, K[4], K[5], .75 * g * (1 - .6 * seg(a, .8, 2.4)))
+        im = L.smoke(im, [(x + (i - 4) * 13 * min(1, a * 1.3) - 8 * a, y - 3 - 5 * math.sin(i * 1.9) - a * 3, (9 + 5 * math.sin(i * 2.1)) * min(1, a * 3)) for i in range(9)], 9, WARM, 1 - .3 * seg(a, 1.5, 2.8), 11, t=ts * 2)
+        if a < .24: px.star(ImageDraw.Draw(im), x, y - 6, 26)
     return im
+def scene_a(t): return ship(t, t - LAUNCH)
+def scene_e(t): return ship(t, t - (T + LAUNCH) if t > T + LAUNCH - .3 else None)
 
-# ---------------- 1) 0초: 수직 발사 + 간판(사거리 약 20km) ----------------
-BG1 = px.seascape(400, 4)
-LAUNCH = 0.25
-SMK1 = [(LAUNCH + i * 0.07, CELL[0] + (i % 3 - 1) * 10, CELL[1] - 6, 8, 34 + (i % 4) * 6, (-1) ** i * 14, -18 - i, 2.2) for i in range(18)]
-def hook(t, closing=False):
-    im = BG1.copy(); d = ImageDraw.Draw(im); px.waves(d, 400, t); ts = step(t)
-    if not closing:
-        rise = -40 + 760 * in_cubic(seg(ts, 0.0, 3.6)) if ts >= LAUNCH else -40  # 꼬리 높이(칸에서 위로)
-        im = smoke(im, SMK1, t, HAZE[0], HAZE[1]); d = ImageDraw.Draw(im)
-        img, an = RSV; tx, ty = CELL[0] - an["tail"][0], CELL[1] - an["tail"][1] - rise
-        if ts >= LAUNCH and rise < 700:
-            tl = (tx + an["tail"][0], ty + an["tail"][1]); fl = 40 + 14 * math.sin(t * 50)
-            d.polygon([(tl[0] - 9, tl[1]), (tl[0], tl[1] + fl), (tl[0] + 9, tl[1])], fill=GOLD[1], outline=INK); d.polygon([(tl[0] - 4, tl[1]), (tl[0], tl[1] + fl * 0.6), (tl[0] + 4, tl[1])], fill=GOLD[2])
-        im = paste(im, img, tx, ty)
-    im = ship_layer(im, t, not closing); d = ImageDraw.Draw(im)
-    if not closing and LAUNCH <= t < LAUNCH + 0.15: star(d, CELL[0], CELL[1] - 4, 40)
-    if not closing:
-        im = smoke(im, [(LAUNCH + 0.05 * i, CELL[0] + 30 * (i - 2), CELL[1] + 6, 10, 46, 40 * (i - 2), -4, 1.6) for i in range(5)], t, HAZE[1], HAZE[2])
-        d = ImageDraw.Draw(im)
-        if ts >= 2.6: leader(d, [CELL[0] + 16, CELL[1] + 2, 250, 540]); tag(im, (250, 532), "수직 발사대")
-        # 간판(왼쪽): 제목 → 큰 숫자 → 단위·설명 순서로 아래로
-        y = int(-170 + 170 * out_back(seg(ts, 0.0, 0.3))) if t > 0 else 0
-        x0, y0, x1, y1 = 14, 40 + y, 214, 186 + y
-        s = sign(im, [x0, y0, x1, y1], "어뢰를 하늘로 쏜다?")
-        text(s, (x0 + 16, y0 + 54), "사거리", INK, px.FB11)
-        text(s, (x0 + 16, y0 + 68), "약", INK, px.FB11)
-        v = 20 * out_cubic(seg(t, 0.1, 1.4)); bx = big_top(im, (x0 + x1) // 2 + 8, y0 + 36, f"{int(round(v))}", GOLD[1], scale=3)
-        text(s, (bx[2] + 4, bx[3] - 16), "km", INK, px.FB11)
-        if ts >= 1.6: text(s, ((x0 + x1) // 2, y1 - 26), "대잠어뢰 '홍상어'", INK, px.FB11, "mt")
-    return im
+# ---------------- B) 발사관 가까이: 솟는 슬로 모션 (2.6~5초) ----------------
+HD = anc("deck")["hz"][1]; VD = anc("deck")["vls"]; UP = anc("up")
+def scene_b(t):
+    ts = step(t, 15); a = t - DK; dy = 1.8 * math.sin(t * 1.6); x, y = VD[0], VD[1] + dy; h = 96 + 74 * a + 30 * a * a; ny = y - h; ty = ny + (UP["tail"][1] - UP["nose"][1]); im = sea(HD, t, t * 20, shifted(spr("deck")[2], 0, dy)); out = ty < y; m = shifted(spr("deck")[1], 0, dy)
+    im = over(im, "deck", 0, dy); g = 1 if out else .55; im = L.light_splash(im, m, x, y, 130 if out else 80, K[4], K[5], .8 * g + .08 * math.sin(ts * 27))
+    for e in (-1, 1): im = L.smoke(im, [(x + e * (8 + i * 15 * min(1, .4 + a * .5)), y + 2 - (i * 7 + i * i * 1.4) * min(1, .3 + a * .5), 11 + i * 3.2 + 2 * math.sin(i * 2 + ts * 2)) for i in range(7)], 9 + e, WARM, 1, 13, t=ts * 2.4)
+    if out: im = L.smoke(im, [(x + 5 * math.sin(i * 1.9 + ts), y - (y - ty) * i / 7, 24 - i * 1.4) for i in range(7)], 14, WARM, 1, 13, t=ts * 3); below = np.asarray(im); im = jet(im, x, ty + 4, 90, 26, ts, 3); im = put(im, below, YS > y + 6)                  # 불꽃은 갑판 아래로 새지 않게
+    im = over(im, "up", x - UP["nose"][0], ny - UP["nose"][1], clip=(0, y + 1)); mm = shifted(spr("up")[1], x - UP["nose"][0], ny - UP["nose"][1]) & (YS < y); im = L.light_splash(im, mm, x + 14, y + 6, 120, K[4], K[5], .7)
+    im = L.fire(im, [(x, y + 2, 25, 8, 0), (x - 13, y - 1, 13, 9, 0), (x + 13, y - 1, 13, 9, 0)], 5, 7, t=ts * 3); im = L.smoke(im, [(x + (i - 3) * 15, y + 14 + 4 * math.sin(i * 2.6), 12 + 3 * math.sin(i + ts)) for i in range(7)], 19, WARM, 1, 11, t=ts * 2)
+    im = L.streaks(im, x, y - 6, -90, 58, 22, 24, 170, int(ts * 15), (K[4], K[5])); return L.debris(im, (a * .9) % 1.2, 16, x, y - 4, 3 + int(a * .9 / 1.2), (50, 150), (-150, -30), 90, 1.2, (CREAM[1], S[1], K[5]))
 
-# ---------------- 2) 하늘길: 구축함 → 잠수함이 있는 바다 ----------------
-BG2 = px.seascape(452, 9, moon=False)
-def cloud(d, x, y, w, ramp=HAZE):
-    bl = [(x + w * a, y + w * b, w * c) for a, b, c in ((0, 0.1, 0.32), (0.3, -0.1, 0.4), (0.65, 0.05, 0.34), (0.95, 0.15, 0.26))]
-    for cx, cy, r in bl: d.ellipse([cx - r - 1, cy - r - 1, cx + r + 1, cy + r + 1], fill=INK)
-    for cx, cy, r in bl: d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ramp[0])
-    for cx, cy, r in bl: d.ellipse([cx - r, cy - r - 2, cx + r - 2, cy + r - 5], fill=ramp[1])
-    for cx, cy, r in bl[:2]: d.ellipse([cx - r * 0.6, cy - r * 0.8, cx + r * 0.2, cy - r * 0.2], fill=ramp[2])
-
-def speedlines(d, t, n, y0, y1, v=700, c=SEA[2]):
-    r = np.random.RandomState(7)
-    for k in range(n):
-        y = r.randint(y0, y1); L = r.randint(20, 60); x = W - ((t * v * (0.6 + r.rand()) + r.randint(0, W)) % (W + 80))
-        d.line([x, y, x + L, y], fill=c)
-
-def route(im, box, u, t):
-    """경로판(간판 안): 왼쪽 구축함 아이콘 → 점선 포물선 → 오른쪽 목표 해역(X) + 움직이는 점"""
-    x0, y0, x1, y1 = box; d = ImageDraw.Draw(im); base = y1 - 16
-    d.rectangle([x0 + 8, base, x1 - 8, base + 2], fill=SEA[1])
-    d.polygon([(x0 + 14, base - 1), (x0 + 44, base - 1), (x0 + 40, base + 4), (x0 + 18, base + 4)], fill=HAZE[1], outline=INK)
-    d.rectangle([x0 + 22, base - 8, x0 + 32, base - 1], fill=HAZE[1], outline=INK)
-    tx = x1 - 30; d.line([tx - 6, base - 6, tx + 6, base + 6], fill=GOLD[0], width=3); d.line([tx - 6, base + 6, tx + 6, base - 6], fill=GOLD[0], width=3)
-    pts = arc_pts((x0 + 40, base - 6), (tx, base - 8), 34, 50); dotted(d, pts, 1.0, CREAM[0], 2, 3)
-    dotted(d, pts, u, GOLD[1], 3, 2, t * 20)
-    x, y, a = point_on(pts, u); px.rocket2d(d, x, y, 14, 4, a, CREAM, flame=u < 1, t=t)
-    text(d, (x0 + 28, base + 6), "구축함", INK, px.FB11, "mt"); text(d, (tx, base + 6), "잠수함 해역", INK, px.FB11, "mt")
-
-def flight(t):
-    im = BG2.copy(); d = ImageDraw.Draw(im); px.waves(d, 452, t, speed=40); ts = step(t)
-    speedlines(d, t, 12, 160, 440)
-    img, an = RS; vx = int(-180 + 182 * out_cubic(seg(ts, 5.0, 6.2)) + 6 * seg(ts, 6.2, 11.0)); vy = int(286 + 3 * math.sin(ts * 5))
-    x, y = (W - img.width) // 2 + vx, vy - an["nose"][1]
-    im = oval_shadow(im, x + img.width // 2, 520, img.width * 0.42, 6, 0.55)          # 바다 위 그림자
-    tl = (x + an["tail"][0], y + an["tail"][1])
-    im = smoke(im, [(5.0 + i * 0.15, tl[0] - 10, tl[1], 6, 22, -260, 4, 1.4) for i in range(40)], t, HAZE[0]); d = ImageDraw.Draw(im)
-    fl = 34 + 10 * math.sin(t * 50)
-    d.polygon([(tl[0], tl[1] - 8), (tl[0] - fl, tl[1]), (tl[0], tl[1] + 8)], fill=GOLD[1], outline=INK); d.polygon([(tl[0], tl[1] - 4), (tl[0] - fl * 0.6, tl[1]), (tl[0], tl[1] + 4)], fill=GOLD[2])
-    im = paste(im, img, x, y); d = ImageDraw.Draw(im)
-    for k, (w, dy) in enumerate(((170, 0), (120, 26), (200, 10))):                     # 전경: 크게 잘린 구름이 빠르게 지나감
-        cloud(d, W + 80 - ((t * 420 + k * 330) % (W + 480)), 560 + dy - k * 6, w)
-    if ts >= 8.0: leader(d, [x + an["tmid"][0], y + an["tmid"][1] - 4, 300, 214]); tag(im, (W - 12, 198), "어뢰가 실려 있다", anchor="r")
-    yy = int(-170 + 170 * out_back(seg(ts, 5.0, 5.35)))
-    b = [20, 34 + yy, 340, 156 + yy]; sign(im, b, "하늘로 날아서 간다"); route(im, [b[0] + 8, b[1] + 26, b[2] - 8, b[3] - 4], in_out(seg(t, 5.2, 10.6)), t)
-    return im
-
-# ---------------- 3) 단면: 앞 경어뢰 · 가운데 낙하산 · 뒤 로켓 ----------------
-BG3 = px.dither(px.dither(px.canvas(SEA[0]), [0, 0, W, H], SEA[1], 0.3), [0, 380, W, H], NIGHT[0], 0.5)
-def grid_bg():
-    im = BG3.copy(); d = ImageDraw.Draw(im)
-    for x in range(0, W, 24): d.line([x, 180, x, 560], fill=SEA[1])
-    for y in range(180, 561, 24): d.line([0, y, W, y], fill=SEA[1])
-    return im
-BG3 = grid_bg()
-CY, R_ = 330, 56                     # 확대한 몸통 중심선·반지름
-PARTS = ((214, 420, "torp"), (130, 214, "chute"), (-60, 130, "motor"))
-def cutaway(t):
-    im = BG3.copy(); d = ImageDraw.Draw(im); ts = step(t)
-    gap = 10 * out_back(seg(ts, 16.2, 16.6))                                             # 마지막에 세 덩이가 살짝 벌어짐(분리 예고)
-    off = {"torp": gap, "chute": 0, "motor": -gap}
-    im = oval_shadow(im, 180, CY + R_ + 34, 220, 8, 0.6); d = ImageDraw.Draw(im)
-    for x0, x1, nm in PARTS:
-        o = off[nm]; a, b = x0 + o, x1 + o
-        d.rectangle([a, CY - R_ - 4, b, CY + R_ + 4], fill=INK)                         # 껍데기 바깥선
-        panel(d, [a + 2, CY - R_ - 2, b - 2, CY - R_ + 8], CREAM, ink=False); panel(d, [a + 2, CY + R_ - 8, b - 2, CY + R_ + 2], CREAM, ink=False)
-        d.rectangle([a + 2, CY - R_ + 9, b - 2, CY + R_ - 9], fill=NIGHT[0])           # 잘라 낸 안쪽
-        im = px.dither(im, [a + 2, CY - R_ + 9, b - 2, CY - R_ + 20], NIGHT[1], 0.5); d = ImageDraw.Draw(im)
-    o = off["torp"]                                                                       # 경어뢰(통째로)
-    d.rounded_rectangle([226 + o, CY - 30, 440 + o, CY + 30], radius=28, fill=DECKR[1], outline=INK)
-    d.rectangle([226 + o, CY + 14, 430 + o, CY + 30], fill=DECKR[0]); d.line([236 + o, CY - 22, 420 + o, CY - 22], fill=DECKR[2], width=2)
-    d.rectangle([330 + o, CY - 30, 340 + o, CY + 30], fill=GOLD[1], outline=INK); d.line([331 + o, CY - 28, 331 + o, CY + 28], fill=GOLD[2])
-    d.polygon([(226 + o, CY - 26), (206 + o, CY - 14), (206 + o, CY + 14), (226 + o, CY + 26)], fill=DECKR[0], outline=INK)
-    d.rectangle([200 + o, CY - 12, 207 + o, CY + 12], fill=INK)
-    o = off["chute"]                                                                      # 접힌 낙하산: 주름 띠
-    for k in range(5):
-        yy = CY - 36 + k * 15; d.rectangle([140 + o, yy, 206 + o, yy + 11], fill=CREAM[1] if k % 2 else CREAM[0], outline=INK)
-        d.line([142 + o, yy + 2, 204 + o, yy + 2], fill=CREAM[2])
-    for k in range(4): d.line([206 + o, CY - 30 + k * 20, 214 + o + 6, CY], fill=STEEL[2])  # 줄
-    o = off["motor"]                                                                       # 로켓 모터: 추진제 + 가운데 구멍
-    d.rectangle([-50 + o, CY - 40, 122 + o, CY + 40], fill=GOLD[0], outline=INK)
-    im = px.dither(im, [-50 + o, CY - 40, 122 + o, CY - 20], GOLD[1], 0.5); d = ImageDraw.Draw(im)
-    d.rectangle([-50 + o, CY - 8, 122 + o, CY + 8], fill=INK)
-    burn = seg(t, 15.0, 16.0)
-    if burn > 0: d.rectangle([-50 + o, CY - 6, int(-50 + 172 * burn) + o, CY + 6], fill=GOLD[2] if int(t * 15) % 2 else GOLD[1])
-    for x in (130, 214): d.line([x - 1, CY - R_ - 8, x - 1, CY + R_ + 8], fill=GOLD[2] if ts >= 16.2 else STEEL[1], width=2)  # 분리선
-    # 하나씩 라벨(지시선 + 명판)
-    if ts >= 11.6: leader(d, [300 + off["torp"], CY - 34, 300, 236], GOLD[1] if ts < 13.0 else NIGHT[2]); tag(im, (W - 12, 220), "경어뢰", on=ts < 13.0, anchor="r")
-    if ts >= 13.2: leader(d, [170, CY + 40, 170, 430], GOLD[1] if ts < 15.0 else NIGHT[2]); tag(im, (170, 430), "낙하산", on=ts < 15.0, anchor="r")
-    if ts >= 15.0: leader(d, [40 + off["motor"], CY + 40, 40, 470]); tag(im, (14, 470), "로켓 모터")
-    yy = int(-170 + 170 * out_back(seg(ts, 11.0, 11.35)))
-    s = sign(im, [30, 40 + yy, 330, 140 + yy], "속을 잘라 보면")
-    line = "어뢰 + 낙하산 + 로켓" if ts >= 15.0 else "어뢰 + 낙하산" if ts >= 13.2 else "어뢰"
-    text(s, (180, 78 + yy), line, INK, px.FB22, "mt")
-    return im
-
-# ---------------- 4) 목표 해역 위: 분리 → 낙하산 → 입수 ----------------
-BG4 = px.seascape(470, 12)
-SEP, SPL = 18.0, 21.6
-def canopy(d, cx, cy, w, k):
-    """낙하산 갓(3단 명암) + 줄. k=펼침 0~1"""
-    w = int(w * (0.3 + 0.7 * k)); h = max(8, int(w * 0.55))
-    d.chord([cx - w, cy - h, cx + w, cy + h], 180, 360, fill=INK)
-    d.chord([cx - w + 2, cy - h + 2, cx + w - 2, cy + h - 2], 180, 360, fill=CREAM[0])
-    d.chord([cx - w + 2, cy - h + 2, cx + w - 2, cy + h - 8], 180, 360, fill=CREAM[1])
-    if h > 16: d.chord([cx - w + 8, cy - h + 4, cx - 4, cy + h - 22], 190, 270, fill=CREAM[2])
-    for g in (-0.5, 0, 0.5): d.line([cx + g * w, cy - h * math.sqrt(1 - g * g) + 2, cx + g * w, cy], fill=CREAM[0])
-    return [(cx - w + 4, cy), (cx - w // 2, cy), (cx + w // 2, cy), (cx + w - 4, cy)]
-
-def drop(t):
-    im = BG4.copy(); d = ImageDraw.Draw(im); px.waves(d, 470, t); ts = step(t)
-    if ts < SEP:  # 미사일이 들어와 감속
-        img, an = RS; x = int(-300 + 330 * out_cubic(seg(ts, 17.0, 17.9))); y = 200
-        tl = (x + an["tail"][0], y + an["tail"][1]); fl = 24 + 8 * math.sin(t * 50)
-        d.polygon([(tl[0], tl[1] - 6), (tl[0] - fl, tl[1]), (tl[0], tl[1] + 6)], fill=GOLD[1], outline=INK)
-        im = paste(im, img, x, y)
-    else:
-        x0, y0 = 30, 200
-        u = seg(t, SEP, SEP + 2.0); rr = REAR.rotate(-int(step(t - SEP) * 12) * 15, Image.NEAREST, expand=True)  # 뒤쪽은 돌며 떨어짐
-        ry = y0 + 340 * u * u - rr.height // 2 + REAR.height // 2
-        if ry < 470 - rr.height // 3: im = paste(im, rr, x0 - 60 * u - rr.width // 2 + REAR.width // 2, ry)
-        if t < SEP + 0.4:  # 분리 직후 앞쪽은 잠깐 옆 자세로
-            im = paste(im, FRONT[0], x0 + SEPX + 10 * seg(t, SEP, SEP + 0.4), y0); d = ImageDraw.Draw(im)
-            star(d, x0 + SEPX, y0 + RS[1]["sep"][1] + 4, 24)
-        elif t < SPL:
-            img, an = TDS; k = out_back(seg(ts, SEP + 0.4, SEP + 1.0))
-            sway = 10 * math.sin(ts * 2.2); cx = 230 + sway; ty = 230 + (470 - 230 - img.height + 14) * in_out(seg(t, SEP + 0.6, SPL))
-            im = oval_shadow(im, cx, 486, 30 + 40 * seg(t, SEP + 0.6, SPL), 5, 0.6); d = ImageDraw.Draw(im)
-            ct = (cx - an["ttail"][0] + an["ttail"][0], ty)  # 꼬리 위치(위쪽)
-            lines = canopy(d, cx, ty - 80, 66, k)
-            for p in lines: d.line([p, (cx, ty)], fill=CREAM[0])
-            im = paste(im, img, cx - an["ttail"][0], ty - an["ttail"][1])
-    if t >= SPL:  # 입수: 물보라 + 고리
-        u = t - SPL; d = ImageDraw.Draw(im)
-        for r_, c in ((20 + u * 120, FOAM[1]), (10 + u * 70, FOAM[2])):
-            if u < 1.4: d.ellipse([230 - r_, 482 - r_ * 0.18, 230 + r_, 482 + r_ * 0.18], outline=c, width=2)
-        draw_parts(d, burst(5, SPL, 40, 230, 478, 220, -90, 50, 380, 1.0), t, FOAM)
-        if u < 1.2:  # 물 위에 남은 낙하산이 주저앉음
-            k = 1 - seg(t, SPL, SPL + 1.2); canopy(d, 250 + 30 * u, 470 - 20 * k, 70, max(0.05, k))
+# ---------------- C) 물 위와 물속을 함께 (5~8초, 28.4~30초) ----------------
+WS, HC = 392, 372; FY = anc("fly"); SB = anc("subs"); TS = anc("torps")
+def half(t, sub=(0, 128), dx=0.0):
+    """수면 WS에서 자른 그림: 위=노을 바다, 아래=물속"""
+    im = sea(HC, t, dx); w = WS + (4 * np.sin(XS[0] / 23 + t * 2.1) + 2.2 * np.sin(XS[0] / 9 - t * 3.2)); u = L.deep(t, WS - 10, 80, dx); u = over(u, "subs", *sub, wet=.62)
+    x, y = SB["prop"][0] + sub[0], SB["prop"][1] + sub[1]; u = L.airbub(u, [(x - 6 - ((i * 23 + t * 30) % 90), y - 3 + 7 * math.sin(i * 2.4) - ((i * 23 + t * 30) % 90) * .12, 1 + i % 3) for i in range(14)], t); im = put(im, np.asarray(u), YS >= w[None])
+    im = put(im, CREAM[2], np.abs(YS - w[None]) < 1.2); return put(im, Q[3], (YS > w[None] + 1) & (YS < w[None] + 5) & (BT < .55))
+def fly_layer(im, t, x, y, s=20):
+    """비행하는 홍상어: (x, y)=코 자리"""
+    ts = step(t, 15); dx, dy = x - FY["nose"][0], y - FY["nose"][1]; tx, ty = FY["tail"][0] + dx, FY["tail"][1] + dy; an = math.degrees(math.atan2(FY["tail"][1] - FY["nose"][1], FY["tail"][0] - FY["nose"][0]))
+    im = L.smoke(im, [(tx - 30 - i * 21, ty + 9 + i * 6.2, 9 + i * 3.4) for i in range(9)], 6, WARM, .95, 12, t=ts * 4); im = jet(im, tx - 2, ty, an, s, ts); im = over(im, "fly", dx, dy); return L.light_splash(im, shifted(spr("fly")[1], dx, dy), tx, ty, 60, K[4], K[5], .6)
+def scene_c(t):
+    u = seg(t, SP, FL); im = half(t, (-6 + 14 * u, 128 + 2 * math.sin(t * 1.3)), t * 60); return fly_layer(im, t, 120 + 176 * out_cubic(seg(t, SP - .4, SP + 1.1)) + 5 * math.sin(t * 1.2), 268 + 5 * math.sin(t * 1.9))
+ARC = [(18 + 262 * i / 40, 366 - 118 * math.sin(math.pi * min(1, i / 40 * 1.0)) ** .85 if i < 40 else 366) for i in range(41)]
+def scene_z(t):
+    f = t - ZZ; im = half(t, (2, 128 + 2 * math.sin(t * 1.3)), 480 + f * 14); d = ImageDraw.Draw(im); k = in_out(seg(f, 0, .8)); n = int(k * 40)
+    for i in range(0, n):
+        if (i + int(t * 10)) % 4 < 3: x, y = ARC[i]; x2, y2 = ARC[i + 1]; d.line([x, y, x2, y2], fill=INK, width=5); d.line([x, y, x2, y2], fill=GOLD[1], width=3)
+    if k < 1: x, y = ARC[n]; im = L.streaks(im, x, y, 200, 30, 6, 4, 14, int(t * 15)); d = ImageDraw.Draw(im); d.rectangle([x - 3, y - 3, x + 3, y + 3], fill=CREAM[2], outline=INK)
+    j = in_out(seg(f, .8, 1.55)); P = [(280, 392), (276, 424), (262, 444), (244, 449)]
+    if f > .75: im = L.spray(im, 280, WS, 9, 44, clamp((f - .75) / .4, 0, 1.95), t)
     d = ImageDraw.Draw(im)
-    for xx, w in ((-60, 160), (300, 140)):                                              # 전경: 크게 잘린 파도 마루
-        yy = 560 + int(4 * math.sin(t * 3 + xx)); d.polygon([(xx, H), (xx + w // 2, yy), (xx + w, H)], fill=SEA[1], outline=INK); d.line([xx + w // 2 - 20, yy + 10, xx + w // 2, yy + 1], fill=SEA[2], width=2)
-    # 간판: 3단계 램프
-    yy = int(-170 + 170 * out_back(seg(ts, 17.0, 17.35)))
-    s = sign(im, [24, 34 + yy, 336, 136 + yy], "목표 바다 위에서")
-    for k, (nm, t0) in enumerate((("분리", SEP), ("낙하산", SEP + 0.6), ("입수", SPL))):
-        on = ts >= t0; x = 52 + k * 100; cyy = 92 + yy
-        d = ImageDraw.Draw(im); d.ellipse([x - 9, cyy - 9, x + 9, cyy + 9], fill=GOLD[1] if on else NIGHT[1], outline=INK)
-        if on: d.point((x - 3, cyy - 3), fill=GOLD[2])
-        text(d, (x + 14, cyy - 7), nm, INK, px.FB11)
-        if k < 2: d.line([x + 60, cyy, x + 86, cyy], fill=INK, width=2)
+    for i in range(int(j * 24)):
+        q = i / 24 * 3; a = int(q); w = q - a; x, y = [P[a][c] + (P[min(3, a + 1)][c] - P[a][c]) * w for c in (0, 1)]
+        if i % 2 == 0: d.rectangle([x - 2, y - 2, x + 2, y + 2], fill=INK); d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=L.RED)
     return im
 
-# ---------------- 5) 물속: 낙하산을 떼고 잠수함을 쫓는다 ----------------
-def deep_bg():
-    im = px.canvas(DEEP[1]); im = px.dither(im, [0, 500, W, H], DEEP[0], 0.4); im = px.dither(im, [0, 0, W, 160], DEEP[2], 0.35)
-    for k in range(4):  # 비스듬한 빛줄기(디더)
-        m = Image.new("L", (W, H)); ImageDraw.Draw(m).polygon([(40 + k * 90, 40), (70 + k * 90, 40), (-20 + k * 90, 560), (-60 + k * 90, 560)], fill=255)
-        im = px.dither_mask(im, np.asarray(m) > 0, DEEP[2], 0.2)
-    d = ImageDraw.Draw(im); d.rectangle([0, 0, W, 40], fill=SEA[1]); d.line([0, 40, W, 40], fill=SEA[2])
-    for x in range(0, W, 18): d.line([x, 42, x + 8, 42], fill=SEA[2])
-    return im
-BG5 = deep_bg()
-SUBR = (NIGHT[1], DECKR[0], DECKR[1])
-SUB = sprite(200, 70, [(("e", (0, 20, 200, 64)), SUBR), (("r", (80, 0, 118, 30)), SUBR), ([(186, 40), (200, 26), (200, 58)], SUBR)])
-LOCK = 27.6
-def seabed(d, t):
-    off = (t * 60) % 80
-    d.polygon([(0, 560), (60, 548), (140, 556), (220, 542), (300, 552), (W, 546), (W, H), (0, H)], fill=NIGHT[1], outline=INK)
-    for k in range(-1, 6):
-        x = int(k * 80 - off); d.ellipse([x, 548, x + 46, 576], fill=NIGHT[2], outline=INK); d.ellipse([x + 6, 550, x + 26, 560], fill=STEEL[1])
+# ---------------- D) 비행 → 몸통으로 줌인 (8~11초) ----------------
+HF = 420
+def scene_d(t):
+    im = sea(HF, t, t * 150); im = L.streaks(im, 380, 300, 180, 26, 10, 30, 380, int(step(t, 15) * 15), (K[4], K[5])) ; return fly_layer(im, t, 292 + 4 * math.sin(t * 1.2), 286 + 6 * math.sin(t * 1.7), 24)
 
-def under(t):
-    im = BG5.copy(); d = ImageDraw.Draw(im); ts = step(t)
-    sx = int(400 - 236 * out_cubic(seg(ts, 25.0, 27.0))); im = paste(im, SUB, sx, 400)            # 먼 잠수함(어둡게)
-    d = ImageDraw.Draw(im)
-    seabed(d, t)
-    if ts < 24.2:  # 코를 아래로 들어와 → 비스듬히 → 수평
-        if ts < 23.6: img, an = TDN; cx, cy = 150, int(60 + 160 * out_cubic(seg(ts, 23.0, 23.6)))
+# ---------------- E) 단면: 껍질이 차례로 떨어짐 (11~17초) ----------------
+PU, BC = 183.0, (.15, .40); REL = (11.5, 13.3, 15.1); CX = (.86, -.12, -1.10)
+@lru_cache(None)
+def strip(names):
+    o = Image.new("RGBA", (1080, H))
+    for x, n in names: s = spr(n, 0.0, BC if n.startswith("in") else (.47, .80))[0]; o.paste(s, (x, 0), s)
+    return o
+def camx(t): u = in_out(seg(t, 12.75, 13.3)); v = in_out(seg(t, 14.55, 15.1)); return CX[0] + (CX[1] - CX[0]) * u + (CX[2] - CX[1]) * v - .05 * math.sin((t - 11) * .9)
+def left(t): return int(round(clamp(900 + (camx(t) - 1.28) * PU - 180, 0, 720)))
+def cutp(t, wx): return 900 + (wx - 1.28) * PU - left(t)
+def scene_f(t):
+    ts = step(t, 15); im = sea(HF + 10, t, t * 90); im = L.streaks(im, 380, 320, 180, 30, 8, 20, 380, int(ts * 15), (K[3], K[4])); x0 = left(t); dy = 12 + 3 * math.sin(t * 1.8)
+    s = strip(((0, "in2"), (360, "in1"), (720, "in0"))).crop((x0, 0, x0 + W, H)); im.paste(s, (0, int(dy)), s); m = shifted(np.asarray(s)[..., 3] > 0, 0, dy)
+    im = L.light_splash(im, m, 330, 300, 90, K[5], CREAM[2], .28)
+    if t > REL[2] + .3: gx = cutp(t, -1.10); im = L.light_splash(im, m & (np.abs(YS - 332) < 34), gx, 332, 105, K[4], K[5], .42 + .12 * math.sin(ts * 9)); im = jet(im, cutp(t, -2.02), 320 + dy, 180, 40, ts)
+    for i, ns in enumerate((((720, "sh0"),), ((360, "sh1"),), ((0, "sh2b"), (360, "sh2a")))):
+        a = t - REL[i]; q = strip(ns)
+        if a < .9:
+            a = max(0, a); X, Y = -40 * a * a - 14 * a, 26 * a + 420 * a * a; c = q.crop((x0, 0, x0 + W, H)); im.paste(c, (int(X), int(dy + Y)), c)
+        if 0 <= t - REL[i] < .55: b = t - REL[i]; im = L.debris(im, b, 18, cutp(t, (.98, -.07, -1.2)[i]), 335, 5 + i, (40, 150), (20, 160), 150, .6, (CREAM[1], S[1], K[5]))
+    return im
+
+# ---------------- F) 분리 → 낙하산 → 입수 (17~23초) ----------------
+SD = anc("side"); PA = anc("para4"); HG, WY = 408, 452
+def scene_g(t):
+    ts = step(t, 15); im = sea(HG, t, t * 70 if t < OPEN else OPEN * 70 + (t - OPEN) * 12); s = max(0, t - SEP); bob = 4 * math.sin(t * 1.9)
+    if t < OPEN + .25:                                                                                   # 옆모습: 뒤쪽 로켓이 떨어져 나감
+        dx, dy = -14 - 70 * (1 - out_cubic(seg(t, SE, SE + .6))), -8 + bob; tx, ty = SD["tail"][0] + dx, SD["tail"][1] + dy
+        if s == 0: im = L.smoke(im, [(tx - 22 - i * 24, ty + i * 3, 8 + i * 3) for i in range(5)], 6, WARM, .9, 11, t=ts * 4); im = jet(im, tx, ty, 180, 16 * (1 - seg(t, 17.5, SEP) * .6), ts); im = over(im, "side", dx, dy)
         else:
-            img = RT[0].rotate(-40, Image.NEAREST, expand=True); an = {"nose": (img.width - 20, img.height - 20)}; cx, cy = 150, 240
-        im = paste(im, img, cx - img.width // 2, cy - img.height // 2); d = ImageDraw.Draw(im)
-    else:
-        img, an = RT; x = int(36 + 30 * in_out(seg(ts, 24.2, 30.0))); y = int(250 + 4 * math.sin(ts * 3))
-        tl = (x + an["ttail"][0], y + an["ttail"][1]); nose = (x + an["nose"][0], y + an["nose"][1])
-        for i in range(16):  # 추진기 뒤 기포
-            u = (t * 3 + i * 0.13) % 1.6; bx = tl[0] - 8 - u * 90; by = tl[1] + math.sin(i * 2.1) * (2 + u * 10) - u * 14
-            d.ellipse([bx - 2, by - 2, bx + 2, by + 2], outline=DEEP[2] if u > 0.8 else HAZE[2])
-        im = paste(im, img, x, y); d = ImageDraw.Draw(im)
-        if ts >= 25.6:  # 추적선
-            tgt = (sx + 100, 440); dotted(d, [nose, tgt], seg(t, 25.6, 27.0), GOLD[1], 3, 3, t * 30)
-        if ts >= LOCK:
-            k = out_back(seg(ts, LOCK, LOCK + 0.3)); r = int(60 - 22 * k); cx, cy = sx + 100, 442
-            for ax in (-1, 1):
-                for ay in (-1, 1):
-                    px_, py_ = cx + ax * r, cy + ay * r * 0.5; d.line([px_, py_, px_ - ax * 10, py_], fill=GOLD[2], width=2); d.line([px_, py_, px_, py_ - ay * 8], fill=GOLD[2], width=2)
-    if t < 25.0:  # 떨어진 낙하산이 위로 떠오름
-        u = seg(t, 23.4, 25.0); canopy(d, 180 + 40 * u, int(170 - 120 * u), 54, 0.5 + 0.3 * math.sin(t * 6))
-    for poly, kx in (([(-40, H), (-20, 520), (24, 500), (56, H)], (6, 20, 34)), ([(310, H), (330, 516), (380, 496), (380, H)], (318, 332, 346))):  # 전경: 크게 잘린 바위·해초
-        d.polygon(poly, fill=NIGHT[0], outline=INK); d.line(poly[1:3], fill=NIGHT[2])
-        for k, bx in enumerate(kx): sw = int(6 * math.sin(step(t) * 2 + k)); d.line([bx, H, bx + sw, 470 - k * 30], fill=(40, 70, 44), width=3)
-    for i in range(12):  # 떠오르는 작은 기포(30fps)
-        u = (t * 0.4 + i * 0.083) % 1.0; d.point((int(20 + i * 29 + 6 * math.sin(t * 2 + i)), int(600 - u * 540)), fill=DEEP[2])
-    yy = int(-170 + 170 * out_back(seg(ts, 23.0, 23.35)))
-    s = sign(im, [40, 60 + yy, 320, 150 + yy], "이제부터는 어뢰")
-    text(s, (180, 96 + yy), "스스로 쫓아간다" if ts >= 25.6 else "낙하산을 떼고", INK, px.FB22, "mt")
-    if ts >= LOCK and int(t * 4) % 2: chip(im, (sx + 100, 368), "추적", anchor="m")
+            im = over(im, "mot", dx - 90 * s * s - 20 * s, dy + 150 * s * s + 10 * s); im = over(im, "frt", dx + 10 * s, dy + 26 * s * s); jx, jy = SD["sep"][0] + dx - 60, SD["motor"][1] + dy + 18; im = L.smoke(im, [(jx - 6 - 40 * s + i * 9, jy + (i % 3) * 7 - 8, (13 - i) * min(1, s * 6)) for i in range(6)], 8, WARM, 1 - seg(s, .25, .9), 9, t=ts * 3); im = L.debris(im, s, 22, jx, jy, 5, (40, 170), (100, 260), 120, .9)
+            if s < .1: px.star(ImageDraw.Draw(im), jx, jy, 30)
+        return im
+    a = t - OPEN; n = int(clamp((ts - 19.35) / .13, 0, 4)); sw = 9 * math.sin(t * 1.7) * (1 - seg(t, 21, SPL)); d0 = -140 + 34 * a; w = max(0, t - SPL); Y = d0 + (150 * w * .8 if w else 0); dy = min(Y, 200); y1 = WY + 2 * math.sin(t * 2)
+    if w: n = max(1, 4 - int(w / .28))
+    if w < 1.1: dd = dy + (WY - PA["nose"][1] - (-140 + 34 * (SPL - OPEN))) * seg(t, OPEN, SPL); im = over(im, f"para{n}", sw, dd, clip=(0, y1))
+    if w < .02: im = L.foam(im, [(180 + sw + i * 7, y1 + 6, 3) for i in range(-3, 4)], t, dens=.4 * seg(t, 21, SPL)) if t > 21 else im
+    if w:
+        for k, (o, wd, hh, dl) in enumerate(((0, 30, 176, 0), (-26, 15, 92, .06), (28, 16, 104, .1))): im = L.spray(im, 180 + o, y1 + 4, wd, hh, clamp((w - dl) / .55, 0, 1.98), t, 6 + k, o * .004)
+        r = 26 + 120 * out_cubic(seg(w, 0, 1.3)); im = L.foam(im, [(180 + r * math.cos(i * .2618), y1 + 7 + r * .20 * math.sin(i * .2618), 7 * (1 - .5 * seg(w, .5, 1.4))) for i in range(24)], t); im = L.foam(im, [(180 + i * 9, y1 + 6, 9) for i in range(-3, 4)], t, 8)
+        if w < .1: px.star(ImageDraw.Draw(im), 180, WY, 38)
     return im
 
-# ---------------- 6) 처음 구축함으로: 9년 ----------------
-def closing(t):
-    im = hook(t, closing=True); ts = step(t)
-    yy = int(-200 + 200 * out_back(seg(ts, 30.0, 30.35)))
-    x0, y0, x1, y1 = 40, 60 + yy, 320, 230 + yy
-    s = sign(im, [x0, y0, x1, y1], "국방과학연구소 개발")
-    text(s, (x0 + 20, y0 + 60), "개발", INK, px.FB11)
-    v = 9 * out_cubic(seg(t, 30.2, 31.2)); bx = big_top(im, 180, y0 + 34, f"{int(round(v))}", GOLD[1], scale=3)
-    text(s, (bx[2] + 6, bx[3] - 16), "년", INK, px.FB11)
-    if ts >= 31.0: text(s, (180, y1 - 30), "2000년 착수 → 2009년 완료", INK, px.FB11, "mt")
-    if ts >= 32.6:
-        u = out_back(seg(ts, 32.6, 33.0)); y2 = int(250 + 60 * (1 - u)); s2 = sign(im, [20, y2, 340, y2 + 36], None, chains=False)
-        text(s2, (180, y2 + 11), "하늘로 약 20km, 마지막은 물속에서", INK, px.FB11, "mt")
+# ---------------- G) 물속: 낙하산을 떼고 → 추적 (23~28.4초) ----------------
+TP = anc("torp"); CN = anc("can"); SU = anc("sub")
+def trail(im, x, y, t, n=26, L_=170, dy=-.30, seed=3, r=4):
+    rn = random.Random(seed); P = []
+    for i in range(n): q = (rn.random() + t * rn.uniform(.5, .9)) % 1; P.append((x - q * L_, y + dy * q * L_ + rn.uniform(-1, 1) * (3 + 13 * q), rn.uniform(.6, r) * (1 - .4 * q)))
+    return L.airbub(im, P, t)
+def motes(im, t, dx, seed=5):
+    """앞쪽을 빠르게 스치는 부유물(깊이감)"""
+    d = ImageDraw.Draw(im); rn = random.Random(seed)
+    for i in range(20):
+        x, y, v, r = rn.uniform(0, W + 60), rn.uniform(200, 640), rn.uniform(.7, 1.6), rn.choice((1, 1, 2)); X = int((x - dx * v) % (W + 60) - 30); Y = int(y + 6 * math.sin(t + i)); d.rectangle([X, Y, X + r * 2, Y + r - 1], fill=(Q[2], Q[3])[i % 2])
     return im
+def scene_u(t):
+    f = t - UW; dx = f * 46 + 60 * f * f * .5; im = L.deep(t, 70 - 60 * out_cubic(seg(f, 0, 2.6)), 80, dx); u = out_cubic(seg(f, 0, .9)); x, y = -62 + 44 * u, -46 + 46 * u + 4 * math.sin(t * 1.8); c = max(0, f - .55)
+    cx, cy = x - 176 + TP["ttail"][0] - 176 + 172 - 58 * c - 34 * c * c, y - 196 - 26 * c - 14 * c * c; im = over(im, "can", cx + 176, cy + 22, wet=.5) if c < 2.4 else im
+    if c < .12: d = ImageDraw.Draw(im); d.line([TP["ttail"][0] + x, TP["ttail"][1] + y, CN["knot"][0] + cx + 176, CN["knot"][1] + cy + 22], fill=INK, width=2)
+    im = trail(im, TP["ttail"][0] + x, TP["ttail"][1] + y, t, 34, 190, -.45); im = over(im, "torp", x, y, wet=.38); im = L.light_splash(im, shifted(spr("torp")[1], x, y), 300 + x, 270 + y, 90, Q[3], CREAM[1], .35)
+    if .55 < f < .9: im = L.airbub(im, [(TP["ttail"][0] + x + (f - .5) * 90 * math.cos(i), TP["ttail"][1] + y + (f - .5) * 90 * math.sin(i * 1.7), 1 + i % 4) for i in range(16)], t)
+    return motes(im, t, dx * 2.2)
+LOCK = 27.4
+def spos(t): u = seg(t, CH, ZZ); return 46 - 26 * u + 3 * math.sin(t * .9), -66 + 3 * math.sin(t * 1.4)
+def tpos(t): u = in_out(seg(t, CH, ZZ)); return -112 + 96 * u, 118 - 26 * u + 3 * math.sin(t * 2.3)
+def scene_h(t):
+    f = t - CH; im = L.deep(t, -10, 80, 160 + f * 95); sx, sy = spos(t); tx, ty = tpos(t); im = trail(im, SU["prop"][0] + sx - 4, SU["prop"][1] + sy, t, 24, 120, -.05, 8, 3); im = over(im, "sub", sx, sy, wet=.62)
+    nx, ny = TS["nose"][0] + tx, TS["nose"][1] + ty; d = ImageDraw.Draw(im); tgx, tgy = SU["mid"][0] + sx, SU["mid"][1] + sy; b = math.degrees(math.atan2(tgy - ny, tgx - nx))
+    for k in range(3):                                                                                   # 음파: 나가서 잠수함에 닿으면 밝은 고리로 돌아온다
+        r = ((f * 95 + k * 56) % 168); R_ = math.hypot(tgx - nx, tgy - ny)
+        for j in range(-30, 31):
+            if j % 3 == 2: continue
+            a = math.radians(b + j)
+            if r + 8 < R_ - 14: d.point((nx + math.cos(a) * (r + 8), ny + math.sin(a) * (r + 8)), fill=CREAM[2]); d.point((nx + math.cos(a) * (r + 9), ny + math.sin(a) * (r + 9)), fill=Q[3])
+    im = trail(im, TS["ttail"][0] + tx, TS["ttail"][1] + ty, t, 26, 130, -.35, 4, 3); im = over(im, "torps", tx, ty, wet=.30)
+    if t > LOCK: m = shifted(spr("sub")[1], sx, sy); im = L.light_splash(im, m, SU["prop"][0] + sx, SU["prop"][1] + sy, 60, L.RED, K[4], .30 + .15 * math.sin(t * 12))
+    return motes(im, t, 200 + f * 230)
 
-# ---------------- 타임라인 ----------------
-CAPS = [(0, 2.6, "어뢰를 하늘로 쏜다? 홍상어", "하늘"), (2.6, 5.0, "구축함 갑판에서 수직으로 발사", "수직"),
-        (5.0, 8.0, "잠수함이 숨은 바다까지", "잠수함"), (8.0, 11.0, "어뢰를 싣고 하늘로 날아간다", "하늘"),
-        (11.0, 13.2, "속을 열면 어뢰가 통째로", "어뢰"), (13.2, 15.0, "그 뒤엔 접힌 낙하산", "낙하산"),
-        (15.0, 17.0, "맨 뒤는 날게 해 주는 로켓", "로켓"), (17.0, 19.4, "목표 바다 위에서 분리", "분리"),
-        (19.4, SPL, "낙하산을 펴고 내려가", "낙하산"), (SPL, 23.0, "충격을 줄이며 입수", "입수"),
-        (23.0, 25.6, "낙하산을 떼고 물속으로", "떼고"), (25.6, 28.4, "이제 잠수함을 쫓아간다", "쫓아간다"),
-        (28.4, 30.0, "하늘 한 번, 바다 한 번", "바다"), (30.0, 32.6, "2000년 착수, 9년 만에 개발", "9년"),
-        (32.6, T, "다음엔 어떤 무기를 열어 볼까?", "열어 볼까")]
-SHAKES = [(LAUNCH, 3), (SEP, 2), (SPL, 3)]
-SFX = [(0.0, "pop_low"), (LAUNCH, "launch_roar"), (LAUNCH + 0.02, "boom")] + [(0.1 + i * 0.065, "tick") for i in range(20)] + \
-      [(1.4, "clank"), (2.6, "blip"), (5.0, "pop_low"), (5.2, "whoosh_rise"), (8.0, "blip_soft"), (10.2, "whoosh_soft"),
-       (11.0, "pop_low"), (11.6, "blip"), (13.2, "blip"), (15.0, "blip"), (15.0, "zap"), (16.2, "clank"),
-       (17.0, "pop_low"), (17.2, "whoosh_soft"), (SEP, "hit_crunch"), (SEP + 0.6, "pop_8bit"), (SPL, "boom"), (SPL + 0.05, "whoosh_soft"),
-       (23.0, "pop_low"), (23.4, "blip_soft"), (24.2, "whoosh_rise"), (25.6, "radar_ping"), (26.6, "radar_ping"), (LOCK, "lock_beep"),
-       (28.4, "whoosh_soft"), (30.0, "pop_low")] + [(30.2 + i * 0.11, "tick") for i in range(9)] + [(31.2, "coin_get"), (32.6, "jingle_up")]
-SILENT = [(LAUNCH - 0.2, LAUNCH), (SPL - 0.2, SPL)]
-
+# ---------------- 카메라 ----------------
 def scene_at(t):
-    if t < 5.0:
-        z = 1.04 - 0.04 * out_cubic(seg(t, 0, 1.4)) + 0.03 * in_out(seg(t, 2.6, 5.0)); return hook(t), 180, 320 - 10 * seg(t, 0, 5), z
-    if t < 11.0:  # 끝에 몸통(낙하산 부분)으로 파고듦
-        img, an = RS; vx = int(-180 + 182 * out_cubic(seg(step(t), 5.0, 6.2)) + 6 * seg(step(t), 6.2, 11.0))
-        c = ((W - img.width) // 2 + vx + an["chute"][0], 286 - an["nose"][1] + an["chute"][1] + 10); u = in_out(seg(t, 9.8, 11.0))
-        z = 1.04 - 0.04 * out_cubic(seg(t, 5.0, 5.8)) + 3.0 * in_cubic(seg(t, 9.8, 11.0)); return flight(t), 180 + (c[0] - 180) * u, 320 + (c[1] - 320) * u, z
-    if t < 17.0:
-        z = 1.0 + 1.2 * (1 - out_cubic(seg(t, 11.0, 11.7))); return cutaway(t), 180 - 10 * (1 - out_cubic(seg(t, 11.0, 11.7))), 330 - 10 * out_cubic(seg(t, 11.0, 11.7)), z
-    if t < 23.0:
-        z = 1.0 + 0.04 * seg(t, SEP + 0.6, SPL); return drop(t), 180, 320, z
-    if t < 30.0:
-        z = 1.03 - 0.03 * out_cubic(seg(t, 23.0, 24.0)) + 0.03 * seg(t, 27.6, 30.0); return under(t), 180, 320, z
-    z = 1.03 - 0.03 * out_cubic(seg(t, 30.0, 31.0)); return closing(t), 180, 320, z
+    if t < DK: return scene_a, 200, 330, 1.12 - .12 * out_cubic(seg(t, 0, 1.3)) + .03 * seg(t, 1.3, DK), ov_a
+    if t < SP: return scene_b, 200, 330, 1.16 - .16 * out_cubic(seg(t, DK, DK + 1.6)), ov_b
+    if t < FL: return scene_c, 180, 360, 1.10 - .10 * out_cubic(seg(t, SP, SP + .9)) + .04 * seg(t, 6, FL), ov_c
+    if t < CU: u = in_cubic(seg(t, 10.0, CU)); return scene_d, 180 + 30 * u, 320 - 16 * u, 1.10 - .10 * out_cubic(seg(t, FL, FL + .8)) + .05 * seg(t, 8.8, 10) + 2.3 * u, ov_d
+    if t < SE: return scene_f, 180, 332, 1.5 - .5 * out_cubic(seg(t, CU, CU + .7)) + .05 * seg(t, 12, SE), ov_f
+    if t < UW: u = in_cubic(seg(t, 22.3, UW)); return scene_g, 180, 330 + 100 * u, 1.08 - .08 * out_cubic(seg(t, SE, SE + .8)) + .05 * seg(t, OPEN, SPL) + 1.0 * u, ov_g
+    if t < CH: return scene_u, 180, 330, 1.35 - .35 * out_cubic(seg(t, UW, UW + 1.0)) + .05 * seg(t, 24, CH), ov_u
+    if t < ZZ: return scene_h, 200, 340, 1.12 - .12 * out_cubic(seg(t, CH, CH + .8)) + .10 * in_out(seg(t, LOCK - .3, ZZ)), ov_h
+    if t < EN: return scene_z, 180, 360, 1.10 - .10 * out_cubic(seg(t, ZZ, ZZ + .7)) + .03 * seg(t, 29, EN), ov_z
+    return scene_e, 200, 330, 1.12 - .12 * out_cubic(seg(t, EN, EN + 1.2)) + .12 * in_out(seg(t, 32.6, T)), ov_e
+def at(t, x, y):
+    _, cx, cy, z, _ = scene_at(t); z = max(1, z); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (x - x0) * z, (y - y0) * z
 
-BOUNDS = [(4.7, 5.0), (16.7, 17.0), (22.7, 23.0), (29.7, 30.0)]
+# ---------------- 글자(고정층) ----------------
+def pop(t, t0, d=.35, h=26): return max(0, int(round(h * .25 * (out_back(seg(t, t0, t0 + d)) - 1)))) if t < t0 + d else 0
+def ov_a(h, t):
+    d = sign(h, [34, 104, 326, 202], None); text(d, (190, 114), "어뢰를 하늘로 쏜다?", INK, FB22, "mt"); text(d, (62, 164), "사거리 약", INK, FB11); b = big(h, (172, 170), "20", GOLD[1], scale=2); text(ImageDraw.Draw(h), (b[2] + 8, 160), "km", INK, FB22)
+def ov_b(h, t):
+    if t < 4.3: title(h, 180, 116, "갑판에서 위로", CREAM[1], 1); title(h, 180, 146, "수직 발사", GOLD[1], 2)
+def ov_c(h, t):
+    y = pop(t, 5.05); d = sign(h, [40, 104 + y, 320, 192 + y], None); text(d, (180, 112 + y), "하늘길 약 20km", INK, FB11, "mt"); u = in_out(seg(t, 5.3, 7.4)); P = [(76 + 200 * i / 30, 174 + y - 34 * math.sin(math.pi * i / 30)) for i in range(31)]
+    d.line([56, 177 + y, 304, 177 + y], fill=INK, width=1); d.polygon([(58, 170 + y), (90, 170 + y), (84, 176 + y), (62, 176 + y)], fill=INK); d.rectangle([68, 164 + y, 78, 170 + y], fill=INK); d.ellipse([262, 180 + y, 292, 187 + y], fill=L.RED); d.rectangle([274, 177 + y, 280, 181 + y], fill=L.RED)
+    for i in range(30):
+        if i % 2 == 0: d.line([*P[i], *P[i + 1]], fill=E[2] if i / 30 > u else GOLD[0], width=2)
+    x, q = P[int(u * 30)]; d.rectangle([x - 3, q - 3, x + 3, q + 3], fill=GOLD[1], outline=INK)
+    if t > 6.0: x, q = at(t, SB["sail"][0] + 4, SB["sail"][1] + 128); leader(ImageDraw.Draw(h), [x, q, x + 24, 402], GOLD[1]); tag(h, (int(x) + 6, 396), "잠수함")
+def ov_d(h, t):
+    if 8.2 <= t < 10.2: title(h, 180, 116, "어뢰를 싣고", CREAM[1], 1); title(h, 180, 146, "하늘로", GOLD[1], 2)
+NAMES = ("어뢰", "낙하산", "로켓")
+def ov_f(h, t):
+    k = sum(t >= q for q in REL); d = sign(h, [34, 104, 326, 200], None); text(d, (180, 111), "속을 열면", INK, FB11, "mt")
+    for i, s in enumerate(NAMES):
+        x = 84 + i * 96; on = i < k; d.rectangle([x - 42, 130, x + 42, 190], fill=INK if on and i == k - 1 else CREAM[0], outline=INK); text(d, (x, 137), f"{i + 1}", GOLD[1] if on and i == k - 1 else E[1], FB11, "mt"); text(d, (x, 158), s if on else "?", GOLD[1] if on and i == k - 1 else INK, FB22, "mt")
+    for i, (wx, s) in enumerate(((.98, "경어뢰"), (-.10, "접힌 낙하산"), (-1.12, "추진 로켓"))):
+        if k == i + 1 and REL[i] + .4 < t < (12.8, 14.6, 16.8)[i]: x, y = at(t, cutp(t, wx), 338); leader(ImageDraw.Draw(h), [x, y, x + 20, 408], GOLD[1]); tag(h, (int(x) - 16, 402), s)
+def ov_g(h, t):
+    if SEP <= t < OPEN: title(h, 180, 118, "분리", GOLD[1], 3)
+    if 19.7 <= t < 21.4: tag(h, (34, 262), "낙하산")
+    if SPL + .55 <= t < 22.85: title(h, 180, 112, "입수", CREAM[2], 3)
+def ov_u(h, t):
+    if t >= 23.9: tag(h, (24, 214), "떼어 낸 낙하산")
+    if t >= 24.3: title(h, 180, 118, "물속으로", CREAM[2], 2)
+def ov_h(h, t):
+    sx, sy = spos(t); a, b = at(t, SU["prop"][0] + sx - 4, SU["sail"][1] + sy - 12); c, e = at(t, SU["bow"][0] + sx + 6, SU["prop"][1] + sy + 26); lk = t > LOCK; m = 10 if not lk else 0; bx = [max(20, a - m), b - m, min(290, c + m), e + m]
+    if t > CH + .5: brackets(ImageDraw.Draw(h), bx, L.RED if lk else GOLD[1], 12, 2); tag(h, (int(bx[0]) + 14, int(bx[3]) + 6), "잠수함")
+    title(h, 180, 112, "추적", GOLD[1] if not lk else L.RED, 3) if t > CH + .3 else None
+def ov_z(h, t):
+    title(h, 180, 116, "하늘 한 번", GOLD[1], 2)
+    if t > 29.2: title(h, 180, 172, "바다 한 번", Q[3], 2)
+def ov_e(h, t):
+    if t < 32.6:
+        y = pop(t, 30.1); d = sign(h, [34, 104 + y, 326, 202 + y], None); text(d, (180, 111 + y), "개발에 걸린 시간", INK, FB11, "mt"); u = out_cubic(seg(t, 30.3, 31.4)); n = int(round(9 * u)); b = big(h, (236, 164 + y), str(n), GOLD[1], scale=3); d = ImageDraw.Draw(h); text(d, (b[2] + 6, 164 + y), "년", INK, FB22); text(d, (62, 140 + y), "2000 착수", INK, FB11)
+        d.rectangle([62, 160 + y, 190, 168 + y], fill=CREAM[0], outline=INK); d.rectangle([64, 162 + y, 64 + int(124 * u), 166 + y], fill=GOLD[1]); u >= 1 and text(d, (190, 176 + y), "2009 완료", INK, FB11, "rt")
+    else:
+        y = pop(t, 32.6); d = sign(h, [34, 104 + y, 326, 202 + y], None); text(d, (180, 111 + y), "다음에 열어 볼 무기", INK, FB11, "mt"); text(d, (66, 156 + y), "홍상어", INK, FB22); k = int(24 * out_cubic(seg(t, 33.0, 33.3))); d.rectangle([158, 164 + y, 158 + k, 168 + y], fill=INK); d.polygon([(158 + k, 158 + y), (170 + k, 166 + y), (158 + k, 174 + y)], fill=INK)
+        if t > 33.3: big(h, (252, 164 + y + (2 if int(t * 5) % 2 else 0)), "?", L.RED, scale=3)
+# ---------------- 타임라인 ----------------
+CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD105.json", encoding="utf-8"))["beats"]]
+SHAKES = [(.03, 3), (DK, 2), (SEP, 3), (SPL, 3)]
+SFX = [(0.0, "launch_roar"), (.02, "boom"), (1.2, "clank"), (DK, "whoosh_rise"), (2.7, "clank"), (4.2, "launch_roar"), (SP, "whoosh_soft"), (5.3, "blip")] + [(5.4 + i * .2, "tick") for i in range(10)] + [(6.0, "radar_ping"), (7.4, "lock_beep"), (FL, "whoosh_rise"), (8.3, "blip_soft"), (10.0, "whoosh_rise"), (CU, "pop_low")] + \
+      [(q, "clank") for q in REL] + [(q + .05, "whoosh_soft") for q in REL] + [(q + .4, "blip") for q in REL] + [(16.2, "zap"), (SE, "whoosh_soft"), (SEP, "hit_crunch"), (SEP + .04, "boom"), (OPEN + .1, "whoosh_rise"), (19.4, "pop_8bit"), (20.4, "whoosh_soft"), (SPL, "boom"), (SPL + .05, "whoosh_soft"),
+       (UW, "pop_low"), (23.55, "clank"), (24.3, "whoosh_soft"), (25.0, "blip_soft"), (CH, "radar_ping"), (26.5, "radar_ping"), (LOCK, "lock_beep"), (27.8, "lock_beep"), (ZZ, "whoosh_rise"), (29.15, "whoosh_soft"), (29.5, "radar_ping"), (EN, "pop_low")] + \
+      [(30.3 + i * .11, "tick") for i in range(9)] + [(31.4, "coin_get"), (32.6, "clank"), (33.3, "blip"), (34.2, "alarm_2tone"), (34.85, "whoosh_rise")]
+BOUNDS = [(2.45, DK), (4.85, SP), (7.8, FL), (10.85, CU), (16.75, SE), (22.85, UW), (25.4, CH), (28.2, ZZ), (29.8, EN)]
 def frame(t):
-    im, cx, cy, z = scene_at(t); out = px.cam(im, cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 22), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: nim, ncx, ncy, nz = scene_at(b + 0.001); out = px.dissolve(out, px.cam(nim, ncx, ncy, nz), seg(t, a, b))
-    if 10.85 <= t < 11.0: nim, ncx, ncy, nz = scene_at(11.001); out = px.dissolve(out, px.cam(nim, ncx, ncy, nz), seg(t, 10.85, 11.0))
-    return px.hud(px.shake(out, t, SHAKES), t, CAPS)
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 22), ncx, ncy, nz), seg(t, a, b))
+    out = px.shake(out, t, SHAKES); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":
-    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD105", SFX, SILENT, only=[0, 2, 4, 7, 10.5, 12, 16.5, 17.5, 19, 21.7, 24.5, 28, 31.5, 34.9])
-    else: px.render_video(frame, T, OUT, "MD105", SFX, SILENT, bgm="hangar"); print("done")
+    if "--preview" in sys.argv: px.render_video(frame, T, OUT, "MD105", SFX, (), only=[float(x) for x in sys.argv[sys.argv.index("--preview") + 1:]])
+    else: px.render_video(frame, T, OUT, "MD105", SFX, (), bgm="ocean"); print("done")

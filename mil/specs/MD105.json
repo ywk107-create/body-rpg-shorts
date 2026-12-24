@@ -3,7 +3,7 @@
  "series": "병기 해부",
  "sub": "홍상어",
  "title": "어뢰를 하늘로 쏜다? 대잠어뢰 홍상어 해부",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md105.py",
  "dur": 35.0,
  "thumb": {
