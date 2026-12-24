@@ -3,7 +3,7 @@
  "series": "군대 공감 원리",
  "sub": "군대 24시",
  "title": "'0600 집합'은 아침일까 저녁일까? 군대 시간은 왜 24시로 말할까",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md125.py",
  "dur": 34.0,
  "thumb": {

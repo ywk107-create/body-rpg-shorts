@@ -23,13 +23,13 @@ from functools import lru_cache
 def t3(D, n, hz=None, grime=.06, bands=(.40, .80)): return setup().toon3(D, n, bands=bands, hz=hz, grime=grime)
 @lru_cache(240)
 def seq(D, n, i=None, hz=None, **k):
-    """i번째 장 RGBA. 프로세스마다 다시 계산하지 않게 <샷>_tn.png로 저장해 두고, 3D가 새로 나오면 다시 만든다"""
+    """i번째 장 RGBA. 프로세스마다 다시 계산하지 않게 <샷>_tn.png로 저장해 두고, 3D가 새로 나오면 다시 만든다(색표 PM을 바꿨으면 *_tn*.png를 지울 것)"""
     import os; from PIL import Image
     n = n if i is None else f"{n}{i:03d}"
-    if hz is not None or k: return t3(D, n, hz, **k)[0]
-    f = f"{D}/{n}_tn.png"; src = f"{D}/{n}_oid.png"
-    if os.path.exists(f) and os.path.getmtime(f) > max(os.path.getmtime(src), os.path.getmtime(__file__)): return Image.open(f).convert("RGBA")
-    im = t3(D, n)[0]; q = f"{f}.{os.getpid()}.png"; im.save(q); 
+    if k: return t3(D, n, hz, **k)[0]
+    f = f"{D}/{n}_tn{'' if hz is None else hz}.png"; src = f"{D}/{n}_oid.png"
+    if os.path.exists(f) and os.path.getmtime(f) > os.path.getmtime(src): return Image.open(f).convert("RGBA")
+    im = t3(D, n, hz)[0]; q = f"{f}.{os.getpid()}.png"; im.save(q); 
     try: os.replace(q, f)
     except OSError: os.path.exists(q) and os.remove(q)
     return im
