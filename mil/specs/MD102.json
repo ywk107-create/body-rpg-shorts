@@ -3,7 +3,7 @@
  "series": "그날의 기록",
  "sub": "장진호 전투",
  "title": "영하 30도 아래 포위된 산길, 1950 장진호 전투",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md102.py",
  "dur": 35.0,
  "thumb": {
