@@ -160,3 +160,107 @@ def title(im, x, y, s, c=CREAM[2], scale=2, f=FB22, w=2):
     for dx in range(-w, w + 1):
         for dy in range(-w, w + 3): im.paste(INK, (x0 + dx, y0 + dy), m)
     im.paste(c, (x0, y0), m); return x0, y0, x0 + m.width, y0 + m.height
+
+# ---------------- 구름바다 (MD101에서 추가) ----------------
+from functools import lru_cache as _lru
+@_lru(48)
+def cloud_strip(seed, h=70, r0=10, r1=30, cols=(K[1], K[2], K[3], K[4]), n=46, w=720, base=130, lift=0.0):
+    """옆으로 이어지는(폭 w 반복) 뭉게구름 띠 RGBA. 공 덩어리마다 해 쪽(오른쪽 위) 밝고 왼쪽 아래 어둡다. h=솟는 높이, base=아래 몸통 높이"""
+    rn = random.Random(seed); hh = h + base; Y, X = np.mgrid[0:hh, 0:w].astype(np.float32); Z = np.full((hh, w), -1e3, np.float32); V = np.zeros((hh, w), np.float32); ph = [rn.uniform(0, 6.28) for _ in range(3)]
+    wob = (fbm(X / 7, Y / 5, seed, 4) - .5) * 13; wy = (fbm(X / 7 + 40, Y / 5, seed + 1, 4) - .5) * 9; puffs = []
+    for i in range(n * 2):
+        x = rn.uniform(0, w); a = x / w * 6.2832; top = .5 + .28 * math.sin(a * 2 + ph[0]) + .16 * math.sin(a * 5 + ph[1]) + .10 * math.sin(a * 9 + ph[2]); u = rn.random() ** .8; y = h - max(0, top) * h * u + r1 * .55; r = r1 + (r0 - r1) * u * rn.uniform(.6, 1.1)
+        puffs.append((x, y, r, 0, 0, (1 - u) * r1 * .8))
+        for _ in range(5): q = math.radians(rn.uniform(195, 350)); puffs.append((x + math.cos(q) * r * 1.25, y + math.sin(q) * r * .55, r * rn.uniform(.28, .5), math.cos(q) * .75, math.sin(q) * .75, (1 - u) * r1 * .8 + r * .45))      # 가장자리에 붙는 작은 뭉치
+    for x, y, r, nx, ny, zo in puffs:                                                                 # 덩어리가 닿는 칸만 계산(좌우는 이어짐)
+        kx, ky = r * 1.5 + 8, r + 7; y0, y1 = max(0, int(y - ky)), min(hh, int(y + ky) + 1)
+        if y1 <= y0: continue
+        ix = np.arange(int(x - kx), int(x + kx) + 1); g = np.ix_(np.arange(y0, y1), ix % w); f = min(1, r / 14); dx = (ix[None] - x + wob[g] * f) / 1.5; dy = np.arange(y0, y1)[:, None] - y + wy[g] * f
+        q = r * r - dx * dx - dy * dy * 1.5; z = np.sqrt(np.maximum(q, 0)); zz = z + zo; b = (q > 0) & (zz > Z[g]); Z[g] = np.where(b, zz, Z[g]); V[g] = np.where(b, (dx * .62 - dy * .60 + z * .20) / r * (.5 if nx or ny else .8) + nx * .30 - ny * .42, V[g])
+    ys = np.where(Z > -1e3, Y, hh).min(0); fill = (Y > h * .85 + r1 * .4) & (Z < -1e2); ob = (Z > -1e2) | fill
+    v = np.where(fill, -.05, V) * .62 + .36 + lift - np.clip((Y - ys[None] - h * .35) / (h * 1.5 + 40), 0, .75) + (fbm(X / 14, Y / 5, seed + 3, 4) - .5) * .5; bt = np.tile(BT, (1, 3))[np.arange(hh) % 4][:, :w] if w % 4 == 0 else .5
+    a = np.zeros((hh, w, 4), np.uint8); a[..., :3] = steps(np.clip(v, 0, 1), cols, .42, bt); a[..., 3] = ob * 255; return a
+def cloud_row(im, y, dx, *a, **k):
+    """구름 띠를 y(윗선)에 dx만큼 왼쪽으로 흘려 그린다"""
+    s = cloud_strip(*a, **k); w = s.shape[1]; s = np.take(s, (np.arange(W) + int(dx)) % w, 1); y = int(y); A = np.array(im); y0, y1 = max(0, y), min(H, y + s.shape[0])
+    if y1 <= y0: return im
+    s = s[y0 - y:y1 - y]; m = s[..., 3] > 0; A[y0:y1][m] = s[..., :3][m]; return Image.fromarray(A)
+def cloudsea(im, hz, dx, seed=20, near=True, bob=0.0):
+    """지평선 hz 아래를 겹겹의 뭉게구름으로 채운다. dx=흐른 거리(가까운 층일수록 빠르게)"""
+    C = (K[0], K[1], K[2], K[3], K[4], K[5]); L_ = ((-7, 10, 3, 7, .10, C[2:6], .10), (4, 18, 5, 12, .2, C[2:6], .02), (22, 30, 8, 18, .36, C[1:6], .04), (52, 46, 11, 28, .62, C[1:6], -.02), (100, 66, 16, 40, 1.0, C[0:5], .02))
+    for i, (o, h, r0, r1, sp, cols, lf) in enumerate(L_[:5 if near else 4]): im = cloud_row(im, hz + o - h * .45 + bob * sp, dx * sp + i * 131, seed + i, h, r0, r1, tuple(cols), 60 if i < 3 else 34, 720, 150 if i < 4 else 420, lf)
+    return im
+
+# ---------------- 충격파·플라스마 (MD101에서 추가) ----------------
+V = ((92, 50, 104), (188, 100, 150), (246, 202, 214))                                              # 전기 띤 기체(이 장면에만 쓰는 강조색)
+@_lru(12)
+def _flow_tex(sx, sy, seed, o): return fbm((np.arange(sx * 128)[None] + 0.) / sx, np.arange(H)[:, None] / sy, seed, o).astype(np.float32)
+def flow(dx, sx, sy, seed, o=3):
+    """왼쪽으로 dx칸 흘러간 노이즈 화면(fbm((XS+dx)/sx, YS/sy)와 같음, 미리 계산해 빠름)"""
+    t = _flow_tex(sx, sy, seed, o); return np.take(t, (np.arange(W) + int(dx)) % t.shape[1], 1)
+def shock(im, x, y, ang, axis=0.0, t=0.0, L=330, w=7, k=1.0, cols=(K[3], K[4], K[5], CREAM[2]), keep=None):
+    """코끝 (x, y)에서 뒤(왼쪽)로 퍼지는 충격파 선 2개. ang=퍼짐 각(도), axis=몸통이 기운 각(도, +면 코가 아래). keep=가리지 않을 자리(기체) 마스크"""
+    ca, sa = math.cos(math.radians(axis)), math.sin(math.radians(axis)); bx = (x - XS) * ca + (y - YS) * sa; by = -(x - XS) * sa + (y - YS) * ca; a = math.radians(ang)
+    n = flow(t * 220, 26, 9, 41, 3) - .5; r = np.hypot(bx, by); out = (np.abs(by) + 1) * math.cos(a) - (bx + 5) * math.sin(a) + n * 5 * np.clip(r / 90, 0, 1); f = np.clip(1 - r / L, 0, 1) * k; front = bx > -8 - 8 * (ang > 60)
+    v = np.where((out <= 0) & (out > -w), 1 + out / w * .75, np.where((out <= -w) & (out > -w * 5), .30 * (1 + (out + w) / (w * 4)) + n * .25, 0)) * f ** .6; m = front & (v > BT * .75 + .06)
+    if keep is not None: m &= ~keep
+    return put(im, steps(np.clip(v * 1.15, 0, 1), cols, .5), m)
+
+def sheath(im, mask, t, k=1.0, r=26, tail=150, cols=(V[0], V[1], K[4], K[5], CREAM[2])):
+    """기체 마스크를 감싸 뒤로 흘러가는 플라스마 막(기체 그리기 전에 깐다). k=0~1 세기"""
+    from scipy.ndimage import distance_transform_edt as edt
+    if k <= 0: return im
+    d0 = edt(~mask).astype(np.float32); q = np.full(mask.shape, 1e3, np.float32)
+    for i in range(0, 9): c = int(tail * i / 8); d = np.pad(d0[:, c:], ((0, 0), (0, c)), constant_values=1e3); q = np.minimum(q, d + i * i * .42)
+    n = flow(t * 260, 34, 9, 51, 4); v = (1 - q / (r * (.55 + n * 1.1))) * k + (n - .5) * .35; return put(im, steps(np.clip(v, 0, 1), cols, .5), v > .05 + BT * .16)
+
+# ---------------- 바다·물속 (MD105·MD100에서 추가) ----------------
+Q = ((12, 26, 36), (24, 50, 62), (54, 92, 98), (150, 178, 168))                                      # 바닷물 4단(어두운 물 → 물마루 빛)
+@_lru(4)
+def _sea_tex(seed, sx=1024):
+    x = np.arange(sx)[None] + 0.; y = np.arange(512)[:, None] + 0.; return ((vnoise(x / 8, y / 4, seed) * .5 + vnoise(x / 4, y / 2, seed + 1) * .3 + vnoise(x / 16, y / 8, seed + 2) * .45) / 1.25).astype(np.float32)   # 가로 1024·세로 512로 이어짐
+def _sea_at(u, v, seed):
+    t = _sea_tex(seed); ui, vi = np.floor(u).astype(int), np.floor(v).astype(int); fu, fv = u - ui, v - vi; a, b, c, d = ui % 1024, (ui + 1) % 1024, vi % 512, (vi + 1) % 512
+    return (t[c, a] * (1 - fu) + t[c, b] * fu) * (1 - fv) + (t[d, a] * (1 - fu) + t[d, b] * fu) * fv
+def ocean(im, hz, t, dx=0.0, seed=70, sun=330, swell=1.0, mask=None, shade=None, y1=H):
+    """hz 아래를 물결로. dx=옆으로 흐른 거리(가까울수록 빠름), sun=해가 비치는 x(반짝임 기둥), shade=그림자 마스크(배 밑)"""
+    y0 = int(hz); y1 = int(y1)
+    if y1 <= y0: return im
+    X, Y = XS[y0:y1], YS[y0:y1]; z = np.maximum(Y - hz, .6); k = 420 / (z + 5); u = (X - 180) * k / 26 + dx * .30 + 300; v = 1700 / (z + 6)
+    a = _sea_at(u + t * 2.2, v * 3 + t * 5, seed); b = _sea_at(u * .55 - t * 1.4 + 70, v * 1.7 + t * 3, seed + 9); nr = np.clip((z - 24) / 130, 0, 1); e = _sea_at(u * 3.6 + t * 3, v * 8 + t * 9, seed); e2 = _sea_at(u * 11 - t * 4, v * 26 + t * 14, seed + 9); n = a * .55 + b * .55 + ((e - .5) * .50 + (e2 - .5) * .34) * nr   # 가까운 물은 잔물결을 더한다
+    far = np.clip(1 - z / 60, 0, 1); col = np.exp(-((X - sun) / (46 + z * .75)) ** 2); val = (n - .40) * (1.5 * swell) * (1 - far * .35) + .26 + far * .22; c = steps(np.clip(val, 0, 1), (Q[0], Q[1], Q[1], Q[2], Q[3]), .45, BT[y0:y1])
+    g = (n - .55) * 5 * col * (1 - .55 * nr) + col * .30 * (1 - z / 420) + far * .55 * np.clip(col + .15, 0, 1); gl = g > BT[y0:y1] * .8 + .12; c[gl] = steps(np.clip(g * .8, 0, 1), (K[3], K[4], K[5], CREAM[2]), .5, BT[y0:y1])[gl]
+    m = np.ones(X.shape, bool) if mask is None else mask[y0:y1].copy()
+    if shade is not None: q = shade[y0:y1] & (n < .62); c[q] = np.where((n[q] > .46)[:, None], Q[1], Q[0])
+    A = np.array(im); A[y0:y1][m] = c[m]; return Image.fromarray(A)
+def foam(im, pts, t, seed=5, r=7, dens=1.0, cols=(Q[2], Q[3], CREAM[1], CREAM[2])):
+    """물거품 띠 [(x, y, 굵기)]를 이어 그린다(뱃전·항적). 결이 t로 흐른다"""
+    pts = [p for p in pts if p[2] > .3]; sl = _box([(x - q * 2, y - q, x + q * 2, y + q) for x, y, q in pts]) if pts else None
+    if sl is None: return im
+    X, Y = XS[sl], YS[sl]; v = np.zeros(X.shape, np.float32)
+    for x, y, q in pts: v = np.maximum(v, 1 - np.hypot((X - x) / 1.8, Y - y) / q)
+    n = fbm((X + t * 34) / 7, Y / 3.2, seed, 3); v = v * dens + (n - .52) * 1.7 * (v > 0); return _paint(im, sl, steps(np.clip(v, 0, 1), cols, .5, BT[sl]), v > .10 + BT[sl] * .25)
+def spray(im, x, y, w, h, u, t, seed=6, lean=0.0, cols=(Q[1], Q[2], Q[3], CREAM[1], CREAM[2])):
+    """물기둥·물보라: 폭 w·높이 h, u=0~1 솟았다 1~2 무너짐. (x, y)=수면"""
+    if not 0 < u < 2 or h < 2: return im
+    g = math.sin(min(u, 1) * 1.5708); fall = max(0, u - 1); sl = _box([(x - w * 1.9 - abs(lean) * h, y - h * 1.25, x + w * 1.9 + abs(lean) * h, y + 10)])
+    if sl is None: return im
+    X, Y = XS[sl], YS[sl]; q = np.clip((y - Y) / (h * g), -.1, 1.3); cx = x + lean * h * np.maximum(q, 0) ** 1.5; wd = w * (.34 + .66 * np.abs(q - .1) ** 1.6 + .5 * np.exp(-(q / .14) ** 2)); d = 1 - np.abs(X - cx) / np.maximum(wd, 1); n = fbm(X / 6, (Y + t * 90 * (1 - 1.9 * fall)) / 13, seed, 4); n2 = fbm(X / 15 + 9, (Y + t * 50) / 22, seed + 4, 3)
+    f = np.minimum(d * 1.5, (1.06 - q) * 1.7) + (n - .5) * 1.5 + (n2 - .5) * .7 - fall * 1.25; v = f * .55 + (X - cx) / np.maximum(wd, 1) * .30 + (n - .5) * .5 + .12; im = _paint(im, sl, steps(np.clip(v, 0, 1), cols, .5, BT[sl]), (f > .10 + BT[sl] * .2) & (Y <= y + 6))
+    return debris(im, u * .8, int(26 + w), x, y - h * .3 * g, seed, (h * .5, h * 1.9), (-125, -55), h * 2.4, 1.5, (Q[2], Q[3], CREAM[1], CREAM[2]))
+def deep(im_t, surf=-40, seed=80, dx=0.0, bed=None):
+    """물속 배경: 깊을수록 어두운 물 + 비스듬한 빛줄기 + 떠다니는 알갱이. surf=수면 y"""
+    t = im_t; d = np.clip((YS - surf) / 620, 0, 1); n = flow(dx * .4 + t * 6, 60, 26, seed, 4); a = (XS + (YS - surf) * .62) ; ray = fbm((a + dx * .3) / 34 + t * .10, a * 0 + 3 + t * .22, seed + 5, 3); r = np.clip((ray - .50) * 5, 0, 1) * (1 - d) ** 1.1
+    v = .80 * (1 - d) ** 1.5 + r * .34 + (n - .5) * .22; im = Image.fromarray(steps(np.clip(v, 0, 1), (K[0], Q[0], Q[1], Q[2], Q[3]), .5)); return dust(im, t, 46, seed, 60, 640, -10 - 0 * dx, (Q[2], Q[3], Q[2]))
+def airbub(im, pts, t, cols=(Q[2], Q[3], CREAM[2])):
+    """공기 방울 [(x, y, r)]: 외곽선 고리 + 해 쪽 반짝임"""
+    d = ImageDraw.Draw(im)
+    for x, y, r in pts:
+        x, y, r = int(x), int(y), int(r)
+        if r < 1: d.point((x, y), fill=cols[1]); continue
+        d.ellipse([x - r, y - r, x + r, y + r], outline=cols[1] if r > 1 else cols[0]); d.point((x + r // 2, y - r // 2), fill=cols[2])
+        if r > 2: d.arc([x - r + 1, y - r + 1, x + r - 1, y + r - 1], 40, 170, fill=cols[0])
+    return im
+def wet(spr, depth=.5):
+    """물속 색으로: 따뜻한 빛을 줄이고 청록 쪽으로(외곽선은 유지)"""
+    a = np.array(spr); f = a[..., :3].astype(np.float32); y = f.mean(-1, keepdims=True); g = f * (1 - depth) + depth * (y * np.array([.45, .92, .95]) + np.array([4, 16, 22])); a[..., :3] = np.clip(g, 0, 255); return Image.fromarray(a)
