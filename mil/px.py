@@ -317,7 +317,7 @@ def _lift(h):
 def _down(im, k, fill=None, dy=LEG_DY, dx=0):
     """그림을 dy칸 아래로·dx칸 오른쪽으로(k배) 옮긴다. 빈 곳은 가장자리 8칸 무늬를 되풀이"""
     a = np.asarray(im); h_, w_ = a.shape[:2]; m = 8 * k
-    t = _CUR[0]; sway = (round(6 * _math.sin(t * .7)), round(15 * _math.sin(t * .52))) if fill is None else (0, 0)   # 그림층은 늘 천천히 흐른다(멈춤 화면 방지). 간판·자막은 고정
+    t = _CUR[0]; sway = (round(11 * _math.cos(t * .52)), round(15 * _math.sin(t * .52))) if fill is None else (0, 0)   # 그림층은 늘 천천히 흐른다(멈춤 화면 방지). 간판·자막은 고정
     def idx(n, d, o=0):
         q = np.arange(n) - d * k - o; return np.where(q < 0, q % m, np.where(q >= n, n - m + (q - n) % m, q))
     o = a[idx(h_, dy, sway[0])][:, idx(w_, dx, sway[1])]
@@ -414,6 +414,13 @@ def frames(frame, T, fps=30, jobs=None):
                 for k in keys: num.setdefault(k, len(num) + 1)
         yield from p.imap(_wframe, [(t, num) for t in ts], 4)
 
+def check_motion(mp4):
+    """멈춤·무음 검사(사용자 지시 2026-12-24: 영상 중간에 멈추는 일이 절대 없게). 0.5초 이상 같은 화면·0.25초 이상 무음 구간 목록, 없으면 []"""
+    import re
+    r = _sp.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-vf", "scale=360:-1,freezedetect=n=0.0003:d=0.5", "-af", "silencedetect=n=-45dB:d=0.25", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode or "Video:" not in r.stderr or "Audio:" not in r.stderr: raise RuntimeError(f"멈춤 검사를 못 돌렸다(영상·소리 확인): {mp4}\n{r.stderr[-300:]}")
+    return [f"{'멈춤' if k == 'freeze' else '무음'} {float(v):.1f}초" for k, v in re.findall(r"(freeze|silence)_start: ([-0-9.]+)", r.stderr)]
+
 def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None):
     """frame(t)→1080x1920 그림. mp4 + contact.png(0·2·5·10·20초·마지막). only=[초...]면 contact만 빠르게"""
     _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []
@@ -436,6 +443,9 @@ def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, onl
     for k, (s_, f) in enumerate(shots):
         sheet.paste(f.resize((sw, sh_), Image.NEAREST), (10 + k * (sw + 10), 30)); dd.text((10 + k * (sw + 10), 8), f"{s_:.1f}s", fill=CREAM[1], font=FB11)
     sheet.save(f"{out_dir}/contact.png" if only is None else f"{out_dir}/preview.png")
+    if only is None:                                                                                    # 멈추거나 소리가 끊긴 영상은 완성본 이름을 못 갖는다
+        bad = check_motion(f"{out_dir}/{name}.mp4")
+        if bad: _os.replace(f"{out_dir}/{name}.mp4", f"{out_dir}/{name}_불합격.mp4"); raise RuntimeError(f"{name} 불합격: {', '.join(bad)} → 그 구간의 카메라·배경·입자를 움직이게 고친 뒤 다시 렌더")
 
 DISCLAIMER = "※ 공개 자료만 사용합니다. 이 채널은 개인 채널이며 군 공식 채널이 아닙니다."
 def publish(spec_path):
@@ -449,6 +459,8 @@ def publish(spec_path):
            f"[인스타 캡션]\n{p.get('insta', p.get('body', ''))}\n\n{q}\n\n{tags}\n\n[고정댓글]\n📌 {s['note']}\n출처: {' / '.join(s['sources'])}\n\n"
            f"[자막 원고]\n{script}\n\n[길이] {s.get('dur', '')}s\n")
     open(f"{od}/upload.txt", "w", encoding="utf-8").write(txt)
+    bad = check_motion(f"{od}/{sid}.mp4")
+    if bad: raise RuntimeError(f"{sid} 배포 중단: {', '.join(bad)}")
     pub = f"{ROOT}/../milidot_out/episodes/{sid}_{s['sub'].replace(' ', '_')}"; _os.makedirs(pub, exist_ok=True)
     for f in (f"{sid}.mp4", "contact.png", "upload.txt"): shutil.copy2(f"{od}/{f}", f"{pub}/{f}")
     return pub
