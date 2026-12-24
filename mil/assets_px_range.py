@@ -37,7 +37,7 @@ def s_prone():
 def s_close():
     rng()
     def b(f, i): q, Rf = shooter((i - 5) / 34); return dict(a=dict(**ANC(Rf), hz=V((0, 90000, .55))))
-    return loop(34, b, ((.35, -2.6, .62), (.02, 0, .46), 45))
+    return loop(34, b, ((.10, -2.75, .64), (-.20, 0, .46), 45))
 def s_shd():
     """0~33장: 틈이 있어 총만 튀어 어깨를 때림 → 34~67장: 꽉 붙여 총과 몸이 함께 조금 밀림"""
     rng(False)

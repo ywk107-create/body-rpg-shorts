@@ -105,7 +105,7 @@ def scene_d(t):
 
 # ---------------- 카메라 ----------------
 def scene_at(t):
-    if t < B0: u = in_cubic(seg(t, 4.3, B0)); return scene_a, 180 + 10 * u, 330 + 50 * u, 1.0 + .06 * in_out(seg(t, 0, 4.3)) + 2.6 * u, ov_a
+    if t < B0: u = in_cubic(seg(t, 4.3, B0)); uc = out_cubic(seg(t, 4.3, 4.8)); x, y = anc(f"dive{int(t * 12) % 16:03d}")["head"]; return scene_a, 180 + (x - 8 - 180) * uc, 330 + (y + 92 - 330) * uc, 1.0 + .06 * in_out(seg(t, 0, 4.3)) + .75 * u, ov_a
     if t < C0: return scene_b, 180, 330, 1.5 - .5 * out_cubic(seg(t, B0, B0 + .8)) + .05 * in_out(seg(t, 9, C0)), ov_b
     if t < D0: return scene_c, 180, 330, 1.0 + .04 * math.sin(seg(t, C0, D0) * 3.14), ov_c
     if t < E0: return scene_d, 180, 320, (1.07 - .07 * out_cubic(seg(t, D0, D0 + 1.2))) if t < D1 else 1.0 + .05 * seg(t, D1, E0), ov_d
@@ -138,7 +138,7 @@ def ov_d(h, t):
         y = pop(t, D1); sign(h, [62, 104 + y, 298, 176 + y], None); d = ImageDraw.Draw(h); text(d, (94, 112 + y), "새 낙하산(미 육군 T-11)", INK, FB11); text(d, (80, 138 + y), "면적", INK, FB22); big(h, (206, 148 + y), "+28%", GOLD[1], scale=2)
         if t >= 28.2: chip(h, (30, 446), "덜 흔들리게 설계")
 def ov_e(h, t):
-    y = pop(t, E0); sign(h, [24, 104 + y, 336, 220 + y], "같은 사람, 떨어지는 속도"); d = ImageDraw.Draw(h); big(h, (150, 150 + y), "약 200", INK, scale=2, shadow=CREAM[0]); text(d, (246, 140 + y), "km/h", INK, FB11); text(d, (246, 154 + y), "자유낙하", INK, FB11); big(h, (150, 194 + y), "20~25", GOLD[1], scale=2); text(d, (246, 184 + y), "km/h", INK, FB11); text(d, (246, 198 + y), "낙하산", INK, FB11)
+    y = pop(t, E0); sign(h, [24, 104 + y, 336, 244 + y], "같은 사람, 떨어지는 속도"); d = ImageDraw.Draw(h); big(h, (150, 163 + y), "약 200", INK, scale=2, shadow=CREAM[0]); text(d, (246, 151 + y), "km/h", INK, FB11); text(d, (246, 166 + y), "자유낙하", INK, FB11); big(h, (150, 215 + y), "20~25", GOLD[1], scale=2); text(d, (246, 203 + y), "km/h", INK, FB11); text(d, (246, 218 + y), "낙하산", INK, FB11)
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD118.json", encoding="utf-8"))["beats"]]

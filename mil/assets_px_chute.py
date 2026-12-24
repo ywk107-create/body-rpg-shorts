@@ -3,12 +3,14 @@
 from assets_px_people import *
 import assets_px_people as Q
 JUMP = dict(hat="jump", hatc="helm", hand="glove", bot="uni", top="uni", hem=.05); GEAR = ("harness", "chute", "belt", "reserve", "goggle"); PRONE = T3(-.95, 0, 0) @ E(0, 90, 0)
-def dive_pose(f, k=1.0):
+def dive_pose(f, k=1.0, wide=0):
     s = lambda a, p=0: k * math.sin(6.2832 * (f * a) + p)
-    return pose(chest=(-13, 0, 0), hip=(-8, 0, 0), head=(-44, 3 * s(1), 2 * s(1, 1)), hl=(-.12 + .035 * s(2), .60, 1.62 + .03 * s(1, 2)), hr=(-.12 + .035 * s(2, 1.7), -.60, 1.62 + .03 * s(1, .4)), el=(-.4, .9, -.35), er=(-.4, -.9, -.35), fl=(-.40 + .035 * s(2, .8), .30, .27 + .02 * s(1)), fr=(-.40 + .035 * s(2, 2.6), -.30, .27 + .02 * s(1, 3)), kl=(1, .5, 0), kr=(1, -.5, 0), tl=(35, 0), tr=(35, 0), gl=(-.1, .35, 1), gr=(-.1, -.35, 1), pl=(-1, 0, 0), pr=(-1, 0, 0), thumb=(0, 0), grip=.12)
+    P = dict(chest=(-13, 0, 0), hip=(-8, 0, 0), head=(-44, 3 * s(1), 2 * s(1, 1)), hl=(-.12 + .035 * s(2), .60, 1.62 + .03 * s(1, 2)), hr=(-.12 + .035 * s(2, 1.7), -.60, 1.62 + .03 * s(1, .4)), el=(-.4, .9, -.35), er=(-.4, -.9, -.35), fl=(-.40 + .035 * s(2, .8), .30, .27 + .02 * s(1)), fr=(-.40 + .035 * s(2, 2.6), -.30, .27 + .02 * s(1, 3)), kl=(1, .5, 0), kr=(1, -.5, 0), tl=(35, 0), tr=(35, 0), gl=(-.1, .35, 1), gr=(-.1, -.35, 1), pl=(-1, 0, 0), pr=(-1, 0, 0), thumb=(0, 0), grip=.12)
+    if wide: P.update(head=(-64, 3 * s(1), 2 * s(1, 1)), hl=(-.16 + .035 * s(2), .80, 1.56 + .03 * s(1, 2)), hr=(-.20 + .035 * s(2, 1.7), -.80, 1.56 + .03 * s(1, .4)))
+    return pose(**P)
 def s_dive():
-    def b(f, i): q = person("d", dive_pose(f), JUMP, GEAR, M=E(0, 0, 0) @ E(3 * math.sin(6.2832 * f), 4) @ PRONE, res=.010, wind=.5 * math.sin(6.2832 * f * 3)); return dict(a=dict(head=q["head"], belly=q["pel"], hand=q["hr"]))
-    return loop(16, b, ((3.1, -3.5, 1.0), (.0, 0, -.12), 43))
+    def b(f, i): q = person("d", dive_pose(f, 1.0, 1), JUMP, GEAR, M=E(0, 0, 0) @ E(3 * math.sin(6.2832 * f), 4) @ PRONE, res=.010, wind=.5 * math.sin(6.2832 * f * 3)); return dict(a=dict(head=q["head"], belly=q["pel"], hand=q["hr"]))
+    return loop(16, b, ((4.3, -1.5, .7), (.1, 0, -.04), 37))
 def s_dside():
     def b(f, i): q = person("d", dive_pose(f), JUMP, GEAR, M=E(0, -2) @ PRONE, res=.010, wind=.5 * math.sin(6.2832 * f * 3)); return dict(a=dict(chest=q["chest"], belly=q["pel"], knee=q["kneR"], head=q["head"]))
     return loop(16, b, ((.25, -5.6, -.75), (.0, 0, -.62), 52))

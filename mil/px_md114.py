@@ -49,7 +49,7 @@ def scene_d(t):
 
 # ---------------- 카메라 ----------------
 def scene_at(t):
-    if t < B0: x, y = anc(f"trail{int(clamp(t * 12, 0, 63)):03d}")["thigh"]; u = in_cubic(seg(t, 4.2, B0)); return scene_a, 180 + (x - 180) * u, 320 + (y - 320) * u, 1 + .05 * in_out(seg(t, 0, 4.2)) + 3.4 * u, ov_a
+    if t < B0: x, y = anc(f"trail{int(clamp(t * 12, 0, 63)):03d}")["thigh"]; u = in_cubic(seg(t, 4.2, B0)); return scene_a, 180 + (x - 180) * u, 320 + (y - 75 - 320) * u, 1 + .05 * in_out(seg(t, 0, 4.2)) + 1.3 * u, ov_a
     if t < C0: return scene_b, 190, 320, 1.7 - .7 * out_cubic(seg(t, B0, B0 + .8)) + .06 * seg(t, B0 + .8, C0), ov_b
     if t < D0: u = in_cubic(seg(t, 12.7, D0)); x, y = anc(f"leg{int(clamp((t - C0) * 12, 0, 35)):03d}")["thigh"]; return scene_c, 180 + (x - 180) * u, 320 + (y - 320) * u, 1.08 - .08 * out_cubic(seg(t, C0, C0 + .8)) + 2.6 * u, ov_c
     if t < F0: return scene_d, 180, 320, 1.5 - .5 * out_cubic(seg(t, D0, D0 + .8)) + .10 * seg(t, D0 + .8, F0), ov_d

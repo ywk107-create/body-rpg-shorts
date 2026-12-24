@@ -98,7 +98,7 @@ def scene_g(t):
 # ---------------- 카메라 ----------------
 def scene_at(t):
     if t < B0: return scene_a, 180, 330, 1.0 + .05 * in_out(seg(t, 0, B0)), ov_a
-    if t < C0: x, y = 196, 366; u = in_cubic(seg(t, 4.7, C0)); return scene_b, 180 + (x - 180) * u, 330 + (y - 330) * u, 1 + .05 * seg(t, B0, 4.7) + 2.6 * u, ov_b
+    if t < C0: x, y = 160, 385; u = in_cubic(seg(t, 4.7, C0)); return scene_b, 180 + (x - 180) * u, 330 + (y - 330) * u, 1 + .05 * seg(t, B0, 4.7) + 1.1 * u, ov_b
     if t < D0: return scene_c, 180, 320, 1.7 - .7 * out_cubic(seg(t, C0, C0 + .5)) + .06 * seg(t, C0 + .5, D0), ov_c
     if t < E0: return scene_d, 180, 320, 1.10 - .10 * in_out(seg(t, 10.8, 11.6)) + .03 * seg(t, 14, E0), ov_d
     if t < F0: return scene_e, 180, 320, 1.0 + .04 * seg(t, E0, F0), ov_e
