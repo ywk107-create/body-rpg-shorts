@@ -21,15 +21,15 @@ SUN = V((1.0, -.75, .55)).normalized()
 
 # ---------------- 부피 계산 ----------------
 _T = np.random.default_rng(3).random((32, 32, 32)).astype(np.float32)
+_T3 = np.pad(_T, ((0, 1),) * 3, mode="wrap").ravel()
 def vn(p):
-    i = np.floor(p).astype(int); f = p - i; f = f * f * (3 - 2 * f); o = 0
-    for a in (0, 1):
-        for b in (0, 1):
-            for c in (0, 1): o = o + _T[(i[..., 0] + a) % 32, (i[..., 1] + b) % 32, (i[..., 2] + c) % 32] * (f[..., 0] if a else 1 - f[..., 0]) * (f[..., 1] if b else 1 - f[..., 1]) * (f[..., 2] if c else 1 - f[..., 2])
-    return o
+    p = np.asarray(p); i = np.floor(p); f = (p - i).astype(np.float32); f = f * f * (3 - 2 * f); j = i.astype(np.int32) & 31; k = (j[..., 0] * 33 + j[..., 1]) * 33 + j[..., 2]; x, y, z = f[..., 0], f[..., 1], f[..., 2]; g = lambda o: _T3.take(k + o)
+    def zl(o): a = g(o); return a + (g(o + 1) - a) * z
+    def yl(o): a = zl(o); return a + (zl(o + 33) - a) * y
+    a = yl(0); return a + (yl(1089) - a) * x
 def smin(a, b, k): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b * (1 - h) + a * h - k * h * (1 - h)
 def cone(p, a, b, r0, r1):
-    a, b = np.array(a, float), np.array(b, float); ba = b - a; t = np.clip(((p - a) @ ba) / max(1e-9, ba @ ba), 0, 1); return np.linalg.norm(p - a - t[..., None] * ba, axis=-1) - (r0 + (r1 - r0) * t)
+    a, b = np.array(a, float), np.array(b, float); ba = b - a; t = np.clip(((p - a) @ ba) / max(1e-9, ba @ ba), 0, 1); q = p - a - t[..., None] * ba; return np.sqrt(np.einsum('...i,...i->...', q, q)) - (r0 + (r1 - r0) * t)
 def ell(p, M, r):
     q = loc(p, M) / np.array(r); k = np.linalg.norm(q, axis=-1); return (k - 1) * min(r)
 def rbox(p, M, h, r): q = np.abs(loc(p, M)) - (np.array(h) - r); return np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - r
@@ -68,12 +68,36 @@ def add(name, me, *cs):
 def mesh(name, vs, fs, c, smooth=False):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in vs], [], fs); me.polygons.foreach_set("use_smooth", [smooth] * len(me.polygons)); return add(name, me, c)
 def rod(name, a, b, r, c, r2=None, verts=8):
-    a, b = V(a), V(b); o = cyl(name, tuple((a + b) / 2), r, (b - a).length, m(c), "Z", None, verts=verts, r2=r2); o.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler(); return o
+    """a→b 막대(끝 굵기 r→r2). bpy.ops를 쓰면 부품마다 장면 전체를 다시 계산해 매우 느리므로 메시를 직접 만든다"""
+    a, b = V(a), V(b); r2 = r if r2 is None else r2; d = b - a; d = d.normalized() if d.length > 1e-9 else V((0, 0, 1)); u = d.cross(V((0, 0, 1)) if abs(d.z) < .9 else V((1, 0, 0))).normalized(); w = d.cross(u); n = verts
+    cs = [(math.cos(6.283185 * i / n), math.sin(6.283185 * i / n)) for i in range(n)]; vs = [p + (u * x + w * y) * q for p, q in ((a, r), (b, max(r2, 1e-5))) for x, y in cs]
+    o = mesh(name, vs, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n))[::-1], tuple(range(n, 2 * n))], c); o.data.polygons.foreach_set("use_smooth", [True] * n + [False] * 2); return o
 def bx(name, M, h, c, bevel=.006):
-    """행렬 M 자리의 상자(h=반 크기)"""
-    o = box(name, (0, 0, 0), tuple(2 * q for q in h), m(c), None, bevel=bevel); o.matrix_world = M; return o
+    """행렬 M 자리의 상자(h=반 크기, 모서리 깎기 bevel)"""
+    e = min(bevel, min(h) * .45); hx, hy, hz = h
+    if e <= 0:
+        vs = [(x * hx, y * hy, z * hz) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]; o = mesh(name, vs, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)], c)
+    else:
+        vs, ix = [], {}
+        for x in (-1, 1):
+            for y in (-1, 1):
+                for z in (-1, 1):
+                    for k in range(3): q = [x * (hx - e), y * (hy - e), z * (hz - e)]; q[k] = (x * hx, y * hy, z * hz)[k]; ix[x, y, z, k] = len(vs); vs.append(q)
+        fs = []
+        def quad(ps):                                                                    # 바깥을 보게 감는 방향을 맞춘다
+            c_ = sum((V(vs[i]) for i in ps), V((0, 0, 0))) / len(ps); n_ = (V(vs[ps[1]]) - V(vs[ps[0]])).cross(V(vs[ps[2]]) - V(vs[ps[0]])); fs.append(tuple(ps) if n_.dot(c_) > 0 else tuple(ps[::-1]))
+        for k in range(3):
+            i, j = (k + 1) % 3, (k + 2) % 3
+            def key(sk, si, sj, f): q = [0, 0, 0]; q[k], q[i], q[j] = sk, si, sj; return ix[q[0], q[1], q[2], f]
+            for s_ in (-1, 1): quad([key(s_, *t, k) for t in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            for si in (-1, 1):
+                for sj in (-1, 1): quad([key(-1, si, sj, i), key(1, si, sj, i), key(1, si, sj, j), key(-1, si, sj, j)])
+        for x in (-1, 1):
+            for y in (-1, 1):
+                for z in (-1, 1): quad([ix[x, y, z, k] for k in range(3)])
+        o = mesh(name, vs, fs, c)
+    o.matrix_world = M if isinstance(M, Matrix) else Matrix(M); return o
 
-# ---------------- 자세 ----------------
 T3 = lambda *v: Matrix.Translation(V(v))
 def E(rx=0, ry=0, rz=0): return Euler((R(rx), R(ry), R(rz))).to_matrix().to_4x4()
 def pose(**k):
@@ -169,7 +193,7 @@ def person(name, k, w=None, gear=(), M=None, res=.011, wind=0.0, puff=0.0, cut=(
         if hat == "bun": nets(name + "_bun", lambda p: smin(ell(p, hd @ T3(-.125, 0, .03), (.045, .042, .045)), cone(p, H(-.12, 0, .18), H(-.15, 0, .05), .03, .016), .03) - .004 * vn(p / .012), *bb([hd @ V((-.13, 0, 0))], .2), "hair", .008)
         if hat in ("cap", "bun"):                                                                                                             # 챙 모자
             nets(name + "_cap", lambda p: np.maximum(cr(p, .016) + .002 * (np.abs(q_(p)[..., 1]) < .003), .036 - q_(p)[..., 2]), *B, hc, .008); nets(name + "_bill", lambda p: np.maximum(np.maximum(np.hypot((q_(p)[..., 0] - .075) / 1.15, q_(p)[..., 1]) - .078, .07 - q_(p)[..., 0]), np.abs(q_(p)[..., 2] - .044 + 1.6 * q_(p)[..., 1] ** 2 + .22 * (q_(p)[..., 0] - .09)) - .005), *B, hc, .006)
-        if hat == "bucket": nets(name + "_buck", lambda p: np.minimum(np.maximum(cr(p, .018), .030 - q_(p)[..., 2]), np.maximum(np.abs(np.hypot(q_(p)[..., 0] + .005, q_(p)[..., 1] * 1.12) - .118) - .034, np.abs(q_(p)[..., 2] - .040 + .55 * (np.hypot(q_(p)[..., 0], q_(p)[..., 1]) - .10)) - .006)), *B, hc, .008)
+        if hat == "bucket": nets(name + "_buck", lambda p: np.minimum(np.maximum(np.maximum(cr(p, .022) + .004 * vn(q_(p) / .030), .022 - q_(p)[..., 2]), q_(p)[..., 2] - .112), np.maximum(np.abs(np.hypot(q_(p)[..., 0] + .005, q_(p)[..., 1] * 1.10) - .128) - .044, np.abs(q_(p)[..., 2] - .034 + .80 * (np.hypot(q_(p)[..., 0], q_(p)[..., 1]) - .10) - .012 * np.sin(np.arctan2(q_(p)[..., 1], q_(p)[..., 0]) * 3 + .7)) - .006)), *B, hc, .008)
         if hat == "beanie": nets(name + "_bean", lambda p: np.minimum(np.maximum(cr(p, .020) - .004 * (np.sin(np.arctan2(q_(p)[..., 1], q_(p)[..., 0]) * 26) > 0), .040 - q_(p)[..., 2]), np.maximum(cr(p, .029), np.abs(q_(p)[..., 2] - .040) - .018)), *B, hc, .007); nets(name + "_pom", lambda p: ell(p, hd @ T3(-.012, 0, .160), (.030, .030, .028)) - .008 * vn(p / .012), *B, "cream", .008)
         if hat in ("helm", "jump"):
             def helm(p): q = q_(p); a = ell(p, hd @ T3(-.008, 0, .022), (.134, .116, .128)); lo = np.where(q[..., 0] > .03, .036, np.where(q[..., 0] > -.05, -.030, -.055)); return np.maximum(a, np.maximum(lo - q[..., 2], -(ell(p, hd @ T3(-.008, 0, .018), (.118, .100, .116)))))
