@@ -3,7 +3,7 @@
  "series": "군대 공감 원리",
  "sub": "병사 휴대폰",
  "title": "오후 6시 땡, 병사 폰은 언제부터 됐을까?",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md104.py",
  "dur": 33.0,
  "thumb": {
