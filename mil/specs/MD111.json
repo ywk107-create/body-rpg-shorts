@@ -3,7 +3,7 @@
  "series": "최전방 지도",
  "sub": "이어도 기지",
  "title": "바다 위 76m 철탑, 발밑에 섬이 없다? 이어도 해양과학기지",
- "format": "픽셀 v2",
+ "format": "픽셀 v3",
  "script": "mil/px_md111.py",
  "dur": 34.0,
  "thumb": {
