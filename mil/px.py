@@ -421,9 +421,24 @@ def check_motion(mp4):
     if r.returncode or "Video:" not in r.stderr or "Audio:" not in r.stderr: raise RuntimeError(f"멈춤 검사를 못 돌렸다(영상·소리 확인): {mp4}\n{r.stderr[-300:]}")
     return [f"{'멈춤' if k == 'freeze' else '무음'} {float(v):.1f}초" for k, v in re.findall(r"(freeze|silence)_start: ([-0-9.]+)", r.stderr)]
 
+def precheck(frame, T, out_dir, sfx, bgm):
+    """만들기 전 검사(사용자 지시: 다 만든 뒤 고치면 낭비). 소리를 먼저 만들어 무음을 찾고, 0.5초 간격 그림만 그려 멈춘 구간을 찾는다. 미리보기·렌더 앞에서 자동 실행"""
+    p = f"{out_dir}/_pre.wav"; audio(p, T, sfx, (), bgm); w = _load(p); _os.remove(p); n = int(44100 * .125); k = len(w) // n   # 모노·스테레오 모두 짧게 잘라 크기만 본다
+    rms = np.sqrt((w[:k * n].reshape(k, n) ** 2).mean(1)); sec = T / k; bad = [f"무음 {i * sec:.1f}초" for i in range(k - 1) if rms[i] < .0056 and rms[i + 1] < .0056]
+    P = None
+    for i, f in enumerate(frames(frame, T, 2)):
+        a = np.frombuffer(f, np.uint8).reshape(H * S, W * S, 3)[1::S, 1::S].astype(np.int16)
+        if P is not None and np.abs(a - P).mean() / 255 < .0003: bad.append(f"멈춤 {(i - 1) / 2:.1f}초")
+        P = a
+    if bad: raise RuntimeError("렌더 전에 고칠 곳: " + ", ".join(bad))
+
 def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None):
     """frame(t)→1080x1920 그림. mp4 + contact.png(0·2·5·10·20초·마지막). only=[초...]면 contact만 빠르게"""
-    _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []
+    _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []; early = None
+    try: precheck(frame, T, out_dir, sfx, bgm)
+    except RuntimeError as e:
+        if only is None: raise
+        early = e                                                                                       # 미리보기는 그림까지 보여 준 뒤 알린다
     if only is None:
         pr = _sp.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*S}x{H*S}", "-r", str(fps), "-i", "-",
                         "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
@@ -443,6 +458,7 @@ def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, onl
     for k, (s_, f) in enumerate(shots):
         sheet.paste(f.resize((sw, sh_), Image.NEAREST), (10 + k * (sw + 10), 30)); dd.text((10 + k * (sw + 10), 8), f"{s_:.1f}s", fill=CREAM[1], font=FB11)
     sheet.save(f"{out_dir}/contact.png" if only is None else f"{out_dir}/preview.png")
+    if early: print("⚠", early)
     if only is None:                                                                                    # 멈추거나 소리가 끊긴 영상은 완성본 이름을 못 갖는다
         bad = check_motion(f"{out_dir}/{name}.mp4")
         if bad: _os.replace(f"{out_dir}/{name}.mp4", f"{out_dir}/{name}_불합격.mp4"); raise RuntimeError(f"{name} 불합격: {', '.join(bad)} → 그 구간의 카메라·배경·입자를 움직이게 고친 뒤 다시 렌더")
