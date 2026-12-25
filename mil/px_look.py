@@ -18,10 +18,13 @@ PAL = [INK, *K, *E, *O, S[1], CREAM[1], CREAM[2], GOLD[1], RED]
 YS, XS = np.mgrid[0:H, 0:W].astype(np.float32)
 lin = lambda c: tuple(round(255 * (12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055)) for v in c)
 
+_NT = {}
 def vnoise(x, y, seed=0):
-    t = np.random.default_rng(seed).random((128, 128)); xi, yi = np.floor(x).astype(int), np.floor(y).astype(int); u, v = x - xi, y - yi
-    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v); g = lambda a, b: t[a % 128, b % 128]
-    return (g(xi, yi) * (1 - u) + g(xi + 1, yi) * u) * (1 - v) + (g(xi, yi + 1) * (1 - u) + g(xi + 1, yi + 1) * u) * v
+    t = _NT.get(seed)
+    if t is None: t = _NT[seed] = np.random.default_rng(seed).random((128, 128)).ravel()                # 무늬 표는 한 번만 만든다
+    xi, yi = np.floor(x).astype(int), np.floor(y).astype(int); u, v = x - xi, y - yi
+    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v); a0, a1, b0, b1 = (xi & 127) << 7, ((xi + 1) & 127) << 7, yi & 127, (yi + 1) & 127; g = lambda a, b: t.take(a + b)
+    return (g(a0, b0) * (1 - u) + g(a1, b0) * u) * (1 - v) + (g(a0, b1) * (1 - u) + g(a1, b1) * u) * v
 def fbm(x, y, seed=0, o=4): return sum(vnoise(x * 2 ** i, y * 2 ** i, seed + i) / 2 ** (i + 1) for i in range(o)) / (1 - .5 ** o)
 
 def steps(v, cols, soft=1.0, bt=None):
@@ -56,14 +59,20 @@ MATC = dict(soil=(0.33, 0.24, 0.14), rock=(0.50, 0.45, 0.42), bag=(0.62, 0.52, 0
             expl=(0.95, 0.75, 0.10), burnt=(0.02, 0.01, 0.03), copper=(0.60, 0.20, 0.05), white=(0.95, 0.93, 0.85), dark=(0.10, 0.05, 0.16))
 TANKC = [((.30, .34, .17), O), ((.06, .065, .05), (INK, K[1], K[2])), ((.35, .36, .34), S), ((.03, .03, .03), (INK, K[0], K[2])), ((.05, .08, .10), (K[0], K[1], K[5])), ((1, .95, .8), (CREAM[1], CREAM[2], CREAM[2]))]
 
+_GR = []
+def _grime():
+    if not _GR: _GR.append(fbm(XS / 5, YS / 5, 7, 3))
+    return _GR[0]
 def toon3(D, n, bands=(.47, .80), hz=None, grime=.10):
     """→ (RGBA, 재질이름 배열, 밝기 배열). 그림자 단계에서도 부품 경계가 살아 있게 부품 외곽선은 어두운 단계색으로"""
     rd = lambda t: np.asarray(Image.open(f"{D}/{n}_{t}.png").convert("RGBA")).astype(np.float32)
     L, A, Q = rd("lit"), rd("alb"), rd("oid"); obj = A[..., 3] > 127; s = L[..., :3].mean(-1) / 255
     names = list(MATC) + [f"t{i}" for i in range(len(TANKC))]; keys = np.array([lin(c) for c in MATC.values()] + [lin(c) for c, _ in TANKC], np.float32); ramps = [RAMP[k] for k in MATC] + [r for _, r in TANKC]
-    cls = np.argmin(((A[..., None, :3] - keys) ** 2).sum(-1), -1); s = s + (fbm(XS / 5, YS / 5, 7, 3) - .5) * grime + (BT - .5) * .07
+    c8 = A[..., :3].astype(np.int32); uq, iv = np.unique((c8[..., 0] << 16) | (c8[..., 1] << 8) | c8[..., 2], return_inverse=True)   # 같은 색은 한 번만 재질표와 비교
+    uc = np.stack([uq >> 16, (uq >> 8) & 255, uq & 255], -1).astype(np.float32); near = np.concatenate([np.argmin(((uc[i:i + 4096, None] - keys) ** 2).sum(-1), -1) for i in range(0, len(uc), 4096)]); cls = near[iv.reshape(A.shape[:2])]
+    s = s + (_grime() - .5) * grime + (BT - .5) * .07
     so = cls == list(MATC).index("soil"); z = np.clip(YS - (hz or 300), 3, None)                       # 땅: 원근에 맞춘 흙 얼룩·자갈
-    s = np.where(so, s + (fbm((XS - 180) / z * 9 + 40, 900 / z, 12, 4) - .5) * .75 - .02, s)
+    if so.any(): zs = z[so]; s[so] = s[so] + (fbm((XS[so] - 180) / zs * 9 + 40, 900 / zs, 12, 4) - .5) * .75 - .02
     b = (s > bands[0]).astype(int) + (s > np.where(so, .78, bands[1])).astype(int); lut = np.array(ramps, np.uint8); out = np.zeros((H, W, 4), np.uint8); out[..., :3] = lut[cls, b]; out[..., 3] = obj * 255
     soil = cls == names.index("soil"); eq = lambda dy, dx: np.abs(Q[..., :3] - np.roll(Q[..., :3], (dy, dx), (0, 1))).sum(-1) > 6
     e = obj & (eq(1, 0) | eq(0, 1)) & ~soil; out[e, :3] = np.array([r[0] if r[0] != S[0] else K[0] for r in ramps], np.uint8)[cls][e]
