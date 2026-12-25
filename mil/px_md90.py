@@ -105,9 +105,9 @@ def o8(h, t):
         if t > TU + 1.0 + i * 1.4: tag(h, ep.at(t, a[k][0] - (30 if k == "a" else 0), a[k][1]), (q[0], q[1] + pop(t, TU + 1.0 + i * 1.4)), s)
 def o9(h, t):
     if t < 33.4:
-        lines(h, t, TK_ + .1, "우리 K2 전차 120mm 활강포", "K279 · K280", GOLD[1], 104)
+        k = pop(t, TK_ + .1); title(h, 180, 104 + k, "우리 K2 전차 120mm 활강포", CREAM[1], 1); title(h, 180, 134 + k, "철갑탄·다목적탄", GOLD[1], 2, w=1)
         if t > TK_ + .9: px.tag(h, (28, 420 + pop(t, TK_ + .9)), "K279 날개안정분리철갑탄")
-        if t > TK_ + 1.5: px.tag(h, (28, 444 + pop(t, TK_ + 1.5)), "K280 다목적 성형작약탄")
+        if t > TK_ + 1.5: px.tag(h, (28, 444 + pop(t, TK_ + 1.5)), "다목적 성형작약탄")
     else: card(h, t, 33.4, "셋 중 가장", "의외였던 포탄은?")
 z = lambda t, a, b, z0, z1, d=.7: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
 JT = (FO, TH_ + 1.38, TQ + 1.5, TK_ + .35 + FO)                                                          # 흔들림: 카메라를 밀어서(화면 끝에 반대쪽 색이 넘어오지 않게)

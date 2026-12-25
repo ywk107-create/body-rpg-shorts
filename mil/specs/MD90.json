@@ -114,9 +114,10 @@
   "Wikipedia 'Shaped charge' https://en.wikipedia.org/wiki/Shaped_charge — 폭약이 금속 라이너를 무너뜨려 고속 금속 줄기, 녹이는 게 아니라 압력으로 관통",
   "Wikipedia 'High-explosive squash head' https://en.wikipedia.org/wiki/High-explosive_squash_head — 폭약이 표면에 퍼진 뒤 기폭, 안쪽 벽 조각이 떨어져 나감, 건물·벙커에 효과",
   "Army Guide HESH 용어 해설 https://www.army-guide.com/eng/article/article_496.html — 같은 원리, 벙커·건물에 효과적",
-  "Wikipedia 'K2 Black Panther' https://en.wikipedia.org/wiki/K2_Black_Panther · https://ko.wikipedia.org/wiki/K2_흑표 — 120mm 활강포, K279 APFSDS-T, K280 HEAT-MP-T"
+  "Wikipedia 'K2 Black Panther' https://en.wikipedia.org/wiki/K2_Black_Panther · https://ko.wikipedia.org/wiki/K2_흑표 — 120mm 활강포, 철갑탄(APFSDS-T)과 다목적 성형작약탄(HEAT-MP-T) 사용",
+  "풍산 방산 제품 자료 https://poongsan.co.kr/include/images/cs/defence_support.pdf — K279 APFSDS-T, K2(CN08)"
  ],
- "verified": "2026-12-25 web-fetch로 en.wikipedia Kinetic energy penetrator·APFSDS·HEAT·Shaped charge·HESH·K2 Black Panther, ko.wikipedia K2 흑표, army-guide.com HESH 해설 원문 재대조(남긴 숫자·이름 모두 일치). 제조사 제품 페이지는 열지 못해 백과 표기 기준. 관통력 수치·순위·대응 장갑·약점은 넣지 않음",
+ "verified": "2026-12-25 web-fetch로 en.wikipedia Kinetic energy penetrator·APFSDS·HEAT·Shaped charge·HESH·K2 Black Panther, ko.wikipedia K2 흑표, army-guide.com HESH 해설 원문 재대조(남긴 숫자·이름 모두 일치). K279는 풍산 방산 제품 자료 PDF 원문에서 'APFSDS-T, K2(CN08)' 확인. 다목적 성형작약탄은 제식 이름을 제조사 자료에서 확인하지 못해 이름 없이 종류만 표기. 관통력 수치·순위·대응 장갑·약점은 넣지 않음",
  "note": "원리를 설명하는 개략 그림입니다. 탄의 성능을 비교하거나 순위를 매기는 영상이 아닙니다. 각 원리는 날개안정분리철갑탄·성형작약탄·점착유탄 편에서 자세히 다룹니다.",
  "tags": [
   "#밀리도트",
@@ -130,8 +131,8 @@
  ],
  "post": {
   "yt_title": "전차포탄은 왜 한 종류가 아닐까? 뚫는 방식 3종 비교 #shorts",
-  "body": "전차포탄은 장갑을 다루는 방식이 종류마다 다릅니다.\n\n① 날개안정분리철갑탄: 폭약 없이 가는 금속 막대로 때립니다. 힘은 포탄의 빠르기에서 나옵니다.\n② 성형작약탄: 폭약으로 금속 줄기를 만들어 압력으로 밀고 들어갑니다. 포탄이 얼마나 빠른지는 상관없습니다.\n③ 점착유탄: 장갑에 납작하게 붙어 터집니다. 충격파가 안쪽 면을 떼어냅니다.\n\n그래서 쓰는 곳도 갈립니다. 철갑탄은 장갑을 뚫으려고 만든 탄이고, 다목적 성형작약탄은 보병을 비롯한 여러 표적에 씁니다. 점착유탄은 건물이나 벙커를 부술 때 강합니다.\n\n우리 K2 전차는 120mm 활강포로 K279 날개안정분리철갑탄과 K280 다목적탄을 씁니다.\n\n※ 원리를 설명하는 개략 그림이며 성능 비교가 아닙니다. 공개 백과 자료 기준.",
-  "insta": "전차포탄은 왜 한 종류가 아닐까? 🎯\n\n① 철갑탄: 폭약 없이 금속 막대로 때린다\n② 성형작약탄: 금속 줄기로 밀고 들어간다\n③ 점착유탄: 붙어 터져 안쪽을 떼어낸다\n\n우리 K2는 K279 철갑탄과 K280 다목적탄을 써요.",
+  "body": "전차포탄은 장갑을 다루는 방식이 종류마다 다릅니다.\n\n① 날개안정분리철갑탄: 폭약 없이 가는 금속 막대로 때립니다. 힘은 포탄의 빠르기에서 나옵니다.\n② 성형작약탄: 폭약으로 금속 줄기를 만들어 압력으로 밀고 들어갑니다. 포탄이 얼마나 빠른지는 상관없습니다.\n③ 점착유탄: 장갑에 납작하게 붙어 터집니다. 충격파가 안쪽 면을 떼어냅니다.\n\n그래서 쓰는 곳도 갈립니다. 철갑탄은 장갑을 뚫으려고 만든 탄이고, 다목적 성형작약탄은 보병을 비롯한 여러 표적에 씁니다. 점착유탄은 건물이나 벙커를 부술 때 강합니다.\n\n우리 K2 전차는 120mm 활강포로 K279 날개안정분리철갑탄과 다목적탄을 씁니다.\n\n※ 원리를 설명하는 개략 그림이며 성능 비교가 아닙니다. 공개 백과 자료 기준.",
+  "insta": "전차포탄은 왜 한 종류가 아닐까? 🎯\n\n① 철갑탄: 폭약 없이 금속 막대로 때린다\n② 성형작약탄: 금속 줄기로 밀고 들어간다\n③ 점착유탄: 붙어 터져 안쪽을 떼어낸다\n\n우리 K2는 K279 철갑탄과 다목적탄을 써요.",
   "question": "💬 셋 중 가장 의외였던 포탄은 무엇이었나요?"
  }
 }
