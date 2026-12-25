@@ -104,7 +104,7 @@ def s_wmm():
 def goff(x, y): x, y = np.asarray(x, float), np.asarray(y, float); return (fb(x * .5, y * .5, 4) - .5) * .5 * np.clip((np.abs(x + .08 * y) - 1.0) / 2, 0, 1) + (fb(x * 4, y * 4, 8, 2) - .5) * .045 + 1.5 * (fb(x * .09, y * .09, 11) - .45) * np.clip(np.abs(x) / 9 - .5, 0, 1)
 def s_off():
     """뒤에서 본 걷는 병사: 곧은 길(깃발)과 9도 왼쪽으로 어긋난 길(64장)"""
-    CYC, ST = 16, .33; STEP = 2 * ST / .6 / CYC; ground(goff, (-40, 40), (-6, 60), "grass", 360, 320, cx=0, cy=2, px_=1.8); g = lambda x, y: float(goff(x, y)); rn = random.Random(5); DS = 34.0; tg = math.tan(R(9))
+    CYC, ST = 12, .33; STEP = 2 * ST * .482 / .6 / CYC; ground(goff, (-40, 40), (-6, 60), "grass", 360, 320, cx=0, cy=2, px_=1.8); g = lambda x, y: float(goff(x, y)); rn = random.Random(5); DS = 34.0; tg = math.tan(R(9))
     for k in range(4): tufts(f"tf{k}", [(X, Y, g(X, Y)) for X, Y in ((rn.uniform(-9, 9), rn.uniform(-2, 26)) for _ in range(260)) if abs(X + Y * tg / 2) > .9 + Y * .09], (.16, .24, .32, .2)[k], ("grass", "khaki", "uni2", "khaki")[k], 9, k)
     for i in range(26): Y = rn.uniform(8, 44); X = rn.choice((-1, 1)) * rn.uniform(4 + Y * .16, 22); pine(X, Y, g(X, Y) - .1, rn.uniform(2.8, 4.6), 300 + i)
     for i in range(16): X, Y = rn.uniform(-5, 5), rn.uniform(1, 14); abs(X) > 1.2 and stone(X, Y, g(X, Y), rn.uniform(.08, .28), i)
@@ -112,7 +112,7 @@ def s_off():
     dash("dr", 0, "blue", .07); dash("dw", tg, "red", .07)
     for x, c in ((0, "blue"), (-DS * tg, "red")): z = g(x, DS); rod(f"fp{c}", (x, DS, z), (x, DS, z + 5.4), .09, "cream"); vs = [(x + i * .32, DS + .1 * math.sin(i), z + 5.3 - j * (1.7 - .08 * i)) for i in range(8) for j in (0, 1)]; mesh(f"fl{c}", vs, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(7)], c, True); mesh(f"fk{c}", vs, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(7)], c, True)
     def b(f, i):
-        fr = i % CYC; d = i * STEP; x, y = -(d + 1.2) * tg, d + 1.2; M = T3(x, y, g(x, y) - .01) @ E(0, 0, 90 + 9); q = cached(("w", fr), M, lambda: person("w", walk(fr / CYC, ST, .11, 5, 0, .22, .4, True), None, ("pack", "belt"), res=.0105)); return dict(cam=((x + .75, y - 3.7, 1.95 + g(x, y)), (x + .28, y + 2.2, 1.15), 42), a=dict(tb=V((0, DS, g(0, DS) + 1.5)), tr=V((-DS * tg, DS, g(-DS * tg, DS) + 1.5)), hz=V((x, 90000, 1.95))))
+        fr = i % CYC; d = i * STEP; x, y = -(d + 1.2) * tg, d + 1.2; M = T3(x, y, g(x, y) - .01) @ E(0, 0, 90 + 9); q = cached(("w", fr), M, lambda: person("w", walk(fr / CYC, ST, .11, 5, 0, .22, .4, True), dict(nape=-.19), ("pack", "belt"), res=.0105)); return dict(cam=((x + .75, y - 3.7, 1.95 + g(x, y)), (x + .28, y + 2.2, 1.15), 42), a=dict(tb=V((0, DS, g(0, DS) + 1.5)), tr=V((-DS * tg, DS, g(-DS * tg, DS) + 1.5)), hz=V((x, 90000, 1.95))))
     return loop(64, b, ((.75, -2.5, 1.95), (.28, 3.4, 1.15), 42), sun=V((.9, -.35, .55)).normalized())
 def s_marg():
     """지도 여백의 편각 그림: 곧은 선(진북)과 9도 왼쪽 선(자북). 옆의 나침반 고리를 9도 돌려 맞춘다(40장)"""

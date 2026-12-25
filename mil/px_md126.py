@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import px, px_ppl as PP, assets_px_map as MP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
 FPS, T, OUT, D = 30, 34.0, "out/MD126", "out/px3_md126"
@@ -105,9 +106,9 @@ SFX = [(round(a + i * 8 / 12, 2), "tick") for a, b in ((.2, 5.2), (C0 + .1, D0 -
       [(8.2, "pop_low"), (11.0, "pop_low"), (12.6, "lock_beep"), (C0, "whoosh_soft"), (13.9, "pop_low"), (15.2, "blip"), (16.6, "pop_low"), (18.2, "coin_get"), (D0, "whoosh_rise"), (19.6, "pop_low"), (20.5, "pop_8bit"), (21.4, "clank"), (22.2, "coin_get"), (23.4, "blip"), (25.0, "pop_low")] + [(25.1 + i * .1, "tick") for i in range(11)] + [(26.2, "lock_beep"), (27.7, "whoosh_soft"), (E0, "pop_low"), (29.0, "blip"), (F0, "whoosh_soft"), (31.1, "pop_low"), (32.0, "clank")]
 BOUNDS = [(B0 - .3, B0), (C0 - .3, C0), (D0 - .3, D0), (E0 - .3, E0), (F0 - .3, F0)]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 24), cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 24), ncx, ncy, nz), seg(t, a, b))
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
     out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":

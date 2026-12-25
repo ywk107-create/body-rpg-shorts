@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import px, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT
 px.SAFE = True
 FPS, T, OUT, D = 30, 34.0, "out/MD108", "out/px3_md108"
@@ -38,7 +39,7 @@ def scene_c(t): return orbit(t, "pole", pi(t))
 def scene_e(t): return orbit(t, "wmm", int((t - E0) * 12) % 40)
 DY = 62
 def oi(t): return int(clamp((t - F0) * 9.6, 0, 63))
-def scene_f(t): i = oi(t); hz = int(anc(f"off{i:03d}")["hz"][1]); hs = hz; hz += DY; im = L.sky(hz, 3, drift=int(t * 5), sun=(318, None)); im = L.ridge(im, hz + 6, 74, 5, (K[1], K[2], K[3]), 90); im = L.ridge(im, hz + 18, 44, 11, (K[0], K[1], K[2]), 54, 40); im = over(im, PP.seq(D, "off", i, hs), 0, DY); return PP.grade(L.dust(im, t, 30, 9, 300, 620, -20), PP.DAWN)
+def scene_f(t): i = oi(t); hz = int(anc(f"off{i:03d}")["hz"][1]); hs = hz; hz += DY; im = L.sky(hz, 3, drift=int(t * 5), sun=(318, None)); im = L.ridge(im, hz + 6, 74, 5, (K[1], K[2], K[3]), 90); im = L.ridge(im, hz + 18, 44, 11, (K[0], K[1], K[2]), 54, 40); im = over(im, PP.seq(D, "off", i, hs).crop((0, 2, W, H)), 0, DY + 2); return PP.grade(L.dust(im, t, 30, 9, 300, 620, -20), PP.DAWN)
 def scene_g(t): return top(t, "marg", int(clamp((t - G0) * 12, 0, 39)))
 def scene_h(t): i = int(clamp((t - H0) * 12, 0, 39)); return glint(top(t, "yr", i), anc(f"yr{i:03d}")["n1"], t, 27.4, 150)
 
@@ -101,9 +102,9 @@ SFX = [(0.0, "whoosh_soft"), (.05, "pop_low")] + [(round(.15 + i * .2, 2), "tick
 CUTS = (C0, E0, F0, G0, H0, I0)
 BOUNDS = [(b - .3, b) for b in CUTS]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 24), cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 24), ncx, ncy, nz), seg(t, a, b))
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
     out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":
