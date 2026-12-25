@@ -37,7 +37,7 @@ def day():
     def lim(im, n=18):
         a = np.asarray(im.convert("RGB")); u, inv = np.unique(px._pack(a), return_inverse=True)
         lut = np.array([bright((int(c) >> 16, int(c) >> 8 & 255, int(c) & 255)) for c in u], np.uint8)
-        return limit(Image.fromarray(lut[inv.reshape(-1)].reshape(a.shape)), max(n, 28))
+        return limit(Image.fromarray(lut[inv.reshape(-1)].reshape(a.shape)), max(n, 56))   # 28색이면 남는 색이 장마다 달라져 모자·얼굴 색이 깜빡인다
     px.limit = lim
     def brand(h):                                                                                    # 흰 구름 위에서도 읽히게 로고 뒤에 어두운 판
         w = int(px.FB11.getlength("밀리도트")); s = px.safe_on(); x = (px.SAFE_R if s else px.W - 5) - w; y = px.SAFE_T if s else 0
