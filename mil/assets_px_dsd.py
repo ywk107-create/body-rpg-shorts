@@ -99,7 +99,7 @@ def s_farm():
         for j, (x, y, yw, ph) in enumerate(((-.62, 1.15, 62, 0), (.75, 1.0, 118, .45), (3.0, 4.9, 96, .7))):
             s = math.sin(6.2832 * (f + ph)); c = math.cos(6.2832 * (f + ph)); up = j == 1
             k = pose(pel=(-.10, 0, .80 if not up else .84), hip=(38 + 3 * s if not up else 22 + 4 * s, 0, 5 * s), chest=(20 + 3 * s if not up else 12, 0, 6 * s), head=(-22, 0, 0), hl=(.52, .10, .50) if not up else (.40, .14, .82 + .05 * s), hr=(.52 + .10 * s, -.18 - .06 * c, .36 + .05 * c) if not up else (.40, -.14, .82 + .05 * s), el=(-.2, 1, 0), er=(-.2, -1, 0), gl=(.8, 0, -.7), gr=(.9, .2, -.4), fl=(.20, .15, .09), fr=(-.12, -.15, .09), kl=(1, .2, .1), kr=(1, -.2, .1), grip=.8)
-            q = person(f"p{j}", k, FARM[j], (), M=T3(x, y, 0) @ E(0, 0, yw), res=.0115 if j < 2 else .016)
+            q = person(f"p{j}", k, dict(FARM[j], nape=-.19), (), M=T3(x, y, 0) @ E(0, 0, yw), res=.0115 if j < 2 else .016)
             if up: h = (q["hl"] + q["hr"]) / 2; rs = random.Random(2); [rod(f"hs{e}", h + V((-.42, .05 * math.cos(e * 2.4) * (.6 + .02 * e), -.02 + .05 * math.sin(e * 2.4) * (.6 + .02 * e))), h + V((.50 + rs.uniform(-.08, .06), .19 * math.cos(e * 2.4) * rs.random() ** .5, -.05 + .17 * math.sin(e * 2.4) * rs.random() ** .5)), .013, ("mustard", "mustard", "khaki")[e % 3], .022, 5) for e in range(42)]; rod("hsb", h + V((-.16, 0, 0)), h + V((-.12, 0, 0)), .075, "wood", verts=10)
             elif j == 0:
                 h = q["hr"]; [rod(f"sk{e}", h + V((.02 + .13 * math.sin(e * .42), .02 * e, .13 * (1 - math.cos(e * .42)) - .02)), h + V((.02 + .13 * math.sin((e + 1) * .42), .02 * (e + 1), .13 * (1 - math.cos((e + 1) * .42)) - .02)), .010, "steel") for e in range(5)]
@@ -114,7 +114,7 @@ def s_school():
     for s in (-1, 1): bx(f"gp{s}", T3(s * 3.0, 3.6, 1.1), (.24, .24, 1.1), "brickw", .02); bx(f"gc{s}", T3(s * 3.0, 3.6, 2.26), (.32, .32, .09), "cream", .02); nets(f"bu{s}", lambda p, s=s: np.linalg.norm((p - np.array([s * 4.6, 3.8, .35])) / np.array([1.4, .7, .8]), axis=-1) - .55 * (.7 + .6 * vn(p / .22 + s)), (s * 4.6 - 1.4, 2.9, -.1), (s * 4.6 + 1.4, 4.7, 1.1), "uni", .05)
     def b(f, i):
         for j, (c, x, y0, ph, sc) in enumerate(((0, -.62, 1.2, 0, .76), (1, .50, .7, .4, .70), (2, 1.25, 3.4, .75, .74))):
-            t = i / 12; k = walk(t * 1.05 + ph, .33, arm=.28); person(f"k{j}", k, dict(top=KID[c][0], bot=KID[c][1], boot="cream", hat=KID[c][2], hatc="red", cuff=.95, shaft=.16, cargo=False, det=False), ("daypack",), M=T3(x, y0 + t * .95, 0) @ E(0, 0, 90) @ Matrix.Scale(sc, 4), res=.0115)
+            t = i / 12; k = walk(t * 1.6 + ph, .38, arm=.30); person(f"k{j}", k, dict(top=KID[c][0], bot=KID[c][1], boot="cream", hat=KID[c][2], nape=-.17, hatc="red", cuff=.95, shaft=.16, cargo=False, det=False), ("daypack",), M=T3(x, y0 + .2 + t * .73, 0) @ E(0, 0, 90) @ Matrix.Scale(sc, 4), res=.0115)
         u = i / 44; return dict(cam=((-.55 + .3 * u, -4.4 + .9 * u, 1.35), (.10, 8, 2.35), 37), a=dict(ck=V((0, 21.2, 7.6)), hz=V((0, 90000, 1.35))))
     return dict(cam=((-.55, -4.4, 1.35), (.1, 8, 2.35), 37), n=44, anim=_wrap(b, 44), sun=(1.0, -.6, .62))
 def s_mast():

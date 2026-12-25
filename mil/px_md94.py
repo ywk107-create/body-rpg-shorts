@@ -10,12 +10,13 @@ from PIL import Image, ImageDraw
 import px, px_ppl as PP, px_eset as G, assets_px_map as MP
 from px_kit3 import Ep, pop, tag
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, chip, seg, in_out, out_cubic, out_back, clamp
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, S = L.K, L.S; px.SAFE = True
 D, T = "out/px3_md94", 36.0
-ep = Ep("MD94", T, D, 48)
+ep = Ep("MD94", T, D, 56)
 MA, MB, VI, J, P, V_, F, SC, MS, TW, Q = 3.4, 5.2, 7.6, 9.8, 12.8, 16.0, 19.2, 22.6, 25.8, 29.2, 32.6
 N = dict(town=60, pair=44, farm=24, school=44, mast=48, two=48, sign=24)
-def kw(n, i): return dict(hz=int(clamp(G.anc(D, n, i)["hz"][1], -400, 620)), grain=G.LAND) if n != "sign" else dict(lamp=(170, 360, 250, 300), hz=60)
+def kw(n, i): return dict(hz=int(clamp(G.anc(D, n, i)["hz"][1], -400, 620)), grain=G.LAND) if n != "sign" else dict(hz=60)
 def lay(n, i): return G.lay(D, n, int(clamp(i, 0, N[n] - 1)), **kw(n, int(clamp(i, 0, N[n] - 1))))
 DY = dict(mast=58, two=34, school=26)                                       # 깃발·시계가 간판 아래로 오게 내리는 칸 수
 def an(n, i, k): p = G.anc(D, n, int(clamp(i, 0, N[n] - 1)))[k]; return p[0], p[1] + DY.get(n, 0)

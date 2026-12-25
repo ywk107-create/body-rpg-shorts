@@ -7,8 +7,9 @@ import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_tank_mat as TK, px_ppl as PP
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 px.SAFE = True; TK.setup()
-D = "out/px3_md97"; ep = Ep("MD97", 36.0, D, colors=40); A = ep.anc
+D = "out/px3_md97"; ep = Ep("MD97", 36.0, D, colors=56); A = ep.anc
 AP = TK.TM["apron"][1]
 def apron(a, cls, s, hz, seed=9):
     """콘크리트 바닥 결: 원근에 맞춘 얼룩·기름때·물 고인 자리(하늘빛)"""

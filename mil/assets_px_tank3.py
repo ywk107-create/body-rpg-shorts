@@ -235,9 +235,9 @@ def breech(par, x, z):
     box("crd", (.9, 0, -.12), (.9, .5, .10), "k2", e, bevel=.02); return w
 def seat(x, y, z, c="web"):
     box("sb", (x, y, z), (.40, .42, .10), c, None, bevel=.03); box("sk", (x - .24, y, z + .34), (.10, .40, .60), c, None, (0, R(-10), 0), .03); cyl("sp", (x, y, z / 2 + .28), .05, max(.05, z - .55), "steel", "Z", None, 10)
-def crew(name, x, y, zs, back=6, reach=.42, hz=.42, look=0, **k):
+def crew(name, x, y, zs, back=6, reach=.42, hz=.42, look=0, size=.75, **k):
     """앉은 승무원. zs=엉덩이 높이"""
-    p = pose(pel=(0, 0, .10), hip=(-back * .5, 0, 0), chest=(4, 0, 0), head=(2, 0, look), hl=(reach, .16, hz), hr=(reach, -.16, hz), el=(-.4, .8, -.8), er=(-.4, -.8, -.8), gl=(1, 0, .1), gr=(1, 0, .1), fl=(.50, .13, -.28), fr=(.50, -.13, -.28), kl=(.4, .1, 1), kr=(.4, -.1, 1), **k); return person(name, p, dict(hat="helm", hatc="helm", top="uni", bot="uni2"), ("vest",), T3(x, y, zs), res=.013)
+    p = pose(pel=(0, 0, .10), hip=(-back * .5, 0, 0), chest=(4, 0, 0), head=(2, 0, look), hl=(reach, .16, hz), hr=(reach, -.16, hz), el=(-.4, .8, -.8), er=(-.4, -.8, -.8), gl=(1, 0, .1), gr=(1, 0, .1), fl=(.50, .13, -.28), fr=(.50, -.13, -.28), kl=(.4, .1, 1), kr=(.4, -.1, 1), **k); return person(name, p, dict(hat="helm", hatc="helm", top="uni", bot="uni2", size=size), ("vest",), T3(x, y, zs), res=.013)
 def panels(x0, x1, y, z, seed, f=1):
     rn = random.Random(seed); x = x0
     while x < x1 - .2: w = rn.uniform(.24, .46); h = rn.uniform(.22, .40); zz = z + rn.uniform(-.05, .08); box("pn", (x + w / 2, y, zz), (w, .16, h), rn.choice(("leo", "k2", "wallm")), None, bevel=.015); [cyl("kb", (x + .06 + j * .09, y + f * .09, zz + h * .22), .024, .03, rn.choice(("steel", "boxr", "lampo", "rub")), "Y", None, 8) for j in range(int((w - .06) / .09))]; box("sc", (x + w * .45, y + f * .085, zz - h * .16), (w * .6, .02, h * .34), rn.choice(("glass", "rub", "screen")), None, bevel=0); x += w + .04
@@ -250,7 +250,7 @@ def inside(P, kind, ground=True):
     for i in range(38): box("tl", (-3.3 + i * .18, .55, .045), (.15, .5, .06), "trk", None, bevel=0)
     box("eng", (-2.95, -.1, 1.02), (1.35, 1.9, .62), "steel", None, bevel=.05); [cyl("ec", (-3.45 + i * .25, .5, 1.38), .09, .16, "hot" if kind == "ab" else "k2", "Z", None, 10) for i in range(5)]; tube("ep", [(-3.5, .9, .9), (-3.0, .95, 1.0), (-2.5, .9, .85), (-2.2, .9, 1.1)], .045, "boxr", None)
     if ground: turned(yard, xs=-3.0, y0=17); turned(drums, -5.0, 4.2, 4, 2); turned(crate, 4.6, 4.0, 0, 1.3, .8, .8); turned(props, -1.4, -3.2)
-    crew("drv", 2.15, -.15, .82, back=40, reach=.46, hz=.36); seat(2.12, -.15, .74); box("dv", (2.86, -.15, 1.14), (.10, .7, .34), "leo", None, (0, R(-24), 0)); box("dvs", (2.80, -.15, 1.16), (.03, .5, .2), "screen", None, (0, R(-24), 0), 0); torus("whl", (2.62, -.15, 1.10), .16, .022, "rub", None, (0, R(66), 0))
+    crew("drv", 2.15, -.15, .82, back=40, reach=.46, hz=.36, size=.62); seat(2.12, -.15, .74); box("dv", (2.86, -.15, 1.14), (.10, .7, .34), "leo", None, (0, R(-24), 0)); box("dvs", (2.80, -.15, 1.16), (.03, .5, .2), "screen", None, (0, R(-24), 0), 0); torus("whl", (2.62, -.15, 1.10), .16, .022, "rub", None, (0, R(66), 0))
 CUTCAM = ((-.1, 11.3, 2.5), (-.05, 0, 2.25), 25); CUTSUN = dict(sun=(-.62, 1.0, .30), amb=.34)
 def ammo(x=-2.72):
     for i in range(5):
@@ -259,19 +259,25 @@ def ammo(x=-2.72):
 BZ = 1.98
 def s_cuta(only=None):
     inside(AB, "ab"); breech(None, .55, BZ); gun("bar", (g := empty("g", (1.3, 0, BZ))), 5.28, "ab", -.4, evac=.48); box("mn", (1.55, 0, BZ), (.8, .9, .6), "ab"); ammo()
-    a = crew("gn", .15, -.62, .98, hz=.62); seat(.10, -.62, .92); b = crew("cm", -.80, -.55, 1.18, hz=.60, look=14); seat(-.86, -.55, 1.12); r = round_(None); r.location = (-1.02, .62, 1.62); ld = person("ld", ldpose(.15), dict(hat="helm", hatc="helm", hand="glove"), ("vest",), T3(-1.45, .52, .64), res=.013)
+    a = crew("gn", .15, -.62, .98, hz=.62); seat(.10, -.62, .92); b = crew("cm", -.80, -.55, 1.18, hz=.60, look=14); seat(-.86, -.55, 1.12); r = round_(None); r.location = (-1.06, .30, 1.60); step_(); ld = loader(-1.45, 0, r.location + V((.12, .09, -.05)), r.location + V((-.16, .09, -.03)))
     dr = V((2.05, -.1, 1.62)); return shot(CUTCAM, dict(p0=dr, p1=a["top"], p2=b["top"], p3=ld["top"], c=V((-.4, 0, 1.7)), rk=V((-2.75, .6, 2.1))), **CUTSUN)
+LS = .80
+def step_(): box("stp", (-1.25, .60, .83), (1.9, .56, .38), "steel", None, bevel=.02); [box("stt", (-2.1 + j * .28, .60, 1.025), (.05, .50, .02), "rub", None, bevel=0) for j in range(7)]
+def loader(x, pel, hl, hr):
+    """장전수(캐릭터 몸): 발판 위에 서서 두 손을 세계 좌표 hl·hr로"""
+    from assets_px_doll import reach
+    M = T3(x, .60, 1.02); return person("ld", reach(ldpose(0, pel=pel), M, hl, hr, LS), dict(hat="helm", hatc="helm", hand="glove", size=LS), ("vest",), M, res=.013)
 def ldpose(u, hx=.44, hz=.98, pel=0.0):
     return pose(pel=(pel, 0, .84), hip=(10, 0, -4), chest=(12, 0, -6), head=(-12, 0, 0), fl=(pel * .6 + .18, .12, .09), fr=(pel * .3 - .16, -.12, .09), kl=(1, .1, .1), kr=(1, -.1, .1), hl=(hx + .16, .12, hz), hr=(hx - .22, -.10, hz), el=(-.3, 1, -.8), er=(-.5, -1, -.7), gl=(.4, -.9, .1), gr=(.9, .2, .1), pl=(0, .3, -1), pr=(-.2, -.2, -1), grip=.35)
 def s_load():
     inside(AB, "ab"); w = breech(None, .55, BZ); gun("bar", (g := empty("g", (1.3, 0, BZ))), 5.28, "ab", -.4, evac=.48); box("mn", (1.55, 0, BZ), (.8, .9, .6), "ab"); ammo()
-    crew("gn", .15, -.72, .98, hz=.62); seat(.10, -.72, .92); crew("cm", -.80, -.70, 1.18, hz=.60, look=14); seat(-.86, -.70, 1.12); r = round_(None); st = [[]]
+    crew("gn", .15, -.72, .98, hz=.62); seat(.10, -.72, .92); crew("cm", -.80, -.70, 1.18, hz=.60, look=14); seat(-.86, -.70, 1.12); r = round_(None); st = [[]]; step_()
     def an(i):
         u = i / 25; a = ease(u / .42); b = ease((u - .42) / .30); c = ease((u - .74) / .22); clear(st[0]); o0 = set(bpy.data.objects)
-        x, y, z = -1.75 + .92 * a, .55 - .55 * a, 1.50 + (BZ - 1.50) * a; r.location = (x + 1.42 * b, y, z); r.rotation_euler = (0, R(-10 * (1 - a)), R(-16 * (1 - a))); r.hide_render = False
+        x, y, z = -1.75 + .92 * a, .30 - .30 * a, 1.50 + (BZ - 1.50) * a; r.location = (x + 1.42 * b, y, z); r.rotation_euler = (0, R(-10 * (1 - a)), R(-16 * (1 - a))); r.hide_render = False
         for ch in r.children: ch.hide_render = b > .985
-        px_ = -.62 * (1 - a) + .42 * b - .30 * c; hx = (r.location.x + 1.28 - px_ * 0 - .16) if b < .98 else .95 - .55 * c; k = ldpose(u, hx=hx * (1 if b < .98 else 1), hz=(z - .64 - .05) if c <= 0 else (BZ - .69) * (1 - c) + 1.0 * c, pel=px_)
-        person("ld", k, dict(hat="helm", hatc="helm", hand="glove"), ("vest",), T3(-1.28, .50, .64), res=.014); st[0] = [o for o in bpy.data.objects if o not in o0]; w.location.z = -.30 * (1 - ease((u - .72) / .10)); return dict(a=dict(rd=r.location.copy(), br=V((.45, 0, BZ))))
+        px_ = -.62 * (1 - a) + .72 * b - .45 * c; p = V((x + 1.42 * b, y, z)); g = ease(b * 4); hl, hr = p + V((.12 - .66 * g, .09, -.05)), p + V((-.16 - .40 * g, .09, -.03)); re_ = V((-1.28 + px_ + .36, .60, 1.52)); hl, hr = hl.lerp(re_ + V((0, .16, 0)), c), hr.lerp(re_ - V((0, .16, 0)), c)
+        loader(-1.28, px_, hl, hr); st[0] = [o for o in bpy.data.objects if o not in o0]; w.location.z = -.30 * (1 - ease((u - .72) / .10)); return dict(a=dict(rd=r.location.copy(), br=V((.45, 0, BZ))))
     return shot(((-1.2, 6.2, 2.4), (-.72, 0, 1.98), 29), dict(rk=V((-2.7, .6, 2.1))), n=26, anim=an, **CUTSUN)
 def autol():
     """포탑 뒤 탄 상자: 줄줄이 누운 포탄이 사슬로 돌아 가운데로 오고 밀대가 민다(개략)"""
