@@ -22,6 +22,9 @@ def hut():
     for k in range(20): x = -3.1 + rn.uniform(0, 3.0); rod(f"ic{k}", (x, y - .56, 2.62), (x, y - .56, 2.62 - rn.uniform(.06, .26)), .020, "ice", .003, 5)
     rod("lp", (.62, 2.0, 0), (.62, 2.0, 2.45), .045, "asph", .03); rod("la", (.62, 2.0, 2.40), (.26, 2.0, 2.50), .022, "asph"); rod("lc", (.24, 2.0, 2.34), (.24, 2.0, 2.52), .16, "helm", .04, 18); rod("lb", (.24, 2.0, 2.28), (.24, 2.0, 2.36), .075, "winl", verts=12)
 def gh(x, y): x, y = np.asarray(x, float), np.asarray(y, float); return (fb(x * .6, y * .6, 4) - .5) * .35 + (fb(x * 3, y * 3, 7, 2) - .5) * .06 - .05
+def held(q, rz, tilt=0.0):
+    """두 손(반환 hl·hr) 사이에 끼운 핫팩 자리: 손보다 조금 앞·위"""
+    R_ = E(0, 0, rz); return Matrix.Translation((q["hl"] + q["hr"]) / 2 + R_ @ V((.035, 0, .075))) @ R_ @ E(0, 6, 0) @ E(0, 0, 90) @ E(0, tilt * .5, 0)
 def s_hold():
     """0~23 흔들기 반복 / 24~55 두 손으로 감싸 쥐고 숨쉬기 반복"""
     ground(gh, (-24, 24), (-4, 60), "snow", 260, 240); hut()
@@ -32,10 +35,10 @@ def s_hold():
         if sh: s = math.sin(2 * math.pi * i / 6); z, x, rz = 1.19 + .055 * s, .33, 12 * math.cos(2 * math.pi * i / 6); br = 0
         else: j = (i - 24) / 32; br = math.sin(2 * math.pi * j); z, x, rz = 1.205 + .006 * br, .30, 0
         hd = (9 + (2 * math.sin(2 * math.pi * i / 12)) if sh else 16 + 2 * br)
-        k = pose(pel=(0, 0, .93), chest=(4 + .8 * br, 0, 0), head=(hd, 0, 0), hl=(x - .015, .100, z - .075), hr=(x - .015, -.100, z - .075), el=(-.4, .9, -1), er=(-.4, -.9, -1), gl=(.22, -.42, 1), gr=(.22, .42, 1), pl=(-.35, 1, 0), pr=(-.35, -1, 0), grip=.34)
-        q = person("s", k, GUARD, ("scarf", "belt"), M=T3(0, 0, 0) @ E(0, 0, -68), res=.0095, puff=.12); M = T3(0, 0, 0) @ E(0, 0, -68) @ T3(x + .035, 0, z + .035) @ E(0, 6, 0) @ E(0, 0, 90) @ E(0, rz * .5, 0); pack("pk", M, sag=.012)
-        return dict(a=dict(pack=M.translation, mouth=E(0, 0, -68) @ V((.17, 0, 1.52)), lamp=V((.24, 2, 2.30)), hz=V((0, 90000, 1.30))))
-    return loop(56, b, ((.42, -2.05, 1.54), (.07, 0, 1.525), 47), amb=.15)
+        k = pose(pel=(0, 0, .93), chest=(4 + .8 * br, 0, 0), head=(hd, 0, 0), hl=(x + .17, .150, z - .03), hr=(x + .17, -.150, z - .03), el=(-.4, .9, -1), er=(-.4, -.9, -1))
+        q = person("s", k, GUARD, ("scarf", "belt"), M=T3(0, 0, 0) @ E(0, 0, -68), res=.0095, puff=.12); M = held(q, -68, rz); pack("pk", M, .118, .150, .030, sag=.012, res=.0055)
+        return dict(a=dict(pack=M.translation, mouth=q["Mh"] @ V((.30, 0, -.17)), lamp=V((.24, 2, 2.30)), hz=V((0, 90000, 1.30))))
+    return loop(56, b, ((.42, -2.35, 1.32), (.07, 0, 1.13), 31), amb=.15)
 
 def s_shake():
     """손·핫팩만 크게: 얼굴은 화면 위 바깥(24장 반복)"""
@@ -43,10 +46,10 @@ def s_shake():
     for i, (x, y, h) in enumerate(((3.4, 5.5, 4.4), (5.2, 8, 5.2), (2.6, 9.5, 4.8))): pine(x, y, 0, h, 700 + i, "grass", True)
     def b(f, i):
         s, c = math.sin(2 * math.pi * i / 6), math.cos(2 * math.pi * i / 6); z, x, rz = 1.128 + .032 * s, .33, 14 * c
-        k = pose(pel=(0, 0, .93), chest=(4, 0, 0), head=(9, 0, 0), hl=(x - .015, .100, z - .075), hr=(x - .015, -.100, z - .075), el=(-.4, .9, -1), er=(-.4, -.9, -1), gl=(.22, -.42, 1), gr=(.22, .42, 1), pl=(-.35, 1, 0), pr=(-.35, -1, 0), grip=.34)
-        person("s", k, GUARD, ("scarf", "belt"), M=T3(0, 0, 0) @ E(0, 0, -68), res=.0065, puff=.12); M = T3(0, 0, 0) @ E(0, 0, -68) @ T3(x + .035, 0, z + .035) @ E(0, 6, 0) @ E(0, 0, 90) @ E(0, rz * .5, 0); pack("pk", M, sag=.012)
+        k = pose(pel=(0, 0, .93), chest=(4, 0, 0), head=(9, 0, 0), hl=(x + .17, .150, z + .03), hr=(x + .17, -.150, z + .03), el=(-.4, .9, -1), er=(-.4, -.9, -1))
+        q = person("s", k, GUARD, ("scarf", "belt"), M=T3(0, 0, 0) @ E(0, 0, -68), res=.009, puff=.12); M = held(q, -68, rz); pack("pk", M, .118, .150, .030, sag=.012, res=.004); print("PACK", M.translation)
         return dict(a=dict(pack=M.translation, hz=V((0, 90000, 1.30))))
-    return loop(24, b, ((.36, -1.68, 1.27), (.137, -.34, 1.18), 88), amb=.15)
+    return loop(24, b, ((.36, -1.75, 1.05), (.177, -.34, .72), 61), amb=.15)
 
 # ---------------- 확대: 가루 ----------------
 def grain(nm, c, r, seed, mt, res=None):
@@ -162,10 +165,10 @@ def s_film():
 # ---------------- 저온화상 ----------------
 def arm(M, soap=0):
     """걷은 소매 + 맨 팔뚝 + 손(손바닥 위). M: +X=손끝 쪽. 반환 painter(붉은 자리)"""
-    Me = M; k = pose(hl=(.50, .185, 1.44), gl=(1, 0, -.02), pl=(0, .05, -1), el=(0, 0, -1), grip=.22, chest=(0, 0, 0)); T0 = M @ T3(-.50, -.185, -1.44)
-    person("h", k, dict(top="uni", bot="uni2", hand="skin"), (), M=T0, res=.007, cut=("top", "legs", "head", "boot0", "boot1", "hand1")); cy = lambda a: Me @ V(a); G = lambda p: loc(p, Me)
-    o = nets("fa", lambda p: smin(np.hypot(G(p)[..., 1], G(p)[..., 2] * 1.12) - (.030 + .020 * np.clip((-G(p)[..., 0]) / .20, 0, 1) - .004 * np.sin(np.clip(-G(p)[..., 0] / .30, 0, 1) * 3.14)), np.abs(G(p)[..., 0] + .15) - .17, -.01) if 0 else np.maximum(np.hypot(G(p)[..., 1], G(p)[..., 2] * 1.12) - (.030 + .019 * np.clip(-G(p)[..., 0] / .20, 0, 1)), np.abs(G(p)[..., 0] + .15) - .172), *_bb(Me, (-.34, -.08, -.08), (.04, .08, .08)), "skin", .0042)
-    for j, (x, r) in enumerate(((-.285, .066), (-.335, .070), (-.42, .072))): nets(f"sl{j}", lambda p, x=x, r=r: np.maximum(np.abs(np.hypot(G(p)[..., 1], G(p)[..., 2]) - r + .012 * vn(p / .035 + j)) - .009, np.abs(G(p)[..., 0] - x) - (.030 if j < 2 else .075)), *_bb(Me, (x - .09, -.10, -.10), (x + .09, .10, .10)), "uni" if j else "uni2", .0065)
+    Me = M; nets("mit", lambda p: smin(cone(p, Me @ V((-.012, 0, 0)), Me @ V((.052, 0, 0)), .066, .060), cone(p, Me @ V((.0, .035, .012)), Me @ V((.058, .082, .020)), .026, .023), .016), *_bb(Me, (-.10, -.10, -.09), (.14, .13, .10)), "skind", .0055)   # 캐릭터 장갑손
+    cy = lambda a: Me @ V(a); G = lambda p: loc(p, Me)
+    o = nets("fa", lambda p: smin(np.hypot(G(p)[..., 1], G(p)[..., 2] * 1.12) - (.030 + .020 * np.clip((-G(p)[..., 0]) / .20, 0, 1) - .004 * np.sin(np.clip(-G(p)[..., 0] / .30, 0, 1) * 3.14)), np.abs(G(p)[..., 0] + .15) - .17, -.01) if 0 else np.maximum(np.hypot(G(p)[..., 1], G(p)[..., 2] * 1.12) - (.050 + .008 * np.clip(-G(p)[..., 0] / .20, 0, 1)), np.abs(G(p)[..., 0] + .15) - .172), *_bb(Me, (-.34, -.09, -.09), (.04, .09, .09)), "skind", .0042)
+    for j, (x, r) in enumerate(((-.285, .078), (-.335, .082), (-.42, .086))): nets(f"sl{j}", lambda p, x=x, r=r: np.maximum(np.abs(np.hypot(G(p)[..., 1], G(p)[..., 2]) - r + .012 * vn(p / .035 + j)) - .009, np.abs(G(p)[..., 0] - x) - (.030 if j < 2 else .075)), *_bb(Me, (x - .09, -.12, -.12), (x + .09, .12, .12)), "uni" if j else "uni2", .0065)
     me = o.data; me.materials.append(m("red")); c = np.array([tuple(Me.inverted() @ p.center) for p in me.polygons]); d = np.hypot((c[:, 0] + .135) / 1.5, c[:, 1]) + 9 * (c[:, 2] < 0); n = vn(c / .012 + 3)
     def go(u): t = u * .062 - d; me.polygons.foreach_set("material_index", ((t > -.004) & (n < .30 + np.clip(t / .035, 0, 1) * .75)).astype(int)); me.update()
     return go
@@ -177,8 +180,8 @@ def s_burn():
     nets("hl", lambda p: np.maximum(np.abs(np.linalg.norm((p - np.array([-.34, .50, -.06])) / np.array([1.15, 1, 1]), axis=-1) - .15) - .007, .0 - p[..., 2] - .06), (-.55, .32, -.07), (-.13, .70, .13), "helm", .010)
     M = T3(.12, 0, 0) @ E(0, 0, 14); go = arm(M)
     def b(f, i):
-        u = ease(i / 40); go(.25 + .75 * u); l = ease((i - 14) / 16); pack("pk", M @ T3(-.135 + .02 * l, .015 + .05 * l, .062 + .13 * l) @ E(90 + 30 * l, 0, 8), .052, .070, .013, "cream", 1, -.016 * (1 - l), .0036)
-        a = i / 44; return dict(cam=((.13 - .06 * a, -.90 + .05 * a, .54), (.03, .03, .035), 42), a=dict(red=M @ V((-.135, 0, .045)), pack=M @ V((-.12, .06, .19)), hz=V((0, 90000, .54))))
+        u = ease(i / 40); go(.25 + .75 * u); l = ease((i - 14) / 16); pack("pk", M @ T3(-.135 + .02 * l, .015 + .05 * l, .074 + .13 * l) @ E(90 + 30 * l, 0, 8), .060, .080, .015, "cream", 1, -.016 * (1 - l), .0036)
+        a = i / 44; return dict(cam=((.13 - .06 * a, -.90 + .05 * a, .54), (.03, .03, .035), 42), a=dict(red=M @ V((-.135, 0, .056)), pack=M @ V((-.12, .06, .10)), hz=V((0, 90000, .54))))
     return dict(cam=((.13, -.90, .54), (.03, .03, .035), 42), n=44, anim=_wrap(b, 44))
 def s_cool():
     """수도꼭지에서 흐르는 물이 붉은 자리를 지나 세면대로(24장 반복)"""
@@ -192,9 +195,9 @@ def s_cool():
     M = T3(.135, .085, .015) @ E(-4, 0, 6); go = arm(M); go(1.0)
     def b(f, i):
         ph = i / 24 * 2 * math.pi
-        nets("w1", lambda p: np.hypot(p[..., 0] - .002 * np.sin(p[..., 2] * 60 + ph * 2), p[..., 1] - .083) - (.0135 + .003 * np.sin(p[..., 2] * 70 + ph * 2) + .10 * np.clip(.075 - p[..., 2], 0, .03)), (-.03, .05, .045), (.03, .12, .22), "water", .0045)
+        nets("w1", lambda p: np.hypot(p[..., 0] - .002 * np.sin(p[..., 2] * 60 + ph * 2), p[..., 1] - .083) - (.0135 + .003 * np.sin(p[..., 2] * 70 + ph * 2) + .10 * np.clip(.083 - p[..., 2], 0, .03)), (-.03, .05, .045), (.03, .12, .22), "water", .0045)
         G = lambda p: loc(p, M)
-        nets("w2", lambda p: np.maximum(np.hypot(G(p)[..., 1], G(p)[..., 2] * 1.12) - .0545 - .004 * np.sin(G(p)[..., 0] * 90 + ph) * np.cos(np.arctan2(G(p)[..., 1], G(p)[..., 2]) * 5 - ph), np.maximum(np.abs(G(p)[..., 0] + .135) - .026 - .016 * vn(np.stack([np.arctan2(G(p)[..., 1], G(p)[..., 2]) * 2.4 - f * 0, f * 0 + 0 * p[..., 0], 0 * p[..., 0]], -1)) - .010 * np.sin(np.arctan2(G(p)[..., 1], G(p)[..., 2]) * 4 - ph), -9)), (-.09, -.01, -.06), (.09, .17, .10), "water", .0055)
+        nets("w2", lambda p: np.maximum(np.hypot(G(p)[..., 1], G(p)[..., 2] * 1.12) - .0625 - .004 * np.sin(G(p)[..., 0] * 90 + ph) * np.cos(np.arctan2(G(p)[..., 1], G(p)[..., 2]) * 5 - ph), np.maximum(np.abs(G(p)[..., 0] + .135) - .026 - .016 * vn(np.stack([np.arctan2(G(p)[..., 1], G(p)[..., 2]) * 2.4 - f * 0, f * 0 + 0 * p[..., 0], 0 * p[..., 0]], -1)) - .010 * np.sin(np.arctan2(G(p)[..., 1], G(p)[..., 2]) * 4 - ph), -9)), (-.09, -.01, -.06), (.09, .17, .10), "water", .0055)
         for s in (-1, 1): nets(f"w3{s}", lambda p, s=s: np.hypot((p[..., 0] - .012 * s - .004 * np.sin(p[..., 2] * 40 + ph)) / 1.5, p[..., 1] - .085 - .030 * s) - (.0095 + .0035 * np.sin(p[..., 2] * 55 + ph * 2 + s)), (-.05, .02, -.30), (.06, .15, -.015), "water", .0055)
         nets("w4", lambda p: np.abs(p[..., 2] + .29) - .008 - .010 * np.sin(np.hypot(p[..., 0], p[..., 1] - .08) * 55 - ph * 2) * np.exp(-np.hypot(p[..., 0], p[..., 1] - .08) * 5), (-.55, -.26, -.33), (.55, .38, -.25), "water", .012); rn = random.Random(2)
         for k in range(16): t = (i / 24 + rn.random()) % 1; a = rn.uniform(0, 6.28); r = rn.uniform(.05, .13); ball_(f"d{k}", (r * t * 1.6 * math.cos(a), .083 + r * t * math.sin(a), .075 + .10 * t - .30 * t * t), .0055, "salt")
