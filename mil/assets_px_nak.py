@@ -25,9 +25,8 @@ def s_dawn():
     def b(f, i):
         s, c = math.sin(6.2832 * f), math.cos(6.2832 * f); K_ = (pose(chest=(4 + s, 0, 0), head=(6, 0, 10 + 7 * s), hl=(.20, .20, 1.03 + .006 * s), hr=(.06, -.27, .84), gl=(0, 0, 1)), pose(pel=(0, 0, .50), hip=(8, 0, 0), chest=(10 + 1.2 * c, 0, 0), head=(4, 0, -6 * c), fl=(.30, .14, .06), fr=(-.38, -.12, .06), kl=(1, .1, .6), kr=(1, -.1, -.5), hl=(.40, .14, .62), hr=(.22, -.20, .58)), pose(chest=(6 + s, 0, 0), head=(12, 0, -12 - 4 * c), hl=(.22, .20, 1.02), hr=(.14, -.24, .96)))
         for j, (x, y, yaw) in enumerate(((-.92, -42.6, 82), (.10, -43.0, 94), (1.12, -42.3, 103))):
-            z = float(GD(x, y)) - .03; person(f"r{j}", K_[j], GI if j != 1 else COAT, ("belt", "pack") if j != 1 else ("belt",), M=T3(x, y, z) @ E(0, 0, yaw), res=.0125)
-            if j == 0: rifle(T3(x - .20, y - .10, z + 1.18) @ E(0, 74, yaw + 8) @ E(90, 0, 0), "rf0")
-            if j == 2: rifle(T3(x + .05, y + .22, z + .98) @ E(0, -40, yaw + 34), "rf2")
+            z = float(GD(x, y)) - .03; q = person(f"r{j}", K_[j], GI if j != 1 else COAT, ("belt", "pack") if j != 1 else ("belt",), M=T3(x, y, z) @ E(0, 0, yaw), res=.0125)
+            if j != 1: arm(q, "up", f"rf{j}", tilt=6)
         return dict(cam=((.12 + .05 * s, -47.6, 12.35), (.08, -30, 11.30), 35), a=dict(hz=V((0, 90000, 12.35))))
     return dict(cam=((.12, -47.6, 12.35), (.08, -30, 11.30), 35), n=24, anim=_wrap(b, 24))
 def jige(M, seed):
@@ -46,10 +45,10 @@ def s_flee():
         for j, (w, x, y, ph, sc) in enumerate(P_):
             t = i / 14 / math.sqrt(sc); k = walk(t + ph, .27, .08, 7, 0, .16, .75 if w in (0, 3) else .3, True)
             if w == 1: k["hr"] = (.05, -.17, 1.60); k["er"] = (.1, -1, -.1); k["gr"] = (0, .6, 1); k["head"] = (0, 0, 0)
-            xx = x + i * .040; z = float(g(xx, y)); M = T3(xx, y, z) @ E(0, 0, -3) @ Matrix.Scale(sc, 4); person(f"p{j}", k, W[w], ("scarf",) if w == 4 else (), M=M, res=.0125 if abs(x) < 2.6 else .017)
-            if w in (0, 3): jige(M @ E(0, 12, 0) @ T3(-.16, 0, 0), j)
-            if w == 1: nets(f"hb{j}", lambda p, c=M @ V((.06, 0, 1.83)): np.linalg.norm((p - np.array(c)) / np.array([1.25, 1.1, .8]), axis=-1) - .17 * (.78 + .4 * vn(p / .07 + j)), M @ V((-.25, -.3, 1.6)), M @ V((.36, .3, 2.1)), "red" if j == 1 else "blue", .014)
-            if w == 4: rod(f"st{j}", M @ V((.32 + .1 * math.sin(6.2832 * (t + ph)), -.28, .02)), M @ V((.22, -.27, .95)), .014, "wood")
+            xx = x + i * .040; z = float(g(xx, y)); M = T3(xx, y, z) @ E(0, 0, -3) @ Matrix.Scale(sc, 4); q = person(f"p{j}", k, W[w], ("scarf",) if w == 4 else (), M=M, res=.0125 if abs(x) < 2.6 else .017)
+            if w in (0, 3): jige(M @ E(0, 9, 0) @ T3(-.13, 0, 0) @ Matrix.Scale(.76, 4), j)
+            if w == 1: nets(f"hb{j}", lambda p, c=q["top"] + V((0, 0, .08 * sc)): np.linalg.norm((p - np.array(c)) / np.array([1.25, 1.1, .8]), axis=-1) - .17 * (.78 + .4 * vn(p / .07 + j)), q["top"] - V((.36, .36, .2)), q["top"] + V((.36, .36, .4)), "red" if j == 1 else "blue", .014)
+            if w == 4: rod(f"st{j}", M @ V((.36 + .1 * math.sin(6.2832 * (t + ph)), -.30, .02)), q["hr"] + V((0, 0, .16)), .014, "wood")
         c = i * .040; return dict(cam=((c + 1.05, -11.0, 6.55), (c + .25, 0, 5.05), 41), a=dict(hz=V((0, 90000, 6.55))))
     return dict(cam=((1.05, -11.0, 6.55), (.25, 0, 5.05), 41), n=40, anim=_wrap(b, 40))
 def truss(x, a, b, z, h=6.4, w=5.0, dz=0.0, n=6, nm_="t"):
@@ -67,7 +66,7 @@ def s_iron():
     for k, (a, b_, dz) in enumerate(((-6, 20, 0), (20, 46, 0), (46, 71, 10.2), (74, 100, 0), (100, 126, 0))): truss(15, a, b_, 9.4, dz=dz, nm_=f"t{k}")
     for y in (20, 46, 74, 100): nets(f"pr{y}", lambda p, y=y: np.maximum(np.maximum(np.abs(p[..., 0] - 15) - 3.6 - .06 * (9 - p[..., 2]), np.abs(p[..., 1] - y) - 1.3 - .05 * (9 - p[..., 2])), np.abs(p[..., 2] - 4) - 5.0) - .3 * vn(p / 1.1), (10, y - 3, -1.6), (20, y + 3, 9.4), "wall", .30)
     K_ = (pose(pel=(0, 0, .50), hip=(8, 0, 0), chest=(10, 0, 0), head=(0, 0, -14), fl=(.30, .14, .06), fr=(-.38, -.12, .06), kl=(1, .1, .6), kr=(1, -.1, -.5), hl=(.40, .14, .62), hr=(.22, -.20, .58)), pose(chest=(5, 0, 0), head=(2, 0, -18), hl=(.22, .20, 1.02), hr=(.14, -.24, .96)))
-    for j, (x, y, yaw) in enumerate(((-1.75, -41.6, 78), (-.62, -42.2, 82))): z = float(g(x, y)) - .02; person(f"w{j}", K_[j], (GI, COAT)[j], ("belt", "pack") if j else ("belt",), M=T3(x, y, z) @ E(0, 0, yaw), res=.0125); j and rifle(T3(x + .05, y + .22, z + .98) @ E(0, -40, yaw + 34), "rf")
+    for j, (x, y, yaw) in enumerate(((-.62, -41.6, 78), (.36, -42.2, 82))): z = float(g(x, y)) - .02; q = person(f"w{j}", K_[j], (GI, COAT)[j], ("belt", "pack") if j else ("belt",), M=T3(x, y, z) @ E(0, 0, yaw), res=.0125); j and arm(q, "up", "rf", tilt=6)
     def b(f, i): return dict(cam=((-.9 + 1.0 * f, -47.8, 10.75), (1.9 + .6 * f, -30, 10.0), 34), a=dict(hz=V((0, 90000, 10.75)), br=V((15, 58, 9))))
     return dict(cam=((-.9, -47.8, 10.75), (1.9, -30, 10.0), 34), n=40, anim=_wrap(b, 40))
 def s_hold():
@@ -79,8 +78,8 @@ def s_hold():
     log((-2.6, -41.2, 9.75), (-1.4, -41.15, 9.8), .07, 3); log((1.7, -41.2, 9.8), (3.0, -41.1, 9.75), .08, 4)
     def b(f, i):
         s, c = math.sin(6.2832 * f), math.cos(6.2832 * f)
-        for j, (x, y, yaw, dz) in enumerate(((-.58, -42.0, 82, 0), (.70, -42.05, 100, 0))):
-            z = float(g(x, y)); k = pose(chest=(16 + s, 0, 0), head=(-6, 0, 12 * s if j == 0 else -8 * c), hl=(.42, .16, 1.24), hr=(.30, -.18, 1.20), el=(-.2, 1, -.8), er=(-.2, -1, -.8), fl=(.12, .14, .09), fr=(-.14, -.14, .09)); person(f"h{j}", k, (COAT, GI)[j], ("belt",), M=T3(x, y, z) @ E(0, 0, yaw), res=.0125); rifle(T3(x + (.10 if j == 0 else .02), y + .46, z + 1.36) @ E(0, -3, yaw), f"hr{j}")
+        for j, (x, y, yaw, dz) in enumerate(((-.62, -41.75, 84, .44), (.66, -41.8, 97, .40))):
+            z = float(g(x, y)) + dz; k = pose(chest=(12 + s, 0, 0), head=(-6, 0, 12 * s if j == 0 else -8 * c), hl=(.56, .04, 1.46), hr=(.24, -.16, 1.44), el=(-.2, 1, -.8), er=(-.2, -1, -.8), fl=(.12, .14, .09), fr=(-.14, -.14, .09)); q = person(f"h{j}", k, (COAT, GI)[j], ("belt",), M=T3(x, y, z) @ E(0, 0, yaw), res=.0125); arm(q, "aim", f"hr{j}")
         return dict(cam=((.10 + .05 * s, -46.3, 11.05), (.05, -34, 9.85), 38), a=dict(hz=V((0, 90000, 11.05))))
     return dict(cam=((.10, -46.3, 11.05), (.05, -34, 9.85), 38), n=24, anim=_wrap(b, 24))
 def s_share():
@@ -90,11 +89,11 @@ def s_share():
     def b(f, i):
         u = .5 - .5 * math.cos(6.2832 * f); s = math.sin(6.2832 * f)
         for j, sx in enumerate((-1, 1)):
-            x = sx * .60; yaw = -90 + sx * -34; z = 9.13; W_ = T3(x, -42.12, z) @ E(0, 0, yaw); inv = W_.inverted(); cup = V((-.10 + .16 * u, -42.62, z + .98 + .03 * u))
-            tg = inv @ (cup + V((sx * .06, .02, -.03))); near, far = ("l", "r") if j == 0 else ("r", "l"); q = 1 if near == "l" else -1
+            x = sx * .60; yaw = 90 + sx * 34; z = 9.13; W_ = T3(x, -42.12, z) @ E(0, 0, yaw); inv = W_.inverted(); cup = V((-.08 + .16 * u, -41.72, z + .98 + .03 * u))
+            tg = inv @ (cup + V((sx * .06, -.02, -.03))); near, far = ("r", "l") if j == 0 else ("l", "r"); q = 1 if near == "l" else -1
             k = pose(pel=(0, 0, .45), hip=(4, 0, 0), chest=(12, 0, 0), head=(8 - 3 * s, 0, q * 16), fl=(.42, .15, .09), fr=(.40, -.16, .09), kl=(1, .2, .6), kr=(1, -.2, .6), grip=.6); k["h" + near] = tuple(tg); k["e" + near] = (-.2, q, -.8); k["g" + near] = tuple((inv.to_3x3() @ V((-sx, -.2, .1)))); k["h" + far] = (.34, -q * .16, .56); k["g" + far] = (1, 0, -.3)
-            person(f"s{j}", k, (GI, {**COAT, "top": "khaki", "bot": "khaki"})[j], ("belt",), M=W_ @ Matrix.Scale((.96, 1.05)[j], 4), res=.0105)
-        c = cup; nets("can", lambda p: np.maximum(np.linalg.norm((p - np.array(c)) / np.array([.085, .05, .11]), axis=-1) - 1, -9) * .05, c - V((.12, .08, .14)), c + V((.12, .08, .14)), "steel", .009); rod("cap", c + V((0, 0, .10)), c + V((0, 0, .145)), .022, "gun"); nets("cov", lambda p: np.maximum((np.linalg.norm((p - np.array(c)) / np.array([.092, .057, .117]), axis=-1) - 1) * .05, p[..., 2] - c.z - .03), c - V((.12, .08, .14)), c + V((.12, .08, .06)), "blanket", .009)
+            q_ = person(f"s{j}", k, (GI, {**COAT, "top": "khaki", "bot": "khaki"})[j], ("belt",), M=W_ @ Matrix.Scale((.96, 1.05)[j], 4), res=.0105); hs = [*(hs if j else ()), q_["h" + near]]
+        c = (hs[0] + hs[1]) / 2 + V((0, .02, .05)); nets("can", lambda p: np.maximum(np.linalg.norm((p - np.array(c)) / np.array([.085, .05, .11]), axis=-1) - 1, -9) * .05, c - V((.12, .08, .14)), c + V((.12, .08, .14)), "steel", .009); rod("cap", c + V((0, 0, .10)), c + V((0, 0, .145)), .022, "gun"); nets("cov", lambda p: np.maximum((np.linalg.norm((p - np.array(c)) / np.array([.092, .057, .117]), axis=-1) - 1) * .05, p[..., 2] - c.z - .03), c - V((.12, .08, .14)), c + V((.12, .08, .06)), "blanket", .009)
         return dict(cam=((.16 - .08 * f, -46.05, 10.55), (0, -34, 9.75), 41), a=dict(hz=V((0, 90000, 10.55))))
     return dict(cam=((.16, -46.05, 10.55), (0, -34, 9.75), 41), n=40, anim=_wrap(b, 40))
 def s_adv():
@@ -127,7 +126,7 @@ def s_mem():
     ci = (dict(top="dark", bot="dark", boot="boot", hat="hair", hatc="hair", cargo=False), dict(top="denim", bot="dark", boot="boot", hat="bun", hatc="dark", cargo=False, det=False), dict(top="cream", bot="denim", boot="boot", hat="hair", hatc="hair", cargo=False, det=False))
     def b(f, i):
         s = math.sin(6.2832 * i / 40)
-        for j, (x, y, sc) in enumerate(((-1.62, -42.5, 1.0), (-.92, -43.0, .95), (-2.02, -43.1, .72))): person(f"v{j}", pose(hip=(3, 0, 0), chest=(7 + .8 * s, 0, 0), head=(30 + 1.5 * s, 0, 0), hl=(.20, .03, .92), hr=(.21, -.03, .94), el=(-.4, 1, -.3), er=(-.4, -1, -.3)), ci[j], (), M=T3(x, y, float(g(x, y)) - .01) @ E(0, 0, 58 - 6 * j) @ Matrix.Scale(sc, 4), res=.0125)
+        for j, (x, y, sc) in enumerate(((-1.10, -42.5, 1.0), (-.38, -43.0, .95), (-1.42, -43.6, .72))): person(f"v{j}", pose(hip=(3, 0, 0), chest=(7 + .8 * s, 0, 0), head=(30 + 1.5 * s, 0, 0), hl=(.20, .03, .92), hr=(.21, -.03, .94), el=(-.4, 1, -.3), er=(-.4, -1, -.3)), ci[j], (), M=T3(x, y, float(g(x, y)) - .01) @ E(0, 0, 58 - 6 * j) @ Matrix.Scale(sc, 4), res=.0125)
         return dict(cam=((-.25 + .1 * f, -50.4 + .5 * f, 12.9), (.80, -30, 12.45), 37), a=dict(hz=V((0, 90000, 12.9)), st=V((.95, -40.4, 13.4))))
     return dict(cam=((-.25, -50.4, 12.9), (.80, -30, 12.45), 37), n=40, anim=_wrap(b, 40))
 def s_end():
