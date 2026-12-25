@@ -117,7 +117,7 @@ def s_a():
         fw = (V(c[1]) - V(p)).normalized(); d0 = lambda X: (V((X, 0, .1)) - V(p)).dot(fw); tr = x - 2; tb = tr - 1
         while tb > max(-8, x - 30) and d0(tb - 1) > 9: tb -= 1
         return dict(cam=(V(c[0]), V(c[1]), c[2]), a=dict(**a, hz=HZ(c), t0=V((tr, 0, .1)), t1=V((tb, 0, .1)), t0h=V((tr, 0, 1.3)), t1h=V((tb, 0, 1.9))))
-    return dict(cam=CA, n=48, anim=an, a=dict(**ST))
+    return dict(cam=CA, n=54, anim=an, a=dict(**ST))
 def s_z():
     j, jb, sh = cat_set()
     def an(i):

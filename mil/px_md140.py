@@ -46,8 +46,9 @@ def steam(im, a, t, k=1.0, x=0.0):
 def sparks(im, p, t, t0, n=16, seed=5, k=1.0): return L.debris(im, t - t0, n, p[0], p[1], seed, spd=(40 * k, 130 * k), ang=(-70, -5), g=190, life=.55, cols=(K[4], K[5], CREAM[2]))
 
 # ---------------- 장면 그림 ----------------
+A0 = .45                                                                                                 # 첫 장면은 발진 .15초 전에서 시작
 def s1(t):
-    i = fr(t, 0, 48); im, a = lay("a", i, t); u = i / 12; im = hot(im, a, t, .55 if u < 1.2 else .9, u < 1.5)
+    t += A0; i = fr(t, 0, 54); im, a = lay("a", i, t); u = i / 12; im = hot(im, a, t, .55 if u < 1.2 else .9, u < 1.5)
     if u < 1.05: im = steam(im, a, t, .75 - 1.3 * seg(u, .7, 1.05))
     if u > .58: h0, h1 = abs(a["t0"][1] - a["t0h"][1]), abs(a["t1"][1] - a["t1h"][1]); im = mist(im, a["t0"], a["t1"], min(70, h0), min(95, h1), t, .9 + .4 * seg(u, .58, .9) - 2.4 * seg(u, 2.3, 2.9), 90) if u < 2.9 else im
     if .6 < t < 2.1: im = L.streaks(im, 180, 330, 0 if t < 1.7 else 20, 30, 12, 70, 230, int(t * 12), (CREAM[2], STM[2], K[4]))
@@ -99,6 +100,7 @@ def follow(h, t, t0): px.tag(h, (22, 460 + int(8 * (1 - out_cubic(seg(t, t0, t0 
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
 def o1(h, t):
     card(h, t, 1, -1, "시속 260km까지", "약 90m?", L.RED)
+    if 2.55 < t < T2 - .05: px.tag(h, (60, 446 + int(8 * (1 - out_cubic(seg(t, 2.55, 2.75))))), "내릴 때도 엔진은 최대? 이유는 끝에")
 def o2(h, t):
     i = fr(t, T2, 54); card(h, t, 2, T2 + .1, "밀어 주는 힘", "증기", GOLD[0]); p = at("b", i, t, "pis")
     if t > T2 + .7: tag(h, (p[0] + 62, p[1]), (206, 462), "증기")
@@ -119,6 +121,7 @@ def o6(h, t):
     for k in range(4):
         if t > T6 + .3 + .18 * k: p = at("f", i, t, f"m{k}"); px.tag(h, (26, int(p[1]) - 7), f"{k + 1}번")
     if t > T6 + 1.75: tag(h, at("f", i, t, "hook"), (196, 440), "2번 줄에 탁!")
+    if t > T6 + 2.7: px.tag(h, (22, 462), "네 줄을 모두 놓치면?")
 def o7(h, t):
     i = fr(t, T7, 48); card(h, t, 7, T7 + .1, "멈추는 거리", "100m 안팎", GOLD[0])
     if t > T7 + .8: tag(h, at("g", i, t, "wl"), (206, 208), "늘어나는 줄")
@@ -129,11 +132,11 @@ def o8(h, t):
     if T8 + 2.95 < t < T9 - .05: follow(h, t, T8 + 2.95)
 def o9(h, t): card(h, t, 9, T9 + .1, "다시 갑판 끝", "약 90m", GOLD[0])
 cam = lambda a, b, z0, z1, x=180, y=330: (lambda t: (x, y, z(t, a, b, z0, z1)))
-ep.scenes = [(0, s1, lambda t: (180, 330, 1.10 - .10 * in_out(seg(t, .5, 1.3))), o1), (T2, s2, cam(T2, T3, 1.0, 1.06, 180, 350), o2), (T3, s3, cam(T3, T4, 1.06, 1.0), o3), (T4, s4, lambda t: (180, 330, z(t, T4, T4B, 1.0, 1.05) if t < T4B else z(t, T4B, T5, 1.0, 1.07)), o4), (T5, s5, cam(T5, T6, 1.05, 1.0), o5),
+ep.scenes = [(0, s1, lambda t: (180, 330, 1.10 - .10 * in_out(seg(t, .05, .85))), o1), (T2, s2, cam(T2, T3, 1.0, 1.06, 180, 350), o2), (T3, s3, cam(T3, T4, 1.06, 1.0), o3), (T4, s4, lambda t: (180, 330, z(t, T4, T4B, 1.0, 1.05) if t < T4B else z(t, T4B, T5, 1.0, 1.07)), o4), (T5, s5, cam(T5, T6, 1.05, 1.0), o5),
              (T6, s6, cam(T6, T7, 1.0, 1.07), o6), (T7, s7, cam(T7, T8, 1.06, 1.0), o7), (T8, s8, cam(T8, T9, 1.0, 1.05), o8), (T9, s9, lambda t: (180, 330, 1.0 + .10 * in_out(seg(t, T9, T))), o9)]
-ep.shakes = [(.6, 3), (T4 + .62, 3), (T5 + 2.1, 3), (T6 + 1.7, 2)]
-SFX = [(0, "whoosh_rise"), (.55, "launch_roar"), (1.6, "whoosh_soft"), (2.4, "clank"), (3.0, "whoosh_rise"), (T2, "whoosh_soft"), (4.7, "clank"), (5.3, "blip"), (6.1, "blip_soft"), (7.3, "whoosh_rise"), (T3, "whoosh_soft"), (8.9, "launch_roar"), (10.2, "tick"), (11.3, "coin_get"), (T4, "whoosh_soft"), (T4 + .62, "hit_crunch"), (T4B, "whoosh_soft"), (14.9, "clank"), (15.4, "whoosh_rise"),
-       (T5, "whoosh_soft"), (17.4, "clank"), (T5 + 2.1, "hit_crunch"), (19.6, "zap"), (T6, "whoosh_soft"), (21.4, "blip_soft"), (21.8, "blip"), (T6 + 1.7, "clank"), (23.8, "coin_get"), (T7, "whoosh_soft"), (25.8, "buzz_down"), (27.2, "tick"), (28.2, "pop_low"), (T8, "whoosh_soft"), (29.7, "clank"), (30.5, "clank"), (31.4, "launch_roar"), (31.95, "pop_8bit"), (32.6, "whoosh_rise"), (T9, "whoosh_soft"), (34.4, "blip"), (35.4, "clank"), (36.3, "whoosh_rise")]
+ep.shakes = [(.15, 3), (T4 + .62, 3), (T5 + 2.1, 3), (T6 + 1.7, 2)]
+SFX = [(0, "hit_crunch"), (.12, "launch_roar"), (1.2, "whoosh_soft"), (2.0, "whoosh_rise"), (2.75, "blip"), (3.4, "tick"), (T2, "whoosh_soft"), (4.7, "clank"), (5.3, "blip"), (6.1, "blip_soft"), (7.3, "whoosh_rise"), (T3, "whoosh_soft"), (8.9, "launch_roar"), (10.2, "tick"), (11.3, "coin_get"), (T4, "whoosh_soft"), (T4 + .62, "hit_crunch"), (T4B, "whoosh_soft"), (14.9, "clank"), (15.4, "whoosh_rise"),
+       (T5, "whoosh_soft"), (17.4, "clank"), (T5 + 2.1, "hit_crunch"), (19.6, "zap"), (T6, "whoosh_soft"), (21.4, "blip_soft"), (21.8, "blip"), (T6 + 1.7, "clank"), (T6 + 2.7, "blip"), (24.4, "tick"), (T7, "whoosh_soft"), (25.8, "buzz_down"), (27.2, "tick"), (28.2, "pop_low"), (T8, "whoosh_soft"), (29.7, "clank"), (30.5, "clank"), (31.4, "launch_roar"), (31.95, "pop_8bit"), (32.6, "whoosh_rise"), (T9, "whoosh_soft"), (34.4, "blip"), (35.4, "clank"), (36.3, "whoosh_rise")]
 def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out
 
