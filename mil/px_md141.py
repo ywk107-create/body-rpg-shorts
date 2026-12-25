@@ -70,7 +70,7 @@ def s6(t):
     if t > T6 + 1.05: im = L.debris(im, t - T6 - 1.05, 10, *a["p1"], 3, (30, 90), (-170, -10), 160, .5, (CREAM[1], E[2], K[5]))
     return air(im, t)
 def s7(t):
-    i = fr(t, T7, 70); im, a = lay("g", i, t); u = in_out(seg(t, T7 + .1, T7 + .8)); y0 = a["pl"][1]; im = xray(im, K0("y", i), lambda X, Y: (np.abs(Y - y0) < 8 + 118 * u + BT * 14) & (Y < y0 + 98), (0, a["bl"][1]), t); im = throb(im, a["shR"], t, 40, seg(t, T7 + 1.2, T7 + 1.8) * (1 - seg(t, T7B + .5, T7B + 1.0)))
+    i = fr(t, T7, 70); im, a = lay("g", i, t); u = in_out(seg(t, T7 + .1, T7 + .8)); y0 = a["pl"][1]; im = xray(im, K0("y", i), lambda X, Y: (np.abs(Y - y0) < 8 + 118 * u + BT * 14) & (Y < y0 + 98) & (Y > y0 - 26 + BT * 8), (0, a["bl"][1]), t); im = throb(im, a["shR"], t, 40, seg(t, T7 + 1.2, T7 + 1.8) * (1 - seg(t, T7B + .5, T7B + 1.0)))
     if t > T7B + .5:
         for e in ("hpL", "hpR"): im = L.debris(im, t - T7B - .5, 14, *a[e], 8, (40, 110), (-170, -10), 160, .5, (K[4], K[5], CREAM[2]))
     return air(im, t)
@@ -82,12 +82,12 @@ def card(h, t, no, t0, small, large, c=INK):
 at = lambda n, i, t, k: ep.at(t, *A(K0(n, i))[k])
 def o1(h, t):
     i = fr(t, 0, 48); card(h, t, 1, -1, "똑같은 10kg인데", "203 : 15?", L.RED); u = seg(t, .2, .75); L.title(h, 146, 206, str(int(203 * u)), L.RED, 1); L.title(h, 214, 206, str(int(15 * u)), K[4], 1); px.tag(h, (134, 236), "어깨 압력(mmHg)")
-    if t > .9: tag(h, at("a", i, t, "s0"), (30, 448), "파고드는 어깨끈")
+    if t > .9: tag(h, at("a", i, t, "st"), (30, 448), "파고드는 어깨끈")
     if t > 1.7: tag(h, at("a", i, t, "bl"), (208, 448), "허리벨트")
 def o2(h, t):
     i = fr(t, T2, 48); card(h, t, 2, T2 + .1, "틀 없는 배낭", "약 200mmHg", L.RED)
     if t > T2 + .9: tag(h, at("b", i, t, "pk"), (24, 210), "축 처진 배낭")
-    if t > T2 + 1.8: tag(h, at("b", i, t, "shR"), (182, 456), "파고드는 어깨끈")
+    if t > T2 + 1.8: tag(h, at("b", i, t, "stR"), (182, 456), "파고드는 어깨끈")
 def o3(h, t):
     i = fr(t, T3, 48); card(h, t, 3, T3 + .1, "틀 + 넓은 허리벨트", "15mmHg", GOLD[0])
     if t > T3 + 1.3: tag(h, at("c", i, t, "fr"), (24, 214), "틀")
@@ -108,12 +108,12 @@ def o6(h, t):
 def o7(h, t):
     i = fr(t, T7, 70); A_ = t < T7B; card(h, t, 7 if A_ else 8, (T7 if A_ else T7B) + .1, "벨트가 미끄러지면" if A_ else "벨트가 걸리는 자리", "다시 어깨?" if A_ else "골반뼈 위", L.RED if A_ else GOLD[0])
     if T7 + .9 < t < T7B: tag(h, at("g", i, t, "bl"), (190, 460), "흘러내린 벨트")
-    if T7 + 1.7 < t < T7B: tag(h, at("g", i, t, "shR"), (22, 214), "다시 눌리는 어깨")
+    if T7 + 1.7 < t < T7B: tag(h, at("g", i, t, "stR"), (22, 214), "다시 눌리는 어깨")
     if T7B + .55 < t: tag(h, at("g", i, t, "hpL"), (228, 440), "딱 걸렸다")
     if T7B + .95 < t < T8 - .05: follow(h, t, T7B + .95)
 def o8(h, t):
     i = fr(t, T8, 66); P_ = t < T8 + 2.7; card(h, t, 9, T8 + (.1 if P_ else 2.7), "끈을 당기면" if P_ else "벨트를 풀면", "골반으로" if P_ else "다시 어깨로", GOLD[0] if P_ else L.RED)
-    if .4 < t - T8 < 2.2: tag(h, at("i", i, t, "hand"), (176, 460), "끈을 당긴다")
+    if .4 < t - T8 < 2.2: tag(h, at("i", i, t, "mid"), (96, 464), "끈을 당긴다")
     if 3.0 < t - T8 < 5.1: tag(h, at("i", i, t, "bl"), (150, 460), "풀린 벨트")
 def follow(h, t, t0): px.tag(h, (22, 460 + int(8 * (1 - out_cubic(seg(t, t0, t0 + .2))))), "이런 군대 원리가 궁금하면 팔로우")      # 가장 큰 궁금증이 풀린 직후 1.5초
 cam = lambda a, b, z0, z1, x=180, y=330: (lambda t: (x, y, z(t, a, b, z0, z1)))

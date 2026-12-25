@@ -45,9 +45,10 @@ class Man:
     def __init__(s, M=None, name="m", framed=True, hat="cap", top="uni", hc="uni2", ps=None, packc=None, pn=8):
         s.M, s.nm, s.fr = M or Matrix.Identity(4), name, framed; s.w = dict(hat=hat, hatc=hc, top=top, bot=top); s.ps = ps or (lambda v: pose()); s.q = None; s.c = packc or ("teal" if framed else "rust")
         def mk(v): q = person(s.nm, s.ps(v), s.w, (), M=s.M); s.q = s.q or q; s.qs[round(v * s.pv.n)] = q
-        s.qs = {}; s.pv = Var(mk, pn if ps else 1); s.pv.at(0); s.A = s.q["Mc"] @ Matrix.Scale(UU, 4); s.pack = Var(s._pack, 12); s.str = Var(s._str, 6); s.belt = {}; s.red = Var(s._red, 12); s.hot = Var(s._hot, 10)
+        s.qs = {}; s.pv = Var(mk, pn if ps else 1); s.pv.at(0); s.A = s.q["Mc"] @ Matrix.Scale(UU, 4); s.pack = Var(s._pack, 12); s.str = {}; s.belt = {}; s.red = Var(s._red, 12); s.hot = Var(s._hot, 10)
     def L(s, p): return loc(p, s.A)
-    def body(s, p, g=0.): q = s.L(p); I = Matrix.Identity(4); c = lambda a, b, r: cone(q, np.array(a, float), np.array(b, float), r, r); return smin(c((0, .045, .01), (0, -.045, .01), .150 + g), c((0, .06, .175), (0, -.06, .175), .122 + g), .08)
+    def body(s, p, g=0.): return s.bl(s.L(p), g)
+    def bl(s, q, g=0.): I = Matrix.Identity(4); c = lambda a, b, r: cone(q, np.array(a, float), np.array(b, float), r, r); return smin(c((0, .045, .01), (0, -.045, .01), .150 + g), c((0, .06, .175), (0, -.06, .175), .122 + g), .08)
     def W(s, *v): return s.A @ V(v)
     def B(s, *ps, r=.1): a = np.array([tuple(s.W(*p)) for p in ps]); return a.min(0) - r * UU, a.max(0) + r * UU
     def n(s, nm, f, box_, c, res=.0115): return nets(s.nm + nm, lambda p: f(p) * UU, *box_, c, res)
@@ -70,11 +71,37 @@ class Man:
             s.n("_lid", lambda p: smin(rbox(q(p), T @ T3(-.010, 0, .150), (.100, .162, .030), .028), rbox(q(p), T @ T3(-.100, 0, .100), (.014, .120, .055), .012), .02) - .007 * vn(q(p) / .05), s.B((-.30, 0, .20), r=.28), "khaki")
             s.n("_po", lambda p: rbox(q(p), T @ T3(-.120, 0, -.085 - d_ * .6) @ E(0, 8, 0), (.032, .085, .052), .026) - .005 * vn(q(p) / .04), s.B((-.40, 0, .0), r=.17), "khaki"); s.n("_ps", lambda p: np.minimum(rbox(q(p), T @ T3(-.02, .165, -.075 - d_), (.045, .026, .055), .022), rbox(q(p), T @ T3(-.02, -.165, -.075 - d_), (.045, .026, .055), .022)) - .005 * vn(q(p) / .04), s.B((-.30, 0, .0), r=.27), "khaki")
             for y in (-.07, .07): s.n(f"_fl{y}", lambda p, y=y: np.maximum(smin(rbox(q(p), T, (.099, .164, .19), .055), ell(q(p), T @ T3(-.030, 0, -.085 - d_), (.124 + .03 * v, .184, .099 + d_)), .05), np.abs(q(p)[..., 1] - y) - .012), s.B((-.30, 0, .05), r=.34), "web"); bx(f"{s.nm}_bk{y}", s.A @ T @ T3(-.122, y, .062), (.008, .021, .017), "steel")
-    def _str(s, v):
-        """어깨끈. v=당겨져 파고드는 정도"""
-        wd, th = (.024, .030) if s.fr else (.0125, .021)
+    def path(s, e, v, slack=0.0):
+        """어깨끈이 지나는 길(몸 좌표): 배낭 윗부분 → 어깨 위 → 가슴 앞 → 겨드랑이 밑 → 배낭 아랫부분. 몸에 닿는 점은 옷 겉면에 붙인다"""
+        T = T3(-.235, 0, .125) if s.fr else T3(-.240 - .050 * v, 0, .125 - .120 * v) @ E(0, -15 * v, 0); up, dn = (T @ V(((.055, e * .100, .115)))), (T @ V((.045, e * .135, -.105)))
+        C = [up, (-.105, e * .108, .262), (-.02, e * .108, .305), (.065, e * .104, .280), (.130, e * .092, .190), (.145, e * .092, .090), (.120, e * .140, .010), (.0, e * .200, -.030), (-.105, e * .175, -.050), dn]; C = [np.array(tuple(c), float) for c in C]; P = []
+        for j in range(len(C) - 1):
+            a, b, c, d = C[max(0, j - 1)], C[j], C[j + 1], C[min(len(C) - 1, j + 2)]
+            for t in (0, .33, .67): P.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+        P.append(C[-1]); P = np.array(P); h = 1e-3; k = slice(3, 25)
+        for _ in range(4): q = P[k]; f = s.bl(q); g = np.stack([(s.bl(q + h * np.eye(3)[i]) - f) / h for i in range(3)], -1); g /= np.linalg.norm(g, axis=-1, keepdims=True) + 1e-9; P[k] = q - g * f[..., None]
+        if slack > 0: P[k] += g * (.060 * slack * np.exp(-((np.arange(22) - 9) / 5.0) ** 2))[:, None]                    # 느슨하면 가슴 앞에서 뜬다
+        return P
+    @staticmethod
+    def near(q, P):
+        """길까지의 거리"""
+        d = np.full(q.shape[:-1], 9.0)
+        for a, b in zip(P[:-1], P[1:]): ab = b - a; t = np.clip(((q - a) @ ab) / (ab @ ab + 1e-12), 0, 1); d = np.minimum(d, np.linalg.norm(q - a - t[..., None] * ab, axis=-1))
+        return d
+    def _str(s, v, slack=0.0):
+        """어깨끈. 틀 없는 배낭: 좁고 밝은 띠가 파고들고 양옆 옷이 부푼다. 틀 있는 배낭: 넓고 폭신한 끈이 얹힌다. slack=느슨해 뜬 정도"""
+        wd, th = (.036, .034) if s.fr else (.023, .032); dig = (.35 if s.fr else 1) * v; c, c2 = ("teal", "cream") if s.fr else ("cream", "boot")
         for e in (1, -1):
-            s.n(f"_st{e}", lambda p, e=e: np.maximum(np.maximum(s.body(p, th - .006 * v), -s.body(p, -.01)), np.maximum(np.abs(s.L(p)[..., 1] - e * .100) - wd, -.02 - s.L(p)[..., 2])), s.B((0, 0, .1), r=.26), "uni2" if s.fr else "web", .009); bx(f"{s.nm}_sb{e}", s.A @ T3(.152, e * .100, .055), (.012, .030, .014), "steel")
+            P = s.path(e, v, slack); box_ = s.B(*[tuple(x) for x in P[::3]], tuple(P[-1]), r=.06)
+            def f(p, w=wd, t=th, P=P):
+                q = s.L(p); d = s.near(q, P)
+                if slack > .05: return d - min(w, .024)
+                on = np.maximum(d - w, np.maximum(s.bl(q) - t + .004 * dig, -s.bl(q) - .01)); return np.minimum(on, s.near(q, np.vstack((P[:5],))) - min(w, .020) if True else 9) if t == th else on
+            s.n(f"_st{e}", lambda p, f=f, P=P: np.minimum(f(p), s.near(s.L(p), P[23:]) - .015), box_, c, .009)
+            if slack <= .05: s.n(f"_sl{e}", lambda p, f=f: f(p, .011 if s.fr else .006, th + .006), box_, c2, .008)                       # 가운데 박음질 띠
+            if dig > .15:                                                                                              # 끈 양옆으로 밀려 부푼 옷
+                s.n(f"_sw{e}", lambda p, P=P: (lambda q: (lambda d: np.maximum(s.bl(q) - .024 * dig * np.exp(-((d - wd - .017) / .014) ** 2) + .002, np.maximum(d - wd - .046, .17 - q[..., 2])))(s.near(q, P)))(s.L(p)), s.B((0, e * .11, .24), r=.17), s.w["top"], .009)
+            b = P[15]; bx(f"{s.nm}_sb{e}", s.A @ Matrix.Translation(V(tuple(b))) @ T3(.030, 0, 0) @ E(0, 12, e * 14), (.012, wd + .010, .020), "steel", .006); bx(f"{s.nm}_sc{e}", s.A @ Matrix.Translation(V(tuple(b))) @ T3(.043, 0, 0) @ E(0, 12, e * 14), (.004, wd - .006, .009), "gun", .003)
     def _belt(s, v, dz, tilt):
         """허리벨트: 뒤에서 앞으로 v만큼 감김. dz=높이, tilt=느슨해 기운 정도"""
         def f(p): q = s.L(p); a = np.abs(np.arctan2(q[..., 1], -q[..., 0])); return np.maximum(np.maximum(s.body(p, .034 + .02 * tilt), -s.body(p, .0)), np.maximum(np.abs(q[..., 2] - dz + tilt * .25 * q[..., 0]) - .042 + .012 * (a > 2.5), (a - math.pi * v) * .15))
@@ -84,16 +111,33 @@ class Man:
     def _red(s, v):
         """어깨가 눌린 자국: 가운데 붉음 + 둘레 주황"""
         if v <= .02: return
-        for e in (-1,) if getattr(s, "one", 0) else (1, -1):
+        if not getattr(s, "one", 0):                                                                                   # 끈 바로 밑 어깨 꼭대기에만
+            wd = .036 if s.fr else .023
+            for e in (1, -1):
+                P = s.path(e, .5 if s.fr else 1)
+                for k, (c, g, w, R_) in enumerate((("xor", .004, .036, .085), ("red", .007, .022, .068))): s.n(f"_rd{e}{k}", lambda p, P=P, g=g, w=w, R_=R_: (lambda q: (lambda d: np.maximum(s.bl(q) - g - (.35 if s.fr else 1) * .024 * v * np.exp(-((d - wd - .017) / .014) ** 2), np.maximum(d - wd - w * (.4 + .6 * v), np.linalg.norm((q - np.array((.045, e * .106, .290))) / np.array((1.25, 1.2, 1.0)), axis=-1) - R_ * (.5 + .5 * v))))(s.near(q, P)))(s.L(p)), s.B((.04, e * .11, .27), r=.16), c, .008)
+            return
+        for e in (-1,):
             for k, (c, g, r) in enumerate((("xor", .013, .050 + .085 * v), ("red", .0165, .010 + .080 * v))): s.n(f"_rd{e}{k}", lambda p, e=e, g=g, r=r: np.maximum(s.body(p, g), np.linalg.norm((s.L(p) - np.array((.045, e * .102, .275))) / np.array((1.5, .9, 1.0)), axis=-1) - r), s.B((.04, e * .1, .26), r=.22), c, .009)
     def _hot(s, v):
         """골반이 눌린 자국(옅음)"""
         if v <= .02: return
         for e in (1,) if getattr(s, "one", 0) else (1, -1): s.n(f"_hh{e}", lambda p, e=e: np.maximum(s.body(p, .013), np.linalg.norm((s.L(p) - np.array((.075, e * .150, -.005))), axis=-1) - .02 - .085 * v), s.B((.07, e * .15, 0), r=.17), "mustard", .009)
-    def at(s, i, pack=0, strap=.5, belt=None, dz=-.02, tilt=0.0, red=0, hot=0, pv=0, sw=1.0, ph=0.0, drop=0.0, sq=0.0, mv=0.0):
+    def strap(s, v, slack, X):
+        if s.str is None: return
+        k = (round(v * 6) / 6, round(slack * 6) / 6)
+        for g in s.str.values(): g.show(False)
+        if k not in s.str:
+            with Grp() as g: s._str(*k)
+            s.str[k] = g
+        s.str[k].show(True); s.str[k].set(X); s.sk = k
+    def fold(s, drop):
+        """떨어지는 동안 끈은 배낭 앞면에 접혀 있다가 메는 순간 어깨로 펴진다"""
+        k = 1 - .82 * min(1, max(0, drop) / .22); return s.M @ T3(-.17, 0, 0) @ Matrix.Diagonal((k, 1, 1, 1)) @ T3(.17, 0, 0) @ s.M.inverted()
+    def at(s, i, pack=0, strap=.5, belt=None, dz=-.02, tilt=0.0, red=0, hot=0, pv=0, sw=1.0, ph=0.0, drop=0.0, sq=0.0, mv=0.0, slack=0.0):
         """drop=배낭이 떠 있는 높이, sq=눌려 납작해진 정도, mv=앞으로 걸어간 거리"""
         a = 6.2832 * (i / 24 + ph); s.X = X = T3(mv, 0, 0) @ s.M @ Matrix.Diagonal((1 + .5 * sq, 1 + .5 * sq, 1 - sq, 1)) @ T3(0, 0, .004 * math.sin(a * 2) * sw) @ E(1.3 * math.sin(a) * sw, .8 * math.cos(a) * sw, 0) @ s.M.inverted()
-        s.pv.at(pv, X); s.q = s.qs[round(pv * s.pv.n)]; s.pack.at(pack, T3(0, 0, drop) @ X); s.str.at(strap, X); s.red.at(red, X); s.hot.at(hot, X)
+        s.pv.at(pv, X); s.q = s.qs[round(pv * s.pv.n)]; s.pack.at(pack, T3(0, 0, drop) @ X); s.strap(strap, slack, T3(0, 0, drop) @ X @ s.fold(drop)); s.red.at(red, X); s.hot.at(hot, X)
         k = None if belt is None else (round(belt * 14) / 14, round(dz * 200) / 200, round(tilt * 6) / 6)
         for g in s.belt.values(): g.show(False)
         if k:
@@ -101,7 +145,7 @@ class Man:
                 with Grp() as g: s._belt(*k)
                 s.belt[k] = g
             s.belt[k].show(True); s.belt[k].set(X)
-        P = lambda *v: X @ s.W(*v); return dict(shL=P(.02, .10, .30), shR=P(.02, -.10, .30), hpL=P(.03, .18, 0), hpR=P(.03, -.18, 0), pk=P(-.30, 0, .12), bl=P(.20, 0, dz), head=X @ s.q["head"], chest=P(.15, 0, .1))
+        P = lambda *v: X @ s.W(*v); return dict(shL=P(.02, .10, .30), shR=P(.02, -.10, .30), hpL=P(.03, .18, 0), hpR=P(.03, -.18, 0), pk=P(-.30, 0, .12), bl=P(.20, 0, dz), stR=P(*s.path(-1, strap, slack)[12]) + V((0, -.02, .01)), head=X @ s.q["head"], chest=P(.15, 0, .1))
 class Gauge:
     """둥근 압력계: 쇠테·눈금·초록→노랑→빨강 띠·빨간 바늘"""
     def __init__(s, M, k=1.0, nm="g"):
@@ -147,18 +191,18 @@ def s_a(n=48):
     def an(i):
         """배낭 둘이 위에서 떨어져 .25초에 얹힌다: 왼쪽은 어깨가 푹 눌리고 오른쪽은 살짝만"""
         d = .80 * (1 - (min(i, 3) / 3) ** 2); q = max(0, i - 3) / 12; k = math.exp(-5 * q) * math.cos(15 * q) * (i >= 3); r = ease((i - 3) / 6)
-        p = a.at(i, .10 + .90 * r, r, red=ease((i - 2) / 7), drop=d, sq=.15 * k, sw=.6); q2 = b.at(i, 1, .2, 1, red=.0, ph=.4, drop=d, sq=.05 * k, sw=.6); return dict(a=dict(g0=G[0].at(needle(i, 3, .02, .93)), g1=G[1].at(needle(i, 3, .02, .08)), s0=p["shR"], s1=q2["shL"], bl=q2["bl"]))
+        p = a.at(i, .10 + .90 * r, r, red=ease((i - 2) / 7), drop=d, sq=.15 * k, sw=.6); q2 = b.at(i, 1, .2, 1, red=.0, ph=.4, drop=d, sq=.05 * k, sw=.6); return dict(a=dict(g0=G[0].at(needle(i, 3, .02, .93)), g1=G[1].at(needle(i, 3, .02, .08)), st=p["stR"], s0=p["shR"], s1=q2["shL"], bl=q2["bl"]))
     return dict(cam=CA, n=n, anim=an, a=dict(hz=HZ(CA)), amb=.32)
-CB = ((1.44, -6.4, 1.45), (.20, 0, 1.17), 74)
-GB = lambda: Gauge(T3(.60, -.28, .74) @ E(0, 0, -78), .92)
+CB = ((2.9, -5.85, 1.45), (.14, 0, 1.17), 74)
+GB = lambda: Gauge(T3(.55, -.12, .72) @ E(0, 0, -63), .78)
 def s_b(n=48):
-    camp(7, 1); m = Man(None, "p", False); G = GB(); hose("ho", (.56, -.27, .97), tuple(m.W(.12, -.10, .20)), .05)
+    camp(7, 1); m = Man(None, "p", False); G = GB(); hose("ho", (.51, -.11, .92), tuple(m.W(.13, .02, .20)), .05)
     def an(i): u = ease((i - 3) / 12) + (.05 * math.sin(i * .9) if i > 15 else 0); p = m.at(i, u, u, red=.05 + .95 * ease((i - 8) / 20)); return dict(a=dict(**p, g=G.at(needle(i, 9, .12, .90, 2.2))))
     return dict(cam=CB, n=n, anim=an, a=dict(hz=HZ(CB)), amb=.32)
-CC = ((-2.5, -6.0, 1.70), (.17, 0, 1.17), 76)
+CC = ((2.1, -6.0, 1.62), (.10, 0, 1.17), 78)
 def s_c(n=48):
-    camp(9, 1); m = Man(None, "q", True, ps=lambda v: pose(head=(0, 0, -40))); G = Gauge(T3(.45, -.42, .68) @ E(0, 0, -112), .88); hose("ho", (.45, -.40, .90), tuple(m.W(.04, -.12, .27)), .02)
-    def an(i): p = m.at(i, ease((i - 4) / 13), 1 - .8 * ease((i - 24) / 8), .12 + .88 * ease((i - 15) / 11), red=1 - ease((i - 22) / 9)); return dict(a=dict(**p, g=G.at(needle(i, 23, .90, .08, 4)), fr=m.X @ m.W(-.146, -.13, .36), bs=m.X @ m.W(-.03, -.19, -.02)))
+    camp(9, 1); m = Man(None, "q", True, ps=lambda v: pose(head=(0, 0, -14))); G = Gauge(T3(.55, -.14, .72) @ E(0, 0, -68), .78); hose("ho", (.51, -.13, .92), tuple(m.W(.13, .02, .20)), .05)
+    def an(i): p = m.at(i, ease((i - 4) / 13), 1 - .8 * ease((i - 24) / 8), .12 + .88 * ease((i - 15) / 11), red=1 - ease((i - 22) / 9)); return dict(a=dict(**p, g=G.at(needle(i, 23, .90, .08, 4)), fr=m.X @ m.W(-.146, -.13, .36), bs=m.X @ m.W(.13, -.13, -.02)))
     return dict(cam=CC, n=n, anim=an, a=dict(hz=HZ(CC)), amb=.32)
 CD_ = ((1.10, -6.4, 1.35), (-.16, 0, 1.12), 70); LEGS = ("fl", "fr", "tl", "tr", "kl", "kr", "hl", "hr", "el", "er", "gl", "gr")
 def s_d(n=44):
@@ -179,8 +223,9 @@ def s_e(n=54, xr=False):
     def an(i):
         u = ease((i - 8) / 10); p = m.at(i, 1, .3, 1, sw=.35)
         if xr:
-            for v in (m.pv, m.pack, m.str, m.red, m.hot):
+            for v in (m.pv, m.pack, m.red, m.hot):
                 for g in v.g.values(): g.show(False)
+            for g in m.str.values(): g.show(False)
             for g in m.belt.values(): g.show(False)
         for k, e in enumerate((1, -1)):
             s_ = p["shL" if k == 0 else "shR"]; b = .02 * math.sin(i * .7); AS[k].at(s_ + V((.06, e * .13, -.07 + b)), (0, -e * .75, -1), .36 - .10 * u, .24 - .06 * u, f); h = m.q["hipL" if k == 0 else "hipR"]; a_ = m.q["ankL" if k == 0 else "ankR"]
@@ -197,7 +242,7 @@ def press(nm):
         P = [V((.068 * math.cos(t * .9), .068 * math.sin(t * .9), .085 + t * .0065)) for t in range(36)]; [rod(f"{nm}s{t}", P[t], P[t + 1], .012, "xwh", None, 5) for t in range(35)]
     return g
 def s_f(n=48):
-    camp(4); m = Man(None, "q", True, ps=lambda v: pose(hl=(.10, .66, 1.52), el=(0, 1, -.4), head=(0, 3, 0))); m.one = True; m.pack.f = m.str.f = lambda v: None; m.pack.g.clear(); m.str.g.clear(); P1, P2 = press("pa"), press("pb")
+    camp(4); m = Man(None, "q", True, ps=lambda v: pose(hl=(.10, .66, 1.52), el=(0, 1, -.4), head=(0, 3, 0))); m.one = True; m.pack.f = lambda v: None; m.pack.g.clear(); m.str = None; P1, P2 = press("pa"), press("pb")
     def an(i):
         u = ease((i - 3) / 10); b = .010 * math.sin(i * .9) * (u > .9); p = m.at(i, red=.95 * ease((i - 11) / 12), hot=.55 * ease((i - 11) / 12), sw=.25); a = m.W(.02, -.10, .30); h = m.W(.02, .178, -.005); P1.set(Matrix.Translation(a + V((.02, -.05, .34 * (1 - u) + b))) @ E(38, 0, 0)); P2.set(Matrix.Translation(h + V((0, .40 * (1 - u) + b + .0, 0))) @ E(-90, 0, 0)); return dict(a=dict(**p, p1=a, p2=h))
     return dict(cam=CF_, n=n, anim=an, a=dict(hz=HZ(CF_)), amb=.32)
@@ -212,21 +257,24 @@ def s_g(n=70, xr=False):
     def an(i):
         dz, tl, rd = slip(i); p = m.at(i, 1 - .0 * tl, .2 + .8 * rd, 1, dz, tl, rd, sw=.3)
         if xr:
-            for v in (m.pv, m.pack, m.str, m.red, m.hot):
+            for v in (m.pv, m.pack, m.red, m.hot):
                 for g in v.g.values(): g.show(False)
+            for g in m.str.values(): g.show(False)
             for g in m.belt.values(): g.show(False)
         return dict(a=dict(**p, pl=m.W(.03, -.14, .055)))
     return dict(cam=CG, n=n, anim=an, a=dict(hz=HZ(CG)), amb=.32)
+CI = ((3.4, -5.6, 1.45), (.20, 0, 1.17), 74)
 def s_i(n=66):
     """끈을 당기면 무게가 골반으로 → 벨트가 풀리면 다시 어깨로"""
-    camp(7, 1); m = Man(None, "q", True, ps=lambda v: pose(head=(4 * v, 0, -16 * v), hr=(.05 + .38 * v, -.27 + .02 * v, .84 + .20 * v), er=(-.3 - .7 * (1 - v), -1 + .5 * (1 - v), -.7 * v - .2)), pn=8); G = Gauge(T3(.56, -.28, .96) @ E(0, 0, -78), .86); hose("ho", (.52, -.27, 1.17), tuple(m.W(.12, -.10, .22)), .03); A1, A2 = Arrow("w1"), Arrow("w2", "mustard"); f = (.2, -1, .05); tmp = []
+    camp(7, 1); m = Man(None, "q", True, ps=lambda v: pose(head=(4 * v, 0, -16 * v), hl=(.05 + .50 * v, .27 - .06 * v, .84 + .16 * v), el=(-1, .5, -.9 * v - .2)), pn=8); G = Gauge(T3(.66, .02, .98) @ E(0, 0, -59), .84); hose("ho", (.62, .02, 1.19), tuple(m.W(.10, .06, .24)), .03); A1, A2 = Arrow("w1"), Arrow("w2", "mustard"); f = (3.4, -5.6, .3); tmp = []
     def an(i):
         v = ease((i - 1) / 5) * (1 - ease((i - 27) / 7)); tight = ease((i - 6) / 9); o = ease((i - 33) / 9); u = ease((i - 38) / 10); sh_ = max(1 - tight, u)
-        p = m.at(i, 1, .85 - .65 * tight + .75 * u, 1 if i < 33 else .95 - .75 * o, -.02 - .02 * o, .35 * o, red=.60 * (1 - tight) + .95 * u, pv=v, sq=.05 * math.exp(-max(0, i - 40) / 4) * math.cos(max(0, i - 40) * 1.2) * (i >= 40)); b = .015 * math.sin(i * 1.1)
+        p = m.at(i, 1, .85 - .65 * tight + .75 * u, 1 if i < 33 else .95 - .75 * o, -.02 - .02 * o, .35 * o, red=.60 * (1 - tight) + .95 * u, pv=v, slack=(1 - tight) * (i < 33), sq=.05 * math.exp(-max(0, i - 40) / 4) * math.cos(max(0, i - 40) * 1.2) * (i >= 40)); b = .015 * math.sin(i * 1.1)
         A1.at(p["shR"] + V((-.02, -.26, -.03 + b)), (0, 0, -1), .12 + .24 * sh_, .10 + .24 * sh_, f); A2.at(m.W(-.02, -.21, .035) + V((0, -.02, b)), (0, 0, -1), .10 + .32 * tight * (1 - u), (.08 + .24 * tight) * (1 - u) + .01, f)
-        clear(tmp[:]); tmp.clear(); h = m.X @ m.q["hr"]; g = set(bpy.data.objects)
-        if v > .3: rod("pull", m.X @ m.W(.150, -.105, .10), h, .013, "cream", None, 6)
-        tmp.extend(q for q in bpy.data.objects if q not in g); ga = needle(i, 5, .62, .10, 3) if i < 38 else needle(i, 38, .10, .93, 3); return dict(a=dict(**p, hand=h, g=G.at(ga)))
-    return dict(cam=CB, n=n, anim=an, a=dict(hz=HZ(CB)), amb=.32)
+        clear(tmp[:]); tmp.clear(); h = m.X @ m.q["hl"]; g = set(bpy.data.objects)
+        b0 = m.X @ m.W(*(m.path(1, .5, m.sk[1])[15] + np.array((.045, -.01, -.01)))); tail = h + V((.03, 0, -.16)) if v > .3 else b0 + V((.02, -.01, -.17)); P_ = [b0.lerp(h if v > .3 else tail, t / 8) + V((.50, -.84, .30)) * ((.02 + .11 * min(1, t / 2.5) - .085 * max(0, t - 6) / 2) if v > .3 else .02) + V((0, 0, -.10 * (1 - tight) * math.sin(math.pi * t / 8))) for t in range(9)] + ([h.lerp(tail, .5) + V((.02, -.02, 0)), tail] if v > .3 else [])
+        N_ = np.array([tuple(x) for x in P_]); nets("pull", lambda p: Man.near(p, N_) - .021, N_.min(0) - .04, N_.max(0) + .04, "cream", .010)
+        tmp.extend(q for q in bpy.data.objects if q not in g); ga = needle(i, 5, .62, .10, 3) if i < 38 else needle(i, 38, .10, .93, 3); return dict(a=dict(**p, hand=h, mid=P_[4], g=G.at(ga)))
+    return dict(cam=CI, n=n, anim=an, a=dict(hz=HZ(CI)), amb=.32)
 SHOTS = dict(a=s_a, b=s_b, c=s_c, d=s_d, e=s_e, x=lambda: s_e(xr=True), f=s_f, g=s_g, y=lambda: s_g(xr=True), i=s_i)
 if __name__ == "__main__": main(SHOTS)
