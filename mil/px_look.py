@@ -78,6 +78,11 @@ _GR = []
 def _grime():
     if not _GR: _GR.append(fbm(XS / 5, YS / 5, 7, 3))
     return _GR[0]
+def _nb(m, dy, dx):
+    """np.roll이 반대쪽 끝에서 끌고 온 줄은 지운다(화면 끝에 얇은 선이 생기던 문제)"""
+    if dy: m[0 if dy > 0 else -1] = False
+    if dx: m[:, 0 if dx > 0 else -1] = False
+    return m
 def toon3(D, n, bands=(.47, .80), hz=None, grime=.10):
     """→ (RGBA, 재질이름 배열, 밝기 배열). 그림자 단계에서도 부품 경계가 살아 있게 부품 외곽선은 어두운 단계색으로"""
     rd = lambda t: np.asarray(Image.open(f"{D}/{n}_{t}.png").convert("RGBA")).astype(np.float32)
@@ -89,11 +94,11 @@ def toon3(D, n, bands=(.47, .80), hz=None, grime=.10):
     so = cls == list(MATC).index("soil"); z = np.clip(YS - (hz or 300), 3, None)                       # 땅: 원근에 맞춘 흙 얼룩·자갈
     if so.any(): zs = z[so]; s[so] = s[so] + (fbm((XS[so] - 180) / zs * 9 + 40, 900 / zs, 12, 4) - .5) * .75 - .02
     b = (s > bands[0]).astype(int) + (s > np.where(so, .78, bands[1])).astype(int); lut = np.array(ramps, np.uint8); out = np.zeros((H, W, 4), np.uint8); out[..., :3] = lut[cls, b]; out[..., 3] = obj * 255
-    soil = cls == names.index("soil"); eq = lambda dy, dx: np.abs(Q[..., :3] - np.roll(Q[..., :3], (dy, dx), (0, 1))).sum(-1) > 6
+    soil = cls == names.index("soil"); eq = lambda dy, dx: _nb(np.abs(Q[..., :3] - np.roll(Q[..., :3], (dy, dx), (0, 1))).sum(-1) > 6, dy, dx)
     e = obj & (eq(1, 0) | eq(0, 1)) & ~soil; out[e, :3] = np.array([r[0] if r[0] != S[0] else K[0] for r in ramps], np.uint8)[cls][e]
     glint = obj & ~soil & np.roll(e, 1, 0) & ~e & (b == 2); out[glint, :3] = K[5]                       # 윗모서리에 걸린 노을빛
     ns = obj & ~soil; sil = np.zeros_like(obj)
-    for sh in ((1, 0), (-1, 0), (0, 1), (0, -1)): sil |= np.roll(ns, sh, (0, 1))
+    for sh in ((1, 0), (-1, 0), (0, 1), (0, -1)): sil |= _nb(np.roll(ns, sh, (0, 1)), *sh)
     sil &= ~ns; out[sil, :3] = INK; out[sil, 3] = 255
     if hz is not None:
         rn = random.Random(4)                                                                          # 자갈: 해 쪽 밝은 점 + 왼쪽 그림자
