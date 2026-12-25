@@ -465,9 +465,9 @@ def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, onl
 
 DISCLAIMER = "※ 공개 자료만 사용합니다. 이 채널은 개인 채널이며 군 공식 채널이 아닙니다."
 def publish(spec_path):
-    """픽셀 v2 편 마무리: 대본(specs/<ID>.json)으로 out/<ID>/upload.txt를 쓰고 mp4·contact·upload를 ../milidot_out/episodes/<ID>_<부제>/에 복사.
+    """픽셀 v2 편 마무리: 대본(specs/<ID>.json)으로 out/<ID>/upload.txt를 쓰고 멈춤·무음을 검사한다(완성본은 out/<ID>/ 한 곳에만 둔다, 2026-12-25).
     upload.txt 형식은 make.py upload_text와 같다(자막 원고는 beats의 caption)."""
-    import json, shutil
+    import json
     s = json.load(open(spec_path, encoding="utf-8")); sid = s["id"]; od = f"{ROOT}/out/{sid}"; p = s.get("post") or {}
     tags = " ".join(s.get("tags") or []); src = "\n".join(f"- {x}" for x in s["sources"]); q = p.get("question", "")
     script = "\n".join(f"{i + 1}. {b.get('caption', '')}" for i, b in enumerate(s["beats"]))
@@ -477,9 +477,7 @@ def publish(spec_path):
     open(f"{od}/upload.txt", "w", encoding="utf-8").write(txt)
     bad = check_motion(f"{od}/{sid}.mp4")
     if bad: raise RuntimeError(f"{sid} 배포 중단: {', '.join(bad)}")
-    pub = f"{ROOT}/../milidot_out/episodes/{sid}_{s['sub'].replace(' ', '_')}"; _os.makedirs(pub, exist_ok=True)
-    for f in (f"{sid}.mp4", "contact.png", "upload.txt"): shutil.copy2(f"{od}/{f}", f"{pub}/{f}")
-    return pub
+    return od
 
 # ======== MD103·MD104에서 추가: 2D 도형을 3단 명암 픽셀 스프라이트로 ========
 def sprite(w, h, parts, sh=4, hi=1):

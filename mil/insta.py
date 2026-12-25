@@ -18,11 +18,10 @@ CFG, SCHED, CARDS = f"{OUT}/insta.json", f"{OUT}/insta_schedule.csv", f"{OUT}/_i
 API = "https://graph.instagram.com/v27.0"; REPO = "ywk107-create/insta-cards"; HANDLE = "mili__dot"
 
 def epdir(sid):
-    """완성 편 폴더: episodes/<ID>_<부제> (옛 이름 episodes/<ID>도 허용)"""
-    import glob
-    m = glob.glob(f"{OUT}/episodes/{sid}_*") + glob.glob(f"{OUT}/episodes/{sid}")
-    if not m: sys.exit(f"{sid} 폴더 없음: {OUT}/episodes/{sid}_*")
-    return m[0]
+    """완성 편 폴더: out/<ID>"""
+    d = os.path.normpath(f"{HERE}/../out/{sid}")
+    if not os.path.isfile(f"{d}/{sid}.mp4"): sys.exit(f"{sid} 완성본 없음: {d}")
+    return d
 
 def cfg():
     if not os.path.isfile(CFG): sys.exit(f"토큰 파일 없음: {CFG} 에 {{\"access_token\": \"...\"}} 저장 (설명: mil/INSTA.md)")

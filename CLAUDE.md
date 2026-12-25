@@ -3,14 +3,14 @@
 새 세션은 `HANDOFF.md`(현재 상태·다음 할 일)부터. 사용자 설명은 한국어로 쉽게.
 
 ## 제작
-- **폴더 구성(2026-12-25 정리)**: 업로드용 완성본은 `../milidot_out/episodes/<ID>_<부제>/`만 본다. `out/<ID>/`는 작업실이고 그 편의 3D 재료는 `out/<ID>/px3/`에 둔다(`out/` 바로 아래에 새 폴더·임시 파일을 만들지 않는다). 여러 편이 같이 쓰는 재료는 `out/px3`·`out/px`·`out/shots`
+- **폴더 구성(2026-12-25 정리)**: 완성본은 `out/<ID>/` 한 곳에만 둔다(따로 복사하지 않음). 맨 위에는 올릴 파일 4개(mp4·thumb.png·upload.txt·contact.png)만, 3D 재료는 `out/<ID>/px3/`, 미리보기·기록은 `out/<ID>/작업/`(`px_finish.py`가 자동으로 옮김). 번호로 제목 찾기는 `out/_목록.txt`. `out/` 바로 아래에 새 폴더·임시 파일을 만들지 않는다. 여러 편이 같이 쓰는 재료는 `out/px3`·`out/px`·`out/shots`
 - **새 편은 `mil/V3_GUIDE.md`부터 읽는다(사용자 승인 2026-12-25)**: 공용 코드를 통째로 읽지 말고, 안내서에 없는 것만 해당 함수 부분만 연다. 편 파일은 `mil/px_template.py`·`mil/assets_px_template.py`·`mil/specs/TEMPLATE.json`을 복사해 시작한다. 핵심 장면 4장을 정지 그림으로 크게 뽑아 안내서 점검표를 통과한 뒤에만 3D 전체 렌더와 본 렌더로 넘어간다
 - **주제 중복 금지(사용자 지시 2026-12-06)**: 편을 맡으면 쓰기 전에 기존 편 제목 목록과 대조 — `python -c "import json,glob;[print(s['id'],s['sub'],s['title']) for s in (json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('mil/specs/MD*.json')))]"`. 핵심 내용이 기존 편과 겹치면 만들지 말고 맡긴 쪽(세션·사용자)에 다른 주제를 제안. topics.csv에서 겹치는 줄은 상태를 'MDxx와 중복'으로 바꿔 둔다
 - **소재 목록 `planning/topics.csv`가 중복 관리 장부**: 주제는 상태 '대기' 줄에서만 고른다('MDxx와 중복'·'같은 주제'는 제외). 주의칸의 '겹침 주의: MDxx…'에 적힌 설명은 대본에 반복하지 않는다. 편을 끝내면 ① 자기 줄 상태를 'MDxx 렌더 완료'로 ② 새 편과 핵심이 같아진 대기 줄은 상태를 'MDxx와 중복'으로 ③ 일부만 겹치는 대기 줄은 주의칸에 '겹침 주의: MDxx(무슨 설명) 반복 금지'를 덧붙인다
 - 주제를 고를 때 `planning/research_queue.md`에 조사된 주제가 있으면 먼저 쓴다(원문 링크·확인된 숫자 포함)
 - **대본 초안 24편이 `planning/scripts_24.md`에 있다**: 새 편은 여기서 먼저 고른다(주제 번호로 자기 편 구간만 읽기, 맨 위 '쓰는 법' 지키기). 끝낸 편은 topics.csv 상태로 표시
 - 편 하나 = 대본 `mil/specs/<ID>.json` (형식: `mil/check.py` 맨 위, 예시 `MD08.json`)
-- `python mil/make.py --check` 검수만 / `python mil/make.py <대본>` 검수 후 렌더 → `out/<ID>/`(mp4·contact.png·upload.txt), `../milidot_out/episodes/<ID>_<부제>/`(예: MD01_사출좌석)에 자동 복사
+- `python mil/make.py --check` 검수만 / `python mil/make.py <대본>` 검수 후 렌더 → `out/<ID>/`(mp4·contact.png·upload.txt)
 - 장면 목록: `python mil/scenes.py` (장면 코드는 읽지 말 것). 새 장면은 별도 `mil/kit_*.py` + scenes.py에 import 한 줄
 - 3D 장비 샷: `.venv-bpy\Scripts\python mil/assets_bpy.py <샷> out/shots` (+`MIL_GPU=OPTIX`). 새 장비 추가법은 assets_bpy.py 맨 위 주석
 - 결과 확인은 contact.png 1장만. 영상 프레임 여러 장 금지
@@ -33,7 +33,7 @@
 - 렌더는 `px.render_video`가 자동 병렬(`MIL_JOBS`로 조절, 1=끔). `frame(t)`는 t만으로 그림이 정해져야 한다(전역 상태에 쌓지 말 것). 배경음악은 처음부터 끝까지 끊기지 않는다. 곡은 긴 BGM 8곡(march·recon·hangar·horizon·ocean·lab·briefing, 그날의 기록은 requiem·heal2·heal3)에서 바로 앞 편과 다른 곡으로 고른다
 - 효과음은 동작에 싱크(숫자 틱·금속음). **무음 구간 금지**
 - 점검은 contact.png 1장(0·2·5·10·20초·마지막 프레임)으로: 빈 배경 / 접지 그림자 / 명암 3단계 / 전경 / 카메라 움직임 / 큰 숫자 / 블러 여부
-- 출력은 `out/<ID>/`(mp4·contact.png·upload.txt·thumb.png)와 `../milidot_out/episodes/<ID>_<부제>/`에 직접 복사(make.py 미연결). 렌더·`px.publish` 뒤 **썸네일 `python mil/px_thumb.py <ID>`** 필수(대본 `thumb`의 `lines`·`hl`·`t`=대표 프레임 초, 두 곳에 thumb.png. 옛 `mil/thumb.py`는 MD98까지용). 대본·사실 기록은 그대로 `mil/specs/<ID>.json`에 `verified`·`sources`·`post`
+- 출력은 `out/<ID>/`(mp4·contact.png·upload.txt·thumb.png). 렌더·`px.publish` 뒤 **썸네일 `python mil/px_thumb.py <ID>`** 필수(대본 `thumb`의 `lines`·`hl`·`t`=대표 프레임 초, `out/<ID>/thumb.png`. 옛 `mil/thumb.py`는 MD98까지용). 대본·사실 기록은 그대로 `mil/specs/<ID>.json`에 `verified`·`sources`·`post`
 
 ## 화풍 v3 = 모든 새 편의 화질 기준 (사용자 승인 2026-12-24, MD131부터. 장비가 없는 편도 같은 수준)
 - 기준 그림: `out/px3/stills_contact.png`, 예시 편 `mil/px_md131.py`. v2 규칙·브랜드 층·안전 영역은 그대로 두고 그림 품질만 올린다

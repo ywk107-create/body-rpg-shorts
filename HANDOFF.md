@@ -164,7 +164,7 @@
 - 2026-12-24 **v3 재제작** MD124·MD127: `assets_px_cold.py`(출력 `out/MD124/px3`: 밤 발사장·핫/콜드 발사관 반쪽 단면 `shell()`·잠수함·대형 미사일, 이름 끝 F = 불빛만 켠 층), `assets_px_clay.py`(출력 `out/MD127/px3`: 휜 본체·수평 단면·하늘에서 본 들판·격발기·뒤에서 본 본체, 장면을 한 번만 지어 빠름). `px_look.py` 추가: 밤 `night`·`night_sky`·`firelight`(점화 불빛이 주변을 물들임), 물속 `under`·`bubbles`. 옛 2D 설명(아래 MD124·127 줄)은 지난 버전
 - 2026-12-24 `px.py`: 안전 영역(`safe_on`·`safe_check`·`safe_view`, MD131부터 자동), 공용 `overlay`·`stamp`, 병렬 렌더 `frames`, BT.709 색 표시. MD100~130은 옛 배치를 `px.legacy()`가 자동으로 옮김(그림 이동량 `LEG_PAN`, 라벨 `_fit`, 맨 아래 카드 `_lift`). MD99만 예전 배치 그대로
 - 2026-12-24 긴 BGM 8곡(`audio/synth.py` `song()`, 43~70초, 도입·A·B·A): march 행진·recon 정찰·hangar 정비고·horizon 밝은 비행·ocean 바다·lab 원리·briefing 작전·requiem 추모. MD100~131에 배정. `audio/bgm/*.wav`는 git에 없으니 새 컴퓨터에서는 `python audio/synth.py`로 생성
-- 픽셀 v2 썸네일: 렌더·publish 뒤 `python mil/px_thumb.py <ID>` → out·milidot_out 두 곳에 thumb.png(MD99~120은 2026-12-20 일괄 생성, 모음 `out/thumbs_v2.png`). 대표 프레임은 대본 `thumb.t`
+- 픽셀 v2 썸네일: 렌더·publish 뒤 `python mil/px_thumb.py <ID>` → `out/<ID>/thumb.png`(MD99~120은 2026-12-20 일괄 생성, 모음 `out/thumbs_v2.png`). 대표 프레임은 대본 `thumb.t`
 - 장면 목록은 `python mil/scenes.py`. 병기 해부 범용 `kit_arms`: arms(3D 샷+콜아웃·사격·카운터)·susp·hpunit·cycle·specs
 - k9_cut anchors.json은 그림과 어긋남 → 콜아웃은 `hold: 0` + `xy` 좌표로. sub_* 샷은 `zoom 1.15, center [135,250]`
 

@@ -1,12 +1,12 @@
 """픽셀 v2 썸네일(릴스 커버·쇼츠 썸네일) 1080x1920 — 편 스크립트(px_mdXX.py)의 대표 프레임 1장 + 큰 제목 명판.
 옛 편(make.py 장면)은 mil/thumb.py, MD99부터의 픽셀 v2 편은 이 파일.
 사용: python mil/px_thumb.py MD120 [MD119 …]   (저장소 루트에서. 인자 없으면 px_mdXX.py가 있는 편 전체)
-  → out/<ID>/thumb.png, ../milidot_out/episodes/<ID>_<부제>/thumb.png 에 같은 파일, 여러 편이면 out/thumbs_v2.png(3:4 그리드 모음)
+  → out/<ID>/thumb.png, 여러 편이면 out/thumbs_v2.png(3:4 그리드 모음)
 대본 필드: "thumb": {"lines": ["두세 줄", "짧게"], "hl": "강조어", "t": 2.0}   t = 대표 프레임 시각(초, 간판·큰 숫자가 보이는 순간)
   lines 없으면 제목을 쉼표·물음표에서 나눈다. 자막 바는 빼고 그린다.
 인스타 그리드는 가운데 3:4(격자 y 80~560)만 보이므로 글자는 그 안에 둔다. 블러·그라데이션 없음(어둡게는 Bayer 디더).
 '그날의 기록'은 추모 톤: 금색·조준선 없이 크림 단색, 칩도 차분하게."""
-import importlib, json, os, re, shutil, sys
+import importlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -78,8 +78,6 @@ def make(spec):
     assert SAFE[0] <= cy and ny <= SAFE[1], (sid, cy, ny)
     big_ = px.up(im)
     od = f"{px.ROOT}/out/{sid}"; os.makedirs(od, exist_ok=True); big_.save(f"{od}/thumb.png")
-    pub = f"{px.ROOT}/../milidot_out/episodes/{sid}_{spec['sub'].replace(' ', '_')}"
-    if os.path.isdir(pub): shutil.copy2(f"{od}/thumb.png", f"{pub}/thumb.png")
     return big_
 
 def sheet(ims, path, cols=6):
