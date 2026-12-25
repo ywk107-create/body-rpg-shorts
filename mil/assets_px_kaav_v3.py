@@ -62,6 +62,21 @@ def s_seats():
     for r_, y in enumerate((-.85, .15, 1.1)): box(f"bn{r_}", (-1.75, y, 1.22 + .38 * r_), (3.7, .42, .10), m("copper"), bevel=.02); box(f"bs{r_}", (-1.75, y + .1, .98 + .38 * r_), (3.6, .06, .38 + .3 * r_), m("dark"), bevel=0); [soldier((-3.35 + q * .53, y, 1.25 + .38 * r_)) for q in range(7)]
     for q, (x, y, z) in enumerate(((2.15, .9, 1.55), (1.35, .3, 1.75), (2.05, -.8, 1.45))): box(f"cs{q}", (x, y, z - .06), (.5, .45, .10), m("dark"), bevel=.02); box(f"cb{q}", (x - .28, y, z + .3), (.08, .45, .7), m("dark"), bevel=.02); soldier((x, y, z), "navy"); box(f"cp{q}", (x + .62, y, z + .42), (.10, .5, .4), m("glass"), bevel=.02)
     return dict(cam=((3.2, -12.6, 5.2), (-.25, 0, 1.75), 41), a=dict(crew=Vector((1.9, -.8, 2.6)), men=Vector((-1.8, -.8, 2.3)), top=Vector((0, 0, 3))), lights={"F": [(Vector((-1.5, -1.0, 4.0)), 300, .5), (Vector((1.8, -1.2, 3.8)), 180, .4)]})
+def impeller(u, c=(-1.02, .50, -.20), yaw=64, nb=5):
+    """날개바퀴: 축을 카메라 쪽으로 틀어 프로펠러 얼굴이 보이게. 끝이 둥글고 비틀린 날개 nb장을 밝은 반·어두운 반으로. u=0~1이 날개 한 칸(이어서 반복)"""
+    C = Vector(c); F = Vector((-math.cos(R(yaw)), -math.sin(R(yaw)), 0)); E1 = Vector((0, 0, 1)); E2 = F.cross(E1); at = lambda ax, r, a: tuple(C + F * ax + (E1 * math.cos(a) + E2 * math.sin(a)) * r)
+    prof = [(-.16, .02), (-.16, .13), (.10, .14), (.17, .13), (.26, .095), (.33, .05), (.36, .008)]; ns = 20; v = [at(ax, r, 6.2832 * k / ns) for ax, r in prof for k in range(ns)]
+    fc = lambda j0, j1: [(j * ns + k, j * ns + (k + 1) % ns, (j + 1) * ns + (k + 1) % ns, (j + 1) * ns + k) for j in range(j0, j1) for k in range(ns)]
+    mesh("ihub", v, fc(0, 2), m("steel")); mesh("icone", v, fc(2, 6), m("white"))
+    rs = [.10, .17, .24, .31, .38, .44, .48, .505]; wd = [.10, .17, .235, .275, .28, .235, .155, .05]
+    for q in range(nb):
+        a0 = (q + u) * 6.2832 / nb
+        for h, mt in ((-1, "lamp"), (1, "expl")):
+            v = []
+            for r, w in zip(rs, wd):
+                p = R(40 - 34 * r); sk = .55 * max(0, r - .2)                                          # 끝으로 갈수록 눕는 비틀림 + 뒤로 젖힌 끝
+                for e in (0, .5, 1): b = h * e * w * .56; v.append(at(b * math.sin(p) + .035 * (1 - e), r, a0 + sk + b * math.cos(p) / max(r, .13)))
+            o = mesh(f"ib{q}{h}", v, [(j * 3 + k, j * 3 + k + 1, j * 3 + k + 4, j * 3 + k + 3) for j in range(len(rs) - 1) for k in range(2)], m(mt)); w_ = o.modifiers.new("s", "SOLIDIFY"); w_.thickness = .022; w_.offset = 0
 def s_cut(i, n=6):
     """워터젯 옆 단면(개념): 바닥 흡입구 → 휘어진 관 → 돌아가는 날개 → 뒤 분사구"""
     P = [(1.9, -1.55), (1.55, -1.15), (1.1, -.70), (.5, -.34), (-.2, -.20), (-1.2, -.20), (-2.0, -.20), (-2.6, -.20)]; Rr = [.72, .66, .60, .58, .58, .58, .48, .36]
@@ -72,11 +87,8 @@ def s_cut(i, n=6):
     prism("hu", [(x, 0, z) for x, z in top] + [(-2.6, 0, 1.75), (3.6, 0, 1.75), (3.6, 0, -1.35), (2.7, 0, -1.55)], (0, .16, 0), "sec"); prism("hd", [(x, 0, z) for x, z in bot] + [(-2.6, 0, -1.55)], (0, .16, 0), "sec")
     for nm, Q in (("a", top), ("b", bot)): [prism(f"du{nm}{j}", [(Q[j][0], -.03, Q[j][1]), (Q[j + 1][0], -.03, Q[j + 1][1]), (Q[j + 1][0], -.03, Q[j + 1][1] + (.10 if nm == "a" else -.10)), (Q[j][0], -.03, Q[j][1] + (.10 if nm == "a" else -.10))], (0, 1.3, 0), "steel") for j in range(7)]
     box("bk", (.4, 1.4, 0), (7, .1, 4), m("dark"), bevel=0); prism("sk", [(-2.6, -.05, 1.75), (3.6, -.05, 1.75), (3.6, -.05, 1.95), (-2.6, -.05, 1.95)], (0, 1.5, 0), "brick"); prism("tr", [(-2.75, -.05, 1.95), (-2.6, -.05, 1.95), (-2.6, -.05, .32), (-2.75, -.05, .32)], (0, 1.5, 0), "brick"); prism("tr2", [(-2.75, -.05, -.72), (-2.6, -.05, -.72), (-2.6, -.05, -1.65), (-2.75, -.05, -1.65)], (0, 1.5, 0), "brick"); prism("bt", [(-2.6, -.05, -1.55), (1.2, -.05, -1.55), (1.2, -.05, -1.72), (-2.6, -.05, -1.72)], (0, 1.5, 0), "brick"); prism("bt2", [(2.75, -.05, -1.50), (3.6, -.05, -1.30), (3.6, -.05, -1.47), (2.75, -.05, -1.68)], (0, 1.5, 0), "brick"); [rod(f"gr{q}", (1.35 + q * .28, .1, -1.66), (1.35 + q * .28, 1.2, -1.66), .035, "dark") for q in range(5)]
-    rod("sh", (-1.4, .55, -.20), (1.9, .55, -.20), .06, "steel"); lathe("hb", [(-1.55, .02), (-1.4, .10), (-1.0, .15), (-.75, .15)], "copper", None, n=16, y=.55, z=-.20); box("gb", (2.35, .55, .10), (1.0, .7, .8), m("rock"), bevel=.06); [box(f"gf{q}", (2.0 + q * .22, .18, .10), (.08, .06, .76), m("dark"), bevel=0) for q in range(4)]; cyl("en", (2.4, .55, .85), .30, .8, m("copper"), "X", verts=16)
-    for q in range(6):
-        a = q * 1.0472 + i / n * 1.0472; v = []
-        for rr in (.13, .30, .50): [v.append((-1.05 + sx * (.13 + .10 * rr) + 0, .55 + rr * math.cos(a + sx * .42), -.20 + rr * math.sin(a + sx * .42))) for sx in (-1, 1)]
-        o = mesh(f"bl{q}", v, [(0, 1, 3, 2), (2, 3, 5, 4)], m("expl")); w = o.modifiers.new("s", "SOLIDIFY"); w.thickness = .035
+    rod("sh", (-.98, .55, -.20), (1.9, .55, -.20), .06, "steel"); box("gb", (2.35, .55, .10), (1.0, .7, .8), m("rock"), bevel=.06); [box(f"gf{q}", (2.0 + q * .22, .18, .10), (.08, .06, .76), m("dark"), bevel=0) for q in range(4)]; cyl("en", (2.4, .55, .85), .30, .8, m("copper"), "X", verts=16)
+    impeller(i / n)
     for q in range(5): a = q * 1.2566 + .3; prism(f"sv{q}", [(-1.75, .55 + .1 * math.cos(a), -.2 + .1 * math.sin(a)), (-1.45, .55 + .1 * math.cos(a), -.2 + .1 * math.sin(a)), (-1.45, .55 + .48 * math.cos(a), -.2 + .48 * math.sin(a)), (-1.75, .55 + .44 * math.cos(a), -.2 + .44 * math.sin(a))], (0, .03, .03), "steel")
     [cyl(f"rv{q}", (-2.3 + q * .52, -.04, 1.85), .04, .05, m("steel"), "Y", verts=6) for q in range(11)]
     return dict(cam=((.2, -13.5, .9), (.25, 0, .02), 62), a={**{f"p{j}": Vector((x, 0, z)) for j, (x, z) in enumerate(P)}, "noz": Vector((-2.7, 0, -.2)), "inl": Vector((2.0, 0, -1.7)), "fan": Vector((-1.05, 0, .3)), "wt": Vector((0, 0, .95))})
