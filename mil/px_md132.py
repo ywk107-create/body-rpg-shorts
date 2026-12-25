@@ -118,7 +118,7 @@ ep.scenes = [(0, hero, lambda t: (194 - 24 * in_out(seg(t, 1.8, 3.0)), 330 - 20 
 
 # ---------------- 글자(고정층) ----------------
 def intro(h, t, k=0):
-    d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), "낮게 오는 작은 드론", INK, FB22, "mt"); px.text(d, (180, 150 + k), "누가 먼저 볼까?", GOLD[0], FB22, "mt")
+    d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), "낮은 드론, 누가 볼까?", INK, FB22, "mt"); px.text(d, (180, 150 + k), "답은 3차원 레이더", GOLD[0], FB22, "mt")
 def o1(h, t): intro(h, t)
 def o2(h, t):
     lines(h, t, 3.1, "국지방공레이더", "TPS-880K", GOLD[1])
