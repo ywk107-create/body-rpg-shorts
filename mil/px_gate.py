@@ -17,3 +17,22 @@ def wait(kind, n):
             except OSError: f.close()
         if not said: print(f"차례 기다리는 중({kind}, 동시에 {n}개까지)", flush=True); said = True
         time.sleep(1)
+def _cpu(pid):
+    """그 프로세스가 쓴 CPU 초(없으면 0)"""
+    k = ctypes.windll.kernel32; k.OpenProcess.restype = ctypes.c_void_p; h = k.OpenProcess(0x1000, False, pid)
+    if not h: return 0.0
+    t = [ctypes.c_ulonglong() for _ in range(4)]; ok = k.GetProcessTimes(ctypes.c_void_p(h), *[ctypes.byref(x) for x in t]); k.CloseHandle(ctypes.c_void_p(h)); return (t[2].value + t[3].value) / 1e7 if ok else 0.0
+def watch(mins=3, every=20):
+    """멈춘 렌더 감시: 일꾼까지 합쳐 mins분 동안 CPU를 거의 안 쓰면 스스로 실패로 끝낸다(일꾼이 죽어 차례를 영원히 붙잡던 문제, 2026-12-25)"""
+    import threading, multiprocessing as mp
+    if os.name != "nt" or os.environ.get("MIL_GATE") == "0": return
+    def run():
+        old, idle = -9.0, 0.0
+        while True:
+            time.sleep(every); ch = mp.active_children(); now = time.process_time() + sum(_cpu(c.pid) for c in ch)
+            idle = idle + every if ch and abs(now - old) < .5 else 0.0; old = now
+            if idle >= mins * 60:
+                print("멈춘 렌더라 끝냅니다(일꾼이 죽음, 대개 메모리 부족). 코드 문제가 아니니 같은 명령을 다시 돌리면 됩니다", flush=True)
+                for c in ch: c.kill()
+                os._exit(3)
+    threading.Thread(target=run, daemon=True).start()
