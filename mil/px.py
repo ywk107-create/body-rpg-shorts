@@ -435,6 +435,7 @@ def precheck(frame, T, out_dir, sfx, bgm):
 def render_video(frame, T, out_dir, name, sfx, silent, bgm="battle", fps=30, only=None):
     """frame(t)→1080x1920 그림. mp4 + contact.png(0·2·5·10·20초·마지막). only=[초...]면 contact만 빠르게"""
     _os.makedirs(out_dir, exist_ok=True); picks = (0, 2, 5, 10, 20, T - 1 / fps); shots = []; early = None
+    if only is not None: import px_gate; px_gate.low(); px_gate.wait("preview", 1)                       # 미리보기는 하나씩, 최종 렌더에 CPU 양보
     try: precheck(frame, T, out_dir, sfx, bgm)
     except RuntimeError as e:
         if only is None: raise
