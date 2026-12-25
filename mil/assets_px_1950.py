@@ -5,6 +5,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from assets_px_land import *
 import assets_px_fast as F
+from assets_px_doll import arm
 from assets_px_fast import box as fbox, cyl as fcyl, ball as fball, torus as ftorus, rod as frod
 NM = [0]
 def nm(s): NM[0] += 1; return f"{s}{NM[0]}"
@@ -67,7 +68,7 @@ def march(tag, path, n, gap, cyc=8, st=.33, wear=(GI, COAT), gear=(("pack", "bel
     adv = 2 * st / .6 * i / cyc
     for q in range(n):
         for w in range(rows):
-            j = q * rows + w; f = (i + j * 3 + ph0) % cyc; v = j % 3; s = q * gap + adv; x, y, z, a = path(s, (w - (rows - 1) / 2) * 1.3 + (math.sin(j * 2.4) * wob)); cached((tag, v, f, j // 24), T3(x, y, z) @ E(0, 0, a), lambda: person(nm(tag), walk(f / cyc, st, .10, 5, 0, .15, load, True), wear[v % len(wear)], gear[v], res=res))
+            j = q * rows + w; f = (i + j * 3 + ph0) % cyc; v = j % 3; s = q * gap + adv; x, y, z, a = path(s, (w - (rows - 1) / 2) * 1.3 + (math.sin(j * 2.4) * wob)); cached((tag, v, f, j // 12), T3(x, y, z) @ E(0, 0, a), lambda: person(nm(tag), walk(f / cyc, st, .10, 5, 0, .15, load, True), wear[v % len(wear)], gear[v], res=res))
 def cross(t=1.0): return None
 SM = Vector_ = None
 def rivh(x, y):

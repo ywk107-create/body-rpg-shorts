@@ -106,6 +106,13 @@ def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
     W = lambda v: S_ @ V(v); fr3 = lambda A: Matrix.Translation(S_ @ A.translation) @ (S_.to_3x3().normalized() @ A.to_3x3()).to_4x4(); grip = [ha[i] + (ha[i] - elb[i]).normalized() * .035 for i in (0, 1)]
     return dict(obj=new, hl=W(grip[0]), hr=W(grip[1]), head=W(hc_), top=W(Mh @ V((0, 0, .25))), chest=W(Mb @ V((0, 0, .12))), shoL=W(sho[0]), shoR=W(sho[1]), pel=W(pz), kneL=W(kne[0]), kneR=W(kne[1]), hipL=W(hip[0]), hipR=W(hip[1]), Mc=fr3(Mb), Mh=fr3(Mh), elbL=W(elb[0]), elbR=W(elb[1]), ankL=W(ank[0]), ankR=W(ank[1]), U=U)
 
+def arm(q, how="aim", name="rf", up=.03, tilt=0.0, k=1.0):
+    """q(person 반환값)의 손·등에 소총을 붙인다. aim=오른손→왼손 방향으로 겨눔·앞에 들기 / up=오른손에 쥐고 총구를 위로 / back=등에 멤(배낭이 없을 때)"""
+    if how == "aim": A_ = (q["hl"] - q["hr"]).to_track_quat("X", "Z").to_matrix().to_4x4(); A_.translation = q["hr"] + V((0, 0, up))
+    elif how == "up": A_ = q["Mc"].to_3x3().to_4x4() @ E(0, -90 + tilt, 0); A_.translation = q["hr"]
+    else: A_ = q["Mc"] @ T3(-.24, 0, .10) @ E(38, 0, 0) @ E(0, -90, 0)
+    return Q.rifle(A_ @ Matrix.Scale(k, 4), name)
+
 def s_test():
     """자세 확인용: 걷기·총 들기·손 흔들기 / 앉기·엎드려쏴·뒷모습"""
     from assets_px_people import S, person, walk, pose, rifle
