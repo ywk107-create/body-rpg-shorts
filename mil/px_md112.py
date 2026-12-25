@@ -59,11 +59,16 @@ def ice(t):
     im = L.light_splash(im, m, 236, 270, 60, CREAM[2], CREAM[2], .25 + .2 * math.sin(ts * 5))
     return L.dust(im, t * 5, 46, 31, 60, 600, -14, (CREAM[2], Q[3], CREAM[1]))
 
+def ppl(n, **k):
+    """사람이 든 3D 층만 캐릭터 색표(px_ppl)를 잠깐 더해 읽는다(다른 장면 색은 그대로)"""
+    import px_ppl; o = (dict(L.MATC), dict(L.RAMP)); px_ppl.setup()
+    try: return ep.spr(n, **k)
+    finally: L.MATC.clear(); L.MATC.update(o[0]); L.RAMP.clear(); L.RAMP.update(o[1])
 # ---------------- D) 입김 (13.4~17초) ----------------
 HZW = A("wood")["hz"][1] + 1; MO = A("man3")["mouth"]
 def breath(t):
-    ts = step(t, 12); im = sky(HZW, 5).copy(); im = L.ridge(im, HZW, 64, 5, (K[1], K[2], K[3])); im = ep.over(im, "wood", -4 * (t - 13.4), 0); c = (t - 13.5) % 1.75; op = clamp(min(c / .15, (1.15 - c) / .2)); mx, my = MO[0] - 38, MO[1] + 8 + 2 * math.sin(t * 1.8)
-    im = L.dust(im, t, 60, 5, 60, 620, -20, (CREAM[2], C3["snow"][1])); im = ep.over(im, f"man{int(round(op * 5))}", -38, 8 + 2 * math.sin(t * 1.8), grime=.05)
+    ts = step(t, 12); im = sky(HZW, 5).copy(); im = L.ridge(im, HZW, 64, 5, (K[1], K[2], K[3])); im = ep.over(im, "wood", -3 * (t - 13.4), 0); c = (t - 13.5) % 1.75; op = clamp(min(c / .15, (1.15 - c) / .2)); mx, my = MO[0] - 14, MO[1] + 8 + 2 * math.sin(t * 1.8)
+    im = L.dust(im, t, 60, 5, 60, 620, -20, (CREAM[2], C3["snow"][1])); ppl(f"man{int(round(op * 5))}", grime=.05); im = ep.over(im, f"man{int(round(op * 5))}", -14, 8 + 2 * math.sin(t * 1.8), grime=.05)
     for b in range(3):
         a = c + b * 1.75
         if t - a < 13.3 or a > 4: continue
@@ -103,7 +108,7 @@ def hill(t):
 ep.scenes = [(0, jet, lambda t: (117 + 63 * (1 - in_cubic(seg(t, 4.5, 5.2))), 325, 1.14 - .14 * out_cubic(seg(t, 0, 1.2)) + .06 * in_out(seg(t, 1.4, 4.5)) + 2.6 * in_cubic(seg(t, 4.5, 5.2))), None),
     (5.2, eng, lambda t: (180 - 60 * in_cubic(seg(t, 9.9, 10.6)), 320, 1.7 - .7 * out_cubic(seg(t, 5.2, 6.1)) + .05 * seg(t, 6.1, 9.9) + 3.0 * in_cubic(seg(t, 9.9, 10.6))), None),
     (10.6, ice, lambda t: (180, 330, 1.5 - .5 * out_cubic(seg(t, 10.6, 11.4)) + .08 * seg(t, 11.4, 13.4)), None),
-    (13.4, breath, lambda t: (205, 325, 1.2 - .2 * out_cubic(seg(t, 13.4, 14.2)) + .10 * in_out(seg(t, 14.2, 17))), None),
+    (13.4, breath, lambda t: (184, 325, 1.2 - .14 * out_cubic(seg(t, 13.4, 14.2)) + .07 * in_out(seg(t, 14.2, 17))), None),
     (17.0, compare, lambda t: (180, 340, 1.12 - .12 * out_cubic(seg(t, 17, 17.8)) + .04 * seg(t, 17.8, 25)), None),
     (25.0, hill, lambda t: (190, 330, 1.12 - .12 * out_cubic(seg(t, 25, 26)) + .05 * seg(t, 26, 29.6)), None),
     (29.6, jet, lambda t: (180, 325, 1.25 - .25 * out_cubic(seg(t, 29.6, 30.6)) + .14 * in_out(seg(t, 31, 34))), None)]

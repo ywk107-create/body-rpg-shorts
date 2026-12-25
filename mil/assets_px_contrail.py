@@ -1,6 +1,7 @@
 """MD112 비행운 3D: 특정 기종이 아닌 쌍발 여객기(개략)·엔진 단면·그을음에 자라는 얼음 결정·입김 부는 사람(겨울 들판).
 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_contrail.py <샷,…> out/px3_md112   (jet0~3 앞 3/4, top0~1 아래에서 본 작은 비행기, eng, ice00~29, icf0~5, man0~5, hill)"""
 from assets_px_lib import *
+import assets_px_people as PL
 
 def liner():
     r = empty("jet", (0, 0, 0)); rad = lambda x: 1.0 * (max(0, (10.3 - x) / 3.6) ** .52 if x > 6.7 else 1 if x > -4 else 1 - ((-4 - x) / 7) ** 1.35 * .86)
@@ -63,22 +64,9 @@ def s_ice(i, n=30, far=False):
     r.rotation_euler = (R(20 + i * 2.4), R(i * 3.0), R(i * 4.2)); upd(); return dict(cam=((0, -9, .6), (0, 0, 0), 40 if not far else 11), a=dict(c=Vector((0, 0, 0))))
 def s_icf(i): return s_ice([4, 9, 16, 22, 26, 29][i], far=True)
 
-def man(open_=0.0):
-    """방한모·목도리·누비 점퍼 입은 옆모습(오른쪽 봄)"""
-    r = empty("man", (0, 0, 0))
-    blob("face", [((0, 0, 0), .100, (1.05, .80, 1.18)), ((.045, 0, -.055), .070, (1, .82, 1)), ((.085, 0, -.105), .030, (1, 1, .85)), ((.095, 0, .045), .028, (.9, 1.9, .7)), ((.113, 0, .012), .0165, (1, .9, 1.5)), ((.128, 0, -.012), .0175, (1.05, 1, .85)), ((.105, .0, -.045 + .004 * open_), .0165, (1, 1.6, .55)), ((.100, .0, -.068 - .012 * open_), .0165, (1, 1.5, .6)), ((.055, -.055, -.02), .034, (1, .8, 1)), ((-.03, 0, -.13), .062, (1, 1, 1.4))], "skin", r, vox=.006, smooth=4)
-    ball("eye", (.088, -.036, .020), .0085, "burnt", r, (1.5, 1, .8)); rod("brow", (.074, -.050, .043), (.106, -.030, .046), .0055, "burnt", r); ball("mouth", (.112, -.006, -.057 - .004 * open_), .0125, "burnt", r, (.9, 1.5, .35 + .5 * open_)); ball("cheek", (.066, -.066, -.030), .016, "copper", r, (1, .35, .8))
-    for k in range(9): a = k / 8; torus(f"kn{k}", (-.012 - .010 * a, 0, .060 + .100 * a), .108 * math.sqrt(max(.03, 1 - (a * .93) ** 2)), .0105, "navy" if k not in (3, 4) else "secb", r, (0, R(-6), 0), (1.03, .86, 1))
-    torus("cuff", (-.010, 0, .052), .111, .020, "navy", r, (0, R(-6), 0), (1.02, .86, 1.1)); ball("pom", (-.032, 0, .182), .034, "white", r); blob("flap", [((-.022, -.080, .015), .042, (.8, .35, 1.1)), ((-.018, -.080, -.045), .032, (.75, .35, 1.1))], "navy", r, vox=.006)
-    for k, (z, w, x) in enumerate(((-.165, .100, -.015), (-.195, .118, -.012), (-.228, .130, -.015))): torus(f"sc{k}", (x, 0, z), w, .028, "red" if k != 1 else "white", r, (R(4 * (k - 1)), R(8 - 5 * k), 0), (1, .86, 1))
-    prism("sce", [(.07, -.115, -.23), (.13, -.100, -.23), (.17, -.13, -.47), (.10, -.145, -.48)], (0, -.022, 0), "red", r)
-    for k in range(4): rod(f"fr{k}", (.108 + k * .018, -.15, -.475), (.106 + k * .020, -.152, -.515), .006, "red", r)
-    for k in range(6): torus(f"ja{k}", (-.045 + .004 * k, 0, -.29 - k * .085), .105 + .012 * min(k, 3), .050, "brick", r, (0, 0, 0), (1.05, 1.35, 1.0))
-    blob("core", [((-.045, 0, -.32 - k * .1), .115 + .006 * k, (1.05, 1.35, .9)) for k in range(5)], "brick", r, vox=.02)
-    for k in range(7): u = k / 6; torus(f"ar{k}", (-.055 + .13 * u * u, -.205 - .010 * u, -.29 - .066 * k), .046 - .006 * u, .029, "brick", r, (0, R(-24 * u), 0), (1.15, 1.0, 1.0))
-    for k in range(5): box(f"zip{k}", (.168 + k * .004, -.02, -.34 - k * .085), (.012, .012, .05), m("steel"), r, bevel=0)
-    ball("glove", (.085, -.215, -.735), .052, "dark", r, (1.1, .8, 1.2)); torus("cuffg", (.078, -.215, -.70), .040, .016, "white", r, (0, R(-24), 0)); return r
-def s_man(o): r = man(o); r.rotation_euler = (0, R(-3 - 4 * o), R(-14)); upd(); return dict(cam=((.10, -2.6, .02), (.13, 0, -.055), 50), a=dict(mouth=r.matrix_world @ Vector((.128, -.02, -.055))))
+def s_man(o):
+    """털모자·목도리·두꺼운 점퍼를 입은 캐릭터가 입김을 분다(o=0~1: 고개를 들며 내쉼)"""
+    q = PL.person("man", PL.pose(chest=(-1 - 3 * o, 0, 0), head=(5 - 11 * o, 0, 0), hl=(.16, .26, 1.0), hr=(.16, -.26, 1.0)), dict(hat="beanie", hatc="denim", top="mustard", bot="denim", boot="boot", hand="glove", scarf="red", cargo=False, size=.82), ("scarf",), PL.T3(-.06, 0, -1.03) @ PL.E(0, 0, -34), res=.009, puff=.2); mo = q["Mh"] @ Vector((.235, 0, -.13)); return dict(cam=((.10, -2.6, .02), (.13, 0, -.055), 50), a=dict(mouth=mo, top=q["top"]))
 
 def pine(x, y, h, seed, z=0.0):
     rn = random.Random(seed); cyl(f"tk{seed}", (x, y, z + h * .1), h * .03, h * .25, m("dark"), verts=6)
