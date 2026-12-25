@@ -81,8 +81,10 @@ def scene_e(t):
     return L.dust(im, t, 26, 5, 380, 600)
 def scene_f(t):
     a = (t - F0) / 1.6; rc = 13 * math.sin(min(1, max(0, a) * 1.6) * 3.14) + 2 * math.sin(t * 9); im = world(t, "muz", None, -rc, 30); x, y = anc("muz")["muz"]; x -= rc; y += 30; p = .72 + .28 * math.sin(t * 17) * .4; g = clamp(a * 6 + .3); k = 1 - .35 * seg(t, 21.2, C1)
+    lit = np.roll(np.roll(np.asarray(PP.seq(D, "muz", None, int(anc("muz")["hz"][1])))[..., 3] > 0, 30, 0), -int(round(rc)), 1)          # 총열·땅에만 닿는 빛
+    im = L.light_splash(im, lit, x + 26 * g, y + 6, 118 + 10 * p, K[4], K[5], .62 * k * min(1, g))                                    # 불꽃 가운데서 둥글게, 끝으로 갈수록 성기게(연기·불꽃보다 먼저)
     im = L.smoke(im, [(x + 30 + 30 * j + 8 * math.sin(t * 2 + j), y - j * 3 - 6 * math.sin(t + j * 2), 20 + 13 * j) for j in range(6)], 6, (K[1], K[2], K[3], K[4]), .95, 13, t=t * 3)
-    im = L.fire(im, [(x + 42 * g, y, 52 * g * p, 19 * g, 0), (x + 18, y - 26 * g, 30 * g * p, 9 * g, -58), (x + 18, y + 26 * g, 30 * g * p, 9 * g, 58), (x + 84 * g, y, 40 * g, 30 * g * p, 0)], 3, 11, t=t * 2, heat=k); im = L.streaks(im, x + 20, y, 0, 26, 26, 30, 190, 3 + int(t * 15), (K[5], CREAM[2])); im = L.light_splash(im, (XS < x) & (((XS - x) / 84) ** 2 + ((YS - y) / 46) ** 2 < 1) & (np.asarray(PP.seq(D, "muz", None, int(anc("muz")["hz"][1])))[..., 3] > 0), x - 4, y, 90, K[4], K[5], .6 * k)
+    im = L.fire(im, [(x + 42 * g, y, 52 * g * p, 19 * g, 0), (x + 18, y - 26 * g, 30 * g * p, 9 * g, -58), (x + 18, y + 26 * g, 30 * g * p, 9 * g, 58), (x + 84 * g, y, 40 * g, 30 * g * p, 0)], 3, 11, t=t * 2, heat=k); im = L.streaks(im, x + 20, y, 0, 26, 26, 30, 190, 3 + int(t * 15), (K[5], CREAM[2]))
     arrow(im, x - 30, y + 76, 70 * out_back(seg(t, F0 + .5, F0 + .9)), -1, ((92, 24, 22), L.RED, (232, 112, 78))) if t > F0 + .55 else None
     return L.dust(im, t, 26, 5, 380, 600)
 C1 = G0
