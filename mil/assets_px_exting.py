@@ -2,6 +2,7 @@
 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_exting.py <샷> out/px3_md95 [장 번호,…]"""
 from assets_px_land import *
 from assets_px_hotpack import _wrap, ball_
+from assets_px_doll import reach
 S.M.update(gr=(.10, .55, .12), teal2=(.24, .46, .44))                    # px_eset.EX와 같은 값
 MAN = dict(top="uni", bot="uni2", hat="cap", hatc="uni2", hand="skin")
 def turn(nm, M, prof, c, n=28):
@@ -75,7 +76,7 @@ def s_carry():
     """소화기를 들고 복도를 걸어 불난 휴지통 쪽으로(42장)"""
     corridor(-3.2, 9.5); bx("wtop", T3(3.15, 1.1, 3.4), (6.35, .10, .40), "wall", 0); [bx(f"fx{k}", T3(3.15, .9 - k * .30, -.02), (6.35, .148, .02), "wood", .004) for k in range(9, 15)]; bin_(T3(4.15, .25, 0)); bx("chr", T3(5.1, .55, .45), (.22, .22, .02), "wood", .005); [rod(f"cl{k}", (5.1 + .19 * (1 if k % 2 else -1), .55 + .19 * (1 if k > 1 else -1), 0), (5.1 + .19 * (1 if k % 2 else -1), .55 + .19 * (1 if k > 1 else -1), .45), .014, "steel") for k in range(4)]; bx("cb", T3(5.30, .55, .78), (.015, .22, .14), "wood", .005)
     def b(f, i):
-        ph = i / 13 + .1; x = .2 + i / 13 * 1.24; k = walk(ph, .37, lean=7, arm=.26); k["hr"] = (.05, -.30, .80 + .012 * math.sin(ph * 12.56)); k["gr"] = (.15, 0, -1); k["er"] = (-1, -.2, -.1); k["grip"] = (.4, .85); q = person("s", k, MAN, ("belt",), M=T3(x, -.10, 0), res=.0105); g = q["hr"]; ext(T3(g.x, g.y - .07, g.z - .515) @ E(3 * math.sin(ph * 12.56), 5 * math.sin(ph * 6.28), 0) @ E(0, 0, 0), "ex", 0); u = i / 42
+        ph = i / 8 + .1; x = .2 + i / 8 * .72; k = walk(ph, .45, lean=9, arm=.30); k["hr"] = (.12, -.42, 1.17 + .012 * math.sin(ph * 12.56)); k["er"] = (-.6, -1, -.3); q = person("s", k, MAN, ("belt",), M=T3(x, -.10, 0), res=.0105); g = q["hr"]; ext(T3(g.x, g.y - .07, g.z - .515) @ E(3 * math.sin(ph * 12.56), 5 * math.sin(ph * 6.28), 0) @ E(0, 0, 0), "ex", 0); u = i / 42
         cx = x + .30 - .05 * u; return dict(cam=((cx + .25, -4.95, 1.15), (cx, 0, 1.03), 44), a=dict(fire=V((4.15, .25, .42)), ex=V((g.x, g.y - .1, g.z - .3)), hz=V((0, 90000, 1.15))))
     return dict(cam=((.6, -4.95, 1.15), (.5, 0, 1.03), 44), n=42, anim=_wrap(b, 42), sun=(1, -1.2, .8))
 def s_bin():
@@ -87,14 +88,13 @@ def s_pin():
     """안전핀 뽑기: 왼손은 손잡이 아래, 오른손이 고리를 당긴다(40장)"""
     corridor(-3, 6, 1.6, (-1.25, 3.4), (1.05,))
     def b(f, i):
-        u = ease((i - 12) / 12); M = T3(-.03, -.12, .66) @ E(0, 0, -122); pn = .97 * u + .02 * math.sin(i * 1.4) * (6 < i < 14); q = ext(M, "ex", 0, pn)
+        u = ease((i - 12) / 12); M = T3(-.03, -.14, .17) @ E(0, 0, -122) @ Matrix.Scale(1.4, 4); pn = .97 * u + .02 * math.sin(i * 1.4) * (6 < i < 14); q = ext(M, "ex", 0, pn)
         return _pin_body(M, q, i, u)
     return dict(cam=((.42, -1.12, 1.36), (.0, 0, 1.06), 50), n=40, anim=_wrap(b, 40), sun=(1, -1.1, .75))
 def _pin_body(M, q, i, u):
-    gp, pn = q["grip"], q["pin"]; W_ = T3(-.02, .30, 0) @ E(0, 0, -90); inv = W_.inverted()                        # 사람 앞(+X)이 화면 쪽(-Y)
-    hl = inv @ (gp + V((.080, .030, -.040))); hr = inv @ (pn + V((-.115, .020, .020)))
-    k = pose(chest=(8, 0, 0), head=(20, 0, -6), hl=hl, hr=hr, el=(-.2, 1, -.8), er=(-.2, -1, -.6), gl=(inv.to_3x3() @ V((-1, -.15, .30))), gr=(inv.to_3x3() @ V((1, -.12, -.12))), pl=(inv.to_3x3() @ V((.1, -.5, -.8))), pr=(inv.to_3x3() @ V((-.1, .3, .9))), grip=(.75, .70)); person("s", k, MAN, ("belt",), M=W_, res=.0085)
-    s = i / 40; return dict(cam=((.30 - .10 * s, -1.05, 1.50 - .02 * s), (-.05, 0, 1.17), 48), a=dict(pin=pn, grip=gp, hz=V((0, 90000, 1.5))))
+    gp, pn = q["grip"], q["pin"]; W_ = T3(-.02, .22, 0) @ E(0, 0, -90); inv = W_.inverted()                        # 사람 앞(+X)이 화면 쪽(-Y)
+    k = reach(pose(chest=(6, 0, 0), head=(12, 0, -6), el=(-.2, 1, -.8), er=(-.2, -1, -.6), gl=(inv.to_3x3() @ V((-1, -.15, .30))), gr=(inv.to_3x3() @ V((1, -.12, -.12))), pl=(inv.to_3x3() @ V((.1, -.5, -.8))), pr=(inv.to_3x3() @ V((-.1, .3, .9))), grip=(.75, .70)), W_, gp + V((.075, .02, -.050)), pn + V((-.095, .015, .010))); person("s", k, MAN, ("belt",), M=W_, res=.0085)
+    s = i / 40; return dict(cam=((.30 - .10 * s, -1.75, 1.26 - .02 * s), (-.03, 0, 1.02), 42), a=dict(pin=pn, grip=gp, hz=V((0, 90000, 1.26))))
 def yard():
     ground(lambda X, Y: (fb(X * .5, Y * .5, 4) - .5) * .22 + (fb(X * 3, Y * 3, 7, 2) - .5) * .05, (-30, 30), (-6, 80), (lambda X, Y: np.where(fb(X * .7, Y * .7, 9) + .10 * np.clip(Y - 2.4, -1, 4) > .60, 1, 0), ["soil", "uni2"]), 300, 260); rn = random.Random(4)
     tufts("tf", [(x, y, 0) for x, y in ((rn.uniform(-6, 8), rn.choice((rn.uniform(1.6, 6), rn.uniform(-2.6, -1.5)))) for _ in range(210))], .22, "grass", 7, 3, (.9, 0)); [stone(rn.uniform(-3, 5), rn.uniform(-2.2, 3), 0, rn.uniform(.04, .10), 60 + k) for k in range(18)]
@@ -108,7 +108,7 @@ def s_aim():
     yard()
     def b(f, i):
         sw = 0 if i < 24 else math.sin(6.2832 * (i - 24) / 24); s2 = math.sin(6.2832 * i / 24); d = V((1, -.05 + .30 * sw, -.16)).normalized(); W_ = T3(-.60, 0, 0)
-        hr = V((.44, -.12 + .12 * sw, 1.02)); k = pose(pel=(.02, .008 * s2, .90), hip=(6, 0, 4 + 6 * sw), chest=(9, 0, 6 * sw), head=(3, 0, -4), hl=(.20, .24, .86), hr=hr, el=(-.7, .8, -.2), er=(-.6, -1, -.3), gl=(1, 0, -.1), gr=tuple(d), pl=(0, .1, 1), pr=(0, -1, .1), grip=(.8, .8), fl=(.22, .13, .09), fr=(-.20, -.14, .09), tr=(10, 16)); q = person("s", k, MAN, ("belt",), M=W_, res=.0105, wind=2.2 * math.sin(6.2832 * f * 2))
+        hr = V((-.08, -.16 + .10 * sw, .84)); k = reach(pose(pel=(.02, .008 * s2, .90), hip=(6, 0, 4 + 6 * sw), chest=(9, 0, 6 * sw), head=(3, 0, -4), el=(-.7, .8, -.2), er=(-.6, -1, -.3), gl=(1, 0, -.1), gr=tuple(d), pl=(0, .1, 1), pr=(0, -1, .1), grip=(.8, .8), fl=(.22, .13, .09), fr=(-.20, -.14, .09), tr=(10, 16)), W_, V((-.20, .10, .60)), hr); q = person("s", k, MAN, ("belt",), M=W_, res=.0105, wind=2.2 * math.sin(6.2832 * f * 2))
         h = q["hr"]; g = q["hl"]; e = ext(T3(g.x + .02, g.y - .07, g.z - .505) @ E(0, 0, 0), "ex", 0, 1.0, 0 if i < 24 else 1, (h - d * .05, h + d * .16)); t = e["tip"]
         return dict(a=dict(tip=t, to=V((1.05, .1 + .45 * sw, .50)), fire=V((1.05, .1, .58)), hz=V((0, 90000, 1.25)), ex=e["mid"]))
     return dict(cam=((.80, -4.9, 1.30), (.25, 0, .98), 44), n=48, anim=_wrap(b, 48), sun=(1, -.8, .62))

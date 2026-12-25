@@ -9,15 +9,16 @@ from PIL import Image, ImageDraw
 import px, px_ppl as PP, px_eset as G
 from px_kit3 import Ep, pop, tag
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, chip, seg, in_out, out_cubic, clamp
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, S = L.K, L.E, L.S; px.SAFE = True
 D, T = "out/px3_md95", 36.0
 ep = Ep("MD95", T, D, 48)
 GA, ST, S1, S2, S3, S4, OI, BO, LI, QU = 3.0, 6.4, 9.0, 12.2, 15.4, 18.8, 22.4, 25.4, 29.0, 32.4
 N = dict(hall=24, gauge=44, carry=42, bin=24, pin=40, aim=48, pan=24, boom=44)
 LAMP = dict(hall=(190, 350, 250, 330), gauge=(200, 330, 260, 360), carry=(200, 330, 260, 330), bin=(190, 370, 260, 300), pin=(180, 370, 250, 330), aim=(200, 380, 300, 250), pan=(190, 360, 250, 300), boom=(190, 350, 250, 330))
-def kw(n, i): return dict(lamp=LAMP[n], hz=int(clamp(G.anc(D, n, i)["hz"][1], -400, 600)) if n != "gauge" else 60)
+def kw(n, i): return dict(hz=int(clamp(G.anc(D, n, i)["hz"][1], -400, 600)) if n != "gauge" else 60)
 def lay(n, i): i = int(clamp(i, 0, N[n] - 1)); return G.lay(D, n, i, **kw(n, i))
-def sky(hz, t): return L.ridge(L.night_sky(clamp(hz, 60, 600), 3, t * 5, (318, 60, 12), 80, t), clamp(hz, 60, 600), 46, 5, (K[0], K[1], (52, 60, 82)), trees=0)
+def sky(hz, t): return L.ridge(L.sky(int(clamp(hz, 60, 600)), 3, drift=int(t * 5)), clamp(hz, 60, 600), 46, 5, (K[0], K[1], K[2]), trees=0)
 def shot(n, i, t, hz=None): i = int(clamp(i, 0, N[n] - 1)); im = sky(hz or G.anc(D, n, i)["hz"][1], t).copy(); q = lay(n, i); im.paste(q, (0, 0), q); return im
 def an(n, i, k): return G.anc(D, n, int(clamp(i, 0, N[n] - 1)))[k][:2]
 def motes(im, t, n=18): return L.dust(im, t, n, 4, 100, 520, -9, (CREAM[1], S[1], K[4]))
@@ -25,7 +26,7 @@ def blaze(im, t, x, y, s, k=1.0, seed=1):
     """불: 일렁이는 불덩이 + 연기 + 둘레에 번지는 빛"""
     if k <= .02: return im
     im = L.smoke(im, [(x + 7 * j + 5 * math.sin(t * 2 + j), y - s * (1.3 + .55 * j) - (t * 26 + j * 9) % 18, s * (.34 + .13 * j)) for j in range(5)], 3, (K[0], K[1], K[2], (92, 88, 92)), .85, 15, t)
-    im = L.light_splash(im, np.ones((H, W), bool), x, y - s * .4, s * 3.0, (226, 132, 58), (250, 196, 104), .62 * k * (1 + .1 * math.sin(t * 13)))
+    im = L.light_splash(im, np.ones((H, W), bool), x, y - s * .4, s * 3.0, (226, 132, 58), (250, 196, 104), .24 * k * (1 + .1 * math.sin(t * 13)))
     return L.fire(im, [(x + s * .10 * math.sin(t * 9), y - s * .38, s * .52, s * .62, 0), (x - s * .28, y - s * .20, s * .30, s * .42, -8), (x + s * .30, y - s * .22, s * .28, s * .46, 8), (x + s * .06 * math.sin(t * 7), y - s * 1.0, s * .24, s * .48 * (1 + .15 * math.sin(t * 11)), 0)], seed, 13 * s / 60 + 5, t=t, heat=k)
 def s_hall(t): return motes(shot("hall", int(t * 12) % 24, t), t)
 def s_gauge(t): return motes(shot("gauge", (t - GA) * 12, t), t)
