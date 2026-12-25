@@ -6,13 +6,21 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
+_oc = L.ocean
+def _day_sea(im, hz, *a, **k):
+    """낮 바다: 노을색 반짝임을 하얀 물비늘로"""
+    q = np.array(_oc(im, hz, *a, **k)); s = q[max(0, int(hz)):]
+    for c, n in ((K[3], L.Q[2]), (K[4], L.Q[3]), (K[5], CREAM[1])): s[(s == c).all(-1)] = n
+    return Image.fromarray(q)
+L.ocean = _day_sea; CL = tuple(px_tone.CLOUD[i] for i in (0, 0, 1, 2))                         # 수평선 구름도 흰색
 D, T, STAMP = "out/px3_md119", 34.0, 21.4; ep = K3.Ep("MD119", T, D, 20); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc; YP, INC = (125.70, 37.665), (126.62, 37.46)
 
 def scene(n, t, seed=3, sun=322, dy=0, night=False, near=(), sw=1.0, birds=True):
     hz = A(n)["hz"][1] + 1; q, sh = split(ep, n, night)
     if night: im = L.night_sky(hz, seed, drift=t * 5, moon=(292, 236, 13), t=t)
     else: im = L.sky(hz, seed, drift=t * 5, sun=(sun, None))
-    im = L.cloud_row(im, hz - 24, t * 5, 30 + seed, 20, 6, 12, (K[0], K[1], K[2], S[1]) if night else (K[1], K[2], K[3], K[4]), 30, 720, 60); im = L.ocean(im, hz, t, sun=sun if not night else 292, swell=sw, shade=np.roll(sh, dy, 0)); im = gulls(im, t) if birds and not night else im
+    im = L.cloud_row(im, hz - 24, t * 5, 30 + seed, 20, 6, 12, (K[0], K[1], K[2], S[1]) if night else CL, 30, 720, 60); im = L.ocean(im, hz, t, sun=sun if not night else 292, swell=sw, shade=np.roll(sh, dy, 0)); im = gulls(im, t) if birds and not night else im
     im.paste(q, (0, dy), q); return im
 # ---------------- 방류 ----------------
 FRY = lru_cache(None)(lambda w, i, f=False: mini(ep, f"fa{i:03d}", w, flip=f))
@@ -48,7 +56,7 @@ def HERO(i):
 def s_fish(t):
     im = L.deep(t, 40, dx=t * 24); im = school(im, t, 34, 3, 24, 230, 560, 22, .75); im = school(im, t, 18, 8, 46, 240, 560, 38, .5); q = HERO(int(t * 9) % 8); u = out_cubic(seg(t, 5.1, 6.2)); im = stick(im, q, 163 - 260 * (1 - u) + 1.5 * math.sin(t * .9), 338 + 5 * math.sin(t * 1.4)); im = L.bubbles(im, t, 60, 560, 210, 12, 14, 5, 34); im = L.bubbles(im, t, 300, 600, 190, 12, 14, 7, 30); return school(im, t, 5, 12, 88, 520, 610, 66, .35)
 # ---------------- 파시(상상도) ----------------
-def glow(im, n, t, k=1.0):
+def glow(im, n, t, k=0):                                                                          # 밝은 톤(낮)이라 등불 빛무리는 끔
     q, mk, cls, _ = ep.spr(n, grime=.07); lm = cls == "lamp"
     if k > 0:
         from scipy.ndimage import distance_transform_edt as edt
@@ -61,10 +69,10 @@ def s_pasi(t): b = int(round(1.4 * math.sin(t * 1.5))); im = scene("pasi", t, 5,
 def s_trade(t):
     k = (t - 17.6) * 1.1 % 1.6; i = int(clamp(k if k < 1 else 1 - (k - 1) / .6) * 5); n = f"trade{i:03d}"; b = int(round(1.4 * math.sin(t * 1.5))); im = scene(n, t, 5, dy=b); im = glow(im, "trade000", t); im = L.foam(im, [(118 + q * 14, 520 + 3 * math.sin(q + t * 2), 5) for q in range(10)], t, 9, dens=.7); return L.dust(im, t, 20, 6, 200, 480, -10, (K[5], K[4]))
 def s_gone(t):
-    """배들이 하나씩 사라지고 어두워진 빈 바다"""
-    u = seg(t, 24.1, 26.0); hz = A("pasi")["hz"][1] + 1; q, sh = split(ep, "pasi", True); im = scene("pasi", t, 5, night=True, near=(), sw=.8); e = L.ocean(L.cloud_row(L.night_sky(hz, 5, drift=t * 5, moon=(292, 236, 13), t=t), hz - 24, t * 5, 35, 20, 6, 12, (K[0], K[1], K[2], S[1]), 30, 720, 60), hz, t, sun=292, swell=.8)
+    """배들이 하나씩 사라지고 텅 빈 바다"""
+    u = seg(t, 24.1, 26.0); hz = A("pasi")["hz"][1] + 1; q, sh = split(ep, "pasi"); im = scene("pasi", t, 5, near=(), sw=.8, birds=False); e = L.ocean(L.cloud_row(L.sky(hz, 5, drift=t * 5), hz - 24, t * 5, 35, 20, 6, 12, CL, 30, 720, 60), hz, t, sun=292, swell=.8)
     n = L.fbm(XS / 26, YS / 26, 9, 3); m = (u * 1.5 - .25 + (YS < 300) * .0 > n + (BT - .5) * .12); a = np.array(im); a[m] = np.asarray(e)[m]; im = Image.fromarray(a)
-    if u > .6: s = mini(ep, split(ep, "lone")[0], 78); X = 206 - (t - 24) * 9; im = stick(im, L.night(s), X, hz + 34 - s.height / 2 + 1.2 * math.sin(t * 2)); im = L.foam(im, hem((X - 38, hz + 33), (X + 40, hz + 33), t, 2.4, 0, 4), t, 4)
+    if u > .6: s = mini(ep, split(ep, "lone")[0], 78); X = 206 - (t - 24) * 9; im = stick(im, s, X, hz + 34 - s.height / 2 + 1.2 * math.sin(t * 2)); im = L.foam(im, hem((X - 38, hz + 33), (X + 40, hz + 33), t, 2.4, 0, 4), t, 4)
     return im
 # ---------------- 꽃게 ----------------
 def s_crab(t):

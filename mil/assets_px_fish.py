@@ -66,7 +66,7 @@ def hills():
     """먼 섬 언덕(개략)"""
     for i, (x, y, a, b, h) in enumerate(((-90, 210, 80, 30, 16), (-20, 260, 60, 30, 11), (95, 330, 80, 40, 14))): o = SC.rock(x, y, 1, 60 + i, 0, "grass"); o.scale = (a, b, h); o.modifiers.new("s", "SUBSURF").levels = 2
 def pourer(tilt):
-    k = pose(hip=(14, 0, 0), chest=(16, 0, 0), hl=(.56, .20, 1.02 + tilt * .10), hr=(.56, -.20, 1.02 + tilt * .10), el=(-.3, 1, -.6), er=(-.3, -1, -.6), gl=(1, 0, -.2), gr=(1, 0, -.2), fl=(.22, .13, .09), fr=(-.14, -.15, .09)); return k
+    k = pose(hip=(10, 0, 0), chest=(8, 0, 0), hl=(.56, .20, 1.02 + tilt * .10), hr=(.56, -.20, 1.02 + tilt * .10), el=(-.3, 1, -.6), er=(-.3, -1, -.6), gl=(1, 0, -.2), gr=(1, 0, -.2), fl=(.22, .13, .09), fr=(-.14, -.15, .09)); return k
 def bucket(M, par=None):
     r = empty(nm("bu"), (0, 0, 0)); o = cyl(nm("bc"), (0, 0, 0), .17, .40, m("blue"), "Z", r, verts=20, r2=.225); torus(nm("br"), (0, 0, .2), .225, .022, "cream", r); cyl(nm("bw"), (0, 0, .19), .205, .02, m("glass"), "Z", r, verts=20); r.matrix_world = M; return r
 def s_port():
@@ -77,9 +77,9 @@ def s_port():
 V3 = lambda *v: Vector(v)
 def s_pour():
     """어린 조기를 바다로 놓아주는 뱃전 가까이(양동이 기울기 8단계)"""
-    boat(T3(-1.0, 1.35, 0), 11, 3.0, ("teal", "white", "wood"), mast=4); person("p", pourer(.5), FISHER[0], M=T3(1.55, .72, .60) @ EU(0, 0, -78)); person("q", pose(hip=(8, 0, 0), chest=(6, 0, 0), hl=(.42, .16, .92), hr=(.42, -.16, .92), el=(-.3, 1, -.8), er=(-.3, -1, -.8), gl=(1, 0, 0), gr=(1, 0, 0)), FISHER[1], M=T3(.15, .75, .60) @ EU(0, 0, -60)); bucket(T3(.42, .30, 1.50)); water(); b = bucket(T3(0, 0, 0))
+    boat(T3(-1.0, 1.35, 0), 11, 3.0, ("teal", "white", "wood"), mast=4); p = person("p", pourer(.5), FISHER[0], M=T3(1.55, .72, .60) @ EU(0, 0, -78)); q = person("q", pose(hip=(8, 0, 0), chest=(6, 0, 0), hl=(.42, .16, .92), hr=(.42, -.16, .92), el=(-.3, 1, -.8), er=(-.3, -1, -.8), gl=(1, 0, 0), gr=(1, 0, 0)), FISHER[1], M=T3(.15, .75, .60) @ EU(0, 0, -60)); mid = lambda w, r, f, z=0.0: (w["hl"] + w["hr"]) / 2 + EU(0, 0, r) @ V3(f, 0, z); pb = mid(p, -78, .16, .02); bucket(Matrix.Translation(mid(q, -60, .16, .06))); water(); b = bucket(T3(0, 0, 0))
     def anim(i):
-        a = 40 + i * 9; M = T3(1.66, .10, 1.66) @ EU(a, 0, 0); b.matrix_world = M; upd(); return dict(a=dict(lip=M @ V3(0, -.21, .2), hz=V3(-2600, 5800, 1.9)))
+        a = 40 + i * 9; M = Matrix.Translation(pb) @ EU(a, 0, 12); b.matrix_world = M; upd(); return dict(a=dict(lip=M @ V3(0, -.21, .2), hz=V3(-2600, 5800, 1.9)))
     return dict(cam=((3.6, -5.6, 1.75), (.70, .5, 1.42), 32), n=8, anim=anim)
 def s_fa():
     """헤엄치는 어린 조기 옆모습 8단계"""
@@ -100,11 +100,12 @@ def s_pasi():
     return dict(cam=((3.0, -13.5, 4.6), (-.3, 6, 2.3), 26), a=dict(hz=V3(-3000, 13500 * 1, 4.6), l0=V3(-1.4, 0, 0)))
 def s_trade():
     """뱃전 너머로 조기 광주리를 건넨다"""
-    water(); hills(); boat(T3(-2.9, .6, 0) @ EU(0, 0, 78), 9, 2.8, old=True, house=False, mast=4.4, lamps=3, flags=4); boat(T3(2.05, 1.2, 0) @ EU(0, 0, 96), 9, 2.8, old=True, house=False, mast=4.8, lamps=3, flags=0, sail=True); boat(T3(-9, 14, 0) @ EU(0, 0, 10), 8.5, 2.6, old=True, house=False, mast=4.6, lamps=2, flags=3); boat(T3(6, 17, 0) @ EU(0, 0, 175), 8.5, 2.6, old=True, house=False, mast=4.6, lamps=2, sail=True)
+    water(); hills(); boat(T3(-2.35, .6, 0) @ EU(0, 0, 78), 9, 2.8, old=True, house=False, mast=4.4, lamps=3, flags=4); boat(T3(1.62, 1.2, 0) @ EU(0, 0, 96), 9, 2.8, old=True, house=False, mast=4.8, lamps=3, flags=0, sail=True); boat(T3(-9, 14, 0) @ EU(0, 0, 10), 8.5, 2.6, old=True, house=False, mast=4.6, lamps=2, flags=3); boat(T3(6, 17, 0) @ EU(0, 0, 175), 8.5, 2.6, old=True, house=False, mast=4.6, lamps=2, sail=True)
     reach = lambda z: pose(hip=(10, 0, 0), chest=(8, 0, 0), hl=(.55, .18, z), hr=(.55, -.18, z), el=(-.2, 1, -.7), er=(-.2, -1, -.7), gl=(1, 0, .2), gr=(1, 0, .2), fl=(.2, .12, .09), fr=(-.15, -.12, .09))
-    person("a", reach(1.10), OLDW[0], M=T3(-1.78, -.9, .56) @ EU(0, 0, 0)); person("b", reach(1.10), OLDW[2], M=T3(1.22, -.35, .56) @ EU(0, 0, 190)); person("c", pose(hl=(.1, .25, .9), hr=(.3, -.2, 1.25)), OLDW[3], M=T3(-3.2, .9, .56) @ EU(0, 0, -40)); person("d", PP.walk(.2), OLDW[1], M=T3(2.4, 1.6, .56) @ EU(0, 0, 210))
-    basket(T3(-3.2, -1.2, .56), "wood", "fish"); basket(T3(2.2, -1.5, .56), "wood", "fish"); k = basket(T3(-.9, -.88, 1.52), "wood", "fish")
-    def anim(i): k.matrix_world = T3(-1.02 + .31 * i, -.87 + .08 * i, 1.56 + .03 * math.sin(i)); upd(); return {}
+    a_ = person("a", reach(1.10), OLDW[0], M=T3(-1.28, -.9, .56) @ EU(0, 0, 0)); b_ = person("b", reach(1.10), OLDW[2], M=T3(.78, -.72, .56) @ EU(0, 0, 184)); person("c", pose(hl=(.1, .25, .9), hr=(.3, -.2, 1.25)), OLDW[3], M=T3(-2.6, .9, .56) @ EU(0, 0, -40)); person("d", PP.walk(.2), OLDW[1], M=T3(1.95, 1.6, .56) @ EU(0, 0, 210))
+    basket(T3(-2.65, -1.2, .56), "wood", "fish"); basket(T3(1.75, -1.5, .56), "wood", "fish"); k = basket(T3(-.9, -.88, 1.52), "wood", "fish")
+    pa, pb = (a_["hl"] + a_["hr"]) / 2 + V3(.24, 0, -.12), (b_["hl"] + b_["hr"]) / 2 + V3(-.24, 0, -.12)
+    def anim(i): k.matrix_world = Matrix.Translation(pa.lerp(pb, i / 5) + V3(0, 0, .05 * math.sin(i / 5 * 3.14))); upd(); return {}
     return dict(cam=((.6, -7.6, 2.5), (-.1, .8, 1.72), 32), a=dict(hz=V3(-600, 76000, 2.5), k=V3(-.3, -.9, 1.7)), n=6, anim=anim)
 def crab(M, s=1.0, c="teal", lift=0.0):
     """꽃게: 옆으로 뾰족한 등딱지 + 집게 2 + 걷는 다리 3쌍 + 헤엄 다리"""
