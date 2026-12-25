@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import px, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT
 px.SAFE = True
 FPS, T, OUT, D = 30, 34.0, "out/MD125", "out/px3_md125"
@@ -31,15 +32,22 @@ def scene_d(t):
     elif t < D1: i = int(clamp((t - D0 - .9) * 18, 0, 11))
     else: i = 36 + int(clamp((t - H0 + .2) * 18, 0, 11)) if t < H0 + 1.3 else 48 + int(clamp((t - H0 - 1.3) * 18, 0, 11))
     im = PP.seq(D, "flip", i).convert("RGB")
-    if t >= H0 - .5: im = L.night(im.convert("RGBA")).convert("RGB"); im = lampglow(im, t)
+    if t >= H0 - .5: lit = im; im = Image.fromarray((255 * (np.asarray(L.night(im.convert("RGBA")).convert("RGB")) / 255.) ** 1.75).astype(np.uint8)); im = lampglow(im, lit, t)                    # 밝은 톤이 밤을 들어 올리는 만큼 미리 어둡게
     return motes(im, t)
-def lampglow(im, t):
+def lampglow(im, lit, t):
     """밤: 책상 등불이 왼쪽 위에서 비춘다"""
-    q = np.asarray(PP.seq(D, "flip", 59).convert("RGB")); a = np.array(im); d = np.hypot((XS - 96) / 1.25, YS - 300) + 5 * math.sin(t * 2.1); m = d / 250 < .62 + (BT - .5) * .5; a[m] = q[m]; return Image.fromarray(a)
+    q = np.asarray(lit); a = np.array(im); d = np.hypot((XS - 150) / 1.3, YS - 300) + 5 * math.sin(t * 2.1); m = d / 250 < .62 + (BT - .5) * .22; a[m] = q[m]; return Image.fromarray(a)
 def scene_e(t): return motes(PP.seq(D, "dial", 75).convert("RGB"), t)
+_oc = L.ocean
+def _day_sea(im, hz, *a, **k):
+    """낮 바다: 노을색 반짝임을 하얀 물비늘로"""
+    q = np.array(_oc(im, hz, *a, **k)); s = q[max(0, int(hz)):]
+    for c, n in ((K[3], L.Q[2]), (K[4], L.Q[3]), (K[5], CREAM[1])): s[(s == c).all(-1)] = n
+    return Image.fromarray(q)
+L.ocean = _day_sea
 def scene_f(t):
     i = int(t * 8) % 12; a = anc(f"ship{i:03d}"); hz = int(a["hz"][1]) + 40; wl = a["wl"][1] + 40; s = 26 - (t - F0) * 17; im = back(hz, int(t * 6)).copy()
-    for f in ("f0", "f1"): x, y = a[f]; x += s; y += 40; im = L.smoke(im, [(x - 10 * k - 3 * math.sin(t + k), y - 6 - 7 * k - 5 * math.sin(t * .8 + k * 2), 7 + 3.2 * k) for k in range(12)], 6, (K[0], K[1], K[2], K[3]), .95, 13, t)
+    for f in ("f0", "f1"): x, y = a[f]; x += s; y += 40; im = L.smoke(im, [(x - 10 * k - 3 * math.sin(t + k), y - 6 - 7 * k - 5 * math.sin(t * .8 + k * 2), 7 + 3.2 * k) for k in range(12)], 6, (K[0], K[1], (92, 90, 98), (136, 136, 142)), .95, 13, t)
     im = L.ocean(im, hz, t, t * 26, 70, 318); im = over(im, PP.seq(D, "ship", i), s, 40); w = (YS > wl - 2 + 5 * (L.fbm((XS + t * 26) / 26, YS / 12, 4, 2) - .5) - (XS - 180) * .02) & (YS > wl - 30)
     sea = np.asarray(L.ocean(back(hz, int(t * 6)).copy(), hz, t, t * 26, 70, 318)); im = L.put(im, sea, w); bx, by = a["bow"]; sx, sy = a["stern"]
     im = L.foam(im, [(sx + s + (bx - sx) * u, wl + (sy - by) * (.5 - u) * .2 + 2, 4 + 5 * abs(u - .5)) for u in np.linspace(0, 1, 16)], t * 1.5, 5, 6); return L.dust(im, t, 26, 9, hz + 20, 620, -40, (S[1], CREAM[1], L.Q[3]))
@@ -48,7 +56,7 @@ def scene_g(t): return motes(PP.seq(D, "globe", gi(t)).convert("RGB"), t)
 
 # ---------------- 카메라 ----------------
 def scene_at(t):
-    if t < B0: return scene_a, 170, 330, 1.0 + .06 * in_out(seg(t, 0, B0)), ov_a
+    if t < B0: return scene_a, 170, 600, 1.09 + .05 * in_out(seg(t, 0, B0)), ov_a
     if t < C0: return scene_b, 180, 310, 1.30 - .30 * out_cubic(seg(t, B0, B0 + .8)) + .04 * seg(t, B0 + .8, C0), ov_b
     if t < D0: return scene_b, 180, 310, 1.04 + .05 * seg(t, C0, D0), ov_c
     if t < D1: return scene_d, 180, 320, 1.16 - .14 * out_cubic(seg(t, D0, D0 + .8)) + .03 * seg(t, D0 + .8, D1), ov_d
@@ -58,7 +66,7 @@ def scene_at(t):
     if t < G0: return scene_f, 180, 320, 1.0 + .05 * seg(t, F0, G0), ov_f
     if t < H0: x, y = anc(f"globe{gi(t):03d}")["kr"]; u = in_out(seg(t, 25.8, 27.2)); return scene_g, 180 + (x - 180) * u * .6, 320 + (y + 40 - 320) * u * .6, 1.0 + .03 * seg(t, G0, G1) + .62 * u, ov_g
     if t < I0: return scene_d, 180, 320, 1.12 - .08 * out_cubic(seg(t, H0, H0 + .8)) + .05 * seg(t, H0 + 1, I0), ov_h
-    return scene_i, 170, 330, 1.06 - .06 * in_out(seg(t, I0, T)), ov_i
+    return scene_i, 170, 600, 1.14 - .05 * in_out(seg(t, I0, T)), ov_i
 def at(t, p): _, cx, cy, z, _ = scene_at(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (p[0] - x0) * z, (p[1] - y0) * z
 
 # ---------------- 글자(고정층) ----------------
