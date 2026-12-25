@@ -1,7 +1,7 @@
 """MD114 행군 근육통 3D: 해 뜨는 산길을 내려가는 병사(trail)·오르는 병사(ridge)·앉아 쉬는 병사(sit)·늘어나는 허벅지 근육(leg)·근섬유 다발(fib)·근섬유 손상과 회복(tear). 근육은 설명용 개략.
 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_hill.py <샷> out/px3_md114 [장 번호,…]"""
 from assets_px_land import *
-SL = -.24; CYC = 14; ST = .33; STEP = 2 * ST / .6 / CYC
+SL = -.24; CYC = 11; ST = .33; STEP = 2 * ST * .482 / .6 / CYC   # .482 = 캐릭터의 짧은 다리 보폭(발이 미끄러지지 않게)
 def gz(x, y, sl=SL):
     x, y = np.asarray(x, float), np.asarray(y, float); e = np.abs(y); b = (fb(x * .8, y * .8, 3) - .5) * np.clip((e - .7) / 1.2, 0, 1) * .9 + (fb(x * 4, y * 4, 8, 2) - .5) * .05
     return sl * x + b + np.where(y > 0, -np.clip(y - 1.3, 0, 40) ** 1.25 * .55, np.clip(-y - 1.6, 0, 6) * -.18)
@@ -24,7 +24,7 @@ def squad(i, sl, who, load=.75, cyc=CYC):
         f = (i + ph) % cyc; x = i * STEP + dx; q = cached((j, f), T3(x, y, sl * x), lambda: person(f"s{j}", walk(f / cyc, ST, .13, 3, sl, .16, load, True), w, ("pack", "belt"), res=.012 if j else .0105))
         if j == 0: o = q
     return o
-WHO = [(0, 0, 0, dict(hat="cap", hatc="uni2")), (-1.75, .10, 5, dict(hat="helm", hatc="helm")), (-3.4, -.1, 10, dict(hat="cap", hatc="uni"))]
+WHO = [(0, 0, 0, dict(hat="cap", hatc="uni2")), (-1.75, .10, 4, dict(hat="helm", hatc="helm")), (-3.4, -.1, 8, dict(hat="cap", hatc="uni"))]
 def s_trail():
     n = 64; trail(-4, n * STEP + 2)
     def b(f, i): q = squad(i, SL, WHO); x = i * STEP; u = i / n; return dict(cam=((x + 2.75 - .3 * u, -4.6, SL * x + 1.05), (x - .28, 0, SL * x + .98), 42), a=dict(thigh=q["hipR"].lerp(q["kneR"], .5), head=q["head"], hz=V((x - .28, 90000, SL * x + 1.05))))
@@ -34,29 +34,29 @@ def s_ridge():
     def b(f, i): q = squad(i, sl, WHO, .8); x = i * STEP; return dict(cam=((x + .5, -5.6, sl * x + .55), (x - .55, 0, sl * x + 1.02), 41), a=dict(thigh=q["hipR"].lerp(q["kneR"], .5), hz=V((x, 90000, sl * x + .55))))
     return loop(n, b, ((.5, -5.6, .55), (-.55, 0, 1.02), 41))
 def s_sit():
-    trail(-4, 4, -.10, 9, False); stone(-.12, 0, -.02, .40, 77, "rock", (1.25, 1.1, .62))
+    trail(-4, 4, -.10, 9, False); stone(-.26, .06, -.02, .42, 77, "rock", (1.15, 1.1, .62))
     pk = person("k", pose(), None, ("pack",), M=T3(-1.05, .15, -1.02) @ E(0, 0, 25)); clear([o for o in pk["obj"] if not o.name.startswith(("k_pk", "k_mat", "k_ms"))])
     def b(f, i):
         s = math.sin(6.2832 * f); r = .035 * math.sin(6.2832 * f * 2)
-        q = person("s", pose(pel=(0, 0, .37), hip=(12, 0, 0), chest=(16 + 1.2 * s, 0, -6), head=(12 + 2 * s, 0, -10), fl=(.44, .15, .06), fr=(.40, -.15, .06), kl=(1, .2, 1), kr=(1, -.2, 1), hl=(.33, .13, .56), hr=(.20 + r, -.13, .565), el=(-.6, 1, -.2), er=(-.6, -1, .1), gl=(1, -.2, -.25), gr=(1, .2, -.25), pl=(0, 0, 1), pr=(0, 0, 1), grip=.35, tl=(0, 10), tr=(0, 10)), None, ("belt",), M=E(0, 0, -20), res=.0095); return dict(a=dict(thigh=q["hipR"].lerp(q["kneR"], .55), hz=V((0, 90000, .9))))
-    return loop(16, b, ((2.2, -3.4, .95), (-.15, 0, .82), 44))
+        q = person("s", pose(pel=(0, 0, .37), hip=(12, 0, 0), chest=(10 + 1.2 * s, 0, -6), head=(-22 + 3 * s, 0, -10), fl=(.44, .15, .06), fr=(.40, -.15, .06), kl=(1, .2, 1), kr=(1, -.2, 1), hl=(.33, .13, .56), hr=(.20 + r, -.13, .565), el=(-.6, 1, -.2), er=(-.6, -1, .1), gl=(1, -.2, -.25), gr=(1, .2, -.25), pl=(0, 0, 1), pr=(0, 0, 1), grip=.35, tl=(0, 10), tr=(0, 10)), None, ("belt",), M=E(0, 0, -20), res=.0095); return dict(a=dict(thigh=q["hipR"].lerp(q["kneR"], .55), hz=V((0, 90000, .9))))
+    return loop(16, b, ((2.2, -3.4, .95), (-.15, 0, 1.03), 37))
 def muscle(q, side="R"):
     """허벅지 앞 근육(개략 4갈래 + 힘줄): 무릎이 굽을수록 길고 가늘어진다"""
-    h, k = q["hip" + side], q["kne" + side]; an = q["ank" + side]; d = (k - h).normalized(); sh = (an - k).normalized(); f = V((1, 0, 0)); f = (f - d * f.dot(d)).normalized(); s = d.cross(f); bnd = math.degrees(d.angle(sh)); L_ = 1 + bnd / 300; th = .040 / math.sqrt(L_)
-    for j, (a, w) in enumerate(((-.9, 1.0), (-.3, 1.15), (.3, 1.15), (.9, 1.0))):
-        p = [h + d * (.03 + .34 * u) + (f * math.cos(a) + s * math.sin(a)) * (.076 + .012 * math.sin(3.14 * u)) for u in np.linspace(0, 1, 9)]
+    h, k = q["hip" + side], q["kne" + side]; an = q["ank" + side]; Ln = (k - h).length; d = (k - h).normalized(); sh = (an - k).normalized(); f = V((1, 0, 0)); f = (f - d * f.dot(d)).normalized(); s = d.cross(f); s = s if s.y * (-1 if side == "R" else 1) > 0 else -s; bnd = math.degrees(d.angle(sh)); L_ = 1 + bnd / 300; th = .052 / math.sqrt(L_)
+    for j, (a, w) in enumerate(((-.30, 1.0), (.22, 1.15), (.74, 1.15), (1.26, 1.0))):
+        p = [h + d * Ln * (.15 + .80 * u) + (f * math.cos(a) + s * math.sin(a)) * (.146 + .014 * math.sin(3.14 * u)) for u in np.linspace(0, 1, 9)]
         rr = [th * w * (math.sin(math.pi * min(1, max(0, .10 + .82 * u))) ** .7 + .10) for u in np.linspace(0, 1, 9)]
         def g(P, p=p, rr=rr):
             o = 9.
             for a_, b_, r0, r1 in zip(p, p[1:], rr, rr[1:]): o = np.minimum(o, cone(P, a_, b_, r0, r1))
             return o - .003 * np.sin(np.arctan2((P - np.array(h)) @ np.array(s), (P - np.array(h)) @ np.array(f)) * 62)
         nets(f"mus{j}", g, [min(v[i] for v in p) - .06 for i in range(3)], [max(v[i] for v in p) + .06 for i in range(3)], "muscle" if j % 2 else "muscle2", .006)
-    kc = k + (f - sh * .3).normalized() * .070; nets("ten", lambda P: np.minimum(cone(P, h + d * .36 + f * .080, kc, .024, .030), cone(P, kc, k + sh * .13 + f * .055, .028, .015)), [min(h[i], k[i], an[i]) - .15 for i in range(3)], [max(h[i], k[i], an[i]) + .15 for i in range(3)], "bone", .007); return bnd
+    kc = k + (f - sh * .3).normalized() * .128; nets("ten", lambda P: np.minimum(cone(P, h + d * Ln * .95 + f * .136, kc, .030, .036), cone(P, kc, k + sh * .11 + f * .110, .034, .018)), [min(h[i], k[i], an[i]) - .15 for i in range(3)], [max(h[i], k[i], an[i]) + .15 for i in range(3)], "bone", .007); return bnd
 def s_leg():
     n = 36; trail(-3, 4, SL, 1)
     def b(f, i):
-        p = walk((i / 22 + .92) % 1, ST, .13, 3, SL, .16, .75); x = i * STEP * 14 / 22; q = person("s", p, None, ("belt",), M=T3(x, 0, SL * x), res=.009); muscle(q); return dict(cam=((x + .75, -2.55, SL * x + .62), (x + .02, 0, SL * x + .70), 54), a=dict(thigh=q["hipR"].lerp(q["kneR"], .5) + V((.08, 0, 0)), knee=q["kneR"], hz=V((x, 90000, SL * x + .62))))
-    return loop(n, b, ((.75, -2.55, .62), (.02, 0, .70), 54))
+        p = walk((i / 22 + .92) % 1, ST, .13, 3, SL, .16, .75); x = i * STEP * CYC / 22; p.update(hl=(.30, .16, 1.42), hr=(.30, -.16, 1.42), el=(-.2, 1, -1), er=(-.2, -1, -1)); q = person("s", p, None, ("belt",), M=T3(x, 0, SL * x), res=.009); muscle(q); return dict(cam=((x + .75, -2.55, SL * x + .50), (x + .06, 0, SL * x + .30), 76), a=dict(thigh=q["hipR"].lerp(q["kneR"], .5) + V((.10, -.12, .03)), knee=q["kneR"], hz=V((x, 90000, SL * x + .50))))
+    return loop(n, b, ((.75, -2.55, .50), (.06, 0, .30), 76))
 def fibre(name, y, z, r, x0, x1, c="muscle", seg=.10, k=1.0, cut=None, seed=0, res=.012):
     """근섬유 한 가닥: 마디 띠가 있는 굵은 실. k=늘어난 정도, cut=[(x, 각도, 깊이)] 뜯긴 자리"""
     def g(p):
