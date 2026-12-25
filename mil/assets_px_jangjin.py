@@ -2,7 +2,7 @@
 march(산허리 길의 긴 행렬, 연속)·gap(끊긴 다리)·plane(쌍동체 수송기)·load(낙하산에 매달린 조립교 조각)·asm(조립교를 놓는 공병)·cross(차량이 건너는 다리, 연속)·down(평지로 내려온 행렬, 연속)·sea(항구 앞 바다)·look(고원에 선 병사들)
 사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_jangjin.py <샷,…> out/px3_md102"""
 from assets_px_1950 import *
-PK = dict(top="blanket", bot="uni2", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.16); PK2 = dict(top="uni2", bot="uni", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.16); PK3 = dict(top="khaki", bot="uni2", boot="boot", hat="beanie", hatc="uni2", hand="glove", hem=.16); GEAR = (("pack", "belt", "scarf"), ("belt", "scarf"), ("pack", "scarf"))
+PK = dict(top="blanket", bot="uni2", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.16); PK2 = dict(top="uni2", bot="uni", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.16); PK3 = dict(top="khaki", bot="uni2", boot="boot", hat="beanie", nape=-.19, hatc="uni2", hand="glove", hem=.16); GEAR = (("pack", "belt", "scarf"), ("belt", "scarf"), ("pack", "scarf"))
 def truck(cover=True):
     """2.5톤 트럭(개략): 뒤가 -X"""
     r = empty(nm("tk"), (0, 0, 0)); c, d = "uni", "uni2"; fbox(nm("fr"), (0, 0, .80), (6.2, 1.0, .22), "gun", r, bevel=.01); fbox(nm("bd"), (-1.15, 0, 1.20), (3.7, 2.15, .16), c, r, bevel=.01)
@@ -100,13 +100,13 @@ def s_sea():
     water(); terrain(g, (-160, 160), (-12, 70), 380, 320, snow=True, px_=1.8, cy=10.); bridge(-9, 9, 0, 0, 0) if False else None
     for i in range(16): y = 36 + i * 4.2; fbox(nm("pq"), (15, y, 1.7), (6, 4.1, .5), "wall", bevel=.02); [fcyl(nm("pp"), (15 + s * 2.4, y, .2), .28, 3.0, "wood", verts=10) for s in (-1, 1)]
     for i, (x, y) in enumerate(((-13, 21), (-5, 25), (-20, 26), (3, 24))): hut(x, y, float(g(x, y)) - .1, (i * 40) % 50 - 20, 1.0, True, True)
-    st = pose(hl=(.22, .20, 1.02), hr=(.14, -.22, .96)); [person(nm("s"), (st, pose())[i % 2], (PK, PK2, PK3)[i % 3], GEAR[i % 3], M=T3(x, y, float(g(x, y))) @ E(0, 0, a), res=.014) for i, (x, y, a) in enumerate(((-1.5, -4.4, 84), (-.5, -4.0, 92), (.75, -4.5, 98)))]
+    st = pose(hl=(.22, .20, 1.02), hr=(.14, -.22, .96)); [person(nm("s"), (st, pose())[i % 2], (PK, PK2, PK3)[i % 3], GEAR[i % 3], M=T3(x, y, float(g(x, y))) @ E(0, 0, a), res=.014) for i, (x, y, a) in enumerate(((-1.05, -4.4, 84), (-.15, -4.0, 92), (.95, -4.5, 98)))]
     return dict(cam=((.2, -10.2, 7.9), (.6, 20, 5.2), 34), a=dict(hz=V((900, 9000, 7.9)), q=V((15, 60, 2))))
 def s_look():
     """고원 능선에 선 병사들 뒷모습"""
     g = lambda x, y: (fb(np.asarray(x) * .7, np.asarray(y) * .7, 3, 3) - .5) * .25 - np.clip(np.asarray(y, float) - 1.5, 0, 50) * .55 + sm(80, 420, np.asarray(y, float)) * (30 + 120 * fb(np.asarray(x) * .009, np.asarray(y) * .009, 24, 5) ** 1.1); terrain(g, (-420, 420), (-9, 1200), 460, 440, snow=True, px_=2.4); scatter("f", g, spots(700, (-240, 240), (60, 420), lambda X, Y: fb(X * .03, Y * .03, 3, 2) > .47, 5), 8, "web", True)
     KK = (pose(hl=(.22, .20, 1.02), hr=(.14, -.22, .96)), pose(hl=(.05, .26, .86), hr=(.05, -.26, .86), head=(10, 0, 0)), pose(pel=(0, 0, .50), hip=(8, 0, 0), chest=(10, 0, 0), fl=(.30, .14, .06), fr=(-.38, -.12, .06), kl=(1, .1, .6), kr=(1, -.1, -.5), hl=(.40, .14, .62), hr=(.22, -.20, .58)))
-    for i, (x, y, a, k) in enumerate(((-1.0, .2, 80, 0), (-.05, -.1, 92, 1), (1.05, .3, 102, 2))): person(nm("s"), KK[k], (PK, PK2, PK3)[i], GEAR[i], M=T3(x, y, float(g(x, y))) @ E(0, 0, a), res=.013); k != 1 and rifle(T3(x + .10, y + .28, float(g(x, y)) + (1.02 if k == 0 else .66)) @ E(0, -55, a + 20), nm("rf"))
+    for i, (x, y, a, k) in enumerate(((-1.0, .2, 80, 0), (-.05, -.1, 92, 1), (1.05, .3, 102, 2))): q = person(nm("s"), KK[k], (PK, PK2, PK3)[i], GEAR[i], M=T3(x, y, float(g(x, y))) @ E(0, 0, a), res=.013); k != 1 and arm(q, "up", nm("rf"), tilt=6)
     return dict(cam=((.1, -5.6, 1.9), (.1, 6, 1.45), 35), a=dict(hz=V((900, 5200, 1.9))))
 SH = dict(march=s_march, gap=s_gap, asm=s_asm, cross=s_cross, plane=s_plane, load=s_load, down=s_down, sea=s_sea, look=s_look)
 if __name__ == "__main__":
