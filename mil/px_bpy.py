@@ -3,7 +3,7 @@ lit = Cycles 조명, 전부 흰 재질(=명암만, 바닥 그림자 캐처, 투�
 → px.toon()이 lit/alb 비율로 명암 3단계 + 디더 + 외곽선을 만든다. 위장무늬는 픽셀화에서 노이즈가 되므로 단색 올리브.
 움직이는 샷은 15fps(오브젝트 변형은 끊어서) → <샷>/lit_0000.png, alb_0000.png ..."""
 import sys, os
-if os.path.basename(sys.argv[0]).startswith("assets_px_"): sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import px_gate; px_gate.low(); px_gate.wait("3d", 2)   # 3D 렌더는 컴퓨터 전체에서 2개까지
+if os.path.basename(sys.argv[0]).startswith("assets_px_"): sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import px_gate; px_gate.wait("3d", 2)   # 3D 렌더는 컴퓨터 전체에서 2개까지
 import json, math, bpy
 sys.path.insert(0, os.path.dirname(__file__))
 import assets_bpy as A

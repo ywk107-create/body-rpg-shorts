@@ -10,7 +10,7 @@ import px
 import sys as _sys, os as _os, multiprocessing as _mp
 if _mp.parent_process() is None and _os.path.basename(_sys.argv[0]).startswith("px_md"):
     import px_gate; px_gate.watch()                                                                  # 일꾼이 죽어 멈춘 렌더는 3분 안에 스스로 끝낸다
-    if "--preview" in _sys.argv: px_gate.low(); px_gate.wait("preview", 2)                             # 미리보기는 2개까지, 최종 렌더에 CPU 양보
+    if "--preview" in _sys.argv: px_gate.wait("preview", 2)                             # 미리보기는 2개까지(우선순위를 낮추면 굶어서 못 끝낸다)
 from px import W, H, BT, INK, CREAM, GOLD, FB11, FB22
 # 하늘 6 + 흙 3 + 올리브 3 + 금속 2(+크림) + 글자 2 + 강조 1 + 먹 1 = 18색
 K = ((17, 22, 29), (34, 44, 54), (70, 66, 72), (136, 84, 62), (206, 128, 62), (246, 196, 104))
