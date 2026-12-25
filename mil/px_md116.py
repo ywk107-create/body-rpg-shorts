@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import px, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S = L.K, L.E, L.O, L.S
 px.SAFE = True
 FPS, T, OUT, D = 30, 34.0, "out/MD116", "out/px3_md116"
@@ -20,6 +21,10 @@ ICE, SALT = PP.PM["ice"][1], PP.PM["salt"][1]; COLD = ((14, 22, 40), (24, 40, 64
 @lru_cache(64)
 def back(hz, drift):
     im = L.sky(hz, 3, drift=drift, sun=(318, None)); im = L.ridge(im, hz + 6, 66, 5, (K[1], K[2], K[3]), 90); return L.ridge(im, hz + 18, 40, 11, (K[0], K[1], K[2]), 54, 40)
+def nightfall(im, u):
+    """'오늘 밤' 자막 장면: 밝은 톤이 들어 올리는 만큼 미리 어둡게, 켜진 창은 그대로"""
+    if u <= 0: return im
+    a = np.asarray(im); q = (a * (.46, .46, .62) + (6, 10, 22)) / 255; v = q.max(-1, keepdims=True); b = (255 * q / v * v ** 1.61).astype(np.uint8); m = (a == (236, 170, 84)).all(-1); b[m] = a[m]; k = L.BT >= u; b[k] = a[k]; return Image.fromarray(b)
 def outdoor(t, n, i, snow=True):
     a = anc(f"{n}{i:03d}"); hz = int(a["hz"][1]); im = PP.snowfall(back(hz, int(t * 5)).copy(), t, 60, 7, 0); im = over(im, PP.seq(D, n, i, hz)); return PP.grade(im, PP.SNOWY)
 def thrown(im, t, t0, i0):
@@ -51,7 +56,7 @@ def ei(t): return int(clamp((t - E0) * 12, 0, 43))
 def scene_e(t): return PP.snowfall(outdoor(t, "therm", ei(t)), t, 90, 4, 8)
 def scene_f(t): return PP.snowfall(outdoor(t, "pre", int(clamp((t - F0) * 12, 0, 43))), t, 190, 3, 26)
 def scene_g(t): return PP.snowfall(outdoor(t, "rust", int(clamp((t - G0) * 12, 0, 43))), t, 70, 6, 8)
-def scene_h(t): return PP.snowfall(outdoor(t, "push", int(clamp((t - H0) * 12, 0, 63))), t, 120, 8, 14, 20)
+def scene_h(t): im = outdoor(t, "push", int(clamp((t - H0) * 12, 0, 63))); return PP.snowfall(nightfall(im, seg(t, 31.4, 32.0)), t, 120, 8, 14, 20)
 
 # ---------------- 카메라 ----------------
 def scene_at(t):
@@ -105,9 +110,9 @@ SFX = [(0.0, "whoosh_soft"), (.2, "whoosh_rise")] + [(round(.7 + i * .07, 2), "t
       [(round(H0 + i * .667, 2), "whoosh_soft") for i in range(7)] + [(29.0, "pop_low"), (31.6, "pop_low"), (32.4, "clank"), (33.5, "whoosh_soft")]
 BOUNDS = [(D0 - .3, D0), (E0 - .3, E0), (F0 - .3, F0), (G0 - .3, G0), (H0 - .3, H0), (Z0 - .4, Z0)]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 24), cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 24), ncx, ncy, nz), seg(t, a, b))
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
     out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":

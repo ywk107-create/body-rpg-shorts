@@ -1,6 +1,7 @@
 """MD116 제설제 3D: 눈 오는 새벽 막사 앞에서 뿌리는 병사(cast)·눈 결정과 알갱이(flake)·얼음 격자(lat)·염화칼슘 알갱이(grain)·온도계(therm)·미리 뿌린 길(pre)·녹스는 쇠(rust)·넉가래(push). 막사는 특정 부대가 아닌 개략.
 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_snow.py <샷> out/px3_md116 [장 번호,…]"""
 from assets_px_land import *
+from assets_px_doll import reach
 WINTER = dict(top="uni", bot="uni2", hat="beanie", hatc="uni2", hand="glove", hem=.12)
 def gs(x, y, cut=True):
     x, y = np.asarray(x, float), np.asarray(y, float); z = (fb(x * .6, y * .6, 4) - .5) * .28 + (fb(x * 3, y * 3, 7, 2) - .5) * .06; e = np.clip((np.abs(y - .1) - 1.35) / .7, 0, 1); return z * (.25 + .75 * e) + .20 * e
@@ -32,10 +33,10 @@ def bucket(M, nm="bk"):
     p = [M @ V((.165 * math.cos(a), 0, .26 + .19 * math.sin(a))) for a in np.linspace(0, 3.1416, 9)]; [rod(f"{nm}h{i}", a, b, .008, "steel", verts=5) for i, (a, b) in enumerate(zip(p, p[1:]))]; return M @ V((0, 0, .45))
 def s_cast():
     """한 바퀴 30장: 양동이에서 떠서(0~9) 옆으로 크게 뿌린다(12~19)"""
-    yard(); K_ = [(0, (.26, .16, .80), 0), (7, (.24, .18, .74), 4), (12, (-.24, -.40, 1.00), -24), (16, (.60, -.26, 1.18), 8), (19, (.58, .02, 1.32), 26), (24, (.44, .10, 1.00), 14), (30, (.26, .16, .80), 0)]
+    yard(); K_ = [(0, (.32, .32, 1.20), 0), (7, (.30, .32, 1.10), 4), (12, (-.24, -.58, 1.20), -24), (16, (.60, -.34, 1.30), 8), (19, (.58, .00, 1.42), 26), (24, (.46, .14, 1.26), 14), (30, (.32, .32, 1.20), 0)]
     def b(f, i):
         ts = [k[0] for k in K_]; hr = tuple(float(np.interp(i, ts, [k[1][j] for k in K_])) for j in range(3)); tw = float(np.interp(i, ts, [k[2] for k in K_])); s = math.sin(6.2832 * f)
-        q = person("s", pose(pel=(.02, .01 * s, .91), hip=(5, 0, tw * .25), chest=(8, 0, tw * .75), head=(8, 0, -tw * .5), hl=(.24, .34, .86), hr=hr, el=(-.6, 1, -.3), er=(-.7, -1, -.4), fl=(.17, .13, .09), fr=(-.16, -.14, .09), tl=(0, 12), tr=(8, 14), gl=(.2, .1, -1), gr=(.6, .1, -.6), grip=(.9, .35)), WINTER, ("belt", "scarf"), M=T3(-.62, .1, .02) @ E(0, 0, -10), res=.0105, puff=.10); bucket(T3(*(q["hl"] - V((.02, 0, .50)))) @ E(4 * s, 0, 20)); return dict(a=dict(hand=q["hr"], lamp=V((2.08, 3.0, 3.36)), spot=V((.95, -.45, .05)), hz=V((0, 90000, 1.05))))
+        q = person("s", pose(pel=(.02, .01 * s, .91), hip=(5, 0, tw * .25), chest=(8, 0, tw * .75), head=(8, 0, -tw * .5), hl=(.30, .44, 1.18), hr=hr, el=(-.6, 1, -.3), er=(-.7, -1, -.4), fl=(.17, .13, .09), fr=(-.16, -.14, .09), tl=(0, 12), tr=(8, 14), gl=(.2, .1, -1), gr=(.6, .1, -.6), grip=(.9, .35)), WINTER, ("belt", "scarf"), M=T3(-.62, .1, .02) @ E(0, 0, -10), res=.0105, puff=.10); bucket(T3(*(q["hl"] - V((.02, 0, .50)))) @ E(4 * s, 0, 20)); return dict(a=dict(hand=q["hr"], lamp=V((2.08, 3.0, 3.36)), spot=V((.95, -.45, .05)), hz=V((0, 90000, 1.05))))
     return loop(30, b, ((1.45, -4.5, 1.22), (-.05, 0, 1.08), 45))
 def flake(name, M, r, seed, c="ice", th=.05):
     """육각 눈 결정: 가지마다 잔가지"""
@@ -156,12 +157,12 @@ def shovel(M, nm="sv"):
     for k in range(n): i = 4 * k; fs += [(i, i + 1, i + 5, i + 4), (i + 2, i + 6, i + 7, i + 3), (i, i + 4, i + 6, i + 2), (i + 1, i + 3, i + 7, i + 5)]
     mesh(nm, vs, fs, "steel"); rod(nm + "h", M @ V((-.10, 0, .16)), M @ V((-1.28, 0, 1.02)), .019, "wood"); rod(nm + "g", M @ V((-1.28, -.10, 1.02)), M @ V((-1.28, .10, 1.02)), .019, "wood")
 def s_push():
-    yard(bank=False); CYC, ST = 16, .28; STEP = 2 * ST / .6 / CYC; W3 = [(0, 0, 0, WINTER, ("belt", "scarf")), (-1.7, .72, 5, {**WINTER, "hat": "cap"}, ("belt",)), (-3.3, .05, 11, WINTER, ("belt", "scarf"))]
+    yard(bank=False); CYC, ST = 12, .30; STEP = 2 * ST * .482 / .6 / CYC; W3 = [(0, 0, 0, WINTER, ("belt", "scarf")), (-1.75, .78, 4, {**WINTER, "hat": "cap"}, ("belt",)), (-3.4, .05, 8, WINTER, ("belt", "scarf"))]
     def b(f, i):
         for j, (dx, y, ph, w, g) in enumerate(W3):
             fr = (i + ph) % CYC; x = i * STEP + dx - 1.0
-            def mk(): k = walk(fr / CYC, ST, .10, 12, 0, 0, .35, False); k.update(hl=(.50, .13, .94), hr=(.18, -.14, 1.10), el=(-.4, 1, -.5), er=(-.8, -1, -.3), gl=(.9, -.3, -.5), gr=(.9, .3, -.5), pl=(0, 0, 1), pr=(0, 0, 1), grip=.9); return person(f"p{j}", k, w, g, res=.0105 if j == 0 else .012, puff=.10)
-            cached((j, fr), T3(x, y, .02), mk); shovel(T3(x + 1.24, y, .0), f"sv{j}"); s_ = 1 + .10 * math.sin(i * .8 + j)
+            def mk(): k = walk(fr / CYC, ST, .10, 12, 0, 0, .35, False); k.update(reach(k, None, V((.55, .03, .57)), V((.33, -.03, .73)))); k.update(el=(-.4, 1, -.5), er=(-.8, -1, -.3), gl=(.9, -.3, -.5), gr=(.9, .3, -.5), pl=(0, 0, 1), pr=(0, 0, 1), grip=.9); return person(f"p{j}", k, w, g, res=.0105 if j == 0 else .012, puff=.10)
+            cached((j, fr), T3(x, y, .02), mk); shovel(T3(x + 1.25, y, .0) @ Matrix.Scale(.76, 4), f"sv{j}"); s_ = 1 + .10 * math.sin(i * .8 + j)
             nets(f"pile{j}", lambda p, x=x, y=y, s_=s_: np.linalg.norm((p - np.array([x + 1.42, y, .06])) / np.array([.30 * s_, .46, .24 * s_]), axis=-1) * .24 - .24 * (.70 + .55 * vn((p - np.array([i * STEP * .6, 0, i * .02])) / .11 + j)), (x + 1.0, y - .7, -.1), (x + 2.0, y + .7, .45), "snow", .020)
         x = i * STEP; return dict(cam=((x + 2.35, -4.5, 1.15), (x - .40, .1, 1.05), 40), a=dict(blade=V((x + .3, 0, .1)), lamp=V((2.08, 3.0, 3.36)), hz=V((x, 90000, 1.15))))
     return loop(64, b, ((2.35, -4.5, 1.15), (-.40, .1, 1.05), 40))

@@ -104,9 +104,9 @@ SFX = [(0.0, "whoosh_rise"), (.3, "lock_beep"), (.6, "lock_beep"), (1.0, "blip")
       [(E0, "whoosh_soft"), (16.7, "pop_low"), (17.0, "whoosh_rise"), (17.8, "clank"), (18.2, "whoosh_rise"), (19.0, "clank"), (F0, "whoosh_soft"), (19.6, "pop_low"), (20.4, "blip"), (21.2, "blip"), (G0, "whoosh_soft"), (22.4, "pop_low"), (23.4, "tick"), (24.2, "tick"), (G1, "whoosh_rise"), (25.2, "pop_low"), (26.4, "lock_beep"), (26.9, "blip"), (H0 - .1, "pop_low")] + clack(H0 + 1.3) + [(30.2, "coin_get"), (I0, "whoosh_soft"), (31.1, "pop_low"), (32.0, "tick"), (32.6, "tick"), (33.2, "tick")]
 BOUNDS = [(b - .3, b) for b in (B0, D0, E0, F0, G0, H0, I0)]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 24), cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 24), ncx, ncy, nz), seg(t, a, b))
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
     out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":

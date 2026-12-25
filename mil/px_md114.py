@@ -102,9 +102,9 @@ SFX = STEPS + [(0.0, "whoosh_soft"), (0.05, "pop_low"), (1.4, "clank"), (2.6, "b
        (E0, "pop_low"), (17.6, "pop_8bit"), (18.2, "pop_8bit"), (18.8, "blip"), (F0, "whoosh_soft"), (20.9, "pop_low")] + [(21.1 + i * .25, "tick") for i in range(10)] + [(23.6, "lock_beep"), (G0, "whoosh_soft"), (25.4, "pop_low"), (26.6, "coin_get"), (27.3, "blip"), (H0, "pop_low"), (30.0, "clank"), (33.4, "whoosh_rise")]
 BOUNDS = [(C0 - .3, C0), (F0 - .3, F0), (G0 - .3, G0), (H0 - .3, H0)]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 22), cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 22), ncx, ncy, nz), seg(t, a, b))
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
     out = px.shake(out, t, [(14.9, 3)]); out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":

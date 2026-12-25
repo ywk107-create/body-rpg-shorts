@@ -14,7 +14,7 @@ def _day_sea(im, hz, *a, **k):
     for c, n in ((K[3], L.Q[2]), (K[4], L.Q[3]), (K[5], CREAM[1])): s[(s == c).all(-1)] = n
     return Image.fromarray(q)
 L.ocean = _day_sea; CL = tuple(px_tone.CLOUD[i] for i in (0, 0, 1, 2))                         # 수평선 구름도 흰색
-D, T, STAMP = "out/px3_md119", 34.0, 21.4; ep = K3.Ep("MD119", T, D, 20); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc; YP, INC = (125.70, 37.665), (126.62, 37.46)
+D, T, STAMP = "out/px3_md119", 34.0, 21.4; ep = K3.Ep("MD119", T, D, 56); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc; YP, INC = (125.70, 37.665), (126.62, 37.46)
 
 def scene(n, t, seed=3, sun=322, dy=0, night=False, near=(), sw=1.0, birds=True):
     hz = A(n)["hz"][1] + 1; q, sh = split(ep, n, night)

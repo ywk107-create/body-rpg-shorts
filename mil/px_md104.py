@@ -115,9 +115,9 @@ SFX = [(0.0, "whoosh_soft"), (.05, "pop_low")] + [(round(.2 + i * .1, 2), "tick"
 CUTS = (C0, D0, E0, F0, G0, H0)
 BOUNDS = [(b - .3, b) for b in CUTS]
 def frame(t):
-    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 24), cx, cy, z)
+    fn, cx, cy, z, ov = scene_at(t); out = px.cam(px.limit(fn(t), 56), cx, cy, z)
     for a, b in BOUNDS:
-        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 24), ncx, ncy, nz), seg(t, a, b))
+        if a <= t < b: g, ncx, ncy, nz, _ = scene_at(b + .001); out = px.dissolve(out, px.cam(px.limit(g(b + .001), 56), ncx, ncy, nz), seg(t, a, b))
     out = overlay(out, t, ov); return px.hud(out, t, CAPS)
 
 if __name__ == "__main__":
