@@ -360,19 +360,33 @@
 
 ## 원리 과학 | 잠수함 안의 공기는 어떻게 만들까 (338)
 
-**재대조(2026-12-25):** 핵심 원문(국립연구회의·와이엇 글·논문 초록)이 자동 조회를 막아 다시 확인하지 못함. 대본을 쓰기 전에 1~7번 원문을 꼭 다시 연다.
+**근거 보강(2026-12-25):** Duet이 1~7번 원문 문장을 다시 찾음. 아래 출처로 교체. 미국 원자력 잠수함 자료이므로 우리 잠수함 장치라고 쓰지 않는다. 5번은 "바깥의 약 10배"까지만(0.5% 관리 기준·400ppm은 원문 확인 못 함, 자막 금지).
 
 만들기(산소) → 빼기(이산화탄소) → 태우기(일산화탄소·수소) 순서면 그림만으로 원인과 결과가 보인다. 아래는 미국·영국의 원자력 잠수함 공개 자료이고, 우리 잠수함의 장치라고 쓰면 안 된다.
 
 ### 확인된 사실 7개
 
-1. 원자력 잠수함은 바닷물로 만든 깨끗한 물을 전기로 쪼개 산소를 얻는다(전기분해). [미 잠수함 박물관 자료](https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf), [미국 국립연구회의 2007](https://www.nationalacademies.org/read/11170/chapter/3), [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm) (2026-12-25)
-2. 물을 쪼갤 때 함께 나오는 수소는 바다로 내보낸다. [미국 국립연구회의 2007](https://www.nationalacademies.org/read/11170/chapter/3), [타임 1960-07-25](https://time.com/archive/6622665/science-fresh-air-in-the-depths) (2026-12-25)
-3. 내쉰 이산화탄소는 '모노에탄올아민'이라는 액체가 빨아들인다. 이 액체를 데우면 이산화탄소가 다시 빠져나오고, 그것을 배 밖으로 내보낸다. [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm), [미 잠수함 박물관 자료](https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf), [타임 1960-07-25](https://time.com/archive/6622665/science-fresh-air-in-the-depths) (2026-12-25)
-4. 일산화탄소와 수소는 촉매 장치에서 태워 이산화탄소와 물로 바꾼다. [미국 국립연구회의 2007](https://www.nationalacademies.org/read/11170/chapter/3), [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm) (2026-12-25)
-5. 그래도 잠수함 안의 이산화탄소는 바깥보다 몇 배 많다. 미 해군은 평소 0.5%(5,000ppm) 이하로 관리하고, 보통 공기는 400ppm 안팎이다. 잠수함: [미 잠수함의학연구소 보고서 2020](https://apps.dtic.mil/sti/trecms/pdf/AD1134636.pdf), [항공우주의학 학술지 2018 초록](https://pubmed.ncbi.nlm.nih.gov/29789085/). 보통 공기: [항공우주의학 학술지 2018 초록(400\~600ppm)](https://pubmed.ncbi.nlm.nih.gov/29789085/), [미국 국립연구회의 2007, 이산화탄소 장(당시 372ppm)](https://www.nationalacademies.org/read/11170/chapter/5) (2026-12-25)
-6. 비상용으로 '산소 양초'가 있다. 염소산나트륨과 쇳가루를 섞어 만들고, 불을 붙이면 산소가 나온다. [타임 1960-07-25(미 해군연구소 개발)](https://time.com/archive/6622665/science-fresh-air-in-the-depths), [위키백과 Chemical oxygen generator(백과)](https://en.wikipedia.org/wiki/Chemical_oxygen_generator), 비상용이라는 점은 [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm) (2026-12-25)
-7. 디젤 잠수함은 '스노클'이라는 관을 물 위로 내밀어 공기를 빨아들이고, 그때 축전지를 충전한다. [세계일보 2020-10-26](https://www.segye.com/newsView/20201026510756), [뉴시스 2020-10-06](https://mobile.newsis.com/view/NISX20201006_0001188630) (2026-12-25)
+1. 바닷물로 만든 깨끗한 물을 전기로 쪼개 산소를 얻는다.
+   - [미 잠수함 박물관 자료, 2쪽](https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf)
+   - [미국 국립연구회의 2007, 11쪽](https://www.nationalacademies.org/read/11170/chapter/3)
+2. 이때 함께 나온 수소는 바다로 내보낸다.
+   - [미국 국립연구회의 2007, 11쪽](https://www.nationalacademies.org/read/11170/chapter/3)
+   - [타임 1960-07-25, 쪽수 없음](https://time.com/archive/6622665/science-fresh-air-in-the-depths)
+3. 내쉰 이산화탄소는 모노에탄올아민이라는 액체가 붙잡고, 데우면 다시 떨어져 배 밖으로 나간다.
+   - [미 잠수함 박물관 자료, 3쪽](https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf)
+   - [미국 국립연구회의 2007, 11쪽](https://www.nationalacademies.org/read/11170/chapter/3)
+4. 일산화탄소와 수소는 촉매 장치에서 이산화탄소와 물로 바꾼다.
+   - [미국 국립연구회의 2007, 11~12쪽](https://www.nationalacademies.org/read/11170/chapter/3)
+   - [타임 1960-07-25, 쪽수 없음](https://time.com/archive/6622665/science-fresh-air-in-the-depths)
+5. 잠수함 안의 이산화탄소는 바깥보다 몇 배 많다. 책에 적힌 평균으로 계산하면 약 9~11배다.
+   - [미국 국립연구회의 2007, 46쪽](https://www.nationalacademies.org/read/11170/chapter/5)
+   - 두 번째 출처는 확인 못 함. 관리 기준 0.5%가 적힌 [미 잠수함의학연구소 보고서](https://apps.dtic.mil/sti/trecms/pdf/AD1134636.pdf)는 누리집 점검으로 저장본만 읽었고, 10쪽이라는 쪽수도 추정이다.
+6. 비상용 산소 양초가 있다. 염소산나트륨과 쇳가루를 섞어 만들고, 불을 붙이면 산소가 나온다.
+   - [타임 1960-07-25, 쪽수 없음](https://time.com/archive/6622665/science-fresh-air-in-the-depths)
+   - [NASA 존 그라프 2017, 2쪽](https://ntrs.nasa.gov/api/citations/20170002051/downloads/20170002051.pdf)
+7. 디젤 잠수함은 스노클이라는 관으로 공기를 빨아들이고, 그때 축전지를 충전한다.
+   - [세계일보 2020-10-26, 쪽수 없음](https://www.segye.com/newsView/20201026510756)
+   - [뉴시스 2020-10-06, 쪽수 없음](https://mobile.newsis.com/view/NISX20201006_0001188630)
 
 ### 쓰지 말 것
 
@@ -569,3 +583,290 @@
 3. **현충원의 저녁:** 무명용사탑 앞에 국화 한 송이. 48개의 작은 빛이 하나씩 켜지고 자막 없이 잠시 머문다.
 
 **겹침:** MD93(낙동강 방어선)의 55일, 국토 10%, 다부동·왜관 지도는 반복하지 않는다. 장사상륙작전 컷에서 MD05(인천상륙작전) 설명도 다시 하지 않는다.
+
+## 군대 공감 원리 | 전투화는 어떻게 만들어졌을까 (277)
+
+**조사(2026-12-25):** Duet이 원문을 열어 정리. 사용자 지시로 따로 재대조하지 않음. 대본에 쓰는 숫자만 만들 때 원문으로 확인.
+
+군화는 전쟁터의 진흙과 물에 맞춰 밑창과 소재를 바꿔 왔다. 확인된 자료는 모두 미국·유럽 군화이고, 한국군 전투화의 역사는 원문을 찾지 못했다.
+
+### 확인된 사실 7개
+
+1. 옛 군화 가운데는 왼발과 오른발의 구분이 없는 것이 있었다. 미 육군이 1816년에 내놓은 군화가 그랬다.
+   - 출처: [폭스뉴스 2017, 미 육군 병참박물관 큐레이터 설명](https://www.foxnews.com/tech/evolution-of-combat-boots-from-bootees-to-modern-tactical-boots), [남북전쟁 가상박물관](https://civilwarvirtualmuseum.org/1861-1862/african-americans-in-the-war/army-shoes.php) (2026-12-25)
+2. 제1차 세계대전 군화는 밑창에 쇠 징을 박아 미끄러짐을 막았다. 뒤에 나온 고무 돌기 밑창은 그 쇠 징을 단단한 고무로 바꾼 것이다.
+   - 출처: [라크로스 역사협회](https://www.lchshistory.org/blog/2014/4/29/the-pershing-boot), [도무스 2022, 비브람 광고성 기사](https://www.domusweb.it/en/article/advertorial-eng/vibram-carrarmato/), [MIT 레멀슨 프로그램](https://lemelson.mit.edu/resources/vitale-bramani) (2026-12-25)
+3. 젖은 군화는 병이 됐다. 참호의 추위와 물, 진흙에 발이 오래 젖어 있으면 '참호족'이 생겼다.
+   - 출처: [라크로스 역사협회](https://www.lchshistory.org/blog/2014/4/29/the-pershing-boot), [영국 과학박물관](https://collection.sciencemuseumgroup.org.uk/objects/co142103/padded-canvas-boot-austria-1914-1918-padded-boot) (2026-12-25)
+4. 요즘 방수 전투화에는 물은 막고 땀은 내보내는 얇은 막이 들어간다. 막의 구멍이 물방울보다는 훨씬 작고 수증기보다는 크기 때문이다.
+   - 출처: [고어텍스 공식 설명](https://www.gore-tex.com/en_uk/blog/the-gore-tex-membrane-what-it-is-how-it-works-and-why-you-need-it), [문화기술의 융합 논문 2018, 239쪽](https://koreascience.kr/article/JAKO201810256456016.pdf) (2026-12-25)
+   - 표시: 구멍 크기 설명은 제조사 한 곳뿐이다.
+5. 정글 전투화 밑창에는 진흙을 털어 내는 '파나마' 무늬가 있다.
+   - 출처: [미 육군 2017](https://www.army.mil/article/183541/), [솔저시스템스 2013](https://soldiersystems.net/2013/09/03/an-abbreviated-history-of-the-jungle-boot/) (2026-12-25)
+6. 정글 전투화는 물을 막기보다 빼는 쪽을 골랐다. 옆에 구멍을 내 들어온 물과 땀이 빠지게 했다.
+   - 출처: [폭스뉴스 2017](https://www.foxnews.com/tech/evolution-of-combat-boots-from-bootees-to-modern-tactical-boots), [미 육군 2017](https://www.army.mil/article/183541/), [몰로이대 소장품](https://digitalcommons.molloy.edu/exhibit/the-barbara-h-hagan-school-of-nursing-historical-collection/uniforms/military-jungle-boot/) (2026-12-25)
+7. 베트남전 정글 전투화는 밑창 속에 강철판을 넣어 함정의 뾰족한 말뚝을 막았다. 2017년 새 정글 전투화는 강철판 대신 방탄 섬유 같은 천을 넣었다.
+   - 출처: [미 육군 2017](https://www.army.mil/article/183541/), [솔저시스템스 2013](https://soldiersystems.net/2013/09/03/an-abbreviated-history-of-the-jungle-boot/), [몰로이대 소장품](https://digitalcommons.molloy.edu/exhibit/the-barbara-h-hagan-school-of-nursing-historical-collection/uniforms/military-jungle-boot/) (2026-12-25)
+
+### 쓰지 말 것
+
+- **좌우 군화가 시작된 때:** 폭스뉴스는 남북전쟁 뒤, 가상박물관은 전쟁 중에도 대부분 좌우가 있었다고 한다.
+- **고무 돌기 밑창이 나온 해:** 비브람은 1937년, MIT 자료는 1950년대 초로 적었다.
+- **구멍이 물방울의 2만분의 1, 1제곱인치에 90억 개:** 제조사 한 곳의 숫자다. 다른 판매사 글도 같은 자료를 옮겼다.
+- **국산 전투화 방수 4배:** 불량 논란이 있었던 때의 주장이라 뺀다.
+- **한국군 전투화의 역사:** 원문 확인 못 함.
+
+### 첫 2초 문장
+
+1. “1816년 군화는 왼발, 오른발이 똑같았다고?”
+2. “1918년 참호, 군인들의 발을 망가뜨린 건 물이었다?”
+3. "군화 밑창에 강철판 1장을 숨긴 이유는?"
+
+### 핵심 장면
+
+1. **진흙 참호:** 군화에 물이 스며든다 → 발이 며칠째 젖는다 → 발이 붓고 병사가 주저앉는다.
+2. **밑창 바꾸기:** 쇠 징이 박힌 밑창이 뒤집힌다 → 징 자리에 고무 돌기가 솟는다 → 진흙을 밟고도 미끄러지지 않는다.
+3. **구멍 난 군화:** 정글 물웅덩이에 발이 빠진다 → 옆 구멍으로 물이 줄줄 빠진다 → 발이 마른다.
+
+겹침: 기존 편과 겹치는 내용이 없다.
+
+## 군대 공감 원리 | 경례는 어디서 유래했을까 (290)
+
+**조사(2026-12-25):** Duet이 원문을 열어 정리. 사용자 지시로 따로 재대조하지 않음. 대본에 쓰는 숫자만 만들 때 원문으로 확인.
+
+정확한 기원은 아무도 모른다. 가장 단단한 기록은 1745년 영국군 명령서이고, 유명한 기사 투구 이야기는 근거가 약한 설이다.
+
+### 확인된 사실 7개
+
+**기록으로 확인되는 것**
+
+1. 손 경례가 정확히 어디서 시작됐는지는 밝혀지지 않았다.
+   - 출처: [미군위문협회(USO) 2015](https://www.uso.org/stories/1646-the-stories-behind-the-modern-military-salute), [미 국방부 영상자료실(DVIDS) 2022](https://www.dvidshub.net/news/printable/429291) (2026-12-25)
+2. 손 경례가 퍼지기 전 영국군의 예의는 모자를 벗는 것이었다.
+   - 출처: [액세스 헤리티지](https://militaryheritage.com/hand-salute-army-history.htm), [테이스츠 오브 히스토리](https://www.tastesofhistory.co.uk/post/dispelling-some-myths-saluting) (2026-12-25)
+3. 1745년 영국 근위보병연대 명령서에는 장교 앞에서 모자를 벗지 말고 손만 모자에 올려 인사하라고 적혀 있다.
+   - 출처: [액세스 헤리티지](https://militaryheritage.com/hand-salute-army-history.htm), [USO 2015](https://www.uso.org/stories/1646-the-stories-behind-the-modern-military-salute) (2026-12-25)
+   - 표시: 두 곳이 같은 명령서를 인용했다.
+4. 이유는 모자였다. 자꾸 벗으면 상했고, 모자가 크고 복잡해져 벗기도 불편했다.
+   - 출처: [액세스 헤리티지](https://militaryheritage.com/hand-salute-army-history.htm), [테이스츠 오브 히스토리](https://www.tastesofhistory.co.uk/post/dispelling-some-myths-saluting) (2026-12-25)
+
+**설로만 전해지는 것** (자막에 ‘~라는 설’을 꼭 붙인다)
+
+5. [설] 기사가 투구 가리개를 올려 얼굴을 보여 준 데서 왔다는 이야기가 가장 유명하다. 직접 이어진다는 증거는 거의 없다.
+   - 출처: [USO 2015](https://www.uso.org/stories/1646-the-stories-behind-the-modern-military-salute), [테이스츠 오브 히스토리](https://www.tastesofhistory.co.uk/post/dispelling-some-myths-saluting) (2026-12-25)
+6. [설] 로마 시대에 무기가 없다는 뜻으로 오른손을 들었다는 이야기도 있다. 로마 군인이 그렇게 경례했다는 증거는 없다.
+   - 출처: [DVIDS 2022](https://www.dvidshub.net/news/printable/429291), [테이스츠 오브 히스토리](https://www.tastesofhistory.co.uk/post/dispelling-some-myths-saluting) (2026-12-25)
+7. [설] 해군이 손바닥을 아래로 하는 것은 일하느라 더러워진 손바닥을 감추려던 것이라고 한다. 증명되지는 않았다.
+   - 출처: [USO 2015](https://www.uso.org/stories/1646-the-stories-behind-the-modern-military-salute), [테이스츠 오브 히스토리](https://www.tastesofhistory.co.uk/post/dispelling-some-myths-saluting) (2026-12-25)
+
+### 쓰지 말 것
+
+- **"경례는 1745년에 시작됐다":** 명령서는 한 부대의 것이고, 육군 전체에 퍼졌다는 증거는 없다고 액세스 헤리티지가 밝혔다.
+- **1727년, 1762년, 1814년, 1870년, 1899년 규정:** 액세스 헤리티지 한 곳에만 있다.
+- **빅토리아 여왕이 더러운 손을 보고 바꿨다:** USO도 전설이라고 적었다.
+- **미국 경례가 1820년에 자리 잡았다:** USO 한 곳에만 있다.
+- **한국군 경례의 유래와 규정:** 원문 확인 못 함.
+
+### 첫 2초 문장
+
+1. “1745년 영국군은 왜 모자를 벗지 말라고 했을까?”
+2. "경례의 유래로 알려진 설 3개, 증명된 건 몇 개일까?"
+3. "기사 투구에서 온 경례? 이 유명한 설 1개, 증거가 있을까?"
+
+### 핵심 장면
+
+1. **모자 벗기:** 병사가 장교 앞에서 크고 무거운 모자를 양손으로 벗는다 → 모자가 구겨지고 닳는다 → 병사가 난처해한다.
+2. **1745년 명령서:** 종이에 '벗지 말 것' 표시가 찍힌다 → 병사가 손만 모자에 올린다 → 오늘날 경례 자세와 겹쳐진다.
+3. **설 세 칸:** 기사, 로마인, 수병이 한 칸씩 서 있다 → 칸마다 '증거?' 도장이 찍힌다 → 가운데에 물음표가 남는다.
+
+겹침: 기존 편과 겹치는 내용이 없다.
+
+## 원리 과학 | 쇳덩이 군함은 왜 물에 뜰까 (323)
+
+**조사(2026-12-25):** Duet이 원문을 열어 정리. 사용자 지시로 따로 재대조하지 않음. 대본에 쓰는 숫자만 만들 때 원문으로 확인.
+
+답은 무게가 아니라 모양이다. 속을 비워 물을 많이 밀어내면, 밀려난 물의 무게만큼 떠받치는 힘이 생긴다.
+
+### 확인된 사실 7개
+
+1. 강철은 같은 부피의 물보다 약 8배 무겁다.
+   - 출처: [노르웨이 선박보험사 가드 2012](https://gard.no/en/insights/why-do-ships-float/), [미시간주립대 물리 교재](https://openbooks.lib.msu.edu/collegephysics/chapter/archimedes-principle/) (2026-12-25)
+2. 무게가 같아도 모양이 다르면 결과가 다르다. 204kg짜리 쇳덩이는 가라앉지만 204kg짜리 쇠그릇은 뜬다.
+   - 출처: [하와이대 해양과학 교재](https://manoa.hawaii.edu/exploringourfluidearth/node/1392), [미시간주립대 물리 교재](https://openbooks.lib.msu.edu/collegephysics/chapter/archimedes-principle/) (2026-12-25)
+   - 표시: 204kg이라는 숫자는 하와이대의 예시다. 원리는 두 곳이 같다.
+3. 배 속은 대부분 공기다. 쇠와 공기를 합쳐 평균을 내면 배 전체는 같은 부피의 물보다 가볍다.
+   - 출처: [가드 2012](https://gard.no/en/insights/why-do-ships-float/), [일리노이대 물리학과](https://van.physics.illinois.edu/ask/listing/2174) (2026-12-25)
+4. '배수량'은 배가 밀어낸 물의 무게다. 떠 있는 배에서는 이것이 곧 배의 무게다.
+   - 출처: [가드 2012](https://gard.no/en/insights/why-do-ships-float/), [하와이대](https://manoa.hawaii.edu/exploringourfluidearth/node/1392) (2026-12-25)
+5. 짐을 실을수록 배는 더 깊이 잠긴다. 그래서 뱃전에 어디까지 잠겨도 되는지 선을 그어 둔다.
+   - 출처: [하와이대](https://manoa.hawaii.edu/exploringourfluidearth/node/1392), [미 해양대기청](https://oceanservice.noaa.gov/facts/plimsoll-line.html) (2026-12-25)
+   - 표시: 해양대기청의 선은 화물선 기준이다.
+6. 같은 배라도 강물에서는 바다보다 더 깊이 잠긴다. 민물이 바닷물보다 가볍기 때문이다.
+   - 출처: [하와이대](https://manoa.hawaii.edu/exploringourfluidearth/node/1392), [일리노이대](https://van.physics.illinois.edu/ask/listing/2174) (2026-12-25)
+7. 배에 구멍이 나면 공기가 있던 자리를 물이 채운다. 그만큼 배 전체가 무거워져 가라앉을 수 있다.
+   - 출처: [가드 2012](https://gard.no/en/insights/why-do-ships-float/), [일리노이대](https://van.physics.illinois.edu/ask/listing/2174) (2026-12-25)
+
+### 쓰지 말 것
+
+- **강철이 물의 7.8배, 8.0배라는 정확한 값:** 교재마다 다르다. '약 8배'로 쓴다.
+- **우리 군함의 톤수:** 만재, 경하, '몇 톤급'이 섞여 쓰인다. 숫자가 꼭 필요하면 어느 기준인지 함께 적어야 한다.
+- **1787년 첫 쇠배:** 하와이대 한 곳에만 있다.
+- **기울어도 다시 일어서는 원리:** 하와이대만 원문으로 읽었고, 두 번째 출처는 확인 못 함.
+- **밸러스트 탱크와 잠수함:** MD18과 겹친다.
+
+### 첫 2초 문장
+
+1. "물보다 8배 무거운 강철, 배가 되면 왜 뜰까?"
+2. “204kg 쇳덩이는 가라앉는데 204kg 쇠그릇은 왜 뜰까?”
+3. "무게 1톤인 배는 물을 몇 톤 밀어낼까?"
+
+### 핵심 장면
+
+1. **쇳덩이와 그릇:** 같은 쇳덩이 두 개가 나온다 → 하나는 그대로 떨어져 가라앉고, 하나는 두드려 그릇이 된다 → 그릇만 뜬다.
+2. **밀려난 물 저울:** 배가 물에 들어가며 물을 밀어낸다 → 밀려난 물이 저울에 담긴다 → 배와 물의 무게가 딱 맞는다.
+3. **구멍:** 배 옆에 구멍이 난다 → 파란 물이 공기 칸을 채운다 → 배가 기울며 내려간다.
+
+겹침: MD17(K21이 물에 뜨는 이유)도 다룬 원리라 군함 이야기로만 푼다. MD18(잠수함 부력)과 원리가 같다. 여기서는 '속이 빈 모양'만 말하고 밸러스트는 꺼내지 않는다.
+
+## 원리 과학 | 드론은 어떻게 제자리에 떠 있을까 (342)
+
+**조사(2026-12-25):** Duet이 원문을 열어 정리. 사용자 지시로 따로 재대조하지 않음. 대본에 쓰는 숫자만 만들 때 원문으로 확인.
+
+프로펠러 2개씩을 반대로 돌려 몸통이 도는 것을 막고, 센서가 기울기와 높이, 위치를 재며 쉬지 않고 고친다.
+
+### 확인된 사실 7개
+
+1. 위로 드는 힘과 아래로 당기는 중력이 똑같아지면 제자리에 멈춘다.
+   - 출처: [NASA 학생용 안내서, 4쪽](https://www.nasa.gov/wp-content/uploads/2020/05/aam-science-behind-quadcopters-reader-student-guide_0.pdf), [B&H 2025](https://www.bhphotovideo.com/explora/drones/shopping-guide/a-beginners-guide-to-multi-rotor-drones) (2026-12-25)
+2. 프로펠러가 한쪽으로 돌면 몸통은 반대쪽으로 돌려고 한다. 그래서 2개는 시계 방향, 2개는 반시계 방향으로 돌려 서로 지운다.
+   - 출처: [NASA 학생용 안내서, 5쪽](https://www.nasa.gov/wp-content/uploads/2020/05/aam-science-behind-quadcopters-reader-student-guide_0.pdf), [B&H 2025](https://www.bhphotovideo.com/explora/drones/shopping-guide/a-beginners-guide-to-multi-rotor-drones) (2026-12-25)
+3. 같은 방향으로 도는 짝은 대각선에 있다.
+   - 출처: [B&H 2025](https://www.bhphotovideo.com/explora/drones/shopping-guide/a-beginners-guide-to-multi-rotor-drones), [NASA 학생용 안내서, 5쪽 그림 8](https://www.nasa.gov/wp-content/uploads/2020/05/aam-science-behind-quadcopters-reader-student-guide_0.pdf) (2026-12-25)
+4. 움직임은 프로펠러 4개의 속도를 따로 바꿔서 만든다.
+   - 출처: [NASA 학생용 안내서, 4쪽](https://www.nasa.gov/wp-content/uploads/2020/05/aam-science-behind-quadcopters-reader-student-guide_0.pdf), [아카이브 논문 2019, 1쪽](https://arxiv.org/pdf/1908.07401) (2026-12-25)
+5. 관성 센서가 기울기와 움직임을 재면, 비행 컴퓨터가 프로펠러마다 속도를 계속 고친다.
+   - 출처: [B&H 2025](https://www.bhphotovideo.com/explora/drones/shopping-guide/a-beginners-guide-to-multi-rotor-drones), [PX4 센서 안내](https://docs.px4.io/v1.16/en/sensor/) (2026-12-25)
+6. 높이는 공기의 압력으로 잰다.
+   - 출처: [PX4 센서 안내](https://docs.px4.io/v1.16/en/sensor/), [보쉬 센서텍 2018](https://www.bosch-sensortec.com/en/news/barometric-pressure-sensor-bmp388-ce-drones.html) (2026-12-25)
+7. 자리는 위성 신호로 잡고, 아래를 보는 카메라가 있으면 더 정확해진다.
+   - 출처: [PX4 센서 안내](https://docs.px4.io/v1.16/en/sensor/), [DJI 미니 4 프로 제원](https://www.dji.com/mini-4-pro/specs) (2026-12-25)
+
+### 쓰지 말 것
+
+- **1초에 몇 번 고친다, 1분에 몇 번 돈다:** 원문 확인 못 함.
+- **오차 10cm:** DJI 한 기종의 제조사 값이고 바람이 약할 때 기준이다. 위성만 쓰면 50cm로 적혀 있다.
+- **날개 각도가 서로 반대라는 설명:** NASA 한 곳에만 있다. 그림으로만 보여 주면 된다.
+- **모든 드론이 같은 센서를 쓴다:** 기종마다 다르다.
+- **헬기와 비교, 공격용 드론:** 요청대로 뺐다.
+
+### 첫 2초 문장
+
+1. "드론 프로펠러 4개, 왜 2개는 거꾸로 돌까?"
+2. "프로펠러 4개가 전부 같은 쪽으로 돌면 드론은 어떻게 될까?"
+3. "조종기에서 손을 뗀 드론, 프로펠러 4개가 하는 일은?"
+
+### 핵심 장면
+
+1. **빙글빙글 드론:** 4개가 모두 같은 쪽으로 돈다 → 몸통이 반대로 팽이처럼 돈다 → 2개를 뒤집자 몸통이 딱 멈춘다.
+2. **바람 한 방:** 옆바람에 드론이 기운다 → 센서가 깜빡인다 → 낮아진 쪽 프로펠러가 빨라져 다시 수평이 된다.
+3. **보이지 않는 줄:** 드론에서 위성, 기압, 바닥 카메라로 점선이 뻗는다 → 하나씩 켜질 때마다 흔들림이 준다 → 제자리에 멈춘다.
+
+겹침: MD47(헬기 원리)에서 몸통이 도는 문제를 다뤘다. 꼬리 날개 이야기는 꺼내지 않는다.
+
+## 비교·랭킹 | 우리 무기 이름의 유래: 흑표·천무·현궁 (416)
+
+**조사(2026-12-25):** Duet이 원문을 열어 정리. 사용자 지시로 따로 재대조하지 않음. 대본에 쓰는 숫자만 만들 때 원문으로 확인.
+
+흑표·천무·현궁 모두 제조사나 방위사업청의 설명을 찾았다. 다만 천무와 현궁은 두 출처가 사실상 한 곳이다.
+
+### 확인된 사실 7개
+
+1. K2 전차의 별명 '흑표'는 검은 표범이다. 빠르고 용맹한 모습을 담았다.
+   - 출처: [현대로템 공식 블로그 2017](https://blog.hyundai-rotem.co.kr/44), [국방홍보원 2019](https://v.daum.net/v/cMuGt4DFEF?f=p) (2026-12-25)
+2. 다연장로켓 '천무'는 하늘 천(天)에 우거질 무(橆)를 쓴다. 로켓으로 하늘을 뒤덮는다는 뜻이고, 2011년 국민 공모로 뽑혔다.
+   - 출처: [방위사업청 '무기작명백과', 코리아타임뉴스 전재 2025](https://www.koreatimenews.com/news/article.html?no=908055), [서울신문 2011-06-20](https://www.seoul.co.kr/news/politics/2011/06/20/20110620800047) (2026-12-25)
+   - 표시: 같은 자료. 둘 다 방위사업청 발표다.
+3. 대전차 유도무기 '현궁'은 햇살 현(晛)에 활 궁(弓)을 쓴다. 빛과 같은 화살이라는 뜻이다.
+   - 출처: [LIG 웹진 2023년 1월호](https://www.thessen-lig.com/svcShowWebZinDetail.do?contentsSeq=1082), [빅데이터뉴스 2026-09-25](https://www.thebigdata.co.kr/view.php?ud=202609241543123617570d99e4c8_23) (2026-12-25)
+   - 표시: 같은 자료. 기사도 제조사의 50년사를 옮겼다.
+4. 지대공 유도무기 '천궁(天弓)'은 하늘의 활이다. 공군이 직접 이름을 지었다.
+   - 출처: [LIG 웹진 2023년 1월호](https://www.thessen-lig.com/svcShowWebZinDetail.do?contentsSeq=1082), [방위사업청 '무기작명백과' 전재](https://www.koreatimenews.com/news/article.html?no=908055), [아시아경제 2024-12-17](https://view.asiae.co.kr/article/2024121606403206539) (2026-12-25)
+5. 휴대용 대공 유도무기 '신궁(新弓)'은 새로운 활이라는 뜻이다. 국방과학연구소 직원 공모에서 나온 이름이다.
+   - 출처: [LIG 웹진 2023년 1월호](https://www.thessen-lig.com/svcShowWebZinDetail.do?contentsSeq=1082), [국방홍보원 2019](https://v.daum.net/v/cMuGt4DFEF?f=p), [아시아경제 2024-12-17](https://view.asiae.co.kr/article/2024121606403206539) (2026-12-25)
+6. 헬기 '수리온'은 독수리의 '수리'와 100을 뜻하는 우리말 '온'을 합쳤다. 6천 건이 넘는 국민 공모작에서 뽑혔다.
+   - 출처: [육군본부, 정책브리핑 2013](https://www.korea.kr/news/policyNewsView.do?newsId=148761030), [LIG 웹진 2023년 1월호](https://www.thessen-lig.com/svcShowWebZinDetail.do?contentsSeq=1082) (2026-12-25)
+7. K9 자주포의 별명은 '천둥'이다. 천둥 같은 위력에서 왔고, 육군이 붙였다.
+   - 출처: [국방홍보원 2019](https://v.daum.net/v/cMuGt4DFEF?f=p), [국방부, 정책브리핑 2009](https://www.korea.kr/news/policyNewsView.do?newsId=148662128), [아시아경제 2024-12-17](https://view.asiae.co.kr/article/2024121606403206539) (2026-12-25)
+
+### 쓰지 말 것
+
+- **흑표라는 이름이 처음 붙은 과정:** 현대로템 팀장은 [정부 정책주간지 인터뷰](https://gonggam.korea.kr/newsContentView.es?mid=a12501000000&section_id=NCCD_POLICY_TOTAL&news_id=a0b8152a-f87f-47b7-9295-294f908a0130)에서 개발 때 쓰던 음어가 별명이 됐다고 했다. '닮아서 지었다'고 단정하지 말고 '검은 표범이라는 뜻'까지만 쓴다.
+- **신궁의 한자:** 新(새로울)이 공식 뜻이다. 공모 당시 한자는 LIG가 神(귀신), 아시아경제가 新이라고 서로 다르게 적었다.
+- **천궁의 뜻:** LIG는 '하늘이 내린 무기', 방위사업청은 '하늘의 활'로 푼다. 한자 그대로 '하늘의 활'이 안전하다.
+- **수리온 공모 6,207건:** 정확한 숫자는 정책브리핑에만 있다. LIG는 6,000여 건이라고 적었다.
+- **수리온이 국산화 100%:** 이름에 담은 목표이지 실제 비율이 아니다.
+- **사거리와 보유 수량:** 요청대로 뺐다.
+
+### 첫 2초 문장
+
+1. “6천 개가 넘는 후보를 이긴 헬기 이름은?”
+2. "우리 미사일 5종 이름에 전부 '활'이 들어간 이유는?"
+3. “K9 자주포의 별명은 왜 하필 '천둥'일까?”
+
+두 번째 문장의 5종은 천궁, 비궁, 신궁, 현궁, 해궁이다. 근거는 3번의 두 출처와 같다.
+
+### 핵심 장면
+
+1. **한자 분해:** '천무' 두 글자가 갈라진다 → 天은 하늘, 橆는 빽빽한 숲이 된다 → 로켓이 하늘을 숲처럼 메운다.
+2. **공모함:** 엽서 수천 장이 쏟아진다 → '수리'와 '온'이 부딪쳐 합쳐진다 → 독수리 그림자가 헬기로 바뀐다.
+3. **활에서 미사일로:** 활시위가 당겨진다 → 화살이 빛이 된다 → '현궁' 글자가 새겨진다.
+
+겹침: MD39 천무, MD57 현궁, MD22 천궁-II, MD51 신궁, MD11 K2는 작동 원리 편이라 이름 이야기는 새롭다. MD64(KF-21 이름)와 MD72(함정 이름 규칙)는 이름 자체를 다뤘으니 KF-21과 함정은 뺀다.
+
+## 그날의 기록 | 에티오피아 강뉴부대 (390)
+
+**조사(2026-12-25):** Duet이 원문을 열어 정리. 사용자 지시로 따로 재대조하지 않음. 대본에 쓰는 숫자만 만들 때 원문으로 확인.
+
+침략을 겪었던 나라가 황제의 근위병을 뽑아 보냈고, 전사자들은 고국의 대성당에 잠들어 있다. 추모하는 글이라 승패 숫자나 전투 묘사는 넣지 않는다.
+
+### 확인된 사실 7개
+
+1. 에티오피아는 1935년 이탈리아의 침략을 받았다. 황제는 이듬해 국제연맹에서 도움을 호소했다.
+   - 출처: [국가보훈부, 에티오피아 참전](https://www.mpva.go.kr/english/contents.do?key=1383), [미 육군 2010](https://www.army.mil/article/33578/ethiopia_kagnew_veterans_share_memories_of_korean_war) (2026-12-25)
+2. 강뉴부대는 황제의 근위대에서 뽑은 병사들로 만들었다.
+   - 출처: [국가보훈부, 참전 배경](https://www.mpva.go.kr/english/contents.do?key=1332), [미 육군 2010](https://www.army.mil/article/33578/ethiopia_kagnew_veterans_share_memories_of_korean_war) (2026-12-25)
+3. 6·25전쟁 때 아프리카에서 지상군을 보낸 나라는 에티오피아뿐이다.
+   - 출처: [외교부 2023-08-09](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156584788), [파이낸셜뉴스 2026-11-11](https://www.fnnews.com/news/202611111340244412) (2026-12-25)
+4. 1951년 5월 부산에 도착해 미 7사단 32연대와 함께 싸웠다.
+   - 출처: [국가보훈부, 에티오피아 참전](https://www.mpva.go.kr/english/contents.do?key=1383), [미 육군 2010](https://www.army.mil/article/33578/ethiopia_kagnew_veterans_share_memories_of_korean_war) (2026-12-25)
+5. 전쟁 동안 대대 3개가 차례로 왔고, 총성이 멈춘 뒤에도 대대 하나가 더 왔다.
+   - 출처: [미 육군 2010](https://www.army.mil/article/33578/ethiopia_kagnew_veterans_share_memories_of_korean_war), [파이낸셜뉴스 2026-11-11](https://www.fnnews.com/news/202611111340244412) (2026-12-25)
+6. 포로가 된 병사는 한 명도 없었다고 전해진다. 외교부 자료와 기사가 같은 내용을 적었다.
+   - 출처: [외교부 2023-08-09](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156584788), [파이낸셜뉴스 2026-11-11](https://www.fnnews.com/news/202611111340244412) (2026-12-25)
+7. 전사자들은 아디스아바바의 트리니티 대성당에 안치됐다. 2026년 11월 11일 그곳에 이름을 새긴 추모의 벽이 세워졌다.
+   - 출처: [파이낸셜뉴스 2026-11-11](https://www.fnnews.com/news/202611111340244412), [서울경제TV 2026-11-12](https://www.sentv.co.kr/article/view/sentv202611120079) (2026-12-25)
+   - 표시: 같은 행사를 전한 기사다. 안치 사실은 외교부 자료에도 있다.
+
+### 쓰지 말 것
+
+- **전사자 수:** 국가보훈부 영문 누리집은 121명, 외교부와 미 육군은 122명이다. '백스무 명 남짓'으로 쓰거나 '추모의 벽에 새겨진 이름 122개'로만 쓴다.
+- **부상자 수:** 536명과 526명으로 다르다.
+- **파병 인원:** 3,500여 명, 3,520명, 6,037명으로 다르다. 6,037명은 대기 병력을 포함한 숫자다.
+- **'강뉴'의 뜻:** 국가보훈부는 '뚫기 어렵고 치명상을 주기 어려운 것', 외교부는 '질서, 궤멸'로 푼다.
+- **253전 253승:** 외교부 자료와 기사에 나오지만, 무엇을 어떻게 셌는지 밝힌 자료는 확인 못 함. 추모 톤에도 맞지 않는다.
+- **도착한 날짜:** 5월 6일과 7일로 다르다. ‘1951년 5월’로 쓴다.
+- **전쟁고아를 돌본 시설:** 이름과 자리가 기사마다 다르다.
+
+### 첫 2초 문장
+
+1. “1951년, 아프리카에서 지상군을 보낸 단 1개 나라는 어디였을까요?”
+2. “75년 전, 황제의 근위병들은 왜 한국까지 왔을까요?”
+3. “2026년 11월, 에티오피아 대성당에 이름 122개가 새겨진 까닭은?”
+
+### 핵심 장면
+
+1. **1936년의 연설:** 침략받은 나라의 황제가 홀로 연단에 선다 → 자리의 불이 하나씩 꺼진다 → 시간이 흘러 같은 황제가 한국행 배를 바라본다.
+2. **바다를 건넌 근위병:** 궁전 앞 근위병이 줄을 선다 → 배가 긴 바다를 건넌다 → 눈 덮인 낯선 산 앞에 선다.
+3. **돌아간 이름:** 전우들이 들것을 끝까지 함께 든다 → 대성당에 종이 울린다 → 벽에 이름이 하나씩 켜진다.
+
+겹침: 184번(참전국 지도)이 대기 중이다. 여기서는 에티오피아 한 나라만 다룬다.
