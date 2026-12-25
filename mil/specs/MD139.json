@@ -1,0 +1,43 @@
+{
+ "id": "MD139",
+ "series": "원리 과학",
+ "sub": "노칭 기동",
+ "title": "옆으로 꺾었을 뿐인데 레이더가 놓친다? 노칭 기동의 원리",
+ "format": "픽셀 v3",
+ "script": "mil/px_md139.py",
+ "dur": 36.0,
+ "thumb": {"lines": ["옆으로 꺾으면", "레이더가 놓친다?"], "hl": "레이더가 놓친다?", "t": 2.2},
+ "beats": [
+  {"scene": "px_v3", "t": [0, 3.0], "caption": "옆으로 꺾었을 뿐인데 레이더가 놓친다?", "hl": "옆으로 꺾었을 뿐"},
+  {"scene": "px_v3", "t": [3.0, 6.2], "caption": "내려다보는 레이더엔 땅도 메아리를 보낸다", "hl": "땅도 메아리"},
+  {"scene": "px_v3", "t": [6.2, 9.0], "caption": "그래서 메아리를 다가오는 속도로 나눈다", "hl": "다가오는 속도"},
+  {"scene": "px_v3", "t": [9.0, 11.8], "caption": "땅과 속도가 같은 메아리는 지워 버린다", "hl": "지워 버린다"},
+  {"scene": "px_v3", "t": [11.8, 15.2], "caption": "이때 전투기가 전파와 직각으로 꺾으면", "hl": "직각"},
+  {"scene": "px_v3", "t": [15.2, 17.8], "caption": "빨리 날아도 다가가는 속도는 0에 가깝다", "hl": "0에 가깝다"},
+  {"scene": "px_v3", "t": [17.8, 20.8], "caption": "신호가 땅을 지운 빈틈으로 빠진다", "hl": "빈틈"},
+  {"scene": "px_v3", "t": [20.8, 23.2], "caption": "이 틈의 이름이 노치, 그래서 노칭이다", "hl": "노치"},
+  {"scene": "px_v3", "t": [23.2, 26.2], "caption": "틈이 좁아 각도가 틀어지면 다시 드러난다", "hl": "다시 드러난다"},
+  {"scene": "px_v3", "t": [26.2, 29.2], "caption": "올려다보는 레이더엔 뒤에 섞일 땅이 없다", "hl": "땅이 없다"},
+  {"scene": "px_v3", "t": [29.2, 32.4], "caption": "요즘은 다른 방향의 레이더와 함께 쫓는다", "hl": "다른 방향"},
+  {"scene": "px_v3", "t": [32.4, 36.0], "caption": "사라진 게 아니라 잠깐 땅인 척한 것", "hl": "땅인 척"}
+ ],
+ "sources": [
+  "영국 공군 교범 AP3456 Vol.11 Radar 11-12 'Air Intercept Radar'(영국 정부 공개본) https://assets.publishing.service.gov.uk/media/5e18b9a3ed915d3b15939ad9/Volume_11_Radar.pdf — 표적 신호는 땅 반사(클러터) 영역 밖에 있어야 잡기 쉽다, 시선 방향 속도는 만나는 각도에 달렸고 옆을 보이는(beam) 경우 낮아져 클러터 안에 들어가 탐지가 어려워진다, 주빔 클러터는 필터로 없앤다, 올려다보면 주빔 클러터가 없어진다(옆빔 클러터는 남음)",
+  "MIT 링컨연구소 공개 강의 'Introduction to Radar Systems: Clutter Rejection' https://www.ll.mit.edu/media/6976 — 땅 반사는 표적보다 50dB 넘게 클 수 있다, 클러터가 있는 도플러 구간을 'Notch out'(Clutter Notch)",
+  "인도 NPTEL 유도공학 강의 4장 'MTI and Pulse Doppler Radars' https://archive.nptel.ac.in/content/storage2/courses/101108056/module3/lecture6.pdf — 큰 클러터 속 움직이는 표적을 도플러로 구분, 멈춘 표적 신호는 상쇄",
+  "스콜닉 레이더 핸드북 17장 'Pulse Doppler Radar' https://helitavia.com/skolnik/Skolnik_chapter_17.pdf — 내려다볼 때 주빔 클러터가 가장 큰 신호일 수 있음, 'main-beam clutter notch'",
+  "JATIT 49권 3호(2013) 'Heterogeneous Multi-Sensor Joint Tracking of Target Buried in AEW Radar Blind Doppler Zone' http://www.jatit.org/volumes/Vol49No3/40Vol49No3.pdf — 시선 방향 속도가 낮은 표적은 클러터와 함께 억제돼 '일시적으로' 사라졌다가 구역을 벗어나면 다시 잡힘, 다른 감지기와 함께 추적",
+  "The War Zone(2018-04-30) https://www.twz.com/20434/no-the-su-57-isnt-junk-six-features-we-like-on-russias-new-fighter — 레이더와 90도로 돌아 'doppler notch'에 들어감, 땅 반사처럼 걸러짐, 내려다보는 상황에서 특히 유용, 최신 AESA 레이더와 정보 연결망이 효과를 줄임",
+  "Jalopnik(2015-11-21) https://www.jalopnik.com/saabs-gripen-ng-fighter-has-an-awesome-way-to-make-its-1743963539/ — 같은 설명, 직각이면 다가가는 속도가 크게 줄어듦",
+  "미국 특허 US4450446A(웨스팅하우스) https://patents.google.com/patent/US4450446A/en — 표적 도플러가 클러터와 겹치면 노치 필터가 함께 걸러 냄, 예측 추적으로 이어 가는 방법"
+ ],
+ "verified": "2026-12-25 원문 직접 확인(교범·강의·핸드북·논문 PDF 본문, 기사·특허 원문). 땅 반사가 큼·속도로 나눔=MIT 강의+NPTEL+AP3456, 직각이면 다가가는 속도가 낮아져 걸러짐=AP3456+JATIT+TWZ, 노치 이름=MIT 강의+스콜닉+특허+TWZ, 벗어나면 다시 보임=JATIT+AP3456(각도에 달림), 올려다보면 땅 반사가 줄어듦=AP3456+TWZ, 다른 감지기와 함께 추적=JATIT+TWZ. 뺀 것: 노치 폭·속도 숫자, 특정 레이더·미사일·기종 이름, 대응 절차, 성공률, '완벽하게 사라진다'",
+ "note": "원리를 보여 주는 개략 그림입니다. 특정 기종·레이더·지역이 아니고, 화면의 %는 전투기 속도 가운데 레이더 쪽으로 향한 몫을 각도로 계산한 설명용 숫자입니다.",
+ "tags": ["#밀리도트", "#노칭", "#도플러레이더", "#전투기", "#원리과학", "#픽셀아트", "#shorts"],
+ "post": {
+  "yt_title": "옆으로 꺾었을 뿐인데 레이더가 놓친다? 노칭 기동의 원리 #shorts",
+  "body": "위에서 내려다보는 레이더는 땅에서 돌아오는 거대한 메아리와 싸웁니다. 그래서 메아리를 속도별로 나눈 다음, 땅과 속도가 같은 것은 통째로 지워 버려요.\n\n전투기가 전파와 직각으로 날면 아무리 빨라도 레이더 쪽으로 다가가는 속도는 0에 가까워집니다. 레이더 눈에는 땅과 비슷해 보이니 신호가 함께 걸러질 수 있죠. 땅을 지우느라 생긴 이 빈틈이 노치(notch)이고, 그 틈으로 들어가는 기동이라 노칭이라고 부릅니다.\n\n만능은 아닙니다. 틈이 좁아서 각도가 조금만 틀어져도 다시 드러나고, 올려다보는 레이더라면 뒤에 섞일 땅이 없어 효과가 크게 줄어듭니다. 다른 방향의 레이더까지 함께 보면 숨기는 더 어려워지고요.\n\n※ 특정 기종이나 레이더가 아닌 원리 설명용 개략 그림입니다. 화면의 %는 각도로 계산한 설명용 숫자예요.",
+  "insta": "빠르게 나는데 레이더 눈에는 멈춘 땅처럼 보인다? 전파와 직각으로 날면 다가가는 속도가 0에 가까워집니다. 그러면 땅을 지우는 필터에 전투기 신호까지 같이 걸러질 수 있어요. 이 틈의 이름이 노치, 그래서 노칭입니다.",
+  "question": "💬 레이더 두 대가 서로 다른 방향에서 본다면, 어느 쪽으로 꺾어야 할까요?"
+ }
+}
