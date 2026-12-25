@@ -1,5 +1,5 @@
 """MD108 나침반 N은 진짜 북쪽이 아니다: 편각 (픽셀 v3, 34초) → out/MD108/MD108.mp4 + contact.png
-사용: python mil/px_md108.py [--preview 초 초 …]   (3D 층은 mil/assets_px_compass.py → out/px3_md108)
+사용: python mil/px_md108.py [--preview 초 초 …]   (3D 층은 mil/assets_px_compass.py → out/MD108/px3)
 흐름: 산꼭대기 지도 위 나침반, 바늘이 흔들리다 9도 서쪽에 멈춤 → 유리를 걷고 자기장을 따르는 바늘 → 자기장에 싸인 지구 → 북극 위에서 자북극 이동 → 세계자기장모델
 → 9도 어긋난 길을 걷는 병사(1km에 약 160m) → 지도 여백의 편각 → 2011년 약 8도·지금 약 9도 → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD108.json. 지도 등고선은 가상의 산, 자기장 줄·자북극 길은 개략. 글자는 모두 px.overlay 고정층."""
@@ -13,7 +13,7 @@ from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader,
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD108", "out/px3_md108"
+FPS, T, OUT, D = 30, 34.0, "out/MD108", "out/MD108/px3"
 B0, C0, D0, E0, F0, F1, G0, H0, I0 = 5.2, 8.0, 11.0, 14.2, 17.0, 20.2, 23.6, 27.0, 30.4
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

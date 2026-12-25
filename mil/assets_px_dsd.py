@@ -1,6 +1,6 @@
 """MD94 대성동 3D: 가을 논 사이 마을(town, 내려오는 카메라)·협정 뒤의 두 마을(pair)·추수하는 주민(farm)·학교(school)·게양대 올려보기(mast)·두 게양대 높이 비교(two).
 마을 배치·건물은 모두 개략(실제 위치·모습 아님). 초소·철책·경비 시설은 넣지 않는다. 깃발은 무늬 없는 천.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_dsd.py <샷> out/px3_md94 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_dsd.py <샷> out/MD94/px3 [장 번호,…]"""
 from assets_px_land import *
 from assets_px_hotpack import _wrap
 from assets_px_1950 import scatter, spots

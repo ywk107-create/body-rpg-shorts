@@ -1,12 +1,12 @@
 """MD135 레이저 유도폭탄의 원리 (원리 과학, 픽셀 v3, 31.4초) → out/MD135/MD135.mp4 + contact.png
-사용: python mil/px_md135.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_lgb.py → out/px3_md135)
+사용: python mil/px_md135.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_lgb.py → out/MD135/px3)
 흐름: 노을 훈련장에 폭탄이 내려와 표적판 명중 → 레이저 지시기와 점 → 폭탄 부품 → 반사광 → 4칸 감지기 → 날개 조종 → 계속 비춤 → 연기에 가림 → 다시 첫 장면.
 특정 무기 아닌 개략 그림, 표적은 훈련장 표적판. 사람은 그리지 않는다."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/px3_md135"; ep = Ep("MD135", 31.4, D, colors=40); A = ep.anc
+D = "out/MD135/px3"; ep = Ep("MD135", 31.4, D, colors=40); A = ep.anc
 T1, T2, T3_, T4, T5, T6, T7, T8, T9, T10, END = 2.9, 5.6, 8.4, 11.2, 13.8, 16.6, 19.6, 22.4, 25.0, 28.4, 31.4
 HIT = 1.6
 @lru_cache(None)

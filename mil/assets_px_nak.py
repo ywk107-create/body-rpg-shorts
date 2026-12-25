@@ -1,6 +1,6 @@
 """MD93 낙동강 방어선 3D(추모): 새벽 둔덕의 병사들(dawn)·피란길(flee)·끊긴 철교(iron)·밤 참호(hold)·물통을 나누는 병사들(share)·북으로 걷는 행렬(adv)·왜관 언덕 추모(mem)·빈 둔덕의 철모와 국화(end).
 지형·다리·추모 조형물은 모두 개략. 부대 표시·실제 배치 없음, 폭발·교전 장면 없음.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_nak.py <샷> out/px3_md93 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_nak.py <샷> out/MD93/px3 [장 번호,…]"""
 from assets_px_1950 import *
 from assets_px_hotpack import _wrap
 S.M.update(teal2=(.24, .46, .44))

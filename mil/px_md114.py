@@ -1,5 +1,5 @@
 """MD114 행군 근육통은 왜 하루 뒤에 올까 (픽셀 v3, 34초) → out/MD114/MD114.mp4 + contact.png
-사용: python mil/px_md114.py [--preview 초 초 …]   (3D 층은 mil/assets_px_hill.py → out/px3_md114)
+사용: python mil/px_md114.py [--preview 초 초 …]   (3D 층은 mil/assets_px_hill.py → out/MD114/px3)
 흐름: 해 뜨는 산길을 내려가는 병사들 → 허벅지로 줌인 = 근섬유 다발(젖산은 1시간 안에 빠져나감) → 내리막에서 늘어나며 버티는 허벅지 근육
 → 근섬유가 늘어나다 작은 손상, 고치는 세포가 모여듦(91장 슬로 모션) → 앉아 쉬는 병사 + 1~3일 그래프 → 두 번째 오르막은 덜 아픔 → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD114.json. 근육·세포는 설명용으로 크게 그린 개략 그림. 글자는 모두 px.overlay 고정층."""
@@ -13,7 +13,7 @@ from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader,
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD114", "out/px3_md114"
+FPS, T, OUT, D = 30, 34.0, "out/MD114", "out/MD114/px3"
 B0, C0, D0, E0, F0, G0, H0 = 5.2, 10.6, 13.4, 17.0, 20.8, 25.0, 29.6
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

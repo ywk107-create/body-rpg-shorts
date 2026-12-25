@@ -1,6 +1,6 @@
 """MD124 콜드 런치 3D 장면(화풍 v3, 밤). 달빛 층과 '불빛만 있는 층(이름F)'을 따로 렌더해 점화 순간 땅·차량이 물드는 것을 2D에서 섞는다.
 차량·함정·잠수함·미사일은 특정 무기가 아닌 개략 형상. 단면은 y=0에서 자른 반쪽.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_cold.py <샷,샷…> out/px3_md124"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_cold.py <샷,샷…> out/MD124/px3"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy

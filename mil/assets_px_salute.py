@@ -1,5 +1,5 @@
 """MD137 경례의 유래 3D: 캐릭터형 1745년 영국군(삼각모·붉은 코트)·장교·기사와 말·로마인·우리 군 병사, 벽돌 병영/성벽/열주/연병장, 게시된 명령서.
-옷·건물은 공개 그림 수준의 개략(특정 부대 표지·문장 없음). 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_salute.py <샷,…> out/px3_md137 [장 번호,…]
+옷·건물은 공개 그림 수준의 개략(특정 부대 표지·문장 없음). 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_salute.py <샷,…> out/MD137/px3 [장 번호,…]
 다른 편에서 쓸 만한 부품: arm(어깨에서 뻗는 긴 팔+편 손)·palm(손바닥)·tricorn(삼각모, crush=구겨짐)·redcoat·helmet(면갑 각도)·knight·horse·toga·blocks(벽돌·돌벽)·post(명령서 게시대)"""
 from assets_px_people import *
 RY = lambda a: E(0, a, 0)

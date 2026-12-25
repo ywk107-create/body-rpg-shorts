@@ -1,5 +1,5 @@
 """MD132 국지방공레이더 화풍 v3 3D: 공개 사진 수준으로 단순화한 3축 트럭(2열 운전석·장비함·지지대 4개·비스듬한 사다리꼴 기둥·평판 안테나 상자).
-실제 제원·내부 구조·배치 아님. 앞이 +X, 1단위=1m. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_lrad.py <샷,…> out/px3_md132"""
+실제 제원·내부 구조·배치 아님. 앞이 +X, 1단위=1m. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_lrad.py <샷,…> out/MD132/px3"""
 from assets_px_lib import *
 ANT = (-3.2, 0.0, 6.85)                                                                                     # 안테나 회전 중심
 

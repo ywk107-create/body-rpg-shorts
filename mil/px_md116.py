@@ -1,5 +1,5 @@
 """MD116 제설제는 어떻게 눈을 녹일까 (픽셀 v3, 34초) → out/MD116/MD116.mp4 + contact.png
-사용: python mil/px_md116.py [--preview 초 초 …]   (3D 층은 mil/assets_px_snow.py → out/px3_md116)
+사용: python mil/px_md116.py [--preview 초 초 …]   (3D 층은 mil/assets_px_snow.py → out/MD116/px3)
 흐름: 눈 오는 새벽 막사 앞에서 제설제를 뿌리는 병사 → 눈 결정 위로 떨어진 알갱이 → 얼음 격자가 소금기에 풀림(어는점 내림) → 염화칼슘 알갱이가 습기를 모아 녹음(조해성)
 → 온도계 0 → 약 영하 50도 → 미리 뿌린 길과 안 뿌린 길 → 녹스는 난간·바퀴 → 넉가래 → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD116.json. 결정·분자·막사는 설명용 개략 그림. 글자는 모두 px.overlay 고정층."""
@@ -13,7 +13,7 @@ from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader,
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S = L.K, L.E, L.O, L.S
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD116", "out/px3_md116"
+FPS, T, OUT, D = 30, 34.0, "out/MD116", "out/MD116/px3"
 B0, C0, C1, D0, D1, E0, F0, G0, H0, Z0 = 2.6, 5.2, 8.4, 11.6, 14.8, 18.0, 21.6, 25.2, 28.8, 33.2
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

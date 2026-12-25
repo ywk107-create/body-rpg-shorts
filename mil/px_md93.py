@@ -1,5 +1,5 @@
 """MD93 1950 낙동강 방어선 (픽셀 v3, 39.4초, 그날의 기록 = 추모 톤) → out/MD93/MD93.mp4 + contact.png
-사용: python mil/px_md93.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_nak.py, 지도 = mil/assets_px_map.py pus·kor → out/px3_md93)
+사용: python mil/px_md93.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_nak.py, 지도 = mil/assets_px_map.py pus·kor → out/MD93/px3)
 흐름: 새벽 강 둔덕의 병사들 → 피란길 → 실제 해안선 입체 지도(남은 땅·지킨 선) → 끊긴 철교 → 달밤의 참호 → 물통을 나누는 병사들 → 지도(인천) → 북으로 걷는 행렬 → 왜관 언덕의 추모 → 빈 둔덕의 철모와 국화(첫 장면과 같은 자리)
 사실·출처는 mil/specs/MD93.json. 지형·다리·선·조형물은 개략. 폭발·교전·게임 요소 없음, 글자는 고정층."""
 import os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import px_ppl as PP, px_eset as G, assets_px_map as MP
 from px_kitb import *
-D, T = "out/px3_md93", 39.4; ep = K3.Ep("MD93", T, D, 48)
+D, T = "out/MD93/px3", 39.4; ep = K3.Ep("MD93", T, D, 48)
 FL, M1, M2, IR, HO, SH, M3, AD, ME, EN = 4.0, 7.6, 11.0, 14.6, 18.2, 21.8, 25.4, 28.6, 32.0, 35.4
 N = dict(dawn=24, flee=40, iron=40, hold=24, share=40, adv=36, mem=40, end=0)
 KW = lambda n, i: dict(hz=int(G.anc(D, n, i)["hz"][1]), grain=G.LAND + ("grass",))

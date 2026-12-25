@@ -1,5 +1,5 @@
 """MD138 전투화 (군대 공감 원리, 픽셀 v3 밝은 톤, 36.5초) → out/MD138/MD138.mp4 + contact.png
-사용: python mil/px_md138.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_boots.py → out/px3_md138)
+사용: python mil/px_md138.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_boots.py → out/MD138/px3)
 흐름: 1816년 똑같은 두 짝 → 1차 대전 쇠 징·진흙 비탈 → 물 고인 참호 → 정글 군화의 구멍? → 물웅덩이·단면으로 물 빠짐 → 말뚝을 막는 강철판
 → 판이 빠지고 천 → 우리 군 새 전투화 3종 → 접착식 → 두 짝이 1816년 군화로 바뀌며 첫 장면.
 지킬 것: '2017년 미군'의 '미군'을 지우지 않는다. 방수·불량 이야기, 구멍 크기, 고무 밑창 연도는 넣지 않는다. 참호족은 앉은 모습으로만."""
@@ -11,7 +11,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP; PP.setup()
 px.SAFE = True
-D = "out/px3_md138"; T = 36.5; ep = Ep("MD138", T, D, colors=56); A = ep.anc
+D = "out/MD138/px3"; T = 36.5; ep = Ep("MD138", T, D, colors=56); A = ep.anc
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * (.55 * out_cubic(seg(t, a, a + .9)) + .45 * seg(t, a, b))
 K0 = lambda n, i: f"{n}{i:03d}"
 WAT = ((58, 128, 176), (116, 184, 216), (226, 242, 240))

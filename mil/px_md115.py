@@ -1,5 +1,5 @@
 """MD115 KAAV 상륙돌격장갑차 (병기 해부, 픽셀 v3 재제작, 34초) → out/MD115/MD115.mp4 + contact.png
-사용: python mil/px_md115.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_kaav_v3.py → out/px3_md115)
+사용: python mil/px_md115.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_kaav_v3.py → out/MD115/px3)
 흐름: 노을 바다, 상륙함 뒤 문에서 KAAV가 물로 뛰어듦(16단계) → 파도를 헤치고 해안으로(12단계) → 옆을 걷어낸 그림: 승무원 3·병력 21
 → 뒤쪽 분사구 → 워터젯 옆 단면(날개 6단계): 물을 빨아 뒤로 → 반작용으로 앞으로 → 물 위 약 13km/h → 모래 해변으로 올라섬(16단계), 땅 72km/h
 → 공장에서 국내 생산 → 천으로 덮은 KAAV-II 시제품(2026년 5월 공개) → 다시 바다 + 질문.
@@ -9,7 +9,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/px3_md115"; ep = Ep("MD115", 34.0, D); A = ep.anc
+D = "out/MD115/px3"; ep = Ep("MD115", 34.0, D); A = ep.anc
 def sea(im, n, hz, t, dx=0.0, sun=320, swell=1.0):
     """3D 층을 얹고 청록 판을 노을 물결로(판에 진 그림자 = 물 위 그림자)"""
     s, m, cls, lit = ep.spr(n, hz=hz); im.paste(s, (0, 0), s); w = m & (cls == "teal"); return L.ocean(im, hz, t, dx, sun=sun, swell=swell, mask=w, shade=w & (lit < .30)), w

@@ -1,5 +1,5 @@
 """MD136 풍선 전차 (원리 과학, 픽셀 v3, 36초) → out/MD136/MD136.mp4 + contact.png
-사용: python mil/px_md136.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_balloon.py → out/px3_md136)
+사용: python mil/px_md136.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_balloon.py → out/MD136/px3)
 흐름: 새벽 들판의 전차를 병사들이 번쩍 듦 → 저울(쇠 전차 쿵, 풍선 휙) → 천에 바람이 들어가 전차가 됨 → 하늘에서 찍은 사진, 뒤가 깨끗해서 들킴
 → 불도저로 가짜 궤도 자국 → 사진의 빨간 동그라미가 사라짐 → 스피커 소리 → 먼 보초가 돌아봄 → 강가 가짜 행렬 → 요즘 풍선은 열·레이더까지 → 첫 들판(반복)
 사실은 대본 verified 그대로. 그림은 모두 개략, 부대 표시·속인 병력 수·탐지 거리 없음."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_bal_mat as BM
 px.SAFE = True; BM.setup()
-D = "out/px3_md136"; ep = Ep("MD136", 36.0, D, colors=40); A = ep.anc
+D = "out/MD136/px3"; ep = Ep("MD136", 36.0, D, colors=40); A = ep.anc
 T5B, T6B = 18.6, 22.6
 FAR_ = ("mead", "mead2", "dirt", "dirt2", "grass", "hay", "rock")                                           # 투명도 254 = 땅·나무(안개가 덮는 곳), 255 = 가까운 물체
 @lru_cache(300)

@@ -1,5 +1,5 @@
 """MD128 EMP 공격이란 (방어망 시뮬레이션, 픽셀 v3 재제작, 34초) → out/MD128/MD128.mp4 + contact.png
-사용: python mil/px_md128.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_city.py → out/px3_md128)
+사용: python mil/px_md128.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_city.py → out/MD128/px3)
 흐름: 밤 섬마을 길, 수평선 너머 번쩍 → 가로등이 먼 쪽부터 차례로 꺼짐 → 태평양 위 지구 가장자리 → 로켓이 고도 400km까지 → 폭발이 지구를 밝힘
 → 감마선이 공기 분자에서 전자를 떼어냄(슬로 모션) → 휘어 흐르는 전자가 파동을 만듦 → 넓은 땅을 덮음 → 오실로스코프의 짧은 파형
 → 전선을 따라 힘이 달림 → 마을 가로등 약 300개·도난경보기 → 끊긴 전화와 촛불 → 어두운 길, 불이 돌아오며 첫 장면으로.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/px3_md128"; ep = Ep("MD128", 34.0, D); A = ep.anc
+D = "out/MD128/px3"; ep = Ep("MD128", 34.0, D); A = ep.anc
 nsky = lru_cache(12)(lambda hz, dr, tw, seed, moon: L.night_sky(hz, seed, dr, moon, t=tw))
 def sky_t(t, hz, seed=3, moon=(300, 236, 15), v=5): return nsky(hz, int(t * v), int(t * 5) / 5, seed, moon).copy()
 FLASH = .45; GR = "ABCDEF"

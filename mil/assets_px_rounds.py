@@ -1,6 +1,6 @@
 """MD90 전차포탄 3종 비교 3D(모두 개략, 실제 치수·성능 아님): 날개안정분리철갑탄(가는 막대+받침 3조각) / 성형작약탄(구리 고깔+폭약) / 점착유탄(무른 머리+폭약).
 샷: rack(작업대 위 3발) cutr(3발 반으로 자른 모습) sab(받침이 벗겨지는 비행 36) ap(막대가 철판에 40) heat(고깔→금속 줄기 48) hesh(납작→충격→안쪽 조각 54) trio(철판 3장 결과) use(표적 3가지) k2f(K2 발사 24)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_rounds.py 샷,샷 out/px3_md90 [장번호,…]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_rounds.py 샷,샷 out/MD90/px3 [장번호,…]"""
 import assets_px_tank3 as TK3
 from assets_px_tank3 import *
 from px_rnd_mat import RM

@@ -1,6 +1,6 @@
 """MD117 정전협정(1953) 3D: 등불 켜진 회담장, 서류와 펜, 밤의 능선. 실존 인물·국기·부대 표시 없음(사람은 일반화한 모습), 건물·지형은 개략. 공용 부품은 assets_px_1950.
 hall(마주 앉은 회담장)·empty(빈 회담장)·tents(들판의 천막과 목조 건물)·desk(서류·펜·등)·fork(갈림길에 선 사람)·docs(세 언어 협정문)·sign(서명하는 손, 연속)·ridge(밤 능선의 병사들)·wire(여름 들판의 철조망)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_truce.py <샷,…> out/px3_md117"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_truce.py <샷,…> out/MD117/px3"""
 from assets_px_1950 import *
 SUIT = (dict(top="khaki", bot="khaki", boot="boot", hat="hair", nape=-.19, hatc="hair"), dict(top="uni", bot="uni2", boot="boot", hat="hair", nape=-.19, hatc="hair"), dict(top="blanket", bot="uni2", boot="boot", hat="hair", nape=-.19, hatc="hair"), dict(top="canopy", bot="uni2", boot="boot", hat="hair", nape=-.19, hatc="hair"))
 def lampt(x, y, z, s=1.0):

@@ -1,5 +1,5 @@
 """MD125 '0600 집합'은 아침일까 저녁일까: 군대 24시 (픽셀 v3, 34초) → out/MD125/MD125.mp4 + contact.png
-사용: python mil/px_md125.py [--preview 초 초 …]   (3D 층은 mil/assets_px_room.py → out/px3_md125)
+사용: python mil/px_md125.py [--preview 초 초 …]   (3D 층은 mil/assets_px_room.py → out/MD125/px3)
 흐름: 새벽 생활관에서 기지개 켜는 병사와 플립 시계 0600 → 12시간 문자판을 하루 두 바퀴 도는 시침 → 24시간 문자판 한 바퀴 → 플립 시계 0600·1800·1300·2130
 → 오후는 +12 → 옛 군함(1920·1942년부터) → 시간대 지구본 Z·I → 자정 2359→0000 → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD125.json. 생활관·군함·지구본은 개략. 글자는 모두 px.overlay 고정층."""
@@ -13,7 +13,7 @@ from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader,
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD125", "out/px3_md125"
+FPS, T, OUT, D = 30, 34.0, "out/MD125", "out/MD125/px3"
 B0, C0, D0, D1, D2, E0, F0, G0, G1, H0, I0 = 2.6, 5.4, 8.2, 11.0, 13.8, 16.6, 19.4, 22.2, 25.0, 28.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

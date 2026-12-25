@@ -5,7 +5,7 @@
 - 아래 '수정 필요' 20줄은 `planning/scripts_24.md`에 이미 반영했다. 277은 장면을 바꿔 번호가 표와 다르니 자막으로 찾는다.
 - '확인 못 함'인 줄은 쓰지 않는다. 원문 칸의 문장은 그대로 옮기지 않는다.
 
-2026-12-25 작성. 대본은 저장소 ywk107-create/body-rpg-shorts main의 커밋 98a7a56에 있는 `planning/scripts_24.md`다. 저장소는 읽기만 했다.
+2026-12-25 작성. 대본은 저장소 ywk107-create/milidots main의 커밋 98a7a56에 있는 `planning/scripts_24.md`다. 저장소는 읽기만 했다.
 
 ## 요약 표
 

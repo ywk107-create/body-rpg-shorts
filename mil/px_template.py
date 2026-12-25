@@ -9,7 +9,7 @@ import px_tone; px_tone.day()                          # 밝은 톤. 노을·밤
 from px_kit3 import *
 import px_ppl as PP; PP.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/px3_{ID.lower()}"; T = 6.0; BGM = "march"      # 바로 앞 편과 다른 곡
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 6.0; BGM = "march"      # 바로 앞 편과 다른 곡
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 @lru_cache(None)
 def have(n, i):

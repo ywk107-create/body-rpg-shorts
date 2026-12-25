@@ -1,5 +1,5 @@
 """MD91 전차 포 안정장치 (원리 과학, 픽셀 v3 재제작, 37초) → out/MD91/MD91.mp4 + contact.png
-사용: python mil/px_md91.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_field.py → out/px3_md91)
+사용: python mil/px_md91.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_field.py → out/MD91/px3)
 흐름: 아침 들판을 덜컹이며 달리는 전차, 포구만 고요 → 포가 붙어 있으면 포구가 춤춤(파형) → 안정장치로 수평 → 닭(머리 제자리) → 자이로 원판
 → 차내 단면: 차체가 들리면 포를 내리고, 내려가면 올림 → 위에서 본 포탑 반대 회전 → 1941년 전차, 멈춰 서서 사격 → 달리면서 사격 → 닭 질문(첫 장면으로).
 사실은 대본 verified 그대로. 흔들림 과장·개략 그림, 명중률·특정 전차 비교 없음."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_tank_mat as TK, px_ppl as PP
 px.SAFE = True; TK.setup()
-D = "out/px3_md91"; ep = Ep("MD91", 37.0, D, colors=24); A = ep.anc
+D = "out/MD91/px3"; ep = Ep("MD91", 37.0, D, colors=24); A = ep.anc
 DAY = {K[0]: (40, 56, 80), K[1]: (66, 88, 114), K[2]: (116, 128, 144), K[3]: (180, 158, 140), K[4]: (232, 186, 128), K[5]: (252, 226, 172), INK: (16, 18, 24)}   # 맑은 아침
 @lru_cache(260)
 def lay(n):

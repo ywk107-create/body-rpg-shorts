@@ -1,5 +1,5 @@
 """MD126 DMZ 평화의 길 3D: 새벽 동해 해안 철책 옆길을 걷는 여행자들(walk)·모래밭을 걷는 뒷모습(sand)·길 입구에 선 사람들(gate). 철책·풍경은 개략(실제 위치·시설 아님).
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_coast.py <샷> out/px3_md126 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_coast.py <샷> out/MD126/px3 [장 번호,…]"""
 from assets_px_land import *
 CYC, ST = 12, .34; STEP = 2 * ST * .482 / .6 / CYC   # .482 = 캐릭터의 짧은 다리 보폭
 P1 = dict(nape=-.19, top="red", bot="denim", boot="khaki", hat="bucket", hatc="khaki", cuff=.96, shaft=.20, cargo=False, pack="teal", strap="gun", hem=.10)

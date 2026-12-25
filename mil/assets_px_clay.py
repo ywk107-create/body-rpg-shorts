@@ -1,5 +1,5 @@
 """MD127 크레모아 3D 장면(화풍 v3, 해 질 녘 숲가 풀밭). 10cm = 1단위. 공개 사진 수준의 개략 외형이며 단면은 '뒤 폭약 층 · 앞 구슬 층' 두 겹만 보인다.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_clay.py <샷,샷…> out/px3_md127"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_clay.py <샷,샷…> out/MD127/px3"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy

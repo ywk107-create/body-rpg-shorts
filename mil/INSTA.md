@@ -19,7 +19,7 @@
 - 예약: `python mil/insta.py plan 2026-12-08 19:00 MD08 MD01 MD12` → 12/8부터 하루 1편, 매일 19:00
 - 예약표 보기: `python mil/insta.py list` (파일: `milidot_out/insta_schedule.csv`, 엑셀로 시각 수정 가능)
 - 자동 실행(작업 스케줄러에 30분마다 `due` 등록, 한 번만):
-  `schtasks /Create /SC MINUTE /MO 30 /TN milidot-insta /TR "C:\Users\ywk10\AppData\Local\Python\pythoncore-3.14-64\python.exe C:\Users\ywk10\Desktop\Insta\body-rpg-shorts\mil\insta.py due"`
+  `schtasks /Create /SC MINUTE /MO 30 /TN milidot-insta /TR "C:\Users\ywk10\AppData\Local\Python\pythoncore-3.14-64\python.exe C:\Users\ywk10\Desktop\Insta\milidots\mil\insta.py due"`
 
 ## 동작
 - 캡션 = `upload.txt`의 [인스타 캡션] (#shorts → #reels), 커버 = `thumb.png`

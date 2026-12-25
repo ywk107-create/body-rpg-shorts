@@ -1,6 +1,6 @@
 """MD111 이어도 해양과학기지·물속 암초 3D(화풍 v3) — 공개 사진 수준 개략 형상(다리 4개 철골 + 층층 갑판 + 헬기 이착륙판 + 관측탑). 1단위=1m, 수면 z=0, 바닥 z=-40, 꼭대기 +36.
 물 자리는 흙(soil) 판 → 그림 쪽에서 px_look.ocean으로 칠한다.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ieodo.py <st,all,reef,dk,sat> out/px3_md111"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ieodo.py <st,all,reef,dk,sat> out/MD111/px3"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from assets_px_lib import *

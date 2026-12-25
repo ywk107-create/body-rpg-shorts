@@ -1,5 +1,5 @@
 """MD96 핫팩 (픽셀 v3, 38.6초) → out/MD96/MD96.mp4 + contact.png
-사용: python mil/px_md96.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_hotpack.py → out/px3_md96)
+사용: python mil/px_md96.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_hotpack.py → out/MD96/px3)
 흐름: 눈 오는 밤 초소에서 핫팩을 흔들어 쥔 병사 → 속 재료 네 무더기 → 쇳가루 확대(산소가 붙어 녹슬며 열) → 덩어리 대 고운 가루 → 흔들기 → 겉비닐 → 다 녹슬면 끝 → 저온화상·흐르는 물 → 첫 장면
 사실·출처는 mil/specs/MD96.json. 초소·병사는 개략, 알갱이 크기는 설명용."""
 import math, os, sys
@@ -11,7 +11,7 @@ from px_kit3 import Ep, pop, tag
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, chip, seg, in_out, out_cubic, clamp
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, S = L.K, L.E, L.S; px.SAFE = True
-D, T = "out/px3_md96", 38.6
+D, T = "out/MD96/px3", 38.6
 ep = Ep("MD96", T, D, 56)
 B, C, C2, F, A2, V_, R2, BU, CO, A3 = 4.2, 8.2, 11.8, 15.2, 18.8, 22.0, 25.4, 28.4, 32.0, 35.0
 N = dict(shake=24, hold=56, mix=48, rust=120, fine=44, film=44, burn=44, cool=24)

@@ -1,5 +1,5 @@
 """MD94 대성동 자유의 마을 (픽셀 v3, 36초) → out/MD94/MD94.mp4 + contact.png
-사용: python mil/px_md94.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_dsd.py, 지도 = mil/assets_px_map.py wide·mid, 서명 = assets_px_truce.py sign → out/px3_md94)
+사용: python mil/px_md94.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_dsd.py, 지도 = mil/assets_px_map.py wide·mid, 서명 = assets_px_truce.py sign → out/MD94/px3)
 흐름: 가을 논 사이 마을 → 실제 해안선 입체 지도에서 비무장지대로 → 마을로 내려감 → 1953 정전협정 → 남북 한 곳씩 → 남은 주민 → 추수 → 학교 → 99.8m 게양대 → 165m와 나란히 → 첫 장면
 사실·출처는 mil/specs/MD94.json. 마을 배치·지형·휴전선은 개략, 경비 시설은 그리지 않음, 깃발은 무늬 없는 천."""
 import math, os, sys
@@ -12,7 +12,7 @@ from px_kit3 import Ep, pop, tag
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, chip, seg, in_out, out_cubic, out_back, clamp
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, S = L.K, L.S; px.SAFE = True
-D, T = "out/px3_md94", 36.0
+D, T = "out/MD94/px3", 36.0
 ep = Ep("MD94", T, D, 56)
 MA, MB, VI, J, P, V_, F, SC, MS, TW, Q = 3.4, 5.2, 7.6, 9.8, 12.8, 16.0, 19.2, 22.6, 25.8, 29.2, 32.6
 N = dict(town=60, pair=44, farm=24, school=44, mast=48, two=48, sign=24)

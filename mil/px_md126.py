@@ -1,5 +1,5 @@
 """MD126 DMZ 평화의 길 (픽셀 v3, 34초) → out/MD126/MD126.mp4 + contact.png
-사용: python mil/px_md126.py [--preview 초 초 …]   (사람·해안 = mil/assets_px_coast.py, 지도 = mil/assets_px_map.py → out/px3_md126)
+사용: python mil/px_md126.py [--preview 초 초 …]   (사람·해안 = mil/assets_px_coast.py, 지도 = mil/assets_px_map.py → out/MD126/px3)
 흐름: 해돋이 동해 해안 철책 옆길을 걷는 여행자들 → 실제 해안선 입체 지도 위로 강화→고성 길이 이어짐(코스 35개·시군 10곳) → 모래밭에 발자국을 남기며 걷는 뒷모습(2019.4.27)
 → 한반도 둘레길이 한 바퀴로 이어짐(2024.9.23, 약 4,500km) → 테마노선 입구 → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD126.json. 휴전선·길 위치는 단순화, 풍경은 개략. 글자는 모두 px.overlay 고정층."""
@@ -13,7 +13,7 @@ from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader,
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD126", "out/px3_md126"
+FPS, T, OUT, D = 30, 34.0, "out/MD126", "out/MD126/px3"
 B0, C0, D0, E0, F0 = 5.4, 13.8, 19.4, 28.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 view = lru_cache(None)(lambda n: MP.View(D, n))

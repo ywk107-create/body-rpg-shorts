@@ -1,5 +1,5 @@
 """화풍 v3 편 공통 뼈대(그룹 C): 3D 층 읽기·겹치기, 장면표 → frame(t), 카메라에 맞춘 지시선 좌표, 등장 튐. 편 파일은 장면 함수와 글자층만 적는다.
-  ep = Ep("MD112", 34.0, "out/px3_md112"); ep.scenes = [(시작초, 장면함수, 카메라함수(t)->(cx,cy,z), 글자함수)]; frame = ep.frame; ep.run(SFX, "horizon")"""
+  ep = Ep("MD112", 34.0, "out/MD112/px3"); ep.scenes = [(시작초, 장면함수, 카메라함수(t)->(cx,cy,z), 글자함수)]; frame = ep.frame; ep.run(SFX, "horizon")"""
 import json, math, os, random, sys
 from functools import lru_cache
 import numpy as np

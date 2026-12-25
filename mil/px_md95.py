@@ -1,5 +1,5 @@
 """MD95 소화기사용법 (픽셀 v3, 36초) → out/MD95/MD95.mp4 + contact.png
-사용: python mil/px_md95.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_exting.py → out/px3_md95)
+사용: python mil/px_md95.py [--warm | --still 초… | --preview 초…]   (3D = mil/assets_px_exting.py → out/MD95/px3)
 흐름: 복도 소화기로 다가가 바늘 확대(빨강→초록 칸) → 4단계 → 옮기고 → 안전핀 뽑고 → 바람 등지고 → 쓸듯이 → 식용유 불에 물 금지(튀는 순간) → 수명 → 첫 장면
 안전 정보: 순서·문장은 mil/specs/MD95.json(행안부·소방청)과 같다. 생활관·부엌은 개략."""
 import math, os, sys
@@ -11,7 +11,7 @@ from px_kit3 import Ep, pop, tag
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, chip, seg, in_out, out_cubic, clamp
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, S = L.K, L.E, L.S; px.SAFE = True
-D, T = "out/px3_md95", 36.0
+D, T = "out/MD95/px3", 36.0
 ep = Ep("MD95", T, D, 48)
 GA, ST, S1, S2, S3, S4, OI, BO, LI, QU = 3.0, 6.4, 9.0, 12.2, 15.4, 18.8, 22.4, 25.4, 29.0, 32.4
 N = dict(hall=24, gauge=44, carry=42, bin=24, pin=40, aim=48, pan=24, boom=44)

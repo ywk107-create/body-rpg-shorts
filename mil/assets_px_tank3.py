@@ -1,6 +1,6 @@
 """MD97 전차 3종 3D(공개 사진 수준 개략): K2(각진 쐐기 포탑·긴 포신) / 에이브럼스(넓고 뒤가 긴 포탑·뒤쪽 배기 격자·바퀴 7) / 레오파르트2(화살촉 덧장갑·바퀴 7).
 샷: line(노을 격납고 앞 3대, 24장) hk·ha·hl(한 대씩 달려옴) front(정면 3대, 포 올림) cuta·cutk(잘라 본 차내) load(장전수 26장) auto(자동장전 26장) guns(포신 비교) rear(뒤쪽 배기) eng(디젤·가스터빈 24장 반복)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_tank3.py 샷,샷 out/px3_md97 [장번호,…]   (px_md91도 tank()·yard 부품을 돌려씀)"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_tank3.py 샷,샷 out/MD97/px3 [장번호,…]   (px_md91도 tank()·yard 부품을 돌려씀)"""
 from assets_px_people import *
 import assets_px_lib as LB, assets_px_fast as F
 from px_tank_mat import TM

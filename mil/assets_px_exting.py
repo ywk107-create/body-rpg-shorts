@@ -1,5 +1,5 @@
 """MD95 소화기 3D: 복도 소화기(hall)·압력계 확대(gauge)·옮기기(carry)·안전핀 뽑기(pin)·바람 등지고 쏘기(aim)·부엌 식용유 불(pan)·물이 튀는 순간(boom). 생활관·부엌은 개략, 특정 제품 아님.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_exting.py <샷> out/px3_md95 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_exting.py <샷> out/MD95/px3 [장 번호,…]"""
 from assets_px_land import *
 from assets_px_hotpack import _wrap, ball_
 from assets_px_doll import reach

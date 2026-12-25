@@ -1,5 +1,5 @@
 """MD100 검독수리-B와 비룡 (병기 해부, 픽셀 v3 재제작, 31초) → out/MD100/MD100.mp4 + contact.png
-사용: python mil/px_md100.py [--preview 초 …]   (3D 층은 mil/assets_px_boat.py → out/px3_md100)
+사용: python mil/px_md100.py [--preview 초 …]   (3D 층은 mil/assets_px_boat.py → out/MD100/px3)
 흐름: 노을 바다를 가르며 로켓을 쏘는 고속정(약 20km) → 옆모습 제원(230톤급·45m) → 약 40노트 질주 → 함포와 발사대 → 발사대로 줌인, 연속 발사
 → 서로 다른 표적으로 갈라지는 연기 → 몰려오는 작은 배들 → 한 번에 조준·명중 → 바닷가의 차량형 비룡-II → 함포? 비룡? 첫 장면으로 이어짐.
 글자는 모두 px.overlay 고정층. 사실은 대본 sources의 원문 2곳 이상 확인된 것만. 발사대 앞면은 칸 없는 덮개(발수 비공개), 표적 배는 특정 국가·기종이 아님."""
@@ -12,7 +12,7 @@ import px, px_look as L
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, brackets, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, O, S, Q, XS, YS, BT, put, title
 px.SAFE = True
-FPS, T, OUT, D = 30, 31.0, "out/MD100", "out/px3_md100"
+FPS, T, OUT, D = 30, 31.0, "out/MD100", "out/MD100/px3"
 NM, SPD, GUN, PODT, SPLT, SWM, LCK, TRK, END = 4.6, 9.6, 12.8, 14.0, 16.6, 19.0, 21.6, 24.0, 29.2
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 @lru_cache(None)

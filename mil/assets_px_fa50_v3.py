@@ -1,5 +1,5 @@
 """MD129 FA-50 화풍 v3 장면: 기존 모형(assets_air.build_fa50)에 v3 재질·판 이음새·무장(개략)을 더해 새벽 활주로·정비고·비행·기수 단면에 놓는다.
-공개 사진 수준 단순화, 실제 제원·내부 구조 아님. 표식·기번 없음. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_fa50_v3.py <샷,…> out/px3_md129"""
+공개 사진 수준 단순화, 실제 제원·내부 구조 아님. 표식·기번 없음. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_fa50_v3.py <샷,…> out/MD129/px3"""
 from assets_px_lib import *
 import assets_air as AIR
 from assets_px_kaav_v3 import FL, hall as _hall

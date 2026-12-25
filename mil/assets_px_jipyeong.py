@@ -1,6 +1,6 @@
 """MD110 지평리(1951 겨울) 3D: 눈 덮인 분지 마을. 특정 부대 표시·실제 진지 위치 없음, 지형·건물은 개략. 공용 부품은 assets_px_1950.
 vil(언덕에서 본 마을)·top(높이서 본 분지)·tr(눈 참호의 병사들)·tank(눈길 전차 행렬, 연속)·far(능선 너머로 물러나는 행렬, 연속)·mus(기념관 앞)·smem(눈 쌓인 추모돌)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_jipyeong.py <샷,…> out/px3_md110"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_jipyeong.py <샷,…> out/MD110/px3"""
 from assets_px_1950 import *
 WIN = dict(top="blanket", bot="uni2", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.12); WIN2 = dict(top="khaki", bot="blanket", boot="boot", hat="beanie", nape=-.19, hatc="uni2", hand="glove", hem=.10); WIN3 = dict(top="uni2", bot="uni", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.12)
 def bh(x, y):

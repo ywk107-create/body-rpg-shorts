@@ -1,5 +1,5 @@
 """MD111 이어도 해양과학기지 (화풍 v3, 34초) → out/MD111/MD111.mp4 + contact.png
-사용: python mil/px_md111.py [--still 초…|--preview 초…]   (3D: mil/assets_px_ieodo.py·assets_px_map.py ty → out/px3_md111)
+사용: python mil/px_md111.py [--still 초…|--preview 초…]   (3D: mil/assets_px_ieodo.py·assets_px_map.py ty → out/MD111/px3)
 흐름: 노을 바다 철탑 → 실제 해안선 지도 149km → 물속 암초 단면(4.6m) → 전체 76m → 태풍 속 자동 관측·위성 → 지도 위 태풍이 기지를 먼저 지남 → 노을 철탑. 기지 모양·태풍 길은 개략, 글자는 고정층."""
 import math, os, sys
 from functools import lru_cache
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T = "out/px3_md111", 34.0; ep = K3.Ep("MD111", T, D); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc
+D, T = "out/MD111/px3", 34.0; ep = K3.Ep("MD111", T, D); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc
 IEODO, MARADO = (125.18, 32.12), (126.27, 33.12)
 
 # ---------------- 노을(또는 폭풍) 바다의 철탑 ----------------

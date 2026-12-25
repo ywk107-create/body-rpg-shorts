@@ -1,5 +1,5 @@
 """MD133 영점사격 (군대 공감 원리, 픽셀 v3 밝은 톤, 33.8초) → out/MD133/MD133.mp4 + contact.png
-사용: python mil/px_md133.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_zero.py → out/px3_md133)
+사용: python mil/px_md133.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_zero.py → out/MD133/px3)
 흐름: 맑은 사격장의 엎드려쏴 → 옆에서: 곧은 조준선과 휘는 탄도 → 조준구 확대 → 두 번 가로지름·영점 → 표적지 3발·탄착군
 → 가늠쇠·가늠자 조정 → 다시 3발 → 첫 장면. 선과 휘어짐은 크게 과장한 개략 그림."""
 import math, os, sys
@@ -10,7 +10,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP; PP.setup()
 px.SAFE = True
-D = "out/px3_md133"; T = 33.8; ep = Ep("MD133", T, D, colors=22); A = ep.anc
+D = "out/MD133/px3"; T = 33.8; ep = Ep("MD133", T, D, colors=22); A = ep.anc
 z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
 
 @lru_cache(None)

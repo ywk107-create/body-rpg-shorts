@@ -1,5 +1,5 @@
 """MD119 조기 파시의 섬 연평도 (화풍 v3, 34초) → out/MD119/MD119.mp4 + contact.png
-사용: python mil/px_md119.py [--still 초…|--preview 초…]   (3D: mil/assets_px_fish.py + assets_px_map.py inc → out/px3_md119)
+사용: python mil/px_md119.py [--still 초…|--preview 초…]   (3D: mil/assets_px_fish.py + assets_px_map.py inc → out/MD119/px3)
 흐름: 노을 뱃전에서 어린 조기 방류 → 실제 해안선 지도의 연평도 → 물속 조기 떼 9cm·2013년 → 옛 파시(상상도) 돛배 시장 → 불이 꺼지고 빈 바다 → 꽃게 → 방류 장면으로 이어짐. 글자는 고정층."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -15,7 +15,7 @@ def _day_sea(im, hz, *a, **k):
     for c, n in ((K[3], L.Q[2]), (K[4], L.Q[3]), (K[5], CREAM[1])): s[(s == c).all(-1)] = n
     return Image.fromarray(q)
 L.ocean = _day_sea; CL = tuple(px_tone.CLOUD[i] for i in (0, 0, 1, 2))                         # 수평선 구름도 흰색
-D, T, STAMP = "out/px3_md119", 34.0, 21.4; ep = K3.Ep("MD119", T, D, 56); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc; YP, INC = (125.70, 37.665), (126.62, 37.46)
+D, T, STAMP = "out/MD119/px3", 34.0, 21.4; ep = K3.Ep("MD119", T, D, 56); M = lru_cache(None)(lambda n: MP.View(D, n)); A = ep.anc; YP, INC = (125.70, 37.665), (126.62, 37.46)
 
 def scene(n, t, seed=3, sun=322, dy=0, night=False, near=(), sw=1.0, birds=True):
     hz = A(n)["hz"][1] + 1; q, sh = split(ep, n, night)

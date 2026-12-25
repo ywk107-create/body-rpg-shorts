@@ -1,5 +1,5 @@
 """MD102 1950 장진호 전투 (화풍 v3, 35초, 그날의 기록 = 차분한 추모 톤) → out/MD102/MD102.mp4 + contact.png
-사용: python mil/px_md102.py [--still 초…|--preview 초…]   (3D: mil/assets_px_jangjin.py + assets_px_map.py jj → out/px3_md102)
+사용: python mil/px_md102.py [--still 초…|--preview 초…]   (3D: mil/assets_px_jangjin.py + assets_px_map.py jj → out/MD102/px3)
 흐름: 눈보라 치는 산길의 긴 행렬(영하 30도) → 고원 능선의 병사들 → 실제 해안선 지도(포위 → 유담리·하갈우리·고토리 → 바다까지) → 끊긴 고갯길 다리 → 수송기가 내린 조립교 조각 → 공병이 잇다 → 차량이 건너다 → 지도(함흥 지역) → 흥남 앞바다 → 다시 눈보라 속 행렬.
 지형·길·포위 표시는 개략. 흥남 장면에 배는 그리지 않는다(MD30과 겹침 방지). 글자는 고정층."""
 import os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T, LAND = "out/px3_md102", 35.0, 18.0; ep = K3.Ep("MD102", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View(D, n)); FOG = (150, 146, 142); FOE = (186, 76, 60)
+D, T, LAND = "out/MD102/px3", 35.0, 18.0; ep = K3.Ep("MD102", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View(D, n)); FOG = (150, 146, 142); FOE = (186, 76, 60)
 YD, HG, KT, PS, HH, HN = (127.10, 40.48), (127.25, 40.385), (127.30, 40.285), (127.31, 40.20), (127.535, 39.92), (127.62, 39.83)
 RT = [YD, (127.17, 40.43), HG, (127.27, 40.33), KT, PS, (127.33, 40.10), (127.42, 40.00), HH, HN]
 def blow(im, t, k=1.0, y=330):

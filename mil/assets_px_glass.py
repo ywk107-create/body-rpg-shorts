@@ -1,5 +1,5 @@
 """MD121 방탄유리 3D: 야외 시험장의 유리판(깨진 정도는 편에서 금으로 그림)·보통 유리 깨짐 12단계·겹 분해 10단계·총알 맞는 단면 34단계·두께 비교·초소 창.
-특정 제품이 아닌 개략 그림. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_glass.py <샷,…> out/px3_md121"""
+특정 제품이 아닌 개략 그림. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_glass.py <샷,…> out/MD121/px3"""
 from assets_px_lib import *
 import types
 

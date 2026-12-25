@@ -157,7 +157,7 @@
 
 ## 장면 팁
 - **화풍 v3**(CLAUDE.md '화풍 v3' 절) MD131: 공용 그리기 `px_look.py`, 땅까지 3D `assets_px_scene.py`(출력 `out/px3`: open·open0·openhit 노을 벌판 전차 / frz0·frzrk 벽돌 앞 로켓 / cut00~10 단면이 벌어지는 11단계 / end 벽돌 빠진 전차). 지형·바위·풀·모래주머니·로켓·휜 철판 부품은 다른 편에서 import해 재사용
-- 2026-12-24 **v3 재제작** MD124·MD127: `assets_px_cold.py`(출력 `out/px3_md124`: 밤 발사장·핫/콜드 발사관 반쪽 단면 `shell()`·잠수함·대형 미사일, 이름 끝 F = 불빛만 켠 층), `assets_px_clay.py`(출력 `out/px3_md127`: 휜 본체·수평 단면·하늘에서 본 들판·격발기·뒤에서 본 본체, 장면을 한 번만 지어 빠름). `px_look.py` 추가: 밤 `night`·`night_sky`·`firelight`(점화 불빛이 주변을 물들임), 물속 `under`·`bubbles`. 옛 2D 설명(아래 MD124·127 줄)은 지난 버전
+- 2026-12-24 **v3 재제작** MD124·MD127: `assets_px_cold.py`(출력 `out/MD124/px3`: 밤 발사장·핫/콜드 발사관 반쪽 단면 `shell()`·잠수함·대형 미사일, 이름 끝 F = 불빛만 켠 층), `assets_px_clay.py`(출력 `out/MD127/px3`: 휜 본체·수평 단면·하늘에서 본 들판·격발기·뒤에서 본 본체, 장면을 한 번만 지어 빠름). `px_look.py` 추가: 밤 `night`·`night_sky`·`firelight`(점화 불빛이 주변을 물들임), 물속 `under`·`bubbles`. 옛 2D 설명(아래 MD124·127 줄)은 지난 버전
 - 2026-12-24 `px.py`: 안전 영역(`safe_on`·`safe_check`·`safe_view`, MD131부터 자동), 공용 `overlay`·`stamp`, 병렬 렌더 `frames`, BT.709 색 표시. MD100~130은 옛 배치를 `px.legacy()`가 자동으로 옮김(그림 이동량 `LEG_PAN`, 라벨 `_fit`, 맨 아래 카드 `_lift`). MD99만 예전 배치 그대로
 - 2026-12-24 긴 BGM 8곡(`audio/synth.py` `song()`, 43~70초, 도입·A·B·A): march 행진·recon 정찰·hangar 정비고·horizon 밝은 비행·ocean 바다·lab 원리·briefing 작전·requiem 추모. MD100~131에 배정. `audio/bgm/*.wav`는 git에 없으니 새 컴퓨터에서는 `python audio/synth.py`로 생성
 - 픽셀 v2 썸네일: 렌더·publish 뒤 `python mil/px_thumb.py <ID>` → out·milidot_out 두 곳에 thumb.png(MD99~120은 2026-12-20 일괄 생성, 모음 `out/thumbs_v2.png`). 대표 프레임은 대본 `thumb.t`
@@ -191,15 +191,15 @@
 - **픽셀 v2 3D 비축 샷** `assets_px_stock.py`(2026-12-21, 예전 빌더 재사용: 위장무늬→단색, 바다 평면·애프터버너 제거, 비행 샷은 높이 띄워 그림자 화면 밖. 출력 `out/3d_stock`, 점검 시트 `stock_sheet.png`): k1_34·k1_side(K1, 앵커 muzzle·tur) / k9_34·k9_side(K9) / ddg_34·ddg_side(세종대왕급 외형, 앵커 gun·radar·hatch·uptake·bridge) / fa50_34(착륙장치)·fa50_fly(옆 비행, 앵커 nose·cockpit·tail). 대기 소재 K1(5·73·74)·K9(7·95)·구축함(41·42·159)·FA-50(58·59·247)에 바로 쓴다. K2는 `px_bpy.py`의 k2_side·k2_open·k2_fire. 편에서 램프는 `px_md115.py` RAMPS처럼 평면색별로 지정
 - GPU RTX 2060 → `MIL_GPU=OPTIX`, 10샷 약 5분. 렌더 로그는 `<출력폴더>/bpy.log`
 
-- 2026-12-25 MD132 국지방공레이더 렌더 완료(33.6초, v3 노을): `assets_px_lrad.py`(출력 `out/px3_md132`: 3축 트럭·기둥·회전 안테나 16장·산 옆모습·내려다본 판·소형 드론) + `px_md132.py`
+- 2026-12-25 MD132 국지방공레이더 렌더 완료(33.6초, v3 노을): `assets_px_lrad.py`(출력 `out/MD132/px3`: 3축 트럭·기둥·회전 안테나 16장·산 옆모습·내려다본 판·소형 드론) + `px_md132.py`
 
-- 2026-12-25 MD133 영점사격 원리 렌더 완료(33.8초, v3 밝은 톤): `assets_px_zero.py`(출력 `out/px3_md133`: 새 캐릭터 엎드려쏴·옆모습·표적지·K2 옆모습) + `px_md133.py`
+- 2026-12-25 MD133 영점사격 원리 렌더 완료(33.8초, v3 밝은 톤): `assets_px_zero.py`(출력 `out/MD133/px3`: 새 캐릭터 엎드려쏴·옆모습·표적지·K2 옆모습) + `px_md133.py`
 - 2026-12-25 기존 11편(MD94·95·96·97·104·108·114·116·119·125·126) 사람을 캐릭터형으로 바꾸고 밝은 톤으로 다시 렌더 완료(검사 합격). MD114 고치는 세포는 `assets_px_hill.py cell()`, MD119 꽃게는 `assets_px_fish.py crab()`에서 새로 만듦(색은 편 파일의 CELLC·CRABC)
-- 2026-12-25 MD137 경례의 유래 렌더 완료(39.5초, v3 밝은 톤, march): `assets_px_salute.py`(출력 `out/px3_md137`: 1745년 붉은 제복·삼각모·명령서 판·벽돌 건물·성문·기사(투구 가리개)·말·로마인·우리 군 거수경례) + `px_md137.py`
-- 2026-12-25 MD136 풍선 전차 렌더 완료(36.0초, v3 현재 톤, recon): `assets_px_balloon.py`(출력 `out/px3_md136`: 바람 정도 `Balloon.set(u, 출렁임, 처짐)`로 부풀고 꺼지는 풍선 전차, 쇠 셔먼, 저울, 불도저, 스피커 차, 카메라 앞이 촘촘한 풀밭 `meadow(near=…)`)·재질 `px_bal_mat.py`·편 `px_md136.py`(항공 사진 `photo`, 열화면 `thermal`, 안개 `mist`)
-- 2026-12-25 MD139 노칭 기동 렌더 완료(36.0초, v3 현재 톤, lab): `assets_px_notch.py`(출력 `out/px3_md139`: 가상의 쌍발 전투기 `fighter()`를 옆·기운·위·아래 각도로, 앞으로 흐르는 산골짜기 `flyland`, 위에서 본 강 골짜기, 속도순 신호판(산맥=땅 메아리, 홈=노치), 접시 레이더) + `px_md139.py`(전파 부채꼴 `cone`, 외곽선 화살표 `arrow`, 기체 땅 그림자 `shade`). 같은 장면이 이어지는 곳은 장면표를 나누지 말 것(경계에서 겹쳐 보임)
-- 2026-12-25 MD138 전투화 렌더 완료(36.5초, v3 밝은 톤, hangar): `assets_px_boots.py`(출력 `out/px3_md138`: `boot(이름, 행렬, 모양)` 군화 5종 S1816·WW1·JUNG·NEW·KOR, 단면 `cut="y"`, 묶음 이동 `Grp`) + `px_md138.py`
-- 2026-12-25 MD90 전차포탄 3종 v3 재제작 완료(36.0초, v3 현재 톤, hangar): `assets_px_rounds.py`(출력 `out/px3_md90`: 반으로 자른 포탄·철판 단면 `half()`, 받침 분리, 금속 줄기, 점착유탄, 포탄 선반, 철판 3장 비교, K2 발사)·재질 `px_rnd_mat.py`·편 `px_md90.py`(폭발 `blast`, 화면 끝이 비지 않는 흔들림 `jit`)
+- 2026-12-25 MD137 경례의 유래 렌더 완료(39.5초, v3 밝은 톤, march): `assets_px_salute.py`(출력 `out/MD137/px3`: 1745년 붉은 제복·삼각모·명령서 판·벽돌 건물·성문·기사(투구 가리개)·말·로마인·우리 군 거수경례) + `px_md137.py`
+- 2026-12-25 MD136 풍선 전차 렌더 완료(36.0초, v3 현재 톤, recon): `assets_px_balloon.py`(출력 `out/MD136/px3`: 바람 정도 `Balloon.set(u, 출렁임, 처짐)`로 부풀고 꺼지는 풍선 전차, 쇠 셔먼, 저울, 불도저, 스피커 차, 카메라 앞이 촘촘한 풀밭 `meadow(near=…)`)·재질 `px_bal_mat.py`·편 `px_md136.py`(항공 사진 `photo`, 열화면 `thermal`, 안개 `mist`)
+- 2026-12-25 MD139 노칭 기동 렌더 완료(36.0초, v3 현재 톤, lab): `assets_px_notch.py`(출력 `out/MD139/px3`: 가상의 쌍발 전투기 `fighter()`를 옆·기운·위·아래 각도로, 앞으로 흐르는 산골짜기 `flyland`, 위에서 본 강 골짜기, 속도순 신호판(산맥=땅 메아리, 홈=노치), 접시 레이더) + `px_md139.py`(전파 부채꼴 `cone`, 외곽선 화살표 `arrow`, 기체 땅 그림자 `shade`). 같은 장면이 이어지는 곳은 장면표를 나누지 말 것(경계에서 겹쳐 보임)
+- 2026-12-25 MD138 전투화 렌더 완료(36.5초, v3 밝은 톤, hangar): `assets_px_boots.py`(출력 `out/MD138/px3`: `boot(이름, 행렬, 모양)` 군화 5종 S1816·WW1·JUNG·NEW·KOR, 단면 `cut="y"`, 묶음 이동 `Grp`) + `px_md138.py`
+- 2026-12-25 MD90 전차포탄 3종 v3 재제작 완료(36.0초, v3 현재 톤, hangar): `assets_px_rounds.py`(출력 `out/MD90/px3`: 반으로 자른 포탄·철판 단면 `half()`, 받침 분리, 금속 줄기, 점착유탄, 포탄 선반, 철판 3장 비교, K2 발사)·재질 `px_rnd_mat.py`·편 `px_md90.py`(폭발 `blast`, 화면 끝이 비지 않는 흔들림 `jit`)
 
 ## 다음 할 일
 - MD51부터 2편씩 새 세션 제작

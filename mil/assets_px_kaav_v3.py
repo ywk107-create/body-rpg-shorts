@@ -1,5 +1,5 @@
 """MD115 KAAV 화풍 v3 장면: 기존 모형(assets_px_kaav.build_kv)에 v3 재질·잔부품을 입혀 상륙함 뒤 문·노을 바다·모래 해안·공장·단면에 놓는다. 물 자리는 청록(teal) 판 → 그림 쪽에서 물결로 바꿈.
-공개 사진 수준 단순화, 실제 제원·내부 구조 아님. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_kaav_v3.py <샷,…> out/px3_md115"""
+공개 사진 수준 단순화, 실제 제원·내부 구조 아님. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_kaav_v3.py <샷,…> out/MD115/px3"""
 from assets_px_lib import *
 import assets_px_kaav as KV
 import assets_px_people as PL

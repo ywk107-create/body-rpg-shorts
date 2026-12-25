@@ -1,5 +1,5 @@
 """MD98 소닉붐 (원리 과학, 픽셀 v3 재제작, 36초) → out/MD98/MD98.mp4 + contact.png
-사용: python mil/px_md98.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_boom.py → out/px3_md98)
+사용: python mil/px_md98.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_boom.py → out/MD98/px3)
 흐름: 노을 구름 위 초음속기 '쾅 딱 한 번?' → 1947년 X-1 → 원뿔 충격파 → 마을 위 원뿔이 땅에 닿는 선 → 내내 깔리는 띠 → 마당의 사람이 움찔(압력)
 → N자 곡선, 쾅쾅 두 번 → 높아지면 약해짐 → X-59 → 16.8km·마하 1.4 → 6m 밖 차 문 → 질문(첫 장면으로).
 땅에 닿는 선은 원뿔과 평면의 교선(쌍곡선)을 3D 카메라에 맞춰 계산. 원리 설명용 개략 그림, 사실은 대본 verified 그대로."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_tank_mat as TK
 px.SAFE = True; TK.setup()
-D = "out/px3_md98"; ep = Ep("MD98", 36.0, D, colors=30); A = ep.anc
+D = "out/MD98/px3"; ep = Ep("MD98", 36.0, D, colors=30); A = ep.anc
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * in_out(seg(t, a, b))
 @lru_cache(200)
 def lay(n):

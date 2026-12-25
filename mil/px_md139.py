@@ -1,5 +1,5 @@
 """MD139 노칭 기동 (원리 과학, 픽셀 v3, 36초) → out/MD139/MD139.mp4 + contact.png
-사용: python mil/px_md139.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_notch.py → out/px3_md139)
+사용: python mil/px_md139.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_notch.py → out/MD139/px3)
 흐름: 노을 산골짜기에서 크게 기울며 꺾는 전투기 → 내려다보는 레이더와 땅 메아리 → 신호판(속도순, 산맥=땅) → 산맥을 도려냄 → 위에서 본 직각 선회(다가가는 몫 100→0%)
 → 봉우리가 홈으로 미끄러짐 → 노치 → 각도가 틀어지면 다시 드러남 → 올려다보는 레이더 → 다른 방향 레이더 → 첫 장면으로(기체가 수평으로 돌아옴, 땅도 0초로 이어짐).
 %는 전투기 속도 중 레이더 쪽 몫 = cos(각도). 특정 기종·레이더·지역 아님."""
@@ -9,7 +9,7 @@ from px_kit3 import *
 from PIL import ImageFilter
 import px_tank_mat as TK
 px.SAFE = True; TK.setup()
-D = "out/px3_md139"; ep = Ep("MD139", 36.0, D, colors=40); A = ep.anc
+D = "out/MD139/px3"; ep = Ep("MD139", 36.0, D, colors=40); A = ep.anc
 T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, END = 3.0, 6.2, 9.0, 11.8, 15.2, 17.8, 20.8, 23.2, 26.2, 29.2, 32.4, 36.0
 F = 15                                                                                          # 3D 장면은 1초에 15장
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * in_out(seg(t, a, b))

@@ -1,5 +1,5 @@
 """MD109 소총 3정 3D: K2·M4·AK-74(+M16A1) 겉모습 개략, 작업대 공구판과 조명, 탄 세 발, 가스 길 비교 단면(원리 개념도).
-겉모습은 공개 사진 수준 단순화, 단면은 작동 순서만 보이는 개념 그림(치수·분해·개조 정보 없음). 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_rifle.py <샷,…> out/px3_md109"""
+겉모습은 공개 사진 수준 단순화, 단면은 작동 순서만 보이는 개념 그림(치수·분해·개조 정보 없음). 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_rifle.py <샷,…> out/MD109/px3"""
 from assets_px_lib import *
 def pl(name, P, th, c, par=None, y=0.0, bev=.02):
     o = prism(name, [(x, y - th / 2, z) for x, z in P], (0, th, 0), c, par)

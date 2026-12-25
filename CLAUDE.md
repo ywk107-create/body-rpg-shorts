@@ -3,6 +3,7 @@
 새 세션은 `HANDOFF.md`(현재 상태·다음 할 일)부터. 사용자 설명은 한국어로 쉽게.
 
 ## 제작
+- **폴더 구성(2026-12-25 정리)**: 업로드용 완성본은 `../milidot_out/episodes/<ID>_<부제>/`만 본다. `out/<ID>/`는 작업실이고 그 편의 3D 재료는 `out/<ID>/px3/`에 둔다(`out/` 바로 아래에 새 폴더·임시 파일을 만들지 않는다). 여러 편이 같이 쓰는 재료는 `out/px3`·`out/px`·`out/shots`
 - **새 편은 `mil/V3_GUIDE.md`부터 읽는다(사용자 승인 2026-12-25)**: 공용 코드를 통째로 읽지 말고, 안내서에 없는 것만 해당 함수 부분만 연다. 편 파일은 `mil/px_template.py`·`mil/assets_px_template.py`·`mil/specs/TEMPLATE.json`을 복사해 시작한다. 핵심 장면 4장을 정지 그림으로 크게 뽑아 안내서 점검표를 통과한 뒤에만 3D 전체 렌더와 본 렌더로 넘어간다
 - **주제 중복 금지(사용자 지시 2026-12-06)**: 편을 맡으면 쓰기 전에 기존 편 제목 목록과 대조 — `python -c "import json,glob;[print(s['id'],s['sub'],s['title']) for s in (json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('mil/specs/MD*.json')))]"`. 핵심 내용이 기존 편과 겹치면 만들지 말고 맡긴 쪽(세션·사용자)에 다른 주제를 제안. topics.csv에서 겹치는 줄은 상태를 'MDxx와 중복'으로 바꿔 둔다
 - **소재 목록 `planning/topics.csv`가 중복 관리 장부**: 주제는 상태 '대기' 줄에서만 고른다('MDxx와 중복'·'같은 주제'는 제외). 주의칸의 '겹침 주의: MDxx…'에 적힌 설명은 대본에 반복하지 않는다. 편을 끝내면 ① 자기 줄 상태를 'MDxx 렌더 완료'로 ② 새 편과 핵심이 같아진 대기 줄은 상태를 'MDxx와 중복'으로 ③ 일부만 겹치는 대기 줄은 주의칸에 '겹침 주의: MDxx(무슨 설명) 반복 금지'를 덧붙인다

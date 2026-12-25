@@ -1,5 +1,5 @@
 """MD71 대한민국 동서남북 끝 (픽셀 v3, 36초, 밝은 톤) → out/MD71/MD71.mp4 + contact.png
-사용: python mil/px_md71.py [--preview 초 초 …]   (3D = mil/assets_px_edge.py → out/px3_md71)
+사용: python mil/px_md71.py [--preview 초 초 …]   (3D = mil/assets_px_edge.py → out/MD71/px3)
 흐름: 한반도 입체 지도와 핀 4개 → 제주로 내려가 마라도 한 바퀴 → 동해를 건너 독도 → 압록강 어귀 비단섬 → 온성 → 전체 지도(남북 약 10도·동서 약 8도, 약 1,100km) → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD71.json. 글자는 모두 고정층."""
 import math, os, sys
@@ -12,7 +12,7 @@ import px_tone; px_tone.day()                                                   
 import px_ppl as PP, px_kit3 as K3, assets_px_edge as G
 from px import INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, seg, in_out, out_cubic, out_back, clamp
 L = PP.setup(); px.SAFE = True
-T, D = 36.0, "out/px3_md71"; ep = K3.Ep("MD71", T, D, 26); pop = K3.pop
+T, D = 36.0, "out/MD71/px3"; ep = K3.Ep("MD71", T, D, 26); pop = K3.pop
 RED3, BLU, GRN, GLD = PP.PM["red"][1], PP.PM["blue"][1], ((44, 74, 40), (96, 140, 70), (190, 214, 130)), GOLD
 S_, E_, W_, N_ = (126.2676, 33.1119), (131.8728, 37.2398), (124.215, 39.80), (129.97, 43.00)
 PINS = (("남", S_, GRN), ("동", E_, BLU), ("서", W_, GLD), ("북", N_, RED3))

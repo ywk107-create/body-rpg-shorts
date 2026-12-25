@@ -1,5 +1,5 @@
 """MD107 대포병탐지레이더-II 화풍 v3 장면: 기존 모형(assets_px_radar.build_radar)에 v3 재질을 입혀 노을 언덕에 놓고, 판 속 모듈·날아가는 포탄·들판·K9 자주포(아군 포병)를 더한다.
-공개 사진 수준 단순화, 실제 제원·내부 구조·배치 아님. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_radar_v3.py <샷,…> out/px3_md107"""
+공개 사진 수준 단순화, 실제 제원·내부 구조·배치 아님. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_radar_v3.py <샷,…> out/MD107/px3"""
 from assets_px_lib import *
 import assets_px_radar as RD
 import assets_bpy as AB

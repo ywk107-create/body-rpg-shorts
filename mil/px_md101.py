@@ -1,5 +1,5 @@
 """MD101 극초음속이란 (원리 과학, 픽셀 v3 재제작, 35초) → out/MD101/MD101.mp4 + contact.png
-사용: python mil/px_md101.py [--preview 초 …]   (3D 층은 mil/assets_px_sky.py → out/px3_md101)
+사용: python mil/px_md101.py [--preview 초 …]   (3D 층은 mil/assets_px_sky.py → out/MD101/px3)
 흐름: 노을 구름바다 위를 나는 시험기와 충격파(마하 5) → 옆모습에서 마하 1→5, 충격파가 뒤로 눕는다 → 코끝으로 줌인 = 단면:
 슬로 모션으로 공기 분자가 눌려 달아오르고 쪼개져 플라스마 → 물러나며 기체를 감싼 막 → 접시 안테나의 전파가 막에 막힘
 → X-43A(B-52에서 떨어져 로켓 가속, 분리, 마하 9.6) → 5 → 9.6 → ? 첫 장면으로 이어짐. 글자는 모두 px.overlay 고정층.
@@ -13,7 +13,7 @@ import px, px_look as L
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, S, V, XS, YS, BT, put, title
 px.SAFE = True
-FPS, T, OUT, D = 30, 35.0, "out/MD101", "out/px3_md101"
+FPS, T, OUT, D = 30, 35.0, "out/MD101", "out/MD101/px3"
 A1, C0, W0, R0, X0 = 5.0, 12.0, 17.4, 20.0, 25.4                                  # 옆모습 / 단면 / 감싼 막 / 전파 / X-43A
 REL, IGN, CL, SEP, FN = 27.8, 28.6, 29.0, 30.4, 30.8                              # 투하 / 점화 / 가까이 / 분리 / 스크램제트
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))

@@ -1,5 +1,5 @@
 """MD137 경례의 유래 (군대 공감 원리, 픽셀 v3 밝은 톤, 39.5초) → out/MD137/MD137.mp4 + contact.png
-사용: python mil/px_md137.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_salute.py → out/px3_md137)
+사용: python mil/px_md137.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_salute.py → out/MD137/px3)
 흐름: 1745년 병사가 모자를 벗으려는데 명령서가 펼쳐진다 → 그 전의 예의(모자 벗기) → 구겨지는 모자 → 손만 올리기 → 물음표·돌벽
 → 설: 기사의 투구 가리개 → 설: 로마의 빈손 → 액자 둘에 증거 도장 → 시작은 미상 → 우리 군 거수경례 + 1745년 병사 → 첫 장면.
 지킬 것: 1745년은 기록이 남은 해이지 시작한 해가 아니다. 기사·로마 장면의 '설' 표시는 지우지 않는다."""
@@ -11,7 +11,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP; PP.setup()
 px.SAFE = True
-D = "out/px3_md137"; T = 39.5; ep = Ep("MD137", T, D, colors=56); A = ep.anc
+D = "out/MD137/px3"; T = 39.5; ep = Ep("MD137", T, D, colors=56); A = ep.anc
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * (.55 * out_cubic(seg(t, a, a + .9)) + .45 * seg(t, a, b))
 K0 = lambda n, i: f"{n}{i:03d}"
 @lru_cache(None)

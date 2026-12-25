@@ -1,5 +1,5 @@
 """MD104 병사 휴대폰 3D: 18시로 넘어가는 시계와 켜지는 폰(desk)·저녁 생활관에서 폰 보는 병사(use)·넘어가는 탁상달력(cal)·일과 마치고 돌아오는 병사(back)·24시간 문자판(hours)·폰 뒷면(rear)·카메라 단면(lens)·훈련병(tri). 생활관·막사는 특정 부대가 아닌 개략, 휴대폰은 가상의 모양.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_phone.py <샷> out/px3_md104 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_phone.py <샷> out/MD104/px3 [장 번호,…]"""
 from assets_px_room import *
 def phone(M, nm="ph", on=True, s=1.0, rear=False):
     """가상의 휴대폰. M 원점=가운데, 화면은 -Y, 위는 +Z (s=크기 배율)"""

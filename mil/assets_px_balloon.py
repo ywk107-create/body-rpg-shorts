@@ -1,7 +1,7 @@
 """MD136 풍선 전차 3D: 바람으로 부푼 고무 전차(이음선·주름·끈·바람 넣는 관)와 쇠로 된 진짜 전차(1940년대 중형, 개략), 안개 낀 들판, 저울, 불도저, 스피커 차, 강가, 요즘 풍선 전차.
 부대 표시·국가 상징 없음. 풍선은 부피(SDF)를 메시로 만든 뒤 꼭짓점을 움직여 부풀고(infl) 출렁인다(wob).
 샷: lift(들어 올림 48장) alone(혼자 서 있음 24) scl(저울 30) inf(부풀기 44) airA·airB(하늘에서, 자국 없음·있음) doz(불도저 40) spk(스피커 차 12) ear(먼 보초 24) riv(강가 30) mod(요즘 풍선 12)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_balloon.py 샷,샷 out/px3_md136 [장번호,…]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_balloon.py 샷,샷 out/MD136/px3 [장번호,…]"""
 import assets_px_tank3 as TK3
 from assets_px_tank3 import *
 from px_bal_mat import BM

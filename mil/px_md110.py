@@ -1,5 +1,5 @@
 """MD110 1951 지평리 전투 (화풍 v3, 35초, 그날의 기록 = 차분한 추모 톤) → out/MD110/MD110.mp4 + contact.png
-사용: python mil/px_md110.py [--still 초…|--preview 초…]   (3D: mil/assets_px_jipyeong.py + assets_px_map.py jpy → out/px3_md110)
+사용: python mil/px_md110.py [--still 초…|--preview 초…]   (3D: mil/assets_px_jipyeong.py + assets_px_map.py jpy → out/MD110/px3)
 흐름: 등불 켜진 눈 덮인 분지 마을(밤) → 실제 해안선 지도 → 눈 참호의 병사들 → 하늘에서 본 분지(사방의 화살표 → 원형 진지) → 밤낮이 바뀌는 참호 → 눈길 전차 행렬 → 등성이를 넘어 물러나는 행렬 → 해 뜨는 분지 → 기념관 → 추모돌 → 다시 밤의 마을.
 지형·진지·화살표는 개략. 폭발 과장 없음, 글자는 고정층."""
 import os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T = "out/px3_md110", 35.0; ep = K3.Ep("MD110", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View(D, n)); FOG = (150, 146, 142); JP, SE, YJ = (127.63, 37.47), (126.98, 37.57), (127.49, 37.49); FOE = (186, 76, 60)
+D, T = "out/MD110/px3", 35.0; ep = K3.Ep("MD110", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View(D, n)); FOG = (150, 146, 142); JP, SE, YJ = (127.63, 37.47), (126.98, 37.57), (127.49, 37.49); FOE = (186, 76, 60)
 def s_vil(t): im = outdoor(ep, "vil", t, 9, night=True, water=False, moon=(286, 74, 13)); im = lamps(ep, im, "vil", t); im = mist(im, 262, 24, t, .45, (84, 96, 116), (130, 142, 158)); im = L.smoke(im, [(74 + 5 * math.sin(i + t) + i * 3, 408 - i * 13 - (t * 10) % 13, 3 + i * 1.3) for i in range(7)], 4, (K[1], K[2], S[1], S[1]), .5, 8, t=t); return snow(im, t)
 def s_map(t): v = M("jpy"); im = v.frame(t, .45); return snow(tone(pin(im, v, JP, t, CREAM[2], 20)), t, 70)
 def flare(im, x, y, t, k=1.0):

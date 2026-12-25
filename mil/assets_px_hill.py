@@ -1,5 +1,5 @@
 """MD114 행군 근육통 3D: 해 뜨는 산길을 내려가는 병사(trail)·오르는 병사(ridge)·앉아 쉬는 병사(sit)·늘어나는 허벅지 근육(leg)·근섬유 다발(fib)·근섬유 손상과 회복(tear). 근육은 설명용 개략.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_hill.py <샷> out/px3_md114 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_hill.py <샷> out/MD114/px3 [장 번호,…]"""
 from assets_px_land import *
 SL = -.24; CYC = 11; ST = .33; STEP = 2 * ST * .482 / .6 / CYC   # .482 = 캐릭터의 짧은 다리 보폭(발이 미끄러지지 않게)
 def gz(x, y, sl=SL):

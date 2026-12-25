@@ -1,5 +1,5 @@
 """3D 기본 틀: 이 파일을 assets_px_<주제>.py로 복사해 장면을 바꾼다(설명은 mil/V3_GUIDE.md). 사람 1명 + 땅·나무·울타리·소품, 연속 장면 1개·정지 장면 1개.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_template.py a,b out/px3_template [장 번호,…]   (장 번호를 주면 연속 장면은 그 장만)"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_template.py a,b out/TEMPLATE/px3 [장 번호,…]   (장 번호를 주면 연속 장면은 그 장만)"""
 from assets_px_people import *
 import assets_px_land as LD
 

@@ -1,5 +1,5 @@
 """MD119 연평도 조기 3D(화풍 v3) — 어선(널판 뱃전·조타실·돛대)·포구·어부·어린 조기·꽃게. 옛 파시 장면은 상상도(특정 배·깃발 아님). 1단위=1m, 물은 z=0 흙 판 → px_look.ocean으로 칠함.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_fish.py <port,pour,fa,pasi,trade,crab> out/px3_md119 [장 번호,…]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_fish.py <port,pour,fa,pasi,trade,crab> out/MD119/px3 [장 번호,…]"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from assets_px_lib import *

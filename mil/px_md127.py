@@ -1,5 +1,5 @@
 """MD127 크레모아는 왜 한쪽으로만 터질까 (병기 해부, 픽셀 v3 화풍, 34초) → out/MD127/MD127.mp4 + contact.png
-사용: python mil/px_md127.py [--preview 초 초 …]   (3D 층은 mil/assets_px_clay.py → out/px3_md127: field·field0·turn00~14·sec·sec1·topb·topc·top0·click)
+사용: python mil/px_md127.py [--preview 초 초 …]   (3D 층은 mil/assets_px_clay.py → out/MD127/px3: field·field0·turn00~14·sec·sec1·topb·topc·top0·click)
 흐름: 0초 해 질 녘 풀밭, 1초에 터지며 앞쪽으로만 → 하늘에서 본 둥근 폭발물 360° → 본체가 돌며 정면 글씨 → 윗면으로 줌인 = 수평 단면(뒤 폭약·앞 구슬)
 → 끊기지 않는 슬로 모션으로 구슬이 휜 면을 따라 바깥으로 → 하늘에서 본 60° 부채꼴·50m → 선 끝 격발기 → 앞면이 향한 땅의 부채꼴 → 360° vs 60° 카드, 첫 장면으로.
 사실: 대본 sources(FM 23-23, 위키백과 영·한). 공개된 원리만, 설치·기폭 절차·만드는 법 없음. 사람 없음. 글자는 모두 px.overlay 고정층."""
@@ -12,7 +12,7 @@ import px, px_look as L
 from px import W, H, INK, CREAM, GOLD, STEEL, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, O, S, XS, YS, BT, put, title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD127", "out/px3_md127"
+FPS, T, OUT, D = 30, 34.0, "out/MD127", "out/MD127/px3"
 HIT, B0, BALL, C0, D0, BOOM, E0, F0, G0, H0 = 1.0, 2.8, 3.15, 5.6, 11.2, 17.0, 19.6, 25.2, 28.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 

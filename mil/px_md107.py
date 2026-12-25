@@ -1,5 +1,5 @@
 """MD107 대포병탐지레이더-II (병기 해부, 픽셀 v3 재제작, 34초) → out/MD107/MD107.mp4 + contact.png
-사용: python mil/px_md107.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_radar_v3.py → out/px3_md107)
+사용: python mil/px_md107.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_radar_v3.py → out/MD107/px3)
 흐름: 노을 언덕의 레이더 차량이 하늘을 가르는 포탄을 잡음 → 날아가는 포탄 → 옆에서 본 들판: 포물선을 재고 거꾸로 되짚어 산 너머 쏜 곳
 → 아군 자주포로 좌표 자동 전송 → 레이더 판으로 줌인 → 덮개가 열리며 송수신 모듈(3D 16단계) → 판은 그대로, 파면만 기운다
 → 내려다본 들판에 40km·60km 고리(2018년 첫 전력화) → 첫 장면으로.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/px3_md107"; ep = Ep("MD107", 34.0, D); A = ep.anc
+D = "out/MD107/px3"; ep = Ep("MD107", 34.0, D); A = ep.anc
 def arc(p0, pk, p1, u):
     """세 점을 지나는 포물선"""
     a = (1 - u) ** 2; b = 2 * u * (1 - u); c = u * u; q = (2 * pk[0] - (p0[0] + p1[0]) / 2, 2 * pk[1] - (p0[1] + p1[1]) / 2); return a * p0[0] + b * q[0] + c * p1[0], a * p0[1] + b * q[1] + c * p1[1]

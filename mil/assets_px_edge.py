@@ -1,6 +1,6 @@
 """MD71 동서남북 끝 3D: 한 장의 큰 한반도 판 위를 나는 카메라(fly: 전체→제주→독도 쪽→비단섬→온성→전체) + 실제 해안선으로 만든 마라도(mara)·독도(dok) 둘레 돌기.
 섬 자료 = mil/data/isles.json(해안선·건물·길 OpenStreetMap, 마라도 표고 SRTM, 독도는 해안선+봉우리 공개 높이로 만든 개략 지형). 경비 시설·깃발은 그리지 않는다.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_edge.py <fly|mara|dok> out/px3_md71 [장 번호,…]     편에서: import assets_px_edge as G → G.Shot(폴더, "dok", i)"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_edge.py <fly|mara|dok> out/MD71/px3 [장 번호,…]     편에서: import assets_px_edge as G → G.Shot(폴더, "dok", i)"""
 import sys, os, json, math
 from functools import lru_cache
 import numpy as np

@@ -1,7 +1,7 @@
 """공용 입체 지도판(화풍 v3): 실제 해안선(mil/data/korea_land_wide.json, 112~145E·26~50N)으로 만든 두께·산줄기 있는 3D 땅. 산은 실제 산맥 위치의 개략(높이 과장).
-1) 3D 렌더: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_map.py <이름> out/px3_mdNNN --at 127.6,36 --span 9 [--el 58] [--yaw 0] [--lens 50] [--relief 1] [--grid 1100]
+1) 3D 렌더: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_map.py <이름> out/MDNNN/px3 --at 127.6,36 --span 9 [--el 58] [--yaw 0] [--lens 50] [--relief 1] [--grid 1100]
    (--at 화면 가운데 경위도, --span 가운데 줄의 화면 너비=경도 몇 도, --el 내려다보는 각(90=바로 위), --yaw 도는 각, --relief 산 높이 배율)
-2) 편에서: import assets_px_map as MP; v = MP.View("out/px3_mdNNN", "이름"); im = v.frame(t) → 물결치는 바다+땅 그림(360x640) / v.px(경도, 위도, 높이=0) → 화면 좌표(높이 1 = 화면 너비의 1/10)
+2) 편에서: import assets_px_map as MP; v = MP.View("out/MDNNN/px3", "이름"); im = v.frame(t) → 물결치는 바다+땅 그림(360x640) / v.px(경도, 위도, 높이=0) → 화면 좌표(높이 1 = 화면 너비의 1/10)
    v.lon·v.lat = 칸마다 경위도 배열(구역 칠하기용, 하늘은 nan), v.land = 땅 마스크. 데이터에 없는 작은 섬(마라도·이어도 등)은 점 수를 지어내지 말고 v.px 자리에 표시로 찍는다."""
 import sys, os, json, math
 import numpy as np

@@ -1,5 +1,5 @@
 """MD124 콜드 런치 (원리 과학, 픽셀 v3 화풍, 34초) → out/MD124/MD124.mp4 + contact.png
-사용: python mil/px_md124.py [--preview 초 초 …]   (3D 층은 mil/assets_px_cold.py → out/px3_md124: yard·hot·brk1~8·cold·sub·fly, 이름 끝 F = 불빛만 켠 층)
+사용: python mil/px_md124.py [--preview 초 초 …]   (3D 층은 mil/assets_px_cold.py → out/MD124/px3: yard·hot·brk1~8·cold·sub·fly, 이름 끝 F = 불빛만 켠 층)
 흐름: 0초 밤 발사장, 미사일이 불 없이 솟아 공중에서 점화(땅·차량이 물듦) → 발사관 입구로 줌인 = 핫 런치 단면(함정 갑판 아래, 배기 통로) → 2,700℃ 넘게
 → 관·갑판이 달아오름 → 고장 나면 관이 부풀어 망가짐 → 콜드 런치 단면(가스가 밀어 올림 ▶ 관 밖 점화) → 잠수함(물 밖 점화) → 구름 위 대형 미사일 → 대비 카드, 첫 장면으로.
 사실: 대본 sources(미국 특허 US7398721, 위키백과 VLS·수직발사장치·Trident II·S-300). 특정 무기·부대가 아닌 개략 그림. 글자는 모두 px.overlay 고정층."""
@@ -12,7 +12,7 @@ import px, px_look as L
 from px import W, H, INK, CREAM, GOLD, STEEL, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, O, S, XS, YS, BT, SEA, put, title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD124", "out/px3_md124"
+FPS, T, OUT, D = 30, 34.0, "out/MD124", "out/MD124/px3"
 POP, IGN, B0, IGN2, LEAVE, FAIL, BULGE, C0, GEN, EXIT, IGN3, D0, SUBP, IGN4, E0, F0 = .35, 1.55, 5.2, 6.0, 11.0, 14.0, 14.9, 17.0, 17.5, 20.5, 21.7, 24.0, 24.3, 25.9, 27.0, 30.0
 RED = (px.INK, L.RED, CREAM[2])
 GAS, HOT = (K[1], K[2], S[1], CREAM[1]), (K[1], K[2], K[3], K[4])
