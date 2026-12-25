@@ -21,13 +21,26 @@ YS, XS = np.mgrid[0:H, 0:W].astype(np.float32)
 lin = lambda c: tuple(round(255 * (12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055)) for v in c)
 
 _NT = {}
+def _ntab(seed):
+    """무늬 표(한 번만 만든다): 네 모서리 값을 같은 번호로 꺼내도록 한 칸씩 민 표 4장"""
+    if seed not in _NT:
+        t = np.random.default_rng(seed).random((128, 128)); a = np.roll(t, -1, 0); _NT[seed] = (t, t.ravel(), a.ravel(), np.roll(t, -1, 1).ravel(), np.roll(a, -1, 1).ravel())
+    return _NT[seed]
+def _sep(x, y):
+    """가로 좌표는 칸마다, 세로 좌표는 줄마다만 다른가(하늘·구름처럼)"""
+    return getattr(x, "ndim", 0) == 2 and getattr(y, "ndim", 0) == 2 and x.shape == y.shape and x.size > 4096 and (x[-1] == x[0]).all() and (y[:, -1] == y[:, 0]).all() and (x == x[:1]).all() and (y == y[:, :1]).all()
+def _vn1(x, y, seed):
+    """x=가로 한 줄, y=세로 한 줄 → 전체 그림. 가로 섞기를 무늬 표 128줄에만 해 두고 줄을 골라 쓴다"""
+    t = _ntab(seed)[0]; xi, yi = np.floor(x).astype(int), np.floor(y).astype(int); u, v = x - xi, y - yi; u, v = u * u * (3 - 2 * u), (v * v * (3 - 2 * v))[:, None]
+    r = (t[xi & 127] * (1 - u)[:, None] + t[(xi + 1) & 127] * u[:, None]).T; o = r[yi & 127]; o *= 1 - v; q = r[(yi + 1) & 127]; q *= v; o += q; return o
 def vnoise(x, y, seed=0):
-    t = _NT.get(seed)
-    if t is None: t = _NT[seed] = np.random.default_rng(seed).random((128, 128)).ravel()                # 무늬 표는 한 번만 만든다
-    xi, yi = np.floor(x).astype(int), np.floor(y).astype(int); u, v = x - xi, y - yi
-    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v); a0, a1, b0, b1 = (xi & 127) << 7, ((xi + 1) & 127) << 7, yi & 127, (yi + 1) & 127; g = lambda a, b: t.take(a + b)
-    return (g(a0, b0) * (1 - u) + g(a1, b0) * u) * (1 - v) + (g(a0, b1) * (1 - u) + g(a1, b1) * u) * v
-def fbm(x, y, seed=0, o=4): return sum(vnoise(x * 2 ** i, y * 2 ** i, seed + i) / 2 ** (i + 1) for i in range(o)) / (1 - .5 ** o)
+    if _sep(x, y): return _vn1(x[0], y[:, 0], seed)
+    _, t00, t10, t01, t11 = _ntab(seed); xi, yi = np.floor(x).astype(int), np.floor(y).astype(int); u, v = x - xi, y - yi
+    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v); k = ((xi & 127) << 7) + (yi & 127); p = 1 - u
+    return (t00.take(k) * p + t10.take(k) * u) * (1 - v) + (t01.take(k) * p + t11.take(k) * u) * v
+def fbm(x, y, seed=0, o=4):
+    if _sep(x, y): a, b = x[0], y[:, 0]; return sum(_vn1(a * 2 ** i, b * 2 ** i, seed + i) / 2 ** (i + 1) for i in range(o)) / (1 - .5 ** o)
+    return sum(vnoise(x * 2 ** i, y * 2 ** i, seed + i) / 2 ** (i + 1) for i in range(o)) / (1 - .5 ** o)
 
 def steps(v, cols, soft=1.0, bt=None):
     """0~1 값을 색 단계로 끊는다. 단계 경계만 디더(soft=경계 폭, 1이면 전 구간 디더)"""
@@ -277,8 +290,8 @@ Q = ((12, 26, 36), (24, 50, 62), (54, 92, 98), (150, 178, 168))                 
 def _sea_tex(seed, sx=1024):
     x = np.arange(sx)[None] + 0.; y = np.arange(512)[:, None] + 0.; return ((vnoise(x / 8, y / 4, seed) * .5 + vnoise(x / 4, y / 2, seed + 1) * .3 + vnoise(x / 16, y / 8, seed + 2) * .45) / 1.25).astype(np.float32)   # 가로 1024·세로 512로 이어짐
 def _sea_at(u, v, seed):
-    t = _sea_tex(seed); ui, vi = np.floor(u).astype(int), np.floor(v).astype(int); fu, fv = u - ui, v - vi; a, b, c, d = ui % 1024, (ui + 1) % 1024, vi % 512, (vi + 1) % 512
-    return (t[c, a] * (1 - fu) + t[c, b] * fu) * (1 - fv) + (t[d, a] * (1 - fu) + t[d, b] * fu) * fv
+    t = _sea_tex(seed).ravel(); ui, vi = np.floor(u).astype(int), np.floor(v).astype(int); fu, fv = u - ui, v - vi; a, b, c, d = ui & 1023, (ui + 1) & 1023, (vi & 511) << 10, ((vi + 1) & 511) << 10; p = 1 - fu
+    return (t.take(c + a) * p + t.take(c + b) * fu) * (1 - fv) + (t.take(d + a) * p + t.take(d + b) * fu) * fv
 def ocean(im, hz, t, dx=0.0, seed=70, sun=330, swell=1.0, mask=None, shade=None, y1=H):
     """hz 아래를 물결로. dx=옆으로 흐른 거리(가까울수록 빠름), sun=해가 비치는 x(반짝임 기둥), shade=그림자 마스크(배 밑)"""
     y0 = int(hz); y1 = int(y1)
