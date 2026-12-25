@@ -4,6 +4,8 @@ assets_px_people.person()이 자동으로 이 몸을 쓴다(예전 자세·옷·
 - w["anchor"]: feet(선 자세, 발이 땅에) / pel(앉기·엎드리기, 엉덩이 자리 고정, 다리는 짧아 뜬다). 안 적으면 엉덩이 높이로 고른다
 - w["size"]: 키 배율(기본 1 = 약 1.7m). 좁은 차 안은 .8 안팎
 - w["headk"]: 머리 크기(기본 1, 그날의 기록은 .84로 자동)
+- w["nape"]: 뒷머리 끝 높이(기본 -.085, 뒷모습이 크게 나오면 -.19로 목덜미까지)
+- w["reach"]=1: hl·hr를 M 안의 실제 자리로 보고 손을 뻗는다(놓인 총·낙하산 줄을 잡을 때, 어깨에서 약 .5m까지)
 - w["face"]: dot(점 눈, 기본) / none(그날의 기록: 눈 없음). 파일 전체는 assets_px_doll.FACE = "none" """
 import math, os, sys
 import numpy as np
@@ -22,7 +24,7 @@ def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
     hy = [Ph.to_3x3() @ V((0, s * .088, -.02)) for s in (1, -1)]; pz.z = (.078 + (low - .09) / U - min((hy[i] + fr[i]).z for i in (0, 1))) if anc == "feet" else max(.135, (k["pel"][2] - .10) / U + .125)
     Mp = Matrix.Translation(pz) @ Ph.to_3x3().to_4x4(); Mb = Mp @ T3(0, 0, .06) @ (Ph.to_3x3().inverted() @ Ch.to_3x3()).to_4x4(); hip = [pz + q for q in hy]; ank = [hip[i] + fr[i] for i in (0, 1)]
     sho = [Mb @ V((0, s * .135, .195)) for s in (1, -1)]; ha = []
-    for i in (0, 1): r = (hn[i] - sf[i]) * .70; r *= min(1, .375 / max(r.length, 1e-6)); ha.append(sho[i] + r)
+    for i in (0, 1): r = (hn[i] / U - sho[i]) if w.get("reach") else (hn[i] - sf[i]) * .70; r *= min(1, .375 / max(r.length, 1e-6)); ha.append(sho[i] + r)
     kne = [bend(hip[i], ank[i], .160, .160, k["kl" if i == 0 else "kr"])[0] for i in (0, 1)]; elb = [bend(sho[i], ha[i], .190, .190, k["el" if i == 0 else "er"])[0] for i in (0, 1)]
     up = (Mb.to_3x3() @ V((0, 0, 1))); hc_ = Mb @ V((.004, 0, .268)) + (Rh @ V((.012, 0, 1))) * .150 * hk + up * (.098 * hk + .012 * (hk < 1)); hc_.z = max(hc_.z, .235 * hk); Mh = Matrix.Translation(hc_) @ Rh.to_4x4() @ Matrix.Scale(hk, 4)
     b = lambda *v: np.array(Mb @ V(v)); pp = lambda *v: np.array(Mp @ V(v)); L = lambda p: loc(p, Mb)
@@ -89,7 +91,7 @@ def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
                 nets(f"{name}_eye{s}", spot(s * .084, -.055, .023, .035, .006), *bb([Mh @ V((.21, s * .084, -.055))], .07), "eye", .005); nets(f"{name}_gl{s}", spot(s * .084 - .007, -.041, .0085, .010, .010), *bb([Mh @ V((.21, s * .084, -.04))], .04), "cream", .004)
         hr = w.get("hair", "hair")
         if hat in ("helm", "jump"): nets(name + "_hair", lambda p: np.maximum(np.maximum(hd(p, .013) - .005 * vn(q(p) / np.array([.04, .025, .04])), -.090 - q(p)[..., 2]), q(p)[..., 0] + .035), *B, hr, .008)
-        if hat not in ("helm", "jump"): nets(name + "_hair", lambda p: np.maximum(hd(p, .014) - .005 * vn(q(p) / np.array([.04, .025, .04])), np.where(q(p)[..., 0] > .05, .068 + .012 * np.sin(q(p)[..., 1] / .022) * (hat == "hair") - q(p)[..., 2], -.085 - q(p)[..., 2])), *B, hr, .008)
+        if hat not in ("helm", "jump"): nets(name + "_hair", lambda p: np.maximum(hd(p, .014) - .005 * vn(q(p) / np.array([.04, .025, .04])), np.where(q(p)[..., 0] > .05, .068 + .012 * np.sin(q(p)[..., 1] / .022) * (hat == "hair") - q(p)[..., 2], -.085 + (w.get("nape", -.085) + .085) * np.clip((-.02 - q(p)[..., 0]) / .12, 0, 1) - q(p)[..., 2])), *B, hr, .008)
         if hat == "bun": nets(name + "_bun", lambda p: smin(ell(p, Mh @ T3(-.265, 0, .05), (.070, .072, .070)), cone(p, np.array(Mh @ V((-.27, 0, .02))), np.array(Mh @ V((-.30, 0, -.16))), .050, .024), .03), *bb([Mh @ V((-.27, 0, -.02))], .2), hr, .009)
         if hat in ("helm", "jump"):
             edge = lambda p: np.where(q(p)[..., 0] > .09, .035, np.where(q(p)[..., 0] > -.06, -.035 + (q(p)[..., 0] + .06) * .46, -.075)) - q(p)[..., 2]; sh_ = lambda p, g: ell(p, Mh @ T3(-.006, 0, .02), (.268 + g, .272 + g, .262 + g))
@@ -112,6 +114,19 @@ def arm(q, how="aim", name="rf", up=.03, tilt=0.0, k=1.0):
     elif how == "up": A_ = q["Mc"].to_3x3().to_4x4() @ E(0, -90 + tilt, 0); A_.translation = q["hr"]
     else: A_ = q["Mc"] @ T3(-.24, 0, .10) @ E(38, 0, 0) @ E(0, -90, 0)
     return Q.rifle(A_ @ Matrix.Scale(k, 4), name)
+
+def reach(k, M=None, hl=None, hr=None, size=1):
+    """손이 세계 좌표 hl·hr에 오도록 자세 k의 손 자리를 거꾸로 구한다(어깨에서 약 .54*size m까지 닿음). person(이름, reach(pose(...), M, hl=점), …, M=M)"""
+    k = dict(k); q = Q_J(k, M or Matrix.Identity(4), U0 * size)
+    for i, (n, t) in enumerate((("hl", hl), ("hr", hr))):
+        if t is None: continue
+        r = q[2] @ V(t) - q[0][i]; r = r * max(0, (r.length - .035) / max(r.length, 1e-6)); k[n] = tuple(q[1][i] + r / .70)
+    return k
+def Q_J(k, M, U):
+    """몸의 어깨(캐릭터 좌표)·사람 치수 어깨·세계→캐릭터 행렬. doll()의 관절 계산과 같다"""
+    Ph = T3(*k["pel"]) @ E(k["hip"][1], k["hip"][0], k["hip"][2]); Ch = Ph @ T3(0, 0, .13) @ E(k["chest"][1], k["chest"][0], k["chest"][2]); hf = [Ph @ V((0, s * .088, -.015)) for s in (1, -1)]; sf = [Ch @ V((0, s * .185, .335)) for s in (1, -1)]; ft = [V(k["fl"]), V(k["fr"])]; low = min(q.z for q in ft); pz = V((k["pel"][0] / U, k["pel"][1] / U, 0)); hy = [Ph.to_3x3() @ V((0, s * .088, -.02)) for s in (1, -1)]
+    pz.z = (.078 + (low - .09) / U - min((hy[i] + (ft[i] - hf[i]) * .36).z for i in (0, 1))) if k["pel"][2] - low > .62 else max(.135, (k["pel"][2] - .10) / U + .125)
+    Mb = Matrix.Translation(pz) @ Ph.to_3x3().to_4x4() @ T3(0, 0, .06) @ (Ph.to_3x3().inverted() @ Ch.to_3x3()).to_4x4(); return [Mb @ V((0, s * .135, .195)) for s in (1, -1)], sf, (M @ Matrix.Scale(U, 4)).inverted()
 
 def s_test():
     """자세 확인용: 걷기·총 들기·손 흔들기 / 앉기·엎드려쏴·뒷모습"""
