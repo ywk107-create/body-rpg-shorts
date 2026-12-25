@@ -124,6 +124,7 @@ def walk(f, st=.36, lift=.13, lean=4, slope=0.0, arm=.30, load=0.0, hands=True):
 SOLDIER = dict(top="uni", bot="uni2", boot="boot", hand="skin", hat="cap", hatc="uni2")
 def person(name, k, w=None, gear=(), M=None, res=.011, wind=0.0, puff=0.0, cut=()):
     """w=옷 dict(top·bot·boot·hand·hat·hatc), hat: cap·helm·bucket·beanie·hair·jump(강하 헬멧). gear: belt·vest·pack(배낭)·daypack·harness(강하 멜빵)·goggle·scarf·chute(접힌 낙하산)·reserve. wind=주름 흐름(펄럭임), puff=두꺼운 옷"""
+    if os.environ.get("MIL_DOLL", "1") != "0": import assets_px_doll; return assets_px_doll.doll(name, k, w, gear, M, res, puff, cut)   # 캐릭터형 사람(사용자 확정 2026-12-25)
     w = {**SOLDIER, **(w or {})}; M = M or Matrix.Identity(4); objs0 = set(bpy.data.objects); n_ = lambda *a: np.array(V(a[0] if len(a) == 1 else a))
     Mp = T3(*k["pel"]) @ E(k["hip"][1], k["hip"][0], k["hip"][2]); Mc = Mp @ T3(0, 0, .13) @ E(k["chest"][1], k["chest"][0], k["chest"][2]); Mh = Mc @ T3(.012, 0, .44) @ E(k["head"][1], k["head"][0], k["head"][2])
     hip = [Mp @ V((0, s * .088, -.015)) for s in (1, -1)]; sho = [Mc @ V((0, s * .185, .335)) for s in (1, -1)]
