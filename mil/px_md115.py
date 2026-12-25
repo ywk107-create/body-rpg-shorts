@@ -40,7 +40,13 @@ def swim(t, land=True, v=1.0):
 def deck():
     """배 안 같은 어두운 방: 철판 이음새"""
     im = ep.over(Image.new("RGB", (W, H), K[0]), "bay", grime=.05, night=True); dl = ep.spr("bayF", grime=.05); return L.firelight(im, dl[0], dl[3], .17)
+def ppl(n, **k):
+    """사람이 든 3D 층만 캐릭터 색표(px_ppl)를 잠깐 더해 읽는다(다른 장면 색은 그대로)"""
+    import px_ppl; o = (dict(L.MATC), dict(L.RAMP)); px_ppl.setup()
+    try: return ep.spr(n, **k)
+    finally: L.MATC.clear(); L.MATC.update(o[0]); L.RAMP.clear(); L.RAMP.update(o[1])
 def seats(t):
+    ppl("seats", grime=.05)
     im = ep.over(deck().copy(), "seats", grime=.05); s, m, cls, lit = ep.spr("seats", grime=.05); dl = ep.spr("seatsF"); im = L.firelight(im, dl[0], dl[3], .45 + .06 * math.sin(t * 7)); a = A("seats"); i = seg(t, 9.1, 10.4)
     crew = m & (XS > a["crew"][0] - 46) & (cls == "navy"); men = m & np.isin(cls, ("grass", "brick")) & (XS < a["crew"][0] - 60) & (YS > 240)
     x0 = 16 + (a["crew"][0] - 40) * i; im = put(im, K[5], men & (np.abs(XS - x0) < 14) & (BT < .7)); return L.dust(im, t * 1.5, 34, 5, 160, 520, 12, (K[4], K[5], CREAM[1]))

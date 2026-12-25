@@ -83,7 +83,7 @@ def scene_f(t):
     a = (t - F0) / 1.6; rc = 13 * math.sin(min(1, max(0, a) * 1.6) * 3.14) + 2 * math.sin(t * 9); im = world(t, "muz", None, -rc, 30); x, y = anc("muz")["muz"]; x -= rc; y += 30; p = .72 + .28 * math.sin(t * 17) * .4; g = clamp(a * 6 + .3); k = 1 - .35 * seg(t, 21.2, C1)
     im = L.smoke(im, [(x + 30 + 30 * j + 8 * math.sin(t * 2 + j), y - j * 3 - 6 * math.sin(t + j * 2), 20 + 13 * j) for j in range(6)], 6, (K[1], K[2], K[3], K[4]), .95, 13, t=t * 3)
     im = L.fire(im, [(x + 42 * g, y, 52 * g * p, 19 * g, 0), (x + 18, y - 26 * g, 30 * g * p, 9 * g, -58), (x + 18, y + 26 * g, 30 * g * p, 9 * g, 58), (x + 84 * g, y, 40 * g, 30 * g * p, 0)], 3, 11, t=t * 2, heat=k); im = L.streaks(im, x + 20, y, 0, 26, 26, 30, 190, 3 + int(t * 15), (K[5], CREAM[2])); im = L.light_splash(im, (XS < x) & (((XS - x) / 84) ** 2 + ((YS - y) / 46) ** 2 < 1) & (np.asarray(PP.seq(D, "muz", None, int(anc("muz")["hz"][1])))[..., 3] > 0), x - 4, y, 90, K[4], K[5], .6 * k)
-    arrow(im, x - 60, y + 76, 70 * out_back(seg(t, F0 + .5, F0 + .9)), -1, ((92, 24, 22), L.RED, (232, 112, 78))) if t > F0 + .55 else None
+    arrow(im, x - 30, y + 76, 70 * out_back(seg(t, F0 + .5, F0 + .9)), -1, ((92, 24, 22), L.RED, (232, 112, 78))) if t > F0 + .55 else None
     return L.dust(im, t, 26, 5, 380, 600)
 C1 = G0
 
@@ -102,7 +102,7 @@ def scene_at(t):
     if t < D0: return scene_c, 180, 320, 1.7 - .7 * out_cubic(seg(t, C0, C0 + .5)) + .06 * seg(t, C0 + .5, D0), ov_c
     if t < E0: return scene_d, 180, 320, 1.10 - .10 * in_out(seg(t, 10.8, 11.6)) + .03 * seg(t, 14, E0), ov_d
     if t < F0: return scene_e, 180, 320, 1.0 + .04 * seg(t, E0, F0), ov_e
-    if t < G0: return scene_f, 180, 330, 1.12 - .12 * out_cubic(seg(t, F0, F0 + .7)), ov_f
+    if t < G0: return scene_f, 172, 330, 1.15 - .06 * out_cubic(seg(t, F0, F0 + .7)), ov_f   # 반동으로 층이 -15~+2칸 밀려도 끝이 안 비게
     if t < H0: return scene_g, 170, 330, 1.0 + .06 * in_out(seg(t, G0, H0)), ov_g
     return scene_h, 180, 330, 1.10 - .10 * in_out(seg(t, H0, T - .2)), ov_h
 def at(t, p): _, cx, cy, z, _ = scene_at(t); x0, y0 = clamp(cx - W / z / 2, 0, W - W / z), clamp(cy - H / z / 2, 0, H - H / z); return (p[0] - x0) * z, (p[1] - y0) * z

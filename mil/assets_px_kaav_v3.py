@@ -2,6 +2,7 @@
 공개 사진 수준 단순화, 실제 제원·내부 구조 아님. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_kaav_v3.py <샷,…> out/px3_md115"""
 from assets_px_lib import *
 import assets_px_kaav as KV
+import assets_px_people as PL
 def by(c, *a, **k):
     r, g, b = c[:3]; return m("glass" if b > g * 1.3 and b > .1 else "brick" if g > b * 1.6 else "steel" if r > .3 else "dark")
 KV.mat = by; HZ = Vector((0, 0, 0))
@@ -54,7 +55,7 @@ def rer(k, a):
     pose(k, (0, 0, -.72 + .06 * math.sin(a)), (R(1.2 * math.cos(a)), R(-2 + 1.2 * math.sin(a + 1)), 0)); return {**kp(k, *KS), "hz": Vector((9000 * .92, 9000 * .41, 2.7)), "wl": Vector((-3.8, 0, 0))}
 def soldier(p, c="soil"):
     """앉은 병력(개략): 방탄모·몸·무릎"""
-    x, y, z = p; ball(f"hh{p}", (x, y, z + .92), .155, "brick", None, (1.1, 1, .9), seg=12); ball(f"hf{p}", (x, y - .06, z + .84), .11, "skin", None, seg=10); ball(f"hb{p}", (x, y, z + .48), .22, c, None, (.95, .85, 1.35), seg=12); ball(f"hv{p}", (x, y - .06, z + .50), .19, "grass", None, (1.0, .9, 1.0), seg=10); [rod(f"hl{p}{s}", (x + s * .09, y - .08, z + .24), (x + s * .10, y - .46, z + .26), .085, c) for s in (-1, 1)]; [rod(f"hm{p}{s}", (x + s * .10, y - .46, z + .26), (x + s * .10, y - .44, z - .10), .065, c) for s in (-1, 1)]; [ball(f"hk{p}{s}", (x + s * .10, y - .50, z - .10), .075, "dark", None, (.9, 1.4, .8), seg=8) for s in (-1, 1)]
+    x, y, z = p; nv = c == "navy"; sz = .74; PL.person(f"so{p}", PL.pose(pel=(0, 0, .42), hip=(4, 0, 0), chest=(6, 0, 0), head=(2, 0, 7 * math.sin(x * 9 + y * 5)), fl=(.42, .12, .09), fr=(.42, -.12, .09), hl=(.34, .10, .62), hr=(.34, -.10, .62)), dict(hat="helm", hatc="helm", top="blue" if nv else "uni", bot="denim" if nv else "uni2", size=sz), ("vest",), PL.T3(x, y + .04, z - .24) @ PL.E(0, 0, -90), res=.013)
 def s_seats():
     """옆면과 지붕을 걷어낸 그림: 앞 승무원 3 + 뒤 병력 21(7×3줄)"""
     kv(); drop("pl-1", "pb-1", "hr-1", "cl-1", "hull", "deck", "hatch", "vent", "tow", "bg", "ant", "tur", "g40", "g12"); box("fl", (-.4, .1, 1.12), (6.6, 2.9, .12), m("steel"), bevel=0); box("bk", (-.4, 1.56, 2.0), (6.6, .10, 1.7), m("brick"), bevel=0); box("fr", (2.9, .1, 1.9), (.12, 2.9, 1.5), m("brick"), bevel=0); [box(f"rb{q}", (-3.4 + q * .95, 1.48, 2.0), (.08, .08, 1.7), m("steel"), bevel=0) for q in range(7)]

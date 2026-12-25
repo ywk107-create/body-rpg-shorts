@@ -111,7 +111,7 @@ def garden():
 def s_yard():
     garden(); st = [[]]; w = dict(top="blue", bot="denim", hat="hair", cargo=False)
     def an(i):
-        clear(st[0]); o = set(bpy.data.objects); u = ease((i - 3) / 4) * (1 - .35 * ease((i - 11) / 5)); j = .02 * math.sin(i * 2.4) * (i > 4); k = pose(pel=(0, j, .92 - .10 * u), hip=(-2 + 16 * u, 0, 0), chest=(-4 + 16 * u, 0, 0), head=(-26 + 34 * u, 0, 12 * (1 - u)), hl=(.05 + .10 * u, .27 - .15 * u, .84 + .74 * u), hr=(.05 + .10 * u, -.27 + .15 * u, .84 + .74 * u), el=(-1 + 1.2 * u, .5 + 1.0 * u, -.2), er=(-1 + 1.2 * u, -.5 - 1.0 * u, -.2), gl=(-.3 * u, -.4 * u, -1 + 1.4 * u), gr=(-.3 * u, .4 * u, -1 + 1.4 * u), fl=(.05 + .08 * u, .12, .09), fr=(-.03 - .10 * u, -.13, .09), grip=.25)
+        clear(st[0]); o = set(bpy.data.objects); u = ease((i - 3) / 4) * (1 - .35 * ease((i - 11) / 5)); j = .02 * math.sin(i * 2.4) * (i > 4); k = pose(pel=(0, j, .92 - .10 * u), hip=(-2 + 10 * u, 0, 0), chest=(-4 + 10 * u, 0, 0), head=(-26 + 30 * u, 0, 12 * (1 - u)), hl=(.05 + .20 * u, .27 + .13 * u, .84 + .80 * u), hr=(.05 + .20 * u, -.27 - .13 * u, .84 + .80 * u), el=(-1 + 1.2 * u, .5 + 1.0 * u, -.2), er=(-1 + 1.2 * u, -.5 - 1.0 * u, -.2), gl=(-.3 * u, -.4 * u, -1 + 1.4 * u), gr=(-.3 * u, .4 * u, -1 + 1.4 * u), fl=(.05 + .08 * u, .12, .09), fr=(-.03 - .10 * u, -.13, .09), grip=.25)
         q = person("mn", k, w, (), T3(.35, 0, 0) @ E(0, 0, -52), res=.012); st[0] = [p for p in bpy.data.objects if p not in o]; return dict(a=dict(head=q["head"], top=q["top"], foot=V((.35, 0, 0)), roof=V((-2.7, 5, 4.4))))
     return shot(((.55, -5.4, 1.35), (.10, 0, 1.62), 26), {}, n=16, anim=an)
 
