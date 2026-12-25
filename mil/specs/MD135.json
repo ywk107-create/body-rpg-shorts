@@ -1,0 +1,145 @@
+{
+ "id": "MD135",
+ "series": "원리 과학",
+ "sub": "레이저 유도폭탄",
+ "title": "엔진 없는 폭탄이 한 점을 찾아간다? 레이저 유도폭탄의 원리",
+ "format": "픽셀 v3",
+ "script": "mil/px_md135.py",
+ "dur": 31.4,
+ "thumb": {
+  "lines": [
+   "엔진 없는 폭탄이",
+   "한 점을?"
+  ],
+  "hl": "한 점을?",
+  "t": 1.1
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    2.9
+   ],
+   "caption": "엔진 없는 폭탄이 한 점을 맞힌다?",
+   "hl": "엔진 없는"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    2.9,
+    5.6
+   ],
+   "caption": "비밀은 표적에 찍는 레이저 점이다",
+   "hl": "레이저 점"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    5.6,
+    8.4
+   ],
+   "caption": "폭탄 앞에는 눈, 옆에는 날개를 달았다",
+   "hl": "눈"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8.4,
+    11.2
+   ],
+   "caption": "땅이나 항공기에서 표적에 레이저를 비춘다",
+   "hl": "레이저"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    11.2,
+    13.8
+   ],
+   "caption": "그 빛은 대개 눈에 안 보이는 적외선",
+   "hl": "적외선"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    13.8,
+    16.6
+   ],
+   "caption": "표적에서 튕긴 빛을 폭탄의 눈이 본다",
+   "hl": "튕긴 빛"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.6,
+    19.6
+   ],
+   "caption": "눈은 4칸, 칸마다 빛의 세기를 비교한다",
+   "hl": "4칸"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    19.6,
+    22.4
+   ],
+   "caption": "치우친 쪽으로 날개를 꺾어 따라간다",
+   "hl": "날개"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    22.4,
+    25.0
+   ],
+   "caption": "그래서 맞을 때까지 계속 비춰 줘야 한다",
+   "hl": "계속"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.0,
+    28.4
+   ],
+   "caption": "구름이나 연기가 가리면 점을 놓친다",
+   "hl": "구름"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    28.4,
+    31.4
+   ],
+   "caption": "작은 빛 점 하나가 폭탄의 길잡이",
+   "hl": "빛 점"
+  }
+ ],
+ "sources": [
+  "위키백과 'Laser-guided bomb' https://en.wikipedia.org/wiki/Laser-guided_bomb — 활공 경로를 조정해 표적으로, 적외선 영역의 레이저, 지상·공격기·다른 항공기가 표적을 비춤",
+  "위키백과 'Paveway' https://en.wikipedia.org/wiki/Paveway — 감지기가 지시 레이저의 반사광을 봄, 앞 조종 날개와 뒤 날개",
+  "위키백과 'GBU-12 Paveway II' https://en.wikipedia.org/wiki/GBU-12_Paveway_II — 동력이 없는 레이저 유도폭탄, 기존 폭탄에 감지기와 날개를 더함",
+  "위키백과 'Laser guidance' https://en.wikipedia.org/wiki/Laser_guidance — 표적을 계속 비추고 감지기가 빛이 오는 방향을 판단",
+  "Laser Focus World, 하마마쓰 4분할 광다이오드 https://www.laserfocusworld.com/directory/detectors-and-imaging/detectors/press-release/55426210/hamamatsu-quadrant-photodiode-with-high-uv-sensitivity-and-resistance-two-axis-position-sensing-supports-laser-beam-alignment — 4칸의 신호를 비교해 빛점이 움직인 방향을 구분",
+  "MDPI Photonics 10(7) 704 https://mdpi.com/2304-6732/10/7/704 — 4칸에 들어오는 빛의 차이로 빛점 중심의 치우침을 계산",
+  "위키백과 'Laser designator' https://en.wikipedia.org/wiki/Laser_designator — 구름·비·연기는 지시를 어렵게 하거나 불가능하게 함",
+  "위키백과 'Precision-guided munition' https://en.wikipedia.org/wiki/Precision-guided_munition — 표적 조사가 안 보이는 나쁜 날씨에서는 쓰기 어려움"
+ ],
+ "verified": "2026-12-25 web-fetch로 원문 직접 확인. 무동력·반사광 추적·날개 조종은 Paveway·GBU-12 문서, 4칸 비교는 하마마쓰 자료와 MDPI 논문 두 곳, 날씨 한계는 두 문서 일치. 뺀 것: 특정 무기 이름, 펄스 부호, 조종 방식 세부, 사거리·정확도 수치, 작전 사례, 한국군 운용",
+ "note": "특정 무기가 아닌 개략 그림입니다. 감지기의 빛점 위치와 날개 각도는 설명을 위해 과장했고, 표적은 훈련장 표적판입니다.",
+ "tags": [
+  "#밀리도트",
+  "#레이저유도폭탄",
+  "#원리과학",
+  "#레이저",
+  "#과학",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "엔진 없는 폭탄이 한 점을? 레이저 유도폭탄의 원리 #shorts",
+  "body": "레이저 유도폭탄에는 엔진이 없습니다. 떨어지면서 날개로 방향만 바꿔요.\n\n땅이나 항공기에서 표적에 레이저를 비추면, 튕겨 나온 빛을 폭탄 앞의 감지기가 봅니다. 감지기는 네 칸으로 나뉘어 있어서 칸마다 빛의 세기를 비교하면 어느 쪽으로 치우쳤는지 알 수 있습니다. 그쪽으로 날개를 꺾어 빛을 가운데로 맞추는 거죠.\n\n그래서 맞을 때까지 계속 비춰 줘야 하고, 구름이나 연기가 빛을 가리면 점을 놓칠 수 있습니다.\n\n※ 특정 무기가 아닌 개략 그림이며, 빛점과 날개 각도는 설명을 위해 과장했습니다.",
+  "insta": "엔진도 없는 폭탄이 어떻게 한 점을 찾아갈까요? 표적에 비춘 레이저가 튕겨 나오면, 네 칸짜리 눈이 어느 쪽이 더 밝은지 비교해서 날개를 꺾습니다.",
+  "question": "💬 오른쪽 위 칸이 가장 밝으면, 폭탄은 어느 쪽으로 꺾어야 할까요?"
+ }
+}
