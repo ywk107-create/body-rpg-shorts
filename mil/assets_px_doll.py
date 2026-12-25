@@ -14,6 +14,7 @@ from assets_px_people import V, Matrix, bpy, T3, E, bend, cone, ell, rbox, loc, 
 MEM = ("1950", "jangjin", "jipyeong", "nak", "truce", "wship")   # 그날의 기록 3D 파일: 눈을 그리지 않는다
 FACE = os.environ.get("MIL_FACE") or ("none" if any(os.path.basename(sys.argv[0]) == f"assets_px_{q}.py" for q in MEM) else "dot"); U0 = 1.34
 
+_HC = {}                                                                   # 한 번 만든 머리(모양이 같으면 다시 계산하지 않고 옮겨 쓴다)
 def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
     w = {**Q.SOLDIER, **(w or {})}; M = M or Matrix.Identity(4); U = U0 * w.get("size", 1); face = w.get("face", FACE); hk = w.get("headk", .84 if face == "none" else 1); o0 = set(bpy.data.objects); res = max(.009, min(res, .014)); pf = 1 + min(puff, .25)
     skin = "skind" if w["hand"] == "skin" else w["hand"]; n3 = lambda v: np.array(tuple(v))
@@ -81,7 +82,10 @@ def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
         if big_: nets(name + "_rol", lambda p: cone(p, b(x, .16, .335), b(x, -.16, .335), .058, .058), *bb([Mb @ V((x, .16, .33)), Mb @ V((x, -.16, .33))], .1), w.get("roll", "khaki"), .010)
         for s in (1, -1): nets(f"{name}_str{s}", lambda p, s=s: np.maximum(np.maximum(body(p, .018), -body(p, -.01)), np.maximum(np.abs(L(p)[..., 1] - s * .100) - .017, .01 - L(p)[..., 2])), *Bt, "web" if big_ else w.get("strap", "gun"), .009)
     # 머리: 둥근 얼굴 + 점 눈(빛점)
-    if "head" not in cut:
+    Mhw, hcw, oh, ky = Mh, hc_, set(bpy.data.objects), (w["hat"], w["hatc"], w["top"], face, hk, "goggle" in g_, w.get("hair", "hair"), w.get("nape")); Mh, hc_ = Matrix.Scale(hk, 4), V((0, 0, 0))
+    if "head" not in cut and ky in _HC:
+        for sfx, vs, fs, sm, c in _HC[ky]: o = Q.mesh(name + sfx, vs, fs, c); o.data.polygons.foreach_set("use_smooth", sm)
+    elif "head" not in cut:
         hd = lambda p, g=0.: smin(ell(p, Mh @ T3(0, 0, .02), (.232 + g, .238 + g, .215 + g)), ell(p, Mh @ T3(.012, 0, -.065), (.208 + g, .214 + g, .155 + g)), .06); q = lambda p: loc(p, Mh); B = bb([hc_], .38); hat = w["hat"]; hc = w["hatc"]
         spot = lambda y, z, ry, rz, g: (lambda p: np.maximum(hd(p, g), np.sqrt(((q(p)[..., 1] - y) / ry) ** 2 + ((q(p)[..., 2] - z) / rz) ** 2) * .02 - .02 + 9 * (q(p)[..., 0] < 0)))
         nets(name + "_face", hd, *B, "skind", .009)
@@ -103,8 +107,10 @@ def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
         if hat == "beanie": nets(name + "_bean", lambda p: np.minimum(np.maximum(hd(p, .030) - .005 * (np.sin(np.arctan2(q(p)[..., 1], q(p)[..., 0]) * 30) > 0), .055 - q(p)[..., 2]), np.maximum(hd(p, .044), np.abs(q(p)[..., 2] - .062) - .026)), *B, hc, .008); nets(name + "_pom", lambda p: ell(p, Mh @ T3(0, 0, .285), (.055, .055, .050)) - .010 * vn(p / .018), *B, "cream", .009)
         if "goggle" in g_:
             nets(name + "_gog", lambda p: np.maximum(hd(p, .034), np.maximum(np.maximum(np.abs(q(p)[..., 2] + .045) - .062, np.abs(q(p)[..., 1]) - .165), .03 - q(p)[..., 0])), *B, "gun", .008); nets(name + "_len", lambda p: np.maximum(hd(p, .040), np.maximum(np.maximum(np.abs(q(p)[..., 2] + .045) - .044, np.abs(q(p)[..., 1]) - .145), .03 - q(p)[..., 0])), *B, "lens", .008); nets(name + "_gst", lambda p: np.maximum(hd(p, .026), np.maximum(np.abs(q(p)[..., 2] + .04) - .018, q(p)[..., 0] - .04)), *B, "web", .009)
-    S_ = M @ Matrix.Scale(U, 4); new = [o for o in bpy.data.objects if o not in o0]; bpy.context.view_layer.update()
-    for o in new: o.matrix_world = S_ @ o.matrix_world
+    S_ = M @ Matrix.Scale(U, 4); new = [o for o in bpy.data.objects if o not in o0]; hs_ = [o for o in new if o not in oh]; bpy.context.view_layer.update()
+    if "head" not in cut and ky not in _HC: _HC[ky] = [(o.name.split(".")[0][len(name):], [tuple(o.matrix_world @ v.co) for v in o.data.vertices], [tuple(p.vertices) for p in o.data.polygons], [p.use_smooth for p in o.data.polygons], next((c for c in Q.S.M if o.data.materials[0] == Q.m(c)), "gun")) for o in hs_]
+    Mh, hc_ = Mhw, hcw; HM = Matrix.Translation(hcw) @ Rh.to_4x4()
+    for o in new: o.matrix_world = S_ @ (HM @ o.matrix_world if o in hs_ else o.matrix_world)
     W = lambda v: S_ @ V(v); fr3 = lambda A: Matrix.Translation(S_ @ A.translation) @ (S_.to_3x3().normalized() @ A.to_3x3()).to_4x4(); grip = [ha[i] + (ha[i] - elb[i]).normalized() * .035 for i in (0, 1)]
     return dict(obj=new, hl=W(grip[0]), hr=W(grip[1]), head=W(hc_), top=W(Mh @ V((0, 0, .25))), chest=W(Mb @ V((0, 0, .12))), shoL=W(sho[0]), shoR=W(sho[1]), pel=W(pz), kneL=W(kne[0]), kneR=W(kne[1]), hipL=W(hip[0]), hipR=W(hip[1]), Mc=fr3(Mb), Mh=fr3(Mh), elbL=W(elb[0]), elbR=W(elb[1]), ankL=W(ank[0]), ankR=W(ank[1]), U=U)
 
