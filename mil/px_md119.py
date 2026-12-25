@@ -5,6 +5,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
+import px_ppl as PP
 from px_kitb import *
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 _oc = L.ocean
@@ -75,8 +76,9 @@ def s_gone(t):
     if u > .6: s = mini(ep, split(ep, "lone")[0], 78); X = 206 - (t - 24) * 9; im = stick(im, s, X, hz + 34 - s.height / 2 + 1.2 * math.sin(t * 2)); im = L.foam(im, hem((X - 38, hz + 33), (X + 40, hz + 33), t, 2.4, 0, 4), t, 4)
     return im
 # ---------------- 꽃게 ----------------
+CRABC = {(34, 42, 32): (40, 48, 66), (82, 92, 50): (98, 98, 92), (156, 150, 84): (178, 158, 122), (92, 24, 30): (84, 26, 62), (176, 54, 48): (168, 50, 88), (238, 128, 92): (236, 128, 136)}   # 꽃게: 등딱지 푸른 갈색, 집게 끝 자주
 def s_crab(t):
-    q, _, cls, lit = ep.spr("crab", grime=.10); im = L.sky(120, 3, drift=t * 5).copy(); im = L.ocean(im, 60, t, y1=220); im.paste(q, (0, 0), q); g = (cls == "wood") & (L.flow(t * 24, 24, 8, 5, 3) > .60) & (BT < .45); im = put(im, L.Q[3], g); x, y = A("crab")["crab"]
+    q, _, cls, lit = ep.spr("crab", grime=.10); q = PP.grade(q, CRABC); im = L.sky(120, 3, drift=t * 5).copy(); im = L.ocean(im, 60, t, y1=220); im.paste(q, (0, 0), q); g = (cls == "wood") & (L.flow(t * 24, 24, 8, 5, 3) > .60) & (BT < .45); im = put(im, L.Q[3], g); x, y = A("crab")["crab"]
     im = L.airbub(im, [(x - 22 + (k * 13) % 44 + 2 * math.sin(t * 4 + k), y + 18 - ((t * 11 + k * 5) % 16), 1 + k % 3) for k in range(9)], t); return L.dust(im, t, 26, 9, 150, 620, -26, (CREAM[2], L.Q[3], K[5]))
 
 def c_pour(t): return 188, 330, 1.10 - .06 * out_cubic(seg(t, 0, 1)) + .05 * seg(t, 1, 2.6)

@@ -107,28 +107,34 @@ def s_trade():
     pa, pb = (a_["hl"] + a_["hr"]) / 2 + V3(.24, 0, -.12), (b_["hl"] + b_["hr"]) / 2 + V3(-.24, 0, -.12)
     def anim(i): k.matrix_world = Matrix.Translation(pa.lerp(pb, i / 5) + V3(0, 0, .05 * math.sin(i / 5 * 3.14))); upd(); return {}
     return dict(cam=((.6, -7.6, 2.5), (-.1, .8, 1.72), 32), a=dict(hz=V3(-600, 76000, 2.5), k=V3(-.3, -.9, 1.7)), n=6, anim=anim)
-def crab(M, s=1.0, c="teal", lift=0.0):
-    """꽃게: 옆으로 뾰족한 등딱지 + 집게 2 + 걷는 다리 3쌍 + 헤엄 다리"""
-    r = empty(nm("cr"), (0, 0, 0)); n = 40; P = []
-    for i in range(n): a = 6.2832 * i / n; ca, sa = math.cos(a), math.sin(a); P.append((abs(ca) ** .8 * math.copysign(1, ca) * (.62 if sa < 0 else .78 - .1 * abs(ca)) * (1 + (.32 if abs(ca) > .985 and sa >= -.05 else 0)), sa * (.36 if sa > 0 else .42)))
-    v = [(0, 0, .20)] + [(x * q, y * q, z) for q, z in ((.35, .19), (.7, .13), (1, .0), (.8, -.12)) for x, y in P]; f = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [(1 + k * n + i, 1 + k * n + (i + 1) % n, 1 + (k + 1) * n + (i + 1) % n, 1 + (k + 1) * n + i) for k in range(3) for i in range(n)]; o = mesh(nm("sh"), v, f, m(c), r)
-    for p in o.data.polygons: p.use_smooth = True
-    for i in range(7): x = -.36 + i * .12; cyl(nm("sp"), (x, .37, 0), .03, .09, m("cream"), "Y", r, verts=6, r2=.004)
-    for i in range(10): ball(nm("dt"), (-.4 + (i * .37) % .8, -.15 + (i * .23) % .4, .15), .03, "cream", r, seg=8)
-    for s in (-1, 1):
-        rod(nm("e"), (s * .11, .36, .05), (s * .13, .46, .14), .02, "cream", r); ball(nm("ee"), (s * .13, .47, .16), .035, "burnt", r, seg=8); a, b, d = (s * .5, .28, 0), (s * .86, .52, .10 + lift * .2), (s * .62, .86, .16 + lift * .4); rod(nm("c1"), a, b, .085, c, r, r2=.10); rod(nm("c2"), b, d, .10, c, r, r2=.13); e = (s * .40, 1.12, .20 + lift * .6); rod(nm("c3"), d, e, .12, "blue", r, r2=.03); rod(nm("c4"), (d[0] - s * .06, d[1] + .06, d[2] + .13), (e[0] + s * .01, e[1], e[2] + .10), .06, "cream", r, r2=.015); ball(nm("cj"), b, .10, "blue", r, seg=10)
-        for k in range(3): y = .12 - k * .16; p1, p2, p3 = (s * .55, y, -.02), (s * (.95 - k * .02), y - .02 - k * .08, .16), (s * (1.22 - k * .05), y - .10 - k * .13, -.16); rod(nm("l1"), p1, p2, .055, c, r, r2=.045); rod(nm("l2"), p2, p3, .045, "blue", r, r2=.01)
-        p1, p2 = (s * .45, -.30, -.02), (s * .78, -.52, .06); rod(nm("s1"), p1, p2, .055, c, r); o = ball(nm("s2"), (s * .95, -.66, .05), .13, "blue", r, scale=(1.3, .8, .25), seg=14); o.rotation_euler[2] = R(-s * 38)
+def crab(M, s=1.0, fold=False):
+    """꽃게(머리가 +Y): 양옆이 뾰족한 마름모꼴 등딱지 + 앞으로 든 집게 2 + 걷는 다리 3쌍 + 넓적한 헤엄 다리. fold=상자 속(집게·다리를 접음). 색은 px_md119의 CRABC에서 푸른 갈색·자주로 바꾼다"""
+    r = empty(nm("cr"), (0, 0, 0)); H = [(0, .40), (.10, .45), (.18, .40), (.28, .43), (.35, .36), (.45, .37), (.51, .29), (.61, .29), (.68, .22), (.82, .19), (1.30, .17), (.88, -.02), (.68, -.20), (.50, -.37), (.32, -.47), (.15, -.50), (0, -.50)]
+    P = H + [(-x, y) for x, y in H[-2:0:-1]]; n = len(P); C, D, W, T_ = "canopy2", "blue", "muscle", "cream"
+    v = [(0, -.02, .27)] + [(x * q if q < 1 else x, y * q if q < 1 else y, z) for q, z in ((.40, .25), (.68, .19), (.88, .10), (1, .02), (.86, -.10)) for x, y in P]; o = mesh(nm("sh"), v, [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)] + [(1 + k * n + i, 1 + k * n + (i + 1) % n, 1 + (k + 1) * n + (i + 1) % n, 1 + (k + 1) * n + i) for k in range(4) for i in range(n)], m(C), r)
+    for q in o.data.polygons: q.use_smooth = True
+    for a in (-1, 1):
+        for x, y, w in ((.16, .20, .040), (.46, .10, .045), (.28, -.16, .040), (.66, .10, .030), (.12, -.32, .032)): ball(nm("dt"), (a * x, y, .262 - .24 * (x * x + y * y)), w * 1.35, T_, r, seg=8, scale=(1, 1, .3))
+        rod(nm("e"), (a * .13, .38, .06), (a * .17, .56, .20), .028, T_, r); ball(nm("ee"), (a * .17, .58, .22), .058, "burnt", r, seg=10)
+        if fold: J = ((a * .52, .24, 0), (a * .74, .44, .06), (a * .66, .56, .08), (a * .36, .62, .10)); tips = ((a * .10, .66, .12), (a * .12, .56, .16))
+        else: J = ((a * .52, .24, 0), (a * 1.00, .50, .14), (a * .98, .70, .22), (a * .90, .98, .30)); tips = ((a * .54, 1.50, .34), (a * 1.00, 1.56, .38))
+        rod(nm("c1"), J[0], J[1], .085, C, r, r2=.11); ball(nm("cj"), J[1], .12, D, r, seg=10); rod(nm("c2"), J[1], J[2], .11, C, r, r2=.12); rod(nm("c3"), J[2], J[3], .15, C, r, r2=.25 if not fold else .14); ball(nm("ck"), J[3], .245 if not fold else .13, C, r, seg=12)
+        for k, e in enumerate(tips): rod(nm("c4"), J[3], e, (.17, .14)[k] * (1 if not fold else .75), W, r, r2=.018)
+        for k in range(3):
+            y = -.06 - k * .12; q = .52 if fold else 1; p1 = (a * .60, y, -.02); p2 = (a * (.60 + .56 * q), y + (.10 - k * .15) * q, .16); p3 = (a * (.60 + (.92 - k * .08) * q), y - (.06 + k * .20) * q, -.14); rod(nm("l1"), p1, p2, .062, C, r, r2=.052); rod(nm("l2"), p2, p3, .055, D, r, r2=.014)
+        q = .6 if fold else 1; rod(nm("s1"), (a * .38, -.40, -.02), (a * (.38 + .34 * q), -.40 - .28 * q, .06), .065, C, r); o = ball(nm("s2"), (a * (.38 + .54 * q), -.40 - .44 * q, .07), .19 * (1 if not fold else .8), D, r, scale=(1.35, .80, .22), seg=16); o.rotation_euler[2] = R(-a * 40)
     r.matrix_world = M @ Matrix.Scale(s, 4); return r
 def s_crab():
-    """갑판 위 꽃게 상자"""
+    """갑판 위 꽃게: 앞에 큰 한 마리, 뒤 상자에 세 마리가 가지런히"""
     for i in range(9): box(nm("dk"), (-2.0 + i * .5, 0, -.06), (.48, 8, .1), m("wood"), bevel=.015)
-    for a, b in (((0, -.62), (2.3, .07)), ((0, .62), (2.3, .07)), ((-1.12, 0), (.07, 1.25)), ((1.12, 0), (.07, 1.25))):
-        for z in (.10, .27, .44): box(nm("bx"), (*a, z), (*b, .13), m("mustard"), bevel=.01)
-    for i in range(6): crab(T3(-.70 + (i % 3) * .70, -.28 + (i // 3) * .58, .30) @ EU(0, 0, (170, 195, 160, 15, 350, 185)[i]), .42, ("teal", "uni2")[i % 2], .25)
-    crab(T3(.05, -1.72, .16) @ EU(10, 0, 176), .80, "teal", .7); blob("nt", [((-1.9 + q * .3, 1.75 + (q % 3) * .15, .12), .32, (1.2, 1, .7)) for q in range(12)], "blue", None, vox=.05, smooth=3, wrinkle=.12); [ball(nm("f"), (-1.6 + q * .42, 1.6 + (q % 2) * .2, .42), .13, "red" if q % 2 else "mustard", seg=12) for q in range(8)]
-    torus("rp", (-1.5, -1.25, .05), .30, .06, "khaki"); torus("rp2", (-1.5, -1.25, .15), .26, .06, "khaki"); box("gun", (0, 2.6, .45), (8, .25, 1.0), m("teal"), bevel=.04); box("gun2", (0, 2.6, 1.0), (8, .4, .12), m("white"), bevel=.03)
-    return dict(cam=((.7, -5.4, 5.2), (.0, -.35, .15), 46), a=dict(crab=V3(.15, -1.35, .2)))
+    bx, by, bw, bd = -.05, .52, 2.36, 1.02
+    for a, b in (((0, -bd / 2), (bw, .07)), ((0, bd / 2), (bw, .07)), ((-bw / 2, 0), (.07, bd)), ((bw / 2, 0), (.07, bd))):
+        for z in (.09, .25): box(nm("bx"), (bx + a[0], by + a[1], z), (*b, .13), m("mustard"), bevel=.01)
+    box("bt", (bx, by, .04), (bw, bd, .04), m("dark"), bevel=0)
+    for i in range(3): crab(T3(bx - .72 + i * .72, by - .04, .27) @ EU(16, 0, (4, -3, 5)[i]), .30, True)
+    crab(T3(-.10, -1.04, .22) @ EU(16, 0, 6), .66); blob("nt", [((-1.9 + q * .3, 1.75 + (q % 3) * .15, .12), .32, (1.2, 1, .7)) for q in range(12)], "blue", None, vox=.05, smooth=3, wrinkle=.12); [ball(nm("f"), (-1.6 + q * .42, 1.6 + (q % 2) * .2, .42), .13, "red" if q % 2 else "mustard", seg=12) for q in range(8)]
+    torus("rp", (-1.5, -1.95, .05), .30, .06, "khaki"); torus("rp2", (-1.5, -1.95, .15), .26, .06, "khaki"); box("gun", (0, 2.6, .45), (8, .25, 1.0), m("teal"), bevel=.04); box("gun2", (0, 2.6, 1.0), (8, .4, .12), m("white"), bevel=.03)
+    return dict(cam=((.35, -5.0, 5.8), (.0, -.35, .15), 46), a=dict(crab=V3(-.13, -.72, .42)))
 SH = dict(port=s_port, pour=s_pour, fa=s_fa, pasi=s_pasi, trade=s_trade, crab=s_crab)
 def s_lone():
     """떠나는 배 한 척(작게 줄여 쓴다)"""
