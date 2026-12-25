@@ -88,6 +88,7 @@ def doll(name, k, w=None, gear=(), M=None, res=.010, puff=0.0, cut=(), **_):
             for s in (1, -1):
                 nets(f"{name}_eye{s}", spot(s * .084, -.055, .023, .035, .006), *bb([Mh @ V((.21, s * .084, -.055))], .07), "eye", .005); nets(f"{name}_gl{s}", spot(s * .084 - .007, -.041, .0085, .010, .010), *bb([Mh @ V((.21, s * .084, -.04))], .04), "cream", .004)
         hr = w.get("hair", "hair")
+        if hat in ("helm", "jump"): nets(name + "_hair", lambda p: np.maximum(np.maximum(hd(p, .013) - .005 * vn(q(p) / np.array([.04, .025, .04])), -.090 - q(p)[..., 2]), q(p)[..., 0] + .035), *B, hr, .008)
         if hat not in ("helm", "jump"): nets(name + "_hair", lambda p: np.maximum(hd(p, .014) - .005 * vn(q(p) / np.array([.04, .025, .04])), np.where(q(p)[..., 0] > .05, .068 + .012 * np.sin(q(p)[..., 1] / .022) * (hat == "hair") - q(p)[..., 2], -.085 - q(p)[..., 2])), *B, hr, .008)
         if hat == "bun": nets(name + "_bun", lambda p: smin(ell(p, Mh @ T3(-.265, 0, .05), (.070, .072, .070)), cone(p, np.array(Mh @ V((-.27, 0, .02))), np.array(Mh @ V((-.30, 0, -.16))), .050, .024), .03), *bb([Mh @ V((-.27, 0, -.02))], .2), hr, .009)
         if hat in ("helm", "jump"):
