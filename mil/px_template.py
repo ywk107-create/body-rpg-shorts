@@ -39,7 +39,7 @@ def o2(h, t):
     card(h, t, 3.1, "원리 한 줄", "대비 숫자", GOLD[0])
     if t > 3.8: tag(h, ep.at(t, *A("b")["cap"]), (226, 214), "뚜껑")
 ep.scenes = [(0, s1, lambda t: (182, 330, z(t, 0, 3, 1.10, 1.02)), o1), (3, s2, lambda t: (182, 335, z(t, 3, T, 1.0, 1.08)), o2)]   # (시작초, 그림, 카메라(가운데 x, y, 배율≥1), 글자)
-ep.shakes = [(3.05, 3)]                                                                               # (초, 세기)
+ep.shakes = [(3.05, 3)]                                                                               # (초, 흔들 장 수 1~3)
 SFX = [(0, "whoosh_rise"), (.3, "pop_low"), (1.0, "blip_soft"), (2.0, "tick"), (3.0, "whoosh_soft"), (3.1, "pop_low"), (3.8, "blip"), (5.0, "coin_get")]
 def frame(t):
     out = ep.frame(t); return px.dissolve(out, ep.frame(0), seg(t, T - .3, T)) if t > T - .3 else out     # 끝 → 첫 화면
