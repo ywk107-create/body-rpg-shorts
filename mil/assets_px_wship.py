@@ -76,8 +76,8 @@ def s_watch():
     for h in (3.45, 3.8, 4.1): rod(nm("rl"), (-9, 1.0, h), (9, 1.0, h), .022, "white", verts=6)
     torus("rg", (2.9, .92, 3.62), .34, .085, "red", rot=(R(90), 0, 0)); [box(nm("rw"), (2.9 + .34 * math.cos(a), .92, 3.62 + .34 * math.sin(a)), (.12, .19, .12), m("white"), bevel=0) for a in (0, 1.571, 3.142, 4.712)]
     cyl("bt", (-3.5, .1, 3.2), .16, .5, m("dark"), "Z", None, verts=14); cyl("bt2", (-3.0, .1, 3.2), .16, .5, m("dark"), "Z", None, verts=14); [torus(nm("rp"), (2.4, -1.6, 3.06 + i * .09), .42 - i * .02, .06, "khaki") for i in range(3)]
-    st = dict(top="blue", bot="denim", boot="boot", hat="cap", hatc="denim", cargo=False)
-    for i, (x, y, k) in enumerate(((-1.35, .35, pose(hl=(.36, .25, 1.12), hr=(.36, -.25, 1.12), el=(-.3, 1, -.4), er=(-.3, -1, -.4), hip=(4, 0, 0))), (-.45, .15, pose(hl=(-.12, .10, .92), hr=(-.12, -.10, .92), el=(-.5, 1, 0), er=(-.5, -1, 0))), (.5, .25, pose(hl=(-.12, .10, .92), hr=(-.12, -.10, .92), el=(-.5, 1, 0), er=(-.5, -1, 0))), (1.4, .4, pose(hl=(.36, .25, 1.12), hr=(.05, -.27, .84), el=(-.3, 1, -.4))))): person(nm("s"), k, {**st, "top": ("blue", "denim")[i % 2]}, M=T3(x, y, 3) @ EU(0, 0, 90 + (i - 1.5) * 7), res=.013)
+    st = dict(top="blue", bot="denim", boot="boot", hat="cap", hatc="denim", nape=-.19, cargo=False)
+    for i, (x, y, k) in enumerate(((-1.35, .35, pose(hl=(.36, .25, 1.12), hr=(.36, -.25, 1.12), el=(-.3, 1, -.4), er=(-.3, -1, -.4), hip=(4, 0, 0))), (-.45, .15, pose(hl=(-.17, .07, 1.08), hr=(-.17, -.07, 1.08), el=(-.5, 1, 0), er=(-.5, -1, 0))), (.5, .25, pose(hl=(-.17, .07, 1.08), hr=(-.17, -.07, 1.08), el=(-.5, 1, 0), er=(-.5, -1, 0))), (1.4, .4, pose(hl=(.36, .25, 1.12), hr=(.05, -.27, .84), el=(-.3, 1, -.4))))): person(nm("s"), k, {**st, "top": ("blue", "denim")[i % 2]}, M=T3(x, y, 3) @ EU(0, 0, 90 + (i - 1.5) * 7), res=.013)
     return dict(cam=((.2, -5.6, 5.0), (.05, 1, 4.62), 46), a=dict(hz=V3(0, 9000, 5.0)))
 def s_buoy():
     """빈 바다의 부표"""

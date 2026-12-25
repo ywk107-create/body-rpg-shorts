@@ -88,7 +88,7 @@ def s_ridge():
     """강을 내려다보는 언덕 위 병사들 뒷모습"""
     rivset(); g = lambda x, y: 11.2 - .0 * np.asarray(x) - np.clip(np.asarray(y, float) + 40, 0, 60) * .55 + (fb(np.asarray(x) * .5, np.asarray(y) * .5, 3, 3) - .5) * .9; ground(lambda X, Y: np.where(np.abs(X) > 22, -8, g(X, Y)), (-24, 24), (-60, -24), (lambda X, Y: (fb(X * .7, Y * .7, 6, 3) > .52).astype(int) * 2, ("grass", "rock", "brick")), 260, 200, "hl", 1.0, 0, -42); rn = random.Random(4); tufts("tf", [(x, y, float(g(x, y))) for x, y in ((rn.uniform(-9, 9), rn.uniform(-47, -39)) for _ in range(1100))], .30, "grass", 7, 3)
     K_ = (pose(hl=(.38, .12, 1.42), hr=(.38, -.12, 1.42), el=(-.2, 1, -.6), er=(-.2, -1, -.6)), pose(pel=(0, 0, .50), hip=(8, 0, 0), chest=(8, 0, 0), fl=(.30, .14, .06), fr=(-.38, -.12, .06), kl=(1, .1, .6), kr=(1, -.1, -.5), hl=(.40, .14, .62), hr=(.22, -.20, .58)), pose(hl=(.22, .22, 1.02), hr=(.14, -.24, .96)))
-    for i, (x, y, k, yaw) in enumerate(((-1.7, -42.2, 0, 78), (-.45, -42.6, 1, 92), (1.15, -42.0, 2, 104), (2.35, -42.9, 1, 96))): q = person(nm("r"), K_[k], GI, ("belt", "pack") if i % 2 else ("belt",), M=T3(x, y, float(g(x, y)) - .02) @ E(0, 0, yaw), res=.014); k != 0 and rifle(T3(x + .12, y + .25, float(g(x, y)) + (1.05 if k == 2 else .72)) @ E(0, -38 if k == 2 else -60, yaw + 30), nm("rf"))
+    for i, (x, y, k, yaw) in enumerate(((-1.36, -42.2, 0, 78), (-.45, -42.6, 1, 92), (1.15, -42.0, 2, 104), (2.35, -42.9, 1, 96))): q = person(nm("r"), K_[k], GI, ("belt", "pack") if i % 2 else ("belt",), M=T3(x, y, float(g(x, y)) - .02) @ E(0, 0, yaw), res=.014); k != 0 and arm(q, "up", nm("rf"), tilt=6)
     xbridge(18); return dict(cam=((.3, -48.4, 13.1), (.6, -30, 11.7), 34), a=dict(hz=V((300, 5200, 13.1)), br=V((18, 20, 5))))
 def s_art(rec=0.0):
     """강 남쪽 밭둑의 곡사포와 포수들"""
@@ -97,8 +97,8 @@ def s_art(rec=0.0):
     for i in range(5): crate(-3.6 + (i % 3) * 1.05, -1.9 - .42 * (i // 3), .0 + .0 * i, 8)
     crate(-3.1, -1.95, .31, 5); [shell(-1.9 + i * .17, -2.6, .10, 84) for i in range(5)]; ps = (((-1.05, .62, 0), 0), ((-1.5, -.95, 24), 1), ((-2.6, .2, 10), 2), ((4.8, 5.2, 40), 1), ((5.0, 7.2, 0), 0))
     KK = (pose(pel=(0, 0, .52), hip=(6, 0, 0), chest=(8, 0, 0), fl=(.32, .14, .06), fr=(-.36, -.12, .06), kl=(1, .1, .6), kr=(1, -.1, -.5), hl=(.42, .10, .92), hr=(.36, -.14, .88), head=(4, 0, 0)), pose(hip=(12, 0, 0), chest=(14, 0, 6), hl=(.44, .16, 1.04), hr=(.32, -.16, 1.00), fl=(.24, .12, .06), fr=(-.24, -.12, .06), gl=(1, 0, 0), gr=(1, 0, 0)), pose(hl=(.10, .12, 1.52), hr=(.10, -.12, 1.52), el=(.2, 1, .1), er=(.2, -1, .1), head=(8, 0, 0)))
-    for (x, y, a), k in ps: person(nm("g"), KK[k], GI, ("belt",), M=T3(x, y, float(g(x, y))) @ E(0, 0, 16 + a), res=.014)
-    shell(-1.10, -.80, 1.04, 40); return dict(cam=((1.6, -9.4, 1.75), (.35, 0, 1.40), 40), a=dict(hz=V((-900, 5200, 1.75)), muz=hu, muz2=muz, brc=V((-.4, 0, 1.0))))
+    Q_ = [person(nm("g"), KK[k], GI, ("belt",), M=T3(x, y, float(g(x, y))) @ E(0, 0, 16 + a), res=.014) for (x, y, a), k in ps]; c = (Q_[1]["hl"] + Q_[1]["hr"]) / 2
+    shell(c.x - .22, c.y - .16, c.z + .05, 40); return dict(cam=((1.6, -9.4, 1.75), (.35, 0, 1.40), 40), a=dict(hz=V((-900, 5200, 1.75)), muz=hu, muz2=muz, brc=V((-.4, 0, 1.0))))
 def s_bank():
     """강가에서 본 끊긴 물길: 건너편 비탈과 다리"""
     rivset(); xbridge(-14); g = lambda x, y: 2.6 - np.clip(np.asarray(y, float) + 9, 0, 40) * .42 + (fb(np.asarray(x) * .5, np.asarray(y) * .5, 3, 3) - .5) * .5; rn = random.Random(6); tufts("tf", [(x, y, float(rivh(x, y))) for x, y in ((rn.uniform(-2, 34), rn.uniform(-20, -2)) for _ in range(1500)) if float(rivh(x, y)) > .3], .30, "grass", 6, 3); return dict(cam=((22, -22, 6.2), (2, 30, 5.6), 33), a=dict(hz=V((-2200, 5200, 6.2)), w0=V((6, 12, 0)), w1=V((-2, 22, 0)), w2=V((14, 26, 0))))
@@ -118,7 +118,7 @@ def s_pas():
     for i in range(16): stone(-3.2 + i * .52 + .1 * math.sin(i * 3), 3.4 + .25 * math.sin(i * 1.9), .18 + (i % 2) * .05, .34, 40 + i)
     for i in range(12): stone(-2.9 + i * .56, 3.42 + .2 * math.sin(i * 2.7), .60, .28, 70 + i)
     lie = pose(pel=(-.1, 0, .50), hip=(20, 0, 0), chest=(16, 0, 0), head=(-14, 0, 0), fl=(.18, .14, .06), fr=(-.42, -.12, .06), kl=(1, .1, .6), kr=(1, -.1, -.5), hl=(.52, .08, .95), hr=(.24, -.12, .92), el=(0, 1, -1), er=(0, -1, -1))
-    for i, (x, y) in enumerate(((-2.0, 2.45), (-.35, 2.5), (1.5, 2.45), (3.2, 2.6))): person(nm("b"), lie, GI, ("belt", "pack") if i % 2 else ("belt",), M=T3(x, y, float(h(x, y))) @ E(0, 0, 88 + 4 * math.sin(i * 2)), res=.014); rifle(T3(x + .12, y + .38, float(h(x, y)) + .98) @ E(0, 0, 90 + 4 * math.sin(i * 2)), nm("rf"))
+    for i, (x, y) in enumerate(((-2.0, 2.45), (-.35, 2.5), (1.5, 2.45), (3.2, 2.6))): q = person(nm("b"), lie, GI, ("belt", "pack") if i % 2 else ("belt",), M=T3(x, y, float(h(x, y))) @ E(0, 0, 88 + 4 * math.sin(i * 2)), res=.014); arm(q, "aim", nm("rf"))
     crate(-3.0, .7, .02, 20); crate(2.4, .5, .02, -10); return dict(sun=V((.42, -.85, .80)).normalized(), cam=((.5, -3.9, 2.35), (.6, 6, 1.75), 32), a=dict(hz=V((300, 5200, 2.35)), rd=V((3, 30, 0))))
 def s_val():
     """분지를 멀리서: 날짜가 흐르는 배경"""
@@ -132,9 +132,9 @@ def s_mem():
     rivset(); g = lambda x, y: 9.0 - np.clip(np.asarray(y, float) + 36, 0, 60) * .5 + (fb(np.asarray(x) * .5, np.asarray(y) * .5, 3, 3) - .5) * .12; ground(lambda X, Y: np.where(np.abs(X) > 20, -8, g(X, Y)), (-22, 22), (-56, -22), (lambda X, Y: (fb(X * .7, Y * .7, 6, 3) > .60).astype(int) * 2, ("grass", "rock", "brick")), 220, 180, "hl", 1.0, 0, -40); rn = random.Random(4); tufts("tf", [(x, y, float(g(x, y))) for x, y in ((rn.uniform(-8, 8), rn.uniform(-46, -36)) for _ in range(1200)) if not (-1.6 < x < 3.0 and y < -39.5)], .20, "grass", 7, 3)
     fbox("ms0", (1.25, -40.3, 9.06), (2.6, 1.5, .24), "rock", bevel=.03); fbox("ms1", (1.25, -40.3, 9.30), (1.9, 1.0, .26), "wall", bevel=.03); nets("ms2", lambda p: rbox(p, T3(1.25, -40.3, 10.45), (.62, .20, 1.06), .08) - .05 * vn(p * 3.2) - .02 * vn(p * 11), (.4, -40.8, 9.3), (2.1, -39.8, 11.8), "wall", .022); fbox("ms3", (1.25, -40.54, 10.5), (.72, .03, 1.1), "steel", bevel=0)
     for i in range(26): x, y = .30 + (i % 13) * .155 + .05 * math.sin(i * 2.3), -41.06 - .13 * (i // 13) + .03 * math.sin(i * 1.7); [fbox(nm("fs"), (x + .05 * q, y - .02, 9.20), (.02, .16, .03), "grass", rot=(0, 0, q * .7), bevel=0) for q in (-1, 1)]; fball(nm("fl"), (x, y - .03, 9.25), .078, "snow", None, (1, 1, .62), seg=8); fball(nm("fc"), (x, y - .06, 9.275), .03, "mustard", None, seg=6)
-    ci = (dict(top="dark", bot="dark", boot="boot", hat="hair", hatc="hair"), dict(top="denim", bot="dark", boot="boot", hat="hair", hatc="hair"), dict(top="wall", bot="denim", boot="boot", hat="hair", hatc="hair"))
+    ci = (dict(top="dark", bot="dark", boot="boot", hat="hair", nape=-.19, hatc="hair"), dict(top="denim", bot="dark", boot="boot", hat="hair", nape=-.19, hatc="hair"), dict(top="wall", bot="denim", boot="boot", hat="hair", nape=-.19, hatc="hair"))
     bow = pose(hip=(3, 0, 0), chest=(6, 0, 0), head=(30, 0, 0), hl=(.20, .03, .92), hr=(.21, -.03, .94), el=(-.4, 1, -.3), er=(-.4, -1, -.3))
-    for i, (x, y) in enumerate(((-1.55, -42.4), (-.62, -42.9), (-2.35, -42.8))): person(nm("v"), bow, ci[i], (), M=T3(x, y, float(g(x, y))) @ E(0, 0, 62 - 6 * i) @ Matrix.Scale((1, .95, .82)[i], 4), res=.013)
+    for i, (x, y) in enumerate(((-1.2, -42.4), (-.27, -42.9), (-1.42, -43.3))): person(nm("v"), bow, ci[i], (), M=T3(x, y, float(g(x, y))) @ E(0, 0, 62 - 6 * i) @ Matrix.Scale((1, .95, .82)[i], 4), res=.013)
     xbridge(18); return dict(cam=((-.2, -48.6, 10.7), (.15, -30, 10.1), 38), a=dict(hz=V((300, 5200, 10.7)), st=V((1.25, -40.5, 10.5))))
 SH = dict(riv=s_riv, ridge=s_ridge, art=s_art, bank=s_bank, col=s_col, pas=s_pas, val=s_val, mem=s_mem, art1=lambda: s_art(.38))
 if __name__ == "__main__": 
