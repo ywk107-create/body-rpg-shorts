@@ -52,9 +52,10 @@ class Ep:
         out = px.shake(out, t, s.shakes); out = px.overlay(out, t, s.sc(t)[3]) if px.BRAND else out; return px.hud(out, t, s.caps)
     def run(s, sfx, bgm):
         a = sys.argv
+        fr = getattr(sys.modules["__main__"], "frame", None); fr = fr if fr == s.frame else s.frame   # 편 파일의 frame과 같은 객체를 넘겨야 px.frames가 병렬로 그린다(편 파일에 frame = ep.frame 필수)
         if "--still" in a:                                                                   # 장면 그림만 한 장에(글자·검사 없이)
             ts = [float(x) for x in a[a.index("--still") + 1:]]; c = min(len(ts), 6); sh = Image.new("RGB", (c * 366, (len(ts) + c - 1) // c * (H + 6)), INK); os.makedirs(f"out/{s.id}", exist_ok=True)
             for i, t in enumerate(ts): sh.paste(px.limit(s.sc(t)[1](t), s.colors), (i % c * 366, i // c * (H + 6)))
             sh.save(f"out/{s.id}/still.png")
-        elif "--preview" in a: px.render_video(s.frame, s.T, f"out/{s.id}", s.id, sfx, (), bgm=bgm, only=[float(x) for x in a[a.index("--preview") + 1:]])
-        else: px.render_video(s.frame, s.T, f"out/{s.id}", s.id, sfx, (), bgm=bgm); print("done", s.id)
+        elif "--preview" in a: px.render_video(fr, s.T, f"out/{s.id}", s.id, sfx, (), bgm=bgm, only=[float(x) for x in a[a.index("--preview") + 1:]])
+        else: px.render_video(fr, s.T, f"out/{s.id}", s.id, sfx, (), bgm=bgm); print("done", s.id)
