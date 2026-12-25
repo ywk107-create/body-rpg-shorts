@@ -235,13 +235,13 @@ def breech(par, x, z):
     box("crd", (.9, 0, -.12), (.9, .5, .10), "k2", e, bevel=.02); return w
 def seat(x, y, z, c="web"):
     box("sb", (x, y, z), (.40, .42, .10), c, None, bevel=.03); box("sk", (x - .24, y, z + .34), (.10, .40, .60), c, None, (0, R(-10), 0), .03); cyl("sp", (x, y, z / 2 + .28), .05, max(.05, z - .55), "steel", "Z", None, 10)
-def crew(name, x, y, zs, back=6, reach=.42, hz=.42, look=0, size=.75, **k):
+def crew(name, x, y, zs, back=6, reach=.42, hz=.42, look=0, size=.75, nod=2, **k):
     """앉은 승무원. zs=엉덩이 높이"""
-    p = pose(pel=(0, 0, .10), hip=(-back * .5, 0, 0), chest=(4, 0, 0), head=(2, 0, look), hl=(reach, .16, hz), hr=(reach, -.16, hz), el=(-.4, .8, -.8), er=(-.4, -.8, -.8), gl=(1, 0, .1), gr=(1, 0, .1), fl=(.50, .13, -.28), fr=(.50, -.13, -.28), kl=(.4, .1, 1), kr=(.4, -.1, 1), **k); return person(name, p, dict(hat="helm", hatc="helm", top="uni", bot="uni2", size=size), ("vest",), T3(x, y, zs), res=.013)
+    p = pose(pel=(0, 0, .10), hip=(-back * .5, 0, 0), chest=(4, 0, 0), head=(nod, 0, look), hl=(reach, .16, hz), hr=(reach, -.16, hz), el=(-.4, .8, -.8), er=(-.4, -.8, -.8), gl=(1, 0, .1), gr=(1, 0, .1), fl=(.50, .13, -.28), fr=(.50, -.13, -.28), kl=(.4, .1, 1), kr=(.4, -.1, 1), **k); return person(name, p, dict(hat="helm", hatc="helm", top="uni", bot="uni2", size=size), ("vest",), T3(x, y, zs), res=.013)
 def panels(x0, x1, y, z, seed, f=1):
     rn = random.Random(seed); x = x0
     while x < x1 - .2: w = rn.uniform(.24, .46); h = rn.uniform(.22, .40); zz = z + rn.uniform(-.05, .08); box("pn", (x + w / 2, y, zz), (w, .16, h), rn.choice(("leo", "k2", "wallm")), None, bevel=.015); [cyl("kb", (x + .06 + j * .09, y + f * .09, zz + h * .22), .024, .03, rn.choice(("steel", "boxr", "lampo", "rub")), "Y", None, 8) for j in range(int((w - .06) / .09))]; box("sc", (x + w * .45, y + f * .085, zz - h * .16), (w * .6, .02, h * .34), rn.choice(("glass", "rub", "screen")), None, bevel=0); x += w + .04
-def inside(P, kind, ground=True):
+def inside(P, kind, ground=True, grip=False):
     c = "ab" if kind == "ab" else "k2"; Q = shell(P, c); box("flr", (.1, -.2, .62), (5.2, 2.3, .05), "steel", None, bevel=0); [box("tread", (-2.4 + i * .30, -.2, .65), (.05, 2.2, .02), "rub", None, bevel=0) for i in range(18)]
     box("bh", (-2.05, -.15, 1.05), (.10, 2.5, 1.0), c, None, bevel=0); panels(-1.7, 1.6, -1.28, 2.10, 3); panels(-1.7, 1.0, -1.28, 1.62, 4); [tube("cb", [(-1.9 + j * .1, -1.2, 2.36), (-.6, -1.18, 2.28 + .03 * j), (.6, -1.2, 2.34 - .02 * j), (1.2, -1.18, 2.05)], .018, ("boxr", "rub", "lampo")[j], None) for j in range(3)]
     for x in (-1.3, .1): box("dl", (x, -.3, 2.36), (.34, .18, .06), "lampo", None, bevel=.01)
@@ -250,7 +250,7 @@ def inside(P, kind, ground=True):
     for i in range(38): box("tl", (-3.3 + i * .18, .55, .045), (.15, .5, .06), "trk", None, bevel=0)
     box("eng", (-2.95, -.1, 1.02), (1.35, 1.9, .62), "steel", None, bevel=.05); [cyl("ec", (-3.45 + i * .25, .5, 1.38), .09, .16, "hot" if kind == "ab" else "k2", "Z", None, 10) for i in range(5)]; tube("ep", [(-3.5, .9, .9), (-3.0, .95, 1.0), (-2.5, .9, .85), (-2.2, .9, 1.1)], .045, "boxr", None)
     if ground: turned(yard, xs=-3.0, y0=17); turned(drums, -5.0, 4.2, 4, 2); turned(crate, 4.6, 4.0, 0, 1.3, .8, .8); turned(props, -1.4, -3.2)
-    crew("drv", 2.15, -.15, .82, back=40, reach=.46, hz=.36, size=.62); seat(2.12, -.15, .74); box("dv", (2.86, -.15, 1.14), (.10, .7, .34), "leo", None, (0, R(-24), 0)); box("dvs", (2.80, -.15, 1.16), (.03, .5, .2), "screen", None, (0, R(-24), 0), 0); torus("whl", (2.62, -.15, 1.10), .16, .022, "rub", None, (0, R(66), 0))
+    dr = crew("drv", 2.15, -.15, .82, back=40, reach=.46, hz=.36, size=.62, nod=-6 if grip else 2, look=50 if grip else 0); seat(2.12, -.15, .74); box("dv", (2.86, -.15, 1.14), (.10, .7, .34), "leo", None, (0, R(-24), 0)); box("dvs", (2.80, -.15, 1.16), (.03, .5, .2), "screen", None, (0, R(-24), 0), 0); w_ = (V(dr["hl"]) + V(dr["hr"])) / 2 if grip else V((2.62, -.15, 1.10)); torus("whl", tuple(w_), .16, .022, "rub", None, (0, R(66), 0)); grip and tube("whp", [tuple(w_), tuple(w_ + V((.20, 0, -.10))), (2.80, -.15, .98)], .022, "steel", None)   # grip=핸들을 새 캐릭터 손에 맞춘다
 CUTCAM = ((-.1, 11.3, 2.5), (-.05, 0, 2.25), 25); CUTSUN = dict(sun=(-.62, 1.0, .30), amb=.34)
 def ammo(x=-2.72):
     for i in range(5):

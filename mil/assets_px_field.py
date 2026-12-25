@@ -63,7 +63,7 @@ def old_tank():
 def s_old():
     G_ = field(); trees(G_, 34); k = old_tank(); m2 = person("cmd", pose(pel=(0, 0, .93), hl=(.24, .30, 1.18), hr=(.20, -.28, 1.18), head=(0, 0, -14)), dict(hat="helm", hatc="helm", top="khaki", bot="khaki"), ("belt",), T3(0, 0, 0), res=.013); par = empty("ce", (0, 0, 0)); par.parent = k["tur"]
     for o in m2["obj"]: q = o.matrix_world.copy(); o.parent = par; o.matrix_local = q
-    par.location = (-.25, -.36, -.18)
+    par.location = (-.25, -.36, .02)
     def an(i): d, pit, hv = drive(k, i, True, 3); G_.location.x = -d; bpy.context.view_layer.update(); return dict(a=dict(muz=W0(k["muz"]), tur=W0(k["tur"]) + V((0, 0, .5)), gun=W0(k["gun"])))
     return shot(((5.6, -7.8, 2.2), (.25, 0, 1.75), 27), {}, n=N, anim=an)
 
@@ -115,7 +115,7 @@ def s_gyro():
 
 # ---------------- 차내 단면: 차체가 끄덕여도 포는 수평, 구동장치가 늘었다 줄었다 ----------------
 def s_mech():
-    G_ = field((-36, 36), (-60, 6)); b = set(bpy.data.objects); inside(KB, "k2", False); crew("gn", -.75, .60, .74, hz=.56, reach=.44); seat(-.80, .60, .70); new = [o for o in bpy.data.objects if o not in b and o.parent is None]; Bd = empty("Bd", (0, 0, 0))
+    G_ = field((-36, 36), (-60, 6)); b = set(bpy.data.objects); inside(KB, "k2", False, True); gn = crew("gn", -.75, .60, .74, hz=.56, reach=.44); h_ = (V(gn["hl"]) + V(gn["hr"])) / 2; cyl("yk", tuple(h_), .028, .40, "rub", "Y", None, 10); tube("ykp", [tuple(h_), (h_.x + .05, h_.y + .06, .66)], .036, "steel", None); seat(-.80, .60, .70); new = [o for o in bpy.data.objects if o not in b and o.parent is None]; Bd = empty("Bd", (0, 0, 0))
     for o in new: o.parent = Bd
     tr = V((1.55, 0, BZ)); Gn = empty("Gn", tuple(tr)); w = breech(Gn, -.85, 0); g2 = empty("g2", (0, 0, 0)); g2.parent = Gn; gun("bar", g2, 6.6, "k2", -1.4, evac=.40); box("mn", (.55, 0, 0), (.8, .76, .54), "k2", Gn, bevel=.05); cyl("trn", (0, .42, 0), .17, .30, "brass", "Y", Gn, 20); cyl("trn2", (0, .58, 0), .08, .05, "rub", "Y", Gn, 6)
     lo_, up_ = V((.35, .50, .74)), V((-.40, .50, -.20)); cy = [cyl("cylb", (0, 0, 0), .12, .62, "boxr", "Z", None, 20), cyl("cylr", (0, 0, 0), .062, .62, "steel", "Z", None, 16), cyl("cylc", (0, 0, 0), .145, .10, "rub", "Z", None, 20)]; ft = ball("jl", (0, 0, 0), .11, "steel"); fu = ball("ju", (0, 0, 0), .10, "brass"); box("jf", (.35, .50, .68), (.40, .30, .10), "steel", Bd); gy = box("gyb", (-.62, .34, .34), (.38, .30, .28), "lampo", Gn, bevel=.03); cyl("gyt", (-.62, .34, .50), .11, .06, "brass", "Z", Gn, 16)

@@ -14,7 +14,10 @@ DAY = {K[0]: (40, 56, 80), K[1]: (66, 88, 114), K[2]: (116, 128, 144), K[3]: (18
 def lay(n):
     f = f"{D}/{n}_ly.png"; src = f"{D}/{n}_oid.png"
     if os.path.exists(f) and os.path.getmtime(f) > os.path.getmtime(src): return Image.open(f).convert("RGBA")
-    im = L.toon3(D, n, bands=(.42, .80), hz=None, grime=.06)[0]; q = f"{f}.{os.getpid()}.png"; im.save(q); os.replace(q, f); return im
+    im = L.toon3(D, n, bands=(.42, .80), hz=None, grime=.06)[0]; q = f"{f}.{os.getpid()}.png"; im.save(q)
+    try: os.replace(q, f)
+    except PermissionError: os.remove(q)                                                                # 다른 일꾼이 같은 그림을 막 저장한 때
+    return im
 @lru_cache(60)
 def bg(hz, dr=0): h = max(60, min(560, hz)); return L.ridge(L.ridge(L.sky(h, 3, drift=dr), h, 62, 5, (K[1], K[2], K[3])), h, 26, 11, (K[1], K[1], K[2]), 40, 0)
 def dusty(im, x, y, t, k=1.0, n=11, dirn=-1):
