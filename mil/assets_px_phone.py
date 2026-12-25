@@ -21,17 +21,17 @@ def s_desk():
     bx("st", T3(.05, -.66, -.02), (.16, .11, .018), "uni2")
     def b(f, i): u = ease((i - 6) / 10) if i > 6 else 0; clock(T3(-.03, .18, 0) @ E(0, 0, -4) @ Matrix.Scale(.86, 4), "1759", ("1800", u)); on = i >= 17; j = .012 * math.sin(i * 2.4) * (17 <= i < 25); phone(T3(.05 + j, -.58, .185) @ E(-16, 0, 5), "ph", on, 2.55); return dict(cam=((.30 - .1 * f, -3.0, .98), (.0, 0, .34), 47), a=dict(ph=V((.05, -.6, .19)), ck=V((0, .05, .3)), hz=V((0, 90000, .2))))
     return loop(30, b, ((.30, -3.0, .98), (.0, 0, .34), 47), sun=V((.70, -.62, .52)).normalized())
-def user(nm, M, f, look=0, w=None, ph=0, res=.0098, sit=.56):
-    """걸터앉아 두 손으로 폰을 보는 사람"""
-    s = math.sin(6.2832 * f + ph); th = .010 * math.sin(6.2832 * f * 4 + ph); c = V((.335, .0, sit + .40 + .006 * s)); Mp = T3(*c) @ E(0, 0, 90) @ E(-38, 0, 0)
-    q = person(nm, pose(pel=(0, 0, sit), hip=(6, 0, 0), chest=(15 + s, 0, 0), head=(20 + 1.5 * s, 0, look), fl=(.44, .14, .07), fr=(.41, -.15, .07), kl=(1, .18, 1), kr=(1, -.18, 1), hl=(.315, .055, sit + .365), hr=(.315, -.055, sit + .365 + th), el=(-.45, 1, -.5), er=(-.45, -1, -.5), gl=(.7, -.35, .6), gr=(.7, .35, .6), pl=(-.4, -.8, .3), pr=(-.4, .8, .3), grip=(.55, .62), tl=(0, 10), tr=(0, 12)), {**dict(hat="hair", boot="boot"), **(w or {})}, (), M=M, res=res); phone(M @ T3(*c) @ E(0, 0, -90) @ E(-38, 0, 0), nm + "p", True, 1.15); q["ph"] = M @ c; return q
+def user(nm, M, f, look=0, w=None, ph=0, res=.0098, sit=.56, yaw=0):
+    """걸터앉아 두 손으로 폰을 보는 사람. 폰은 두 손 사이(반환 hl·hr)에 붙인다. yaw=폰을 카메라 쪽으로 돌려 화면이 보이게"""
+    s = math.sin(6.2832 * f + ph); th = .010 * math.sin(6.2832 * f * 4 + ph); 
+    q = person(nm, pose(pel=(0, 0, sit), hip=(6, 0, 0), chest=(6 + s, 0, 0), head=(4 + 1.5 * s, 0, look), fl=(.44, .14, .07), fr=(.41, -.15, .07), kl=(1, .18, 1), kr=(1, -.18, 1), hl=(.52, .125, sit + .30), hr=(.52, -.125, sit + .30 + th), el=(-.45, 1, -.5), er=(-.45, -1, -.5), gl=(.7, -.35, .6), gr=(.7, .35, .6), pl=(-.4, -.8, .3), pr=(-.4, .8, .3), grip=(.55, .62), tl=(0, 10), tr=(0, 12)), {**dict(hat="hair", boot="boot"), **(w or {})}, (), M=M, res=res); R_ = M.to_3x3().to_4x4(); c = (q["hl"] + q["hr"]) / 2 + R_ @ V((.05, 0, .10)); phone(Matrix.Translation(c) @ R_ @ E(0, 0, yaw - 90) @ E(-32, 0, 0), nm + "p", True, 2.3, not yaw); q["ph"] = c; return q
 TEE = dict(top="khaki", bot="uni")
 def s_use():
     """저녁 생활관: 침대에 걸터앉아 폰을 보는 병사들(24장 반복)"""
     shell((-1.55, 1.35)); [bed(x, 1.35, i, True) for i, x in enumerate((-2.75, -.95, .85, 2.6))]; locker(-3.75, .2, 0, 90); locker(-3.75, -.9, 1, 90)
     [nets(f"bt{s}", lambda p, s=s: np.minimum(rbox(p, T3(.95 + s * .09, -.75, .045), (.042, .13, .04), .03), rbox(p, T3(.95 + s * .09, -.67, .13), (.04, .055, .10), .03)), (.6, -1.0, -.02), (1.3, -.4, .3), "boot", .013) for s in (-1, 1)]
-    def b(f, i): q = user("a", T3(-.88, .10, 0) @ E(0, 0, -62), f, -4, TEE); user("b", T3(.90, .22, 0) @ E(0, 0, -112), f, 6, dict(top="cream", bot="uni"), 2, .0115); s = math.sin(6.2832 * f); return dict(cam=((-.10 + .02 * s, -3.0, 1.28), (-.42, .25, 1.02), 41), a=dict(ph=q["ph"], head=q["head"], win=V((1.35, 2.6, 1.55)), hz=V((0, 90000, .5))))
-    return loop(24, b, ((-.10, -3.0, 1.28), (-.42, .25, 1.02), 41), sun=V((.46, -.62, .56)).normalized(), amb=.20)
+    def b(f, i): q = user("a", T3(-.92, .10, 0) @ E(0, 0, -14), f, -8, TEE, yaw=52); user("b", T3(.90, .22, 0) @ E(0, 0, -112), f, 6, dict(top="cream", bot="uni"), 2, .0115); s = math.sin(6.2832 * f); return dict(cam=((-.10 + .02 * s, -3.0, 1.34), (-.42, .25, 1.06), 34), a=dict(ph=q["ph"], head=q["head"], win=V((1.35, 2.6, 1.55)), hz=V((0, 90000, .5))))
+    return loop(24, b, ((-.10, -3.0, 1.34), (-.42, .25, 1.06), 34), sun=V((.46, -.62, .56)).normalized(), amb=.20)
 def s_cal():
     """탁상달력: 2019.4 장이 넘어가 2020.7이 나온다(40장: 14장부터 넘어감)"""
     for i in range(7): bx(f"tp{i}", T3(-2.4 + i * .8, .2, -.06), (.399, 1.4, .03), "wood", .008)
@@ -54,7 +54,7 @@ def s_back():
     ground(lambda x, y: gs(x, y) * .7, (-24, 24), (-6, 40), "soil", 320, 220); barracks(); lamp(2.7, 3.0); clear([o for o in bpy.data.objects if o.name.startswith(("wsn", "cans", "roofs", "ic", "lsn"))]); rn = random.Random(3); g = lambda x, y: float(gs(x, y)) * .7
     for k in range(3): tufts(f"tf{k}", [(X, Y, g(X, Y)) for X, Y in ((rn.uniform(-8, 8), rn.choice((rn.uniform(1.4, 5), rn.uniform(-3, -1.3)))) for _ in range(110))], (.13, .18, .24)[k], ("grass", "khaki", "uni2")[k], 9, k)
     for i, (x, y, h) in enumerate(((-6.4, 5.6, 4.6), (5.2, 6.0, 5.2), (-9.8, 7.5, 5.4), (9, 8, 6))): pine(x, y, .1, h, 400 + i)
-    CYC, ST = 16, .32; STEP = 2 * ST / .6 / CYC; Wk = [(0, 0, 0, None, ("belt",)), (-1.15, .55, 6, dict(top="khaki"), ("belt",)), (-2.45, .05, 11, None, ("belt",))]
+    CYC, ST = 12, .32; STEP = 2 * ST * .482 / .6 / CYC; Wk = [(0, 0, 0, None, ("belt",)), (-1.25, .55, 4, dict(top="khaki"), ("belt",)), (-2.55, .05, 8, None, ("belt",))]
     def b(f, i):
         for j, (dx, y, ph, w, g_) in enumerate(Wk):
             fr = (i + ph) % CYC; x = i * STEP + dx - .4; k = lambda: walk(fr / CYC, ST, .11, 3, 0, .26, 0, False); cached((j, fr), T3(x, y, .01), lambda: person(f"p{j}", k(), {**dict(hat="cap", hatc="uni2"), **(w or {})}, g_, res=.0105 if j == 0 else .012))
@@ -104,7 +104,7 @@ def s_tri():
     shell((-1.2, 1.2), z=1.75); bx("mr", T3(0, 1.45, .25), (4.2, 1.1, .20), "wood", .02); [bx(f"mb{i}", T3(-4 + i * .5, .345, .25), (.012, .01, .19), "khaki", 0) for i in range(17)]
     for i in range(5): x = -2.5 + i * 1.25; sheet(f"bd{i}", T3(x, 2.15, .54), (.40, .24, .09), "blanket", i, .010); sheet(f"be{i}", T3(x, 2.15, .69), (.38, .22, .06), "cream", i + 5, .010); nets(f"bh{i}", lambda p, x=x: np.maximum(np.linalg.norm((p - np.array([x, 2.12, .74])) / np.array([1.15, 1, .95]), axis=-1) - .17, .73 - p[..., 2]), (x - .25, 1.9, .7), (x + .25, 2.35, .95), "helm", .018)
     TW = dict(top="uni", bot="uni", hat="hair", boot="boot")
-    def b(f, i): qs = [user(f"t{k}", T3(x, .52, 0) @ E(0, 0, -90 + rz), f, lk, TW, k * 2.1, .0110, .50) for k, (x, rz, lk) in enumerate(((-.92, 14, 4), (0, 0, -5), (.92, -14, -3)))]; s = math.sin(6.2832 * f); return dict(cam=((.35 + .03 * s, -3.4, 1.30), (0, .4, .98), 42), a=dict(**{f"p{k}": q["ph"] for k, q in enumerate(qs)}, hz=V((0, 90000, .5))))
-    return loop(24, b, ((.35, -3.4, 1.30), (0, .4, .98), 42), sun=V((.50, -.66, .58)).normalized(), amb=.22)
+    def b(f, i): qs = [user(f"t{k}", T3(x, .52, 0) @ E(0, 0, -90 + rz), f, lk, TW, k * 2.1, .0110, .50) for k, (x, rz, lk) in enumerate(((-.88, 14, 4), (0, 0, -5), (.88, -14, -3)))]; s = math.sin(6.2832 * f); return dict(cam=((.35 + .03 * s, -3.4, 1.36), (0, .4, 1.04), 30.5), a=dict(**{f"p{k}": q["ph"] for k, q in enumerate(qs)}, hz=V((0, 90000, .5))))
+    return loop(24, b, ((.35, -3.4, 1.36), (0, .4, 1.04), 32), sun=V((.50, -.66, .58)).normalized(), amb=.22)
 SHOTS = dict(desk=s_desk, use=s_use, cal=s_cal, back=s_back, hours=s_hours, rear=s_rear, lens=s_lens, tri=s_tri)
 if __name__ == "__main__": main(SHOTS)

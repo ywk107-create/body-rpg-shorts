@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import px, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
+import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT
 px.SAFE = True
 FPS, T, OUT, D = 30, 33.0, "out/MD104", "out/px3_md104"
@@ -32,7 +33,7 @@ def scene_a(t):
             for q in range(3): r = 46 + 9 * q + int(t * 24) % 3; d.arc([x - r, y - r, x + r, y + r], (150 if s < 0 else -30), (210 if s < 0 else 30), fill=SCR[1] if q < 2 else SCR[0], width=2)
     return motes(im, t)
 def use(t):
-    i = int(t * 10) % 24; lay = PP.seq(D, "use", i); im = over(back(330, int(t * 5)).copy(), lay); return motes(glow(im, lay, anc(f"use{i:03d}")["ph"], t), t)
+    i = int(t * 10) % 24; lay = PP.seq(D, "use", i); im = over(back(330, int(t * 5)).copy(), lay); return motes(glow(im, lay, anc(f"use{i:03d}")["ph"], t, 24, .16), t)
 def scene_c(t): i = int(clamp((t - C0) * 9, 0, 13)) if t < C1 - .6 else 14 + int(clamp((t - C1 + .6) * 16, 0, 25)); return motes(PP.seq(D, "cal", i).convert("RGB"), t)
 def scene_d(t): i = int(clamp((t - D0) * 12, 0, 29)); hz = int(anc(f"back{i:03d}")["hz"][1]); im = over(back(hz, int(t * 5)).copy(), PP.seq(D, "back", i, hz)); return L.dust(im, t, 30, 9, 300, 620, -20)
 def scene_e(t): i = int(clamp((t - E0) * 12, 0, 19)) if t < E1 else 20 + int(clamp((t - E1) * 12, 0, 39)); return motes(PP.seq(D, "hours", i).convert("RGB"), t)
@@ -105,7 +106,7 @@ def ov_h(h, t): t < H0 - .1 and num(h, t, G0, "2024년, 훈련병도 주말에",
 def ov_i(h, t):
     if t < I0: card(h, t, H0, "병사는 그대로", "일과 후 원칙")
     else: num(h, t, I0, "충분할까요?", "3", "시간", "하루", 170)
-    if t < I0: chip(h, (120, 192 + pop(t, H0 + .3, 10)), "2026년 12월 기준")
+    if t < I0: chip(h, (206, 196 + pop(t, H0 + .3, 10)), "2026년 12월 기준")
 
 # ---------------- 타임라인 ----------------
 CAPS = [(b["t"][0], b["t"][1], b["caption"], b["hl"]) for b in json.load(open(f"{px.ROOT}/mil/specs/MD104.json", encoding="utf-8"))["beats"]]
