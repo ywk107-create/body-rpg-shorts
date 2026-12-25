@@ -11,18 +11,52 @@ def bymat(c, *a, **k):
     if r > .3 and g < .1: return m("red")
     if b > r * 2 and y < .08: return m("glass")
     return m("snow" if y > .6 else "hull" if y > .10 else "asph" if y > .05 else "gun")
-S.M.update(hull=(.46, .52, .60)); SE.mat = bymat; SE.sea = lambda k, *a, **kw: k
+S.M.update(hull=(.46, .52, .60), side=(.40, .52, .66)); SE.mat = bymat; SE.sea = lambda k, *a, **kw: k
 def sea(s=6000): bpy.ops.mesh.primitive_plane_add(size=s, location=(0, 0, 0)); o = bpy.context.object; o.name = "water"; o.data.materials.append(m("soil"))
 def drop(*pre): [bpy.data.objects.remove(o, do_unlink=True) for o in list(bpy.context.scene.objects) if o.name.startswith(pre)]
+HULL0, FORM = SE.hull, {}
+class Form:
+    """선체 겉면: x = 앞뒤, t = 0(물 닿는 선)~1(갑판선). 뱃머리는 양옆이 한 줄로 모이고 위로 갈수록 앞으로 나간다"""
+    def __init__(f, L, B, H, sheer, bow): f.L, f.B, f.H, f.sh, f.bow = L, B, H, sheer, bow
+    def zd(f, x): return f.H + f.sh * max(0, ((x + f.L / 2) / f.L - .50) / .50) ** 2
+    def tip(f, t): return f.L * (.435 + .080 * t ** .8)
+    def start(f, t): return f.tip(t) - f.L * (f.bow + .06 * (1 - t))
+    def w(f, x, t): a, b = f.start(t), f.tip(t); q = min(1, max(0, (x - a) / (b - a))); return f.B / 2 * (.90 + .10 * t) * (1 - q ** (1.5 + .8 * t))
+    def p(f, x, t, s, out=0.0): x = min(x, f.tip(t) - 1e-4); return (x, s * (f.w(x, t) + out), t * f.zd(x))
+    def xs(f, t, na=10, nb=30): a = f.start(t); return [-f.L / 2 + (a + f.L / 2) * i / na for i in range(na)] + [a + (f.tip(t) - a) * i / nb for i in range(nb + 1)]
+    def strip(f, nm, ts, s, c, r, out=0.0):
+        """높이 ts 사이를 잇는 겉판 띠(뱃머리까지)"""
+        n = len(f.xs(0)); vs = [f.p(x, t, s, out) for t in ts for x in f.xs(t)]; F = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(ts) - 1) for i in range(n - 1)]
+        o = mesh(nm, vs, F if s < 0 else [q[::-1] for q in F], c, True); o.parent = r; return o
+def hull(name, L, B, H, draft, M, r, sheer=.3, bow_len=.28, bow_min=.02, flare=.92, n=28):
+    """뾰족하고 기운 뱃머리 선체 + 어두운 물띠·이음선·현창·닻. 대형수송함(앞이 네모난 갑판)은 원래 선체 그대로"""
+    if bow_min > .2: return HULL0(name, L, B, H, draft, M, r, sheer=sheer, bow_len=bow_len, bow_min=bow_min, flare=flare, n=n)
+    f = FORM[(L, B)] = Form(L, B, H, sheer * 1.45, bow_len + .05); T0 = .25; lv = [T0 + (1 - T0) * i / 7 for i in range(8)]
+    for s in (-1, 1):
+        k = f"{name}{s}"; f.strip(k, lv, s, "side", r); f.strip(k + "bt", (0, .08, .16, T0), s, "asph", r, .004); f.strip(k + "rb", (.955, 1.0), s, "steel", r, .022); f.strip(k + "sl", (.55, .585), s, "steel", r, .008)
+        us = f.xs(0); q = len(us); v = [f.p(x, 0, s) for x in us] + [(x, s * f.w(x, 0) * .4, -draft * min(1, .1 + 4 * (f.tip(0) - x) / L)) for x in us]; o = mesh(k + "uw", v, [(i, i + 1, q + i + 1, q + i) for i in range(q - 1)], "asph"); o.parent = r
+        def seam(nm, x, t0, t1, c="steel", w=.045):
+            a, b = [f.p(x, t0 + (t1 - t0) * i / 4, s, .010) for i in range(5)], [f.p(x + w, t0 + (t1 - t0) * i / 4, s, .010) for i in range(5)]; o = mesh(nm, a + b, [(i, 5 + i, 6 + i, i + 1) for i in range(4)], c); o.parent = r
+        st = L / 9.5
+        for i in range(9): x = -L / 2 + st * (i + .55); seam(f"{k}u{i}", x, .585, .955); seam(f"{k}v{i}", x + st / 2, T0, .55) if x + st / 2 < f.tip(.2) - .4 else None
+        for i in range(int(L * .62 / .62)):
+            x = -L * .32 + i * .62
+            if i % 5 != 4: a = V(f.p(x, .76, s)); d = V((f.p(x + .05, .76, s)[0] - a.x, f.p(x + .05, .76, s)[1] - a.y, 0)).normalized(); nr = V((d.y, -d.x, 0)) * (-s if d.x > 0 else s) * -1; nr = nr if nr.y * s > 0 else -nr; o = rod(f"{k}pr{i}", a - nr * .02, a + nr * .014, .066, "steel", verts=10); o.parent = r; o = rod(f"{k}ph{i}", a - nr * .02, a + nr * .022, .044, "glass", verts=10); o.parent = r
+        x = f.tip(.7) - L * .085; a = V(f.p(x, .74, s)); b = V(f.p(x - .02, .50, s)); nr = V((.35, s, -.25)).normalized(); o = rod(k + "hw", a - nr * .05, a + nr * .03, .13, "gun", verts=14); o.parent = r
+        o = rod(k + "as", a + nr * .06, b + nr * .07, .034, "asph", verts=8); o.parent = r; e = b + nr * .07; o = rod(k + "af", e + V((-.17, 0, .10)), e, .036, "asph", .045); o.parent = r; o = rod(k + "ag", e, e + V((.17, s * -.05, .10)), .045, "asph", .036); o.parent = r
+        o = rod(k + "ch", (x - .9, s * .16, f.zd(x - .9) + .05), (x - .05, s * f.w(x, 1) * .72, f.zd(x) + .05), .022, "gun", verts=5); o.parent = r; [cyl(f"{k}bo{i}", (x - .5 - i * 1.15, s * f.w(x - .5 - i * 1.15, 1) * .78, f.zd(x - .5 - i * 1.15) + .07), .045, .14, m("gun"), "Z", r, verts=8) for i in range(3)]
+    dx = f.xs(1); nd = len(dx); o = mesh(name + "dk", [f.p(x, 1, -1) for x in dx] + [f.p(x, 1, 1) for x in dx], [(i, i + 1, nd + i + 1, nd + i) for i in range(nd - 1)], "asph"); o.parent = r
+    q = [f.p(-L / 2, t, -1) for t in (0, .5, 1)] + [f.p(-L / 2, t, 1) for t in (1, .5, 0)]; o = mesh(name + "tr", q, [tuple(range(6))], "hull"); o.parent = r
+    x = f.tip(1) - .10; o = rod(name + "js", (x, 0, f.zd(x)), (x + .04, 0, f.zd(x) + .55), .014, "steel", verts=5); o.parent = r; return f.zd
+SE.hull = hull
 def deco(r, L, B, zf, x0, x1, k):
-    """난간·현창·이음새: 배마다 같은 결"""
-    n = int((x1 - x0) / .55)
+    """난간: 갑판선을 따라 뱃머리까지"""
+    f = FORM[(L, B)]; x1 = f.tip(1) - .12; n = int((x1 - x0) / .55)
     for s in (-1, 1):
         P = []
-        for i in range(n + 1): x = x0 + (x1 - x0) * i / n; u = x / L + .5; w = B / 2 * (max(.02, ((1 - u) / .28)) ** .62 if u > .72 else 1) * .97; P.append((x, s * w, zf(x))); cyl(f"rl{k}{s}{i}", (x, s * w, zf(x) + .07), .008, .16, m("steel"), "Z", r, verts=4)
-        for a, b in zip(P, P[1:]): o = rod(f"rr{k}{s}{a[0]:.1f}", (a[0], a[1], a[2] + .15), (b[0], b[1], b[2] + .15), .007, "steel", verts=4); o.parent = r
-    for i in range(int(L / 2.6)): x = -L / 2 + 1.3 + i * 2.6; [box(f"sm{k}{i}{s}", (x, s * B * .487, zf(x) * .52), (.022, .03, zf(x) * .7), m("asph"), r, bevel=0) for s in (-1, 1) if x < L * .2]
-def ddg(): k = SE.build_ddg(); drop("sm_", "vls_hole"); deco(k["root"], 16.6, 2.1, lambda x: .75 + .35 * max(0, ((x + 8.3) / 16.6 - .55) / .45) ** 2, -7.9, 7.4, "d"); return k["root"], 16.6, 2.1
+        for i in range(n + 1): x = x0 + (x1 - x0) * i / n; y = s * f.w(x, 1) * .97; z = f.zd(x); P.append((x, y, z)); cyl(f"rl{k}{s}{i}", (x, y, z + .09), .008, .20, m("steel"), "Z", r, verts=4)
+        for a, b in zip(P, P[1:]): o = rod(f"rr{k}{s}{a[0]:.1f}", (a[0], a[1], a[2] + .19), (b[0], b[1], b[2] + .19), .007, "steel", verts=4); o.parent = r
+def ddg(): k = SE.build_ddg(); drop("sm_", "vls_hole", "anchor"); deco(k["root"], 16.6, 2.1, None, -7.9, 0, "d"); return k["root"], 16.6, 2.1
 def sub():
     o0 = SE.mat; SE.mat = lambda c, *a, **k: m("gun") if sum(c) < .02 else m("subm"); k = SE.build_sub(); SE.mat = o0; r = k["root"]
     for i, x in enumerate((-1.6, -.5, .6, 2.2)): cyl(f"sz{i}", (x, 0, 0), .484, .02, m("gun"), "X", r, verts=32)
@@ -57,8 +91,12 @@ def rig(r, at, yaw):
     def f(i): a = 6.2832 * i / 44; r.matrix_world = T3(at[0], at[1], .03 * math.sin(a)) @ E(.8 * math.sin(a + at[0]), .45 * math.sin(a * .5 + 1), yaw)
     return f
 def wl(L, B, at, yaw, side=-1, bow=.28, n=12):
-    q = {}
-    for i in range(n): x = -L / 2 + L * i / (n - 1); u = i / (n - 1); w = B / 2 * .92 * (max(.0, ((1 - u) / bow)) ** .62 if u > 1 - bow else 1); q[f"wl{i:02d}"] = T3(at[0], at[1], 0) @ E(0, 0, yaw) @ V((x, side * w, 0))
+    """물 닿는 선 wl00~(뱃머리가 끝). 새 선체는 뱃머리에서 비스듬히 벌어지는 물살 bw00~05도 준다"""
+    q = {}; f = FORM.get((L, B)); M = T3(at[0], at[1], 0) @ E(0, 0, yaw)
+    for i in range(n):
+        x = -L / 2 + ((f.tip(0) if f else L / 2) + L / 2) * i / (n - 1); u = i / (n - 1); w = f.w(x, 0) if f else B / 2 * .92 * (max(.0, ((1 - u) / bow)) ** .62 if u > 1 - bow else 1); q[f"wl{i:02d}"] = M @ V((x, side * w, 0))
+    if f:
+        for i in range(6): d = L * .055 * i; q[f"bw{i:02d}"] = M @ V((f.tip(0) - d, side * (f.w(f.tip(0) - d, 0) + d * .20), 0))
     return q
 def cruise(build, yaw, c0, c1, tgt, lens, back=None, bow=.28, at=(0, 0)):
     """한 척이 바다를 간다. 카메라는 c0→c1로 천천히(배가 화면 왼쪽 안전 영역에 들게 카메라를 오른쪽으로 조금 민다)"""

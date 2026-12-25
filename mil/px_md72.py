@@ -12,14 +12,15 @@ import px_tone; px_tone.day()                                                   
 import px_ppl as PP, px_kit3 as K3
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, seg, in_out, out_cubic, out_back, clamp
 L = PP.setup(); px.SAFE = True; XS, YS, BT = L.XS, L.YS, L.BT
-L.MATC.update(hull=(.46, .52, .60), subm=(.16, .20, .26)); L.RAMP.update(hull=((56, 70, 86), (112, 130, 144), (196, 208, 210)), subm=((20, 28, 38), (48, 62, 76), (108, 126, 138)))
+L.MATC.update(hull=(.46, .52, .60), side=(.40, .52, .66), subm=(.16, .20, .26)); SD = ((56, 70, 86), (112, 130, 144), (160, 178, 188)); L.RAMP.update(hull=((56, 70, 86), (112, 130, 144), (196, 208, 210)), side=SD, subm=((20, 28, 38), (48, 62, 76), (108, 126, 138)))
 T, D, N = 33.0, "out/px3_md72", 66; ep = K3.Ep("MD72", T, D, 28); pop = K3.pop
 B0, C0, D0, E0, F0, G0 = 4.8, 9.6, 14.0, 18.6, 23.2, 27.8
 back = lru_cache(16)(lambda hz, drift: L.sky(hz, 3, drift=drift))
 @lru_cache(12)
 def lay(n):
     """3D 한 장 → (물 뚫은 그림, 물 자리, 물 위 그림자)"""
-    im, cls, lit = L.toon3(D, n, bands=(.38, .74), grime=.05); a = np.array(im); s = (cls == "soil") & (a[..., 3] > 0); a[s, 3] = 0; return Image.fromarray(a), s, s & (lit < .40)
+    im, cls, lit = L.toon3(D, n, bands=(.38, .74), grime=.05); a = np.array(im); h = (cls == "side") & (a[..., 3] > 0); h &= (a[..., None, :3] == np.array(SD, np.uint8)[1:]).all(-1).any(-1); v = lit - (BT - .5) * .045; a[h, :3] = np.array(((84, 100, 116), SD[1], SD[2]), np.uint8)[(v[h] > .485).astype(int) + (v[h] > .612)]   # 옆면: 뱃머리로 갈수록 디더로 밝아진다
+    s = (cls == "soil") & (a[..., 3] > 0); a[s, 3] = 0; return Image.fromarray(a), s, s & (lit < .40)
 def gulls(im, t, n, y0, seed=3):
     d = ImageDraw.Draw(im); rn = np.random.RandomState(seed)
     for k in range(n):
@@ -35,7 +36,9 @@ def cruise(k, t0, r=5.0):
         n = f"{k}{int(clamp((t - t0) * 14, 0, N - 1)):03d}"; im = sea(n, t, -9); w = line(n, "wl", 12); P = []
         for a, b in zip(w, w[1:]): P += [(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u) for u in (0, .33, .66)]
         im = L.foam(im, [(x, y + 1, r * (.62 + .5 * i / len(P)) + 1.6 * math.sin(i * .9 - t * 6)) for i, (x, y) in enumerate(P)], t); x, y = w[-1]; dx = 1 if w[-1][0] > w[0][0] else -1
-        im = L.foam(im, [(x + dx * 3, y - 3 - 3 * math.sin(t * 2.6), r * 1.25), (x + dx * 8, y + 2, r * 1.1), (x - dx * 6, y - 1, r * 1.2)], t, 3); x0, y0 = w[0]
+        im = L.foam(im, [(x + dx * 3, y - 3 - 3 * math.sin(t * 2.6), r * 1.25), (x + dx * 8, y + 2, r * 1.1), (x - dx * 6, y - 1, r * 1.2)], t, 3)
+        if "bw00" in ep.anc(n): im = L.foam(im, [(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + math.sin(t * 2.6 + i), r * (1.25 - .19 * (i + u))) for i, (a, b) in enumerate(zip(line(n, "bw", 6), line(n, "bw", 6)[1:])) for u in (0, .33, .66)], t, 4, .85)
+        x0, y0 = w[0]
         return L.foam(im, [(x0 - dx * i * 9, y0 + 2 + i * 1.0, r * (1.1 - i * .05)) for i in range(16)], t, 9, .8)
     return f
 def s_port(t0, rev=False):
