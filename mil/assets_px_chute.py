@@ -35,14 +35,14 @@ def canopy(u, apex, Rm=2.5, H=1.75, kind=0, ph=0.0, axis=None, n=24, rr=11, seed
 
 def hang_pose(f=0.0, k=1.0):
     s = lambda a, p=0: k * math.sin(6.2832 * f * a + p)
-    return pose(chest=(-2, 0, 0), hip=(4, 0, 0), head=(6 + 4 * s(1), 0, 8 * s(1, 1)), hl=(.10, .20, 1.86), hr=(.10, -.20, 1.86), el=(.3, 1, -.1), er=(.3, -1, -.1), gl=(-.1, 0, 1), gr=(-.1, 0, 1), pl=(0, 1, 0), pr=(0, -1, 0), thumb=(0, 0), grip=.95, fl=(.10 + .03 * s(1), .075, .12), fr=(.05 + .03 * s(1, .6), -.075, .10), tl=(24, 4), tr=(24, 4), kl=(1, 0, 0), kr=(1, 0, 0))
+    return pose(chest=(-2, 0, 0), hip=(4, 0, 0), head=(6 + 4 * s(1), 0, 8 * s(1, 1)), hl=(.12, .50, 1.80), hr=(.12, -.50, 1.80), el=(.3, 1, -.1), er=(.3, -1, -.1), gl=(-.1, 0, 1), gr=(-.1, 0, 1), pl=(0, 1, 0), pr=(0, -1, 0), thumb=(0, 0), grip=.95, fl=(.10 + .03 * s(1), .075, .12), fr=(.05 + .03 * s(1, .6), -.075, .10), tl=(24, 4), tr=(24, 4), kl=(1, 0, 0), kr=(1, 0, 0))
 def lerpose(a, b, u):
     o = {}
     for k in a: x, y = a[k], b[k]; o[k] = tuple(p + (q - p) * u for p, q in zip(x, y)) if isinstance(x, tuple) else x + (y - x) * u
     return o
 def trooper(M, f, k=1.0, res=.012, gear=("harness", "belt", "reserve", "goggle"), p=None, back=0.0):
     q = person("t", p or hang_pose(f, k), JUMP, gear, M=M, res=res, wind=.3 * math.sin(6.2832 * f)); r = []
-    for s, h in ((1, "shoL"), (-1, "shoR")): a = q[h] + (M.to_3x3() @ V((-.02, -s * .05, .04))); b = (M @ V((0, s * .17, 2.05))).lerp(q["Mc"] @ V((-.30, s * .10, .30)) + V((0, 0, .25)), back); rod(f"ris{s}", q["Mc"] @ V((-.10, s * .10, .33)) if back > .5 else a, b, .018, "khaki"); r.append(b)
+    for s, h in ((1, "shoL"), (-1, "shoR")): a = q[h] + (M.to_3x3() @ V((-.02, -s * .05, .04))); b = (M @ V((0, s * .17, 2.05))).lerp(q["Mc"] @ V((-.30, s * .10, .30)) + V((0, 0, .25)), back); h_ = q["hl" if s > 0 else "hr"]; g_ = (q["Mc"] @ V((-.10, s * .10, .33))).lerp(h_, 1 - back); rod(f"ris{s}", q["Mc"] @ V((-.10, s * .10, .33)) if back > .5 else a, g_, .018, "khaki"); rod(f"rit{s}", g_, b, .018, "khaki"); r.append(b)
     return q, r
 def s_open():
     """0~20장: 천이 풀려 길게 뻗음 → 20~52장: 꼭대기부터 부풀어 활짝 → 넘쳤다 숨쉬듯 흔들림(12장/초 슬로 모션)"""

@@ -38,7 +38,7 @@ def scene_a(t):
     im = wisps(im, t, t * 900, 8, 4, (K[0], K[1], K[2], K[3]), (22, 38), .9, True); return rush(im, t * 1500, 8, 9, 40)
 
 # ---------------- B) 공기 흐름 (5.2~16.4초) ----------------
-CX, CY, AX, AY, DY = 176, 286, 158, 46, 96
+CX, CY, AX, AY, DY = 176, 300, 158, 46, 110
 def vfun(t): return .22 + .78 * (1 - (1 - seg(t, B0 + .2, 12.6)) ** 2.0)
 @lru_cache(None)
 def paths(n=54):
