@@ -185,5 +185,7 @@
 - **픽셀 v2 3D 비축 샷** `assets_px_stock.py`(2026-12-21, 예전 빌더 재사용: 위장무늬→단색, 바다 평면·애프터버너 제거, 비행 샷은 높이 띄워 그림자 화면 밖. 출력 `out/3d_stock`, 점검 시트 `stock_sheet.png`): k1_34·k1_side(K1, 앵커 muzzle·tur) / k9_34·k9_side(K9) / ddg_34·ddg_side(세종대왕급 외형, 앵커 gun·radar·hatch·uptake·bridge) / fa50_34(착륙장치)·fa50_fly(옆 비행, 앵커 nose·cockpit·tail). 대기 소재 K1(5·73·74)·K9(7·95)·구축함(41·42·159)·FA-50(58·59·247)에 바로 쓴다. K2는 `px_bpy.py`의 k2_side·k2_open·k2_fire. 편에서 램프는 `px_md115.py` RAMPS처럼 평면색별로 지정
 - GPU RTX 2060 → `MIL_GPU=OPTIX`, 10샷 약 5분. 렌더 로그는 `<출력폴더>/bpy.log`
 
+- 2026-12-25 MD132 국지방공레이더 렌더 완료(33.6초, v3 노을): `assets_px_lrad.py`(출력 `out/px3_md132`: 3축 트럭·기둥·회전 안테나 16장·산 옆모습·내려다본 판·소형 드론) + `px_md132.py`
+
 ## 다음 할 일
 - MD51부터 2편씩 새 세션 제작
