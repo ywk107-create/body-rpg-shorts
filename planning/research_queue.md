@@ -1041,7 +1041,7 @@
 **5.** **[한국의 요구 + 미국 회사의 설계]** K1은 한때 '88전차'로 불렸다. 1988년 서울올림픽에서 딴 이름이다.
 - [현대로템 블로그 2018-01-09](https://blog.hyundai-rotem.co.kr/93)
 - [국방일보 2020-04-20](https://kookbang.dema.mil.kr/newsWeb/20200420/1/ATCE_CTGR_0080010001/view.do)
-- 표시: 다른 자료. 올림픽 유래는 제조사 글에만 있음
+- 표시: 다른 자료. 올림픽 유래는 전쟁기념관·서울신문에서도 확인(`planning/sources_24.md`)
 
 **6.** **[국내에서 고친 전차]** K1A1은 K1의 105㎜ 포를 120㎜ 포로 바꾼 전차다.
 - [현대로템 블로그 2020-05-22](https://blog.hyundai-rotem.co.kr/444)
@@ -1387,7 +1387,7 @@
 **1.** 열사병은 몸의 온도 조절 장치가 망가진 응급 상황이다. 체온이 40℃ 안팎까지 오르고 의식이 이상해진다.
 - [질병관리청 국가건강정보포털 온열질환 (2025-07-31)](https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=122)
 - [MSD 매뉴얼 일반인용 열사병 (미국 의사들이 쓴 글, 2026-05-12 수정)](https://www.msdmanuals.com/ko/home/%EB%B6%80%EC%83%81-%EB%B0%8F-%EC%A4%91%EB%8F%85/%EC%97%B4%EC%A4%91%EC%A6%9D/%EC%97%B4%EC%82%AC%EB%B3%91)
-- 표시: 다른 자료. 40℃ "초과"와 "이상"이 섞여 있으니 자막은 "40도 안팎"
+- 표시: 다른 자료. 40℃ "초과"와 "이상"이 섞여 있으니 자막은 "40도 넘고"(질병관리청 "40℃ 초과")
 
 **2.** 열탈진은 열사병과 다르다. 땀을 많이 흘려 물과 소금기가 모자란 상태다.
 - [질병관리청 국가건강정보포털 온열질환 (2025-07-31)](https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=122)
