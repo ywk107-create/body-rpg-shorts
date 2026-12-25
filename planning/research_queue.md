@@ -312,3 +312,260 @@
 겹침 주의: MD02 강선의 '회전 안정(자이로)'은 탄의 안정, 이 편은 포탑·포신의 안정. MD43 날개안정은 탄 비행 안정이라 다름.
 민감(제외): 명중률·사격 정확도 수치, 특정 전차의 성능 비교, 사격통제장치 세부 사양.
 후킹: "시속 수십 km로 달리는데 포는 안 흔들린다?"
+
+---
+
+조사 2차: 2026-12-25 사용자가 가져온 조사 자료. 같은 날 핵심 숫자를 원문과 다시 맞춰 봤고 결과는 절마다 "재대조" 줄에 있다.
+
+## 원리 과학 | 풍선 전차: 가짜 무기로 속이는 디코이 (343)
+
+**재대조(2026-12-25):** 1·3(정원 기준)·4·5·7번은 원문과 일치. 7번은 2023년 기사이므로 연도를 붙인다. 2·6번은 다시 열어 보지 않음.
+
+2차 세계대전 때 미군 '고스트 아미'가 중심이고, 마지막에 요즘 디코이를 붙이면 원리가 이어진다.
+
+### 확인된 사실 7개
+
+1. 풍선 셔먼 전차는 바람을 다 넣어도 93파운드, 약 42kg이었다. [고스트 아미 자료관](https://ghostarmy.com/bio/f/Equipment), [스미스소니언 매거진 2022](https://www.smithsonianmag.com/history/how-the-ghost-army-of-wwii-used-art-to-deceive-the-nazis-180980336/) (2026-12-25)
+2. 진짜 셔먼은 30톤이 넘었다. [미국 국립 2차대전 박물관: M4A3 68,000파운드 이상](https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/vehicles-war/m4-sherman-tank), [영국 전차 박물관: M4A4 34.3톤](https://tankmuseum.org/?p=2422) (2026-12-25)
+3. 이 일을 맡은 부대는 미 육군 제23본부 특수부대다. 1944년 1월 20일 창설됐고 정원은 장교 82명과 병사 1,023명, 약 1,100명이었다. 날짜: [고스트 아미 유산 프로젝트](https://ghostarmy.org/about/history), [스미스소니언 매거진 2022](https://www.smithsonianmag.com/history/how-the-ghost-army-of-wwii-used-art-to-deceive-the-nazis-180980336/). 인원: [국립 2차대전 박물관](https://www.nationalww2museum.org/war/articles/ghost-army-canvas-and-camouflage), [스미스소니언 매거진 2022](https://www.smithsonianmag.com/history/how-the-ghost-army-of-wwii-used-art-to-deceive-the-nazis-180980336/) (2026-12-25)
+4. 풍선만 세우지 않고 불도저로 가짜 궤도 자국을 냈다. 하늘에서 찍은 정찰 사진에 자국이 없으면 들키기 때문이다. [국립 2차대전 박물관](https://www.nationalww2museum.org/war/articles/ghost-army-canvas-and-camouflage), [슬레이트 2015](https://www.slate.com/blogs/the_eye/2015/04/23/the_ghost_army_of_world_war_ii_by_rick_beyer_and_elizabeth_sayles_tells.html) (2026-12-25)
+5. 500파운드(약 230kg)짜리 스피커로 부대가 움직이는 소리를 틀었고, 최대 15마일(약 24km) 밖까지 들렸다. [국립 2차대전 박물관](https://www.nationalww2museum.org/war/articles/ghost-army-canvas-and-camouflage), [스미스소니언 매거진](https://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/) (2026-12-25)
+6. 1945년 3월 피어젠 작전에서 미군 제30·제79보병사단인 척해, 미 제9군의 라인강 도하 지점에서 독일군의 눈을 돌렸다. [국립 2차대전 박물관](https://www.nationalww2museum.org/war/articles/ghost-army-canvas-and-camouflage), [부대 공식 전사](https://ghostarmy.org/thearchive/official-history-of-the-23rd-operation-viersen), [미국 공법 117-85](https://www.congress.gov/117/plaws/publ85/PLAW-117publ85.htm) (2026-12-25)
+7. 요즘 풍선 디코이는 모양뿐 아니라 열과 레이더 반응까지 흉내 낸다. 체코 제조사 제품은 풍선 부분이 43kg이고 10분 안에 세운다. [라디오 프라하(제조사 인터뷰)](https://english.radio.cz/node/8777506), [알자지라 2023-03-07](https://www.aljazeera.com/news/2023/3/7/czech-company-sees-boom-in-market-for-fake-tanks-himars) (2026-12-25)
+
+### 쓰지 말 것
+
+- **속인 병력 수:** 두 사단을 3만 명으로 적은 곳(스미스소니언 옛 기사, 미 육군협회)과 4만 명으로 적은 곳(스미스소니언 2022)이 다르다. '두 개 사단'까지만 쓴다.
+- **피어젠 작전의 풍선 수:** 박물관은 600개, 부대 공식 전사는 사단마다 차량 100대 가까이와 고무 대포 80문으로 적어 계산이 맞지 않는다.
+- **작전 횟수:** 21회(미국 공법 117-85), 22회(미 육군협회), 20회 이상으로 갈린다. 꼭 필요하면 ‘20회 넘게’.
+- **구한 목숨 1만 5천\~3만 명:** 추정치이고 계산 근거를 찾지 못했다.
+- **진짜 셔먼 40톤:** 스미스소니언 옛 기사와 슬레이트의 표현인데 박물관 제원과 다르다.
+- **풍선을 부는 데 20분:** 자료관 한 곳에만 있다.
+- **1996년 비밀 해제:** 연도는 박물관 한 곳에만 있다. 공법에는 '전쟁 뒤 40년 넘게 비밀'로만 나온다.
+- **제외:** 지금 전쟁에서 어느 나라가 디코이를 쓰는지(작전·정치), 제조사가 말한 탐지 거리.
+
+### 첫 2초 문장
+
+1. "무게 42kg짜리 전차로 적을 속일 수 있을까?"
+2. “1,100명이 어떻게 두 개 사단인 척했을까?”
+3. “24km 밖까지 들린 부대 소리, 왜 전차는 풍선이었을까?”
+
+### 핵심 장면
+
+1. **무게 비교:** 저울 한쪽에 진짜 셔먼(30톤 넘음), 다른 쪽에 풍선 셔먼(42kg). 풍선 쪽이 휙 들려 올라간다.
+2. **하늘에서 본 눈속임:** 정찰기 시점. 자국 없는 풍선 전차는 어색하다 → 불도저가 지나가 궤도 자국을 낸다 → 진짜처럼 보인다.
+3. **눈·귀·열 순서로 속이기:** 풍선(모양) → 스피커 차량(소리) → 요즘 디코이(열과 레이더 반응)로 화면이 한 겹씩 바뀐다.
+
+**겹침:** MD03 플레어도 '속이기'다. 미사일을 속이는 설명은 반복하지 않는다.
+
+## 원리 과학 | 잠수함 안의 공기는 어떻게 만들까 (338)
+
+**재대조(2026-12-25):** 핵심 원문(국립연구회의·와이엇 글·논문 초록)이 자동 조회를 막아 다시 확인하지 못함. 대본을 쓰기 전에 1~7번 원문을 꼭 다시 연다.
+
+만들기(산소) → 빼기(이산화탄소) → 태우기(일산화탄소·수소) 순서면 그림만으로 원인과 결과가 보인다. 아래는 미국·영국의 원자력 잠수함 공개 자료이고, 우리 잠수함의 장치라고 쓰면 안 된다.
+
+### 확인된 사실 7개
+
+1. 원자력 잠수함은 바닷물로 만든 깨끗한 물을 전기로 쪼개 산소를 얻는다(전기분해). [미 잠수함 박물관 자료](https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf), [미국 국립연구회의 2007](https://www.nationalacademies.org/read/11170/chapter/3), [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm) (2026-12-25)
+2. 물을 쪼갤 때 함께 나오는 수소는 바다로 내보낸다. [미국 국립연구회의 2007](https://www.nationalacademies.org/read/11170/chapter/3), [타임 1960-07-25](https://time.com/archive/6622665/science-fresh-air-in-the-depths) (2026-12-25)
+3. 내쉰 이산화탄소는 '모노에탄올아민'이라는 액체가 빨아들인다. 이 액체를 데우면 이산화탄소가 다시 빠져나오고, 그것을 배 밖으로 내보낸다. [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm), [미 잠수함 박물관 자료](https://ussnautilus.org/wp-content/uploads/2022/03/harris-_How-Do-Submariners-Breathe-Underwater.pdf), [타임 1960-07-25](https://time.com/archive/6622665/science-fresh-air-in-the-depths) (2026-12-25)
+4. 일산화탄소와 수소는 촉매 장치에서 태워 이산화탄소와 물로 바꾼다. [미국 국립연구회의 2007](https://www.nationalacademies.org/read/11170/chapter/3), [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm) (2026-12-25)
+5. 그래도 잠수함 안의 이산화탄소는 바깥보다 몇 배 많다. 미 해군은 평소 0.5%(5,000ppm) 이하로 관리하고, 보통 공기는 400ppm 안팎이다. 잠수함: [미 잠수함의학연구소 보고서 2020](https://apps.dtic.mil/sti/trecms/pdf/AD1134636.pdf), [항공우주의학 학술지 2018 초록](https://pubmed.ncbi.nlm.nih.gov/29789085/). 보통 공기: [항공우주의학 학술지 2018 초록(400\~600ppm)](https://pubmed.ncbi.nlm.nih.gov/29789085/), [미국 국립연구회의 2007, 이산화탄소 장(당시 372ppm)](https://www.nationalacademies.org/read/11170/chapter/5) (2026-12-25)
+6. 비상용으로 '산소 양초'가 있다. 염소산나트륨과 쇳가루를 섞어 만들고, 불을 붙이면 산소가 나온다. [타임 1960-07-25(미 해군연구소 개발)](https://time.com/archive/6622665/science-fresh-air-in-the-depths), [위키백과 Chemical oxygen generator(백과)](https://en.wikipedia.org/wiki/Chemical_oxygen_generator), 비상용이라는 점은 [미 해군연구청 와이엇 박사 글](https://www.globalsecurity.org/military/library/report/2001/breathe.htm) (2026-12-25)
+7. 디젤 잠수함은 '스노클'이라는 관을 물 위로 내밀어 공기를 빨아들이고, 그때 축전지를 충전한다. [세계일보 2020-10-26](https://www.segye.com/newsView/20201026510756), [뉴시스 2020-10-06](https://mobile.newsis.com/view/NISX20201006_0001188630) (2026-12-25)
+
+### 쓰지 말 것
+
+- **스노클 하루 1\~2회:** 횟수는 뉴시스 한 곳에만 있다.
+- **전기분해 전류 350\~1,050암페어, 태우는 온도 화씨 500도:** 잠수함 박물관 자료 한 곳에만 있다.
+- **바닷물을 그대로 전기분해한다:** 국립연구회의는 줄여서 그렇게 적었지만, 박물관 자료는 먼저 깨끗한 물을 만든다고 설명한다.
+- **산소 비율:** 함 안의 산소 농도를 적은 원문을 찾지 못했다.
+- **산소 양초 1kg이 6.5인시:** 백과 한 곳에만 있다.
+- **우리 잠수함이 같은 장치를 쓴다:** 공개 원문이 없다. 도산안창호함 자료에는 연료전지까지만 나온다.
+- **제외:** 잠항 가능 일수, 잠항 깊이, 특정 함정의 장비 구성, 2007년 영국 잠수함 산소 양초 폭발 사고(사망 사고라 가볍게 쓰지 않는다).
+- **실제로 잰 이산화탄소 값:** 전략잠수함 평균 3,500ppm, 공격잠수함 평균 4,100ppm은 국립연구회의에만, '보통 2,000\~5,000ppm'은 2018년 논문에만 있다. '바깥의 몇 배'까지만 쓴다.
+
+### 첫 2초 문장
+
+1. "바닷속 잠수함, 숨 쉴 산소를 바닷물로 만든다고?"
+2. "잠수함 공기엔 왜 이산화탄소가 바깥보다 몇 배나 많을까?"
+3. "불을 붙이면 산소가 나오는 양초가 있다?"
+
+### 핵심 장면
+
+1. **물 쪼개기:** 물방울 하나가 전기를 맞고 산소와 수소로 갈라진다. 산소는 승조원 쪽으로, 수소는 바다로 간다.
+2. **숨 청소기:** 내쉰 숨이 액체 통을 지나며 이산화탄소만 붙잡힌다 → 통이 데워지자 이산화탄소가 떨어져 밖으로 나간다 → 식은 액체가 다시 돌아온다.
+3. **비교 화면:** 왼쪽은 스노클을 물 위로 내민 디젤 잠수함, 오른쪽은 물속에 그대로 머무는 원자력 잠수함.
+
+**겹침:** MD18의 밸러스트탱크·부력은 넣지 않았다. 7번은 대기 중인 44번(AIP)·344번(원자력 대 디젤)과 이어지니 한 컷만 쓰는 것이 좋다. MD96(핫팩)에도 '쇳가루와 산소' 설명이 있다.
+
+## 원리 과학 | 항공모함 캐터펄트와 착함 갈고리 (348)
+
+**재대조(2026-12-25):** 2·5·6번은 원문과 일치. 1번 속도는 출처끼리 다름: 헤럴드넷은 300피트·시속 165마일·2초, 미국과학자연맹은 최대 시속 180마일·3초 미만 → "시속 260km 이상"·"2~3초"처럼 범위로 쓴다. 4번은 320피트만 확인(미 해군 340피트는 열리지 않음). 3·7번은 다시 열어 보지 않음.
+
+짧은 갑판에서 밀어서 띄우고 줄로 붙잡아 세운다. 숫자는 미 해군 니미츠급 항공모함의 공개 자료 기준이다.
+
+### 확인된 사실 7개
+
+1. 증기 캐터펄트는 약 300피트(약 90m) 만에 비행기를 시속 약 160\~165마일(약 260km)까지 밀어낸다. 걸리는 시간은 2초 안팎이다. [글로벌시큐리티](https://www.globalsecurity.org/military/systems/ship/cv-design.htm), [헤럴드넷 2010-12-09](https://heraldnet.com/news/the-uss-nimitzs-stats), [PBS 프런트라인](https://www.pbs.org/wgbh/pages/frontline/shows/navy/enterprise/launchland/primer.html) (2026-12-25)
+2. 니미츠급에는 캐터펄트 4기와 착함용 강철 줄 4개가 있다. [미국과학자연맹 자료](https://man.fas.org/dod-101/sys/ship/cvn-68.htm), [헤럴드넷 2010-12-09](https://heraldnet.com/news/the-uss-nimitzs-stats), 줄 4개는 [미 해군 조지워싱턴함 기사](https://www.navy.mil/Press-Office/News-Stories/Article/2265022/gws-v-2-geared-for-aircraft-arrest/)에도 나온다 (2026-12-25)
+3. 비행기 꼬리 아래에는 갈고리(테일훅)가 달린 약 8피트, 2.4m짜리 막대가 있다. 이 갈고리가 갑판에 걸쳐 놓은 줄 하나를 낚아챈다. [스미스소니언 항공우주 매거진](https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/), [PBS 프런트라인](https://www.pbs.org/wgbh/pages/frontline/shows/navy/enterprise/launchland/land1.html) (2026-12-25)
+4. 줄에 걸린 비행기는 100m 안팎에서 멈춘다. 미 해군은 340피트(약 104m) 미만, 다른 자료는 320피트(약 98m)로 적었다. [미 해군](https://www.navy.mil/Press-Office/News-Stories/Article/2265022/gws-v-2-geared-for-aircraft-arrest/), [헤럴드넷 2010-12-09](https://heraldnet.com/news/the-uss-nimitzs-stats), [AOPA 2017-04](https://www.aopa.org/news-and-media/all-news/2017/april/pilot/aircraft-carrier) (2026-12-25)
+5. 조종사는 바퀴가 닿는 순간 엔진 출력을 최대로 올린다. 갈고리가 줄을 모두 놓치면 바로 다시 떠야 하기 때문이다. [AOPA 2017-04](https://www.aopa.org/news-and-media/all-news/2017/april/pilot/aircraft-carrier), [스미스소니언 항공우주 매거진](https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/), [하우스터프웍스](https://science.howstuffworks.com/aircraft-carrier4.htm) (2026-12-25)
+6. 군함에 처음 착함한 사람은 유진 일리다. 1911년 1월 18일 샌프란시스코만에 있던 미 해군 펜실베이니아함에 내렸고, 바퀴 쪽 갈고리가 모래주머니를 매단 밧줄을 걸어 멈췄다. [미 해군역사센터](https://ibiblio.org/hyperwar/OnlineLibrary/photos/events/ev-1910s/ev-1911/ely-pa.htm), [스미스소니언 항공우주박물관](https://airandspace.si.edu/stories/editorial/eugene-ely-and-birth-naval-aviation-january-18-1911) (2026-12-25)
+7. 증기 캐터펄트는 영국의 C. C. 미첼이 고안했고, 미 해군은 1954년 6월 1일 핸콕함에서 처음 작전 시험을 했다. 고안: [미 해군연구소 네이벌 히스토리 2016](https://usni.org/magazines/naval-history-magazine/2016/december/armaments-innovations-steam-powered-cat), [프로시딩스 1954](https://www.usni.org/magazines/proceedings/1954/october/catapults-come-age). 날짜: [미 해군역사유산사령부 항공 연표](https://www.history.navy.mil/content/dam/nhhc/research/histories/naval-aviation/Aviation%20Chronology%20files-PDF/part08.pdf), [미 해군 6월 역사 목록](https://www.aos.wisc.edu/~hopkins/Weather_History/USN-Jun.txt) (2026-12-25)
+
+2017년 7월 28일에는 제럴드 포드함이 전자기 방식으로 첫 전투기를 띄웠다. 사실이지만 아래 '쓰지 말 것'의 이유로 본편에는 권하지 않는다. [미 해군](https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/2252477/uss-gerald-r-ford-completes-first-arrested-landing-and-launch/), [DVIDS](https://dvidshub.net/news/255100/uss-gerald-r-ford-cvn-78-completes-first-ever-aircraft-launch-recovery) (2026-12-25)
+
+### 쓰지 말 것
+
+- **'이제는 전자식이 증기식을 대체했다':** 2026년 8월 13일 미국 대통령이 네 번째 포드급부터 증기식으로 되돌리라는 각서에 서명했다([USNI 뉴스](https://news.usni.org/2026/08/13/new-white-house-memo-calls-for-foreign-built-warships-return-to-steam-catapults-on-ford-carriers), [성조지 2026-08-24](https://www.stripes.com/branches/navy/2026-08-24/navy-magnet-steam-catapults-22646428.html)). 아직 논쟁 중이고 정치 사안이다.
+- **밀어낼 때 비행기 무게:** 45,000파운드와 60,000파운드로 갈리고, 60,000파운드일 때 속도도 시속 150마일과 165마일로 다르다.
+- **'정확히 2초':** 성조지는 ‘3초 안’이라고 적었다. ‘2초 안팎’으로 쓴다.
+- **멈추는 데 2초:** 하우스터프웍스 한 곳에서만 확인했다.
+- **일리의 착함 갑판 길이:** 119피트, 120피트, 133피트로 모두 다르다. 모래주머니 개수도 한 곳에만 있다.
+- **강철 줄 굵기:** 1.375인치와 2인치로 갈린다.
+- **영국 시험 시작 연도 1950년:** 디 엔지니어 한 곳에만 있다.
+- **제외:** 하루 출격 횟수, 이착함 간격, 함재기 수, 착함 유도 절차.
+
+### 첫 2초 문장
+
+1. "활주로는 90m뿐, 전투기는 어떻게 시속 260km로 날아오를까?"
+2. "내려앉는 순간, 조종사는 왜 엔진을 최대로 올릴까?"
+3. “1911년 첫 착함, 비행기를 세운 게 모래주머니였다고?”
+
+### 핵심 장면
+
+1. **밀어내기:** 갑판 아래 단면. 증기가 관 속 피스톤을 밀고 → 피스톤이 갑판 위 고리를 끌고 → 고리에 걸린 전투기가 튀어 나간다. 옆에 시속 숫자가 올라간다.
+2. **낚아채기:** 슬로로 갈고리가 줄 네 개 중 하나를 건다 → 줄이 V자로 길게 늘어난다 → 100m 안팎에서 멈춘다.
+3. **놓쳤을 때:** 갈고리가 줄을 다 놓친다 → 이미 최대 출력이라 그대로 다시 떠오른다.
+
+**겹침:** MD67 애프터버너의 연료를 한 번 더 태우는 설명은 반복하지 않는다.
+
+## 원리 과학 | 전투기 날개는 왜 뒤로 젖혀졌을까 (319)
+
+**재대조(2026-12-25):** 3번의 존스 1945년 부분·4번·5번(35도, 1945년 말)·6번 첫 비행일은 원문과 일치. 7번 F-14 각도는 스미스소니언이 열리지 않음. 1·2번은 다시 열어 보지 않음.
+
+날개를 젖히면 날개가 느끼는 바람이 실제 속도보다 느려진다. 이 한 문장이 편 전체의 원리다.
+
+### 확인된 사실 7개
+
+1. 날개를 뒤로 젖히는 가장 큰 이유는 빠르게 날 때 공기가 눌리며 생기는 문제를 늦추는 것이다. [미 연방항공청 조종사 교재 5장](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf), [미국 국립과학원 존스 회고록](https://www.nasonline.org/wp-content/uploads/2024/06/jones-robert-t.pdf) (2026-12-25)
+2. 날개에 작용하는 힘은 앞전에 직각으로 부딪치는 바람 성분이 정한다. 이 성분은 젖힌 각도의 코사인만큼 줄어서, 45도로 젖히면 실제 속도의 약 70%가 된다. 원리: [미국 국립과학원 존스 회고록](https://www.nasonline.org/wp-content/uploads/2024/06/jones-robert-t.pdf), [미국 공학한림원 부제만 추모글](https://books.nap.edu/read/1384/chapter/13). 코사인 관계: [Code7700(미 해군 조종사 교재 인용)](https://code7700.com/high_speed_flight.htm), [Unseel 해설](https://unseel.com/engineering/swept-wing). 70%는 cos 45° = 0.707로 직접 계산한 값이다 (2026-12-25)
+3. 빠른 비행을 위해 젖힌 날개를 처음 제안한 사람은 독일의 아돌프 부제만이다. 미국의 로버트 존스는 1945년에 따로 같은 답을 찾았다. [NASA 존스 소개](https://www.nasa.gov/langley/hall-of-honor/robert-t-jones), [미국 국립과학원 존스 회고록](https://www.nasonline.org/wp-content/uploads/2024/06/jones-robert-t.pdf) (2026-12-25)
+4. 존스의 보고서는 처음에 심사에서 막혔고, 실험으로 효과가 확인된 뒤에야 인정받았다. [NASA 존스 소개](https://www.nasa.gov/langley/hall-of-honor/robert-t-jones), [미국 국립과학원 존스 회고록](https://www.nasonline.org/wp-content/uploads/2024/06/jones-robert-t.pdf) (2026-12-25)
+5. F-86 세이버는 원래 곧은 날개로 설계됐다가 1945년 말 35도로 젖힌 날개로 바뀌었다. 설계 변경: [NASA 랭글리 스피어먼 논문](https://ntrs.nasa.gov/api/citations/20050060774/downloads/20050060774.pdf), [미 공군협회지 1997](https://www.airandspaceforces.com/article/1297fielding/). 35도: [미 공군협회지 1997](https://www.airandspaceforces.com/article/1297fielding/), [글로벌시큐리티](https://www.globalsecurity.org/military/systems/aircraft/f-86.htm) (2026-12-25)
+6. F-86은 1947년 10월 1일 처음 날았고, 미 공군의 첫 후퇴익 제트 전투기가 됐다. [미 공군 제163비행단](https://www.163atkw.ang.af.mil/About-Us/Fact-Sheets/Display/Article/452910/north-american-f-86-sabre-day-fighter-a-e-and-f-models), [보잉(제조사) 사진 설명](https://secure.boeingimages.com/asset-management/2F3XC5B37N9) (2026-12-25)
+7. 대가도 있다. 젖힌 날개는 느릴 때 양력을 얻기 어렵다. 그래서 F-14는 날개를 20도에서 68도까지 움직여 느릴 땐 펴고 빠를 땐 젖혔다. 저속 약점: [NASA 랭글리 스피어먼 논문](https://ntrs.nasa.gov/api/citations/20050060774/downloads/20050060774.pdf), [엠브리리들 항공대 교재](https://eaglepubs.erau.edu/compsimforaero/?p=3234). F-14: [스미스소니언 항공우주 매거진](https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/), [MAPS 항공박물관](https://mapsairmuseum.org/wp-content/uploads/2024/02/F-14-Tomcat.pdf) (2026-12-25)
+
+### 쓰지 말 것
+
+- **부제만이 제안한 연도:** NASA는 1934년, 국립과학원 회고록과 공학한림원 추모글은 1935년으로 적었다. 연도 없이 쓴다.
+- **Me 262가 빨라지려고 날개를 젖혔다:** 항공 전문지([제너럴 에비에이션 뉴스 2025-05-30](https://generalaviationnews.com/2025/05/30/me-262-jet-pointed-to-the-future-as-it-slipped-into-the-past/))는 무거워진 엔진 때문에 무게중심을 맞추려고 18.5도 젖혔다고 설명한다. 반면 미 공군협회지는 F-86 개발진이 Me 262의 속도 비결을 날개로 봤다고 적었다. 박물관 원문에서는 이유를 확인하지 못했다.
+- **저항이 10분의 1로 줄었다:** 공학한림원 추모글 한 곳에만 있는 실험값이다.
+- **설계 변경 승인일 1945년 11월 1일:** 미 공군협회지 한 곳에만 있다. ‘1945년 말’까지만 쓴다.
+- **F-86의 기원:** 해군용 설계에서 나왔는지, P-51 날개를 썼는지 설명이 갈린다.
+- **임계 마하수가 30% 오른다:** 위키백과 한 곳에만 있다.
+- **제외:** 소닉붐(MD98), 극초음속(MD101), 우리 군 전투기의 비공개 제원.
+
+### 첫 2초 문장
+
+1. "날개를 45도 젖혔을 뿐인데, 바람이 70%로 느려진다고?"
+2. "곧은 날개로 설계한 F-86, 왜 35도나 젖혔을까?"
+3. "날개를 20도에서 68도까지 움직이는 전투기, 왜 그랬을까?"
+
+### 핵심 장면
+
+1. **바람 화살표 나누기:** 위에서 본 날개. 곧은 날개는 화살표 100%를 그대로 맞는다 → 날개가 45도로 젖혀지며 화살표가 둘로 갈라지고, 직각 성분이 70%로 줄어든다.
+2. **F-86 설계도 바뀌기:** 도면 위 곧은 날개가 지워지고 35도 날개로 다시 그려진다 → 1947년 첫 비행으로 이어진다.
+3. **움직이는 날개:** F-14가 느릴 때는 활짝 펴고, 속도가 오르면 68도로 접는다. 장점과 대가를 한 번에 보여 준다.
+
+**겹침:** MD98(소닉붐)·MD101(극초음속)의 충격파 그림은 쓰지 않는다. '공기가 눌린다'까지만 말하면 겹치지 않는다. MD86(전투기 마하 순위)의 속도 숫자도 반복하지 않는다.
+
+## 군대 공감 원리 | 행군 배낭은 왜 허리로 메라고 할까 (350)
+
+**재대조(2026-12-25):** 1·2·4번은 원문 PDF·초록과 일치(1번 약 30%, 2번 203 대 15mmHg, 4번 1.2 대 0.2). 3번은 논문이 열리지 않음. 5·6·7번은 다시 열어 보지 않음.
+
+허리벨트는 어깨가 혼자 지던 무게의 일부를 골반으로 옮긴다. 의외인 점은 다 옮기는 게 아니라 약 30%라는 것이다. 숫자는 미군과 대학의 공개 연구 결과이고, 한국군 배낭으로 잰 값은 찾지 못했다.
+
+### 확인된 사실 7개
+
+1. 틀과 허리벨트가 있는 배낭은 무게의 약 30%를 허리와 골반이, 약 70%를 어깨와 등 위쪽이 나눠 진다. 약 14kg에서 41kg까지 바꿔 가며 잰 결과이고, 배낭이 무거워져도 비율은 비슷했다. [라피안드라·하먼 2004 초록](https://independent.academia.edu/MichaelLafiandra), [미 육군 보든연구소 군장 운반 교재](https://www.govinfo.gov/content/pkg/GOVPUB-D104-PURL-gpo13946/pdf/GOVPUB-D104-PURL-gpo13946.pdf), [서더드·머카 2007](https://stacks.cdc.gov/view/cdc/216789/cdc_216789_DS1.pdf) (2026-12-25)
+2. 똑같은 10kg이라도 틀 없는 배낭은 어깨를 최고 203mmHg로 눌렀고, 틀과 넓은 허리벨트가 있는 배낭은 15mmHg였다. 약 13배 차이다. [냅식·레이놀즈 1997(미 육군)](https://apps.dtic.mil/sti/pdfs/ADA330082.pdf), [미 육군 보든연구소 교재](https://www.govinfo.gov/content/pkg/GOVPUB-D104-PURL-gpo13946/pdf/GOVPUB-D104-PURL-gpo13946.pdf) (2026-12-25)
+3. 골반은 어깨보다 눌리는 힘을 잘 견딘다. 골반 쪽 압력이 어깨의 약 2배가 돼야 비슷하게 불편하다고 느꼈다. [PLOS ONE 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4631336/), [응용생체공학 학술지 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6011123) (2026-12-25)
+4. 무게가 어깨에 몰리면 어깨 신경이 눌려 팔이 저리거나 힘이 빠질 수 있다. 미군 기초훈련 조사에서 이런 부상은 틀 없는 배낭이 1,000명당 1.2명, 틀을 쓴 배낭이 0.2명이었다. [베슨 외 1987 초록](https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/2074912)(12,850명 중 15명, 19,050명 중 3명), [미 육군 보든연구소 교재: 1,000명당 1.2명과 0.2명](https://www.govinfo.gov/content/pkg/GOVPUB-D104-PURL-gpo13946/pdf/GOVPUB-D104-PURL-gpo13946.pdf), 증상은 [미 국방부 산하 HPRC 2021-09-08](https://www.hprc-online.org/physical-fitness/training-performance/load-carriage-strategies) (2026-12-25)
+5. 허리벨트는 골반뼈 위에 얹히게 매야 한다. 그래야 무게가 골반과 다리로 내려간다. [HPRC 2021-09-08](https://www.hprc-online.org/physical-fitness/training-performance/load-carriage-strategies), [REI 배낭 맞춤 안내](https://www.rei.com/learn/expert-advice/backpacks-adjusting-fit.html) (2026-12-25)
+6. 끈의 조임을 바꾸면 무게를 어깨에서 골반으로, 다시 골반에서 어깨로 옮길 수 있다. [미군 배낭(MOLLE) 사용 설명서 1999](https://cdn.shopify.com/s/files/1/0574/0180/2935/files/MOLLE_Care_Use_Manual.pdf), [미 육군 보든연구소 교재](https://www.govinfo.gov/content/pkg/GOVPUB-D104-PURL-gpo13946/pdf/GOVPUB-D104-PURL-gpo13946.pdf) (2026-12-25)
+7. 짐은 몸에 가까울수록 힘이 덜 든다. 평탄한 길에서는 무거운 것을 위쪽에, 울퉁불퉁한 길에서는 가운데나 아래쪽에 두는 편이 낫다. [밀리터리 메디신 2004 초록](https://academic.oup.com/milmed/article-pdf/169/1/45/21870283/milmed.169.1.45.pdf), [미 육군 보든연구소 교재](https://www.govinfo.gov/content/pkg/GOVPUB-D104-PURL-gpo13946/pdf/GOVPUB-D104-PURL-gpo13946.pdf) (2026-12-25)
+
+**출처가 겹치는 곳:** 1번의 30%는 모두 라피안드라·하먼의 같은 실험에서 나왔고, 2번은 홀베인(1990)의 실험 하나를 인용했다. 3번은 2015년 논문의 결과를 같은 연구팀의 2018년 논문이 다시 인용한 것이고, 7번은 두 자료 모두 냅식이 저자다. 화면에는 '미군 연구에서'처럼 출처를 붙이는 것이 안전하다.
+
+### 쓰지 말 것
+
+- **무게의 80\~90%가 허리로 간다:** 등산용품점 REI의 목표치다. 위 실험값 30%와 크게 다르다.
+- **‘7.4배’와 '허리벨트 덕분에 부상이 줄었다':** 7.4배는 원 논문 초록에만 있다. 원 논문은 '틀'의 유무를 비교했고, 보든 교재는 '틀과 허리벨트'로 적어 원인이 조금 다르다.
+- **어깨 압력 200mmHg:** 같은 실험을 203과 200으로 다르게 옮긴 글이 있다. '약 200'이 안전하다.
+- **옛 병사의 짐 15kg:** 18세기 이전 병사는 15kg을 넘게 메는 일이 드물었다는 내용이다. 두 자료의 저자가 같고 이 편의 원리와도 떨어져 있다.
+- **우리 군 군장 무게와 행군 거리:** 부대 정보라 뺐다.
+- **제외:** 물집(MD68), 근육통(MD114), 의학적 진단이나 치료 조언.
+
+### 첫 2초 문장
+
+1. "똑같은 10kg인데, 어깨가 눌리는 힘은 왜 13배나 다를까?"
+2. "배낭 무게의 30%, 어깨 대신 누가 들고 있을까?"
+3. "1,000명당 1.2명에서 0.2명으로, 배낭의 무엇이 어깨를 지켰을까?"
+
+### 핵심 장면
+
+1. **무게가 흐르는 길:** 뒤에서 본 병사. 벨트를 풀면 무게 화살표가 모두 어깨로 → 벨트를 채우면 30%가 골반과 다리로 내려간다.
+2. **어깨 압력계:** 같은 10kg을 멘 두 병사의 어깨 단면. 한쪽 바늘은 203, 다른 쪽은 15에서 멈춘다.
+3. **벨트 위치:** 골반뼈에 얹히지 않은 벨트는 아래로 미끄러지고 무게가 다시 어깨로 간다 → 골반뼈 위에 얹으면 걸려서 버틴다.
+
+**겹침:** 신경 이야기는 한 컷이면 충분하다. 통증 설명이 길어지면 MD114와 비슷해진다.
+
+## 그날의 기록 | 6·25 학도병 이야기 (209)
+
+**재대조(2026-12-25):** 1·2·3·4·6·7번은 원문과 일치(3번 전사자 수와 시작 시각은 출처끼리 다르므로 쓰지 않는다). 5번 편지는 다시 열어 보지 않음.
+
+추모 톤으로만 쓴다. 전과나 승패보다 학생이던 사람들과 그들이 돌아간 곳에 무게를 둔다.
+
+### 확인된 사실 7개
+
+1. 전쟁이 나자 서울 시내 각 학교의 학도호국단 간부 학생 200여 명이 비상학도대를 만들었다. [한국민족문화대백과 '학도의용군'(백과)](https://encykorea.aks.ac.kr/Article/E0060801), [국가기록원 '학도호국단'](https://theme.archives.go.kr/next/koreaOfRecord/aademicAidCorps.do) (2026-12-25)
+2. 1950년 7월 1일 대전에서는 피란 온 학생들과 그 지역 학생들이 대한학도의용대를 조직했다. [한국민족문화대백과(백과)](https://encykorea.aks.ac.kr/Article/E0060801), [국가기록원](https://theme.archives.go.kr/next/koreaOfRecord/aademicAidCorps.do) (2026-12-25)
+3. 1950년 8월 11일 새벽, 국군 제3사단 후방지휘소가 있던 포항여자중학교를 학도의용군 71명이 지켰다. 전투는 11시간 이어졌다. [한국민족문화대백과 '포항지구 전투'(백과)](https://encykorea.aks.ac.kr/Article/E0060218), [세계일보 2010-06-22](https://www.segye.com/newsView/20100622003406), 날짜·장소·71명은 [매일신문 2015-12-16](https://www.imaeil.com/page/view/2015121601385660949)에도 나온다 (2026-12-25)
+4. 국립서울현충원 학도의용군 무명용사탑에는 학도의용군 48위가 모셔져 있다. [국립서울현충원](https://mpva.go.kr/snmb/www/contents.do?key=2169), [서울시 내 손안에 서울 2024-06-10](https://mediahub.seoul.go.kr/archives/2011373) (2026-12-25)
+5. 포항여중 전투에서 숨진 학도병 이우근은 어머니에게 쓴 편지를 부치지 못했다. 편지는 그의 옷 주머니에서 발견됐다. [매일신문 2015-12-16](https://www.imaeil.com/page/view/2015121601385660949), [경북매일 2021-08-11](https://kbmaeil.com/article/202108110313762), 부치지 못한 편지라는 점은 [내 손안에 서울 2015-06-19](https://mediahub.seoul.go.kr/archives/880965)에도 나온다 (2026-12-25)
+6. 1950년 9월 14일 장사상륙작전에는 학생이 대부분인 772명이 투입됐다. 139명이 목숨을 잃고 92명이 다쳤다. [정책브리핑 정책기자단 2022-06-24](https://www.korea.kr/briefing/policyBriefingView.do?newsId=148902404), [경북매일 2025-09-15](https://kbmaeil.com/article/20250915500139), [매일신문 2022-12-29](https://www.imaeil.com/page/view/2022122315432861723) (2026-12-25)
+7. 1951년 3월 16일 학도의용군은 강원도 홍천에서 무기를 내려놓고 군복을 벗었다. 정부의 복교 조치에 따라 많은 학생이 학교로 돌아갔다. [한국민족문화대백과(백과)](https://encykorea.aks.ac.kr/Article/E0060801), [국가기록원](https://theme.archives.go.kr/next/koreaOfRecord/aademicAidCorps.do) (2026-12-25)
+
+**출처가 겹치는 곳:** 1·2·7번의 두 자료는 숫자와 표현이 비슷해 같은 기록을 바탕으로 했을 수 있다.
+
+### 쓰지 말 것
+
+- **비상학도대가 모인 곳과 날짜:** 백과와 세계일보는 수원으로 적었지만 국가기록원에는 장소가 없다. 6월 29일이라는 날짜는 세계일보에만 있다.
+- **포항여중 전사자 수:** 널리 쓰는 값은 48명이지만 한국민족문화대백과 '포항지구 전투'는 전사 47명, 실종 4명으로 적었다. 숫자가 필요하면 현충원에 모셔진 ‘48위’를 쓴다.
+- **포항여중 전투 시작 시각:** 새벽 3시와 4시로 갈린다.
+- **71명이 편성된 날:** 7월 14일 대구와 8월 10일 포항으로 다르다.
+- **전체 참전 인원:** 2만 7,700여 명(백과·국가기록원), 3만 5천\~4만 명([윌슨센터](https://www.wilsoncenter.org/blog-post/woman-student-and-boy-soldiers-korean-war), 군사편찬연구소 연구서를 참고한 글), 5만여 명(문교부 통계)으로 크게 다르다.
+- **전체 전사자 수:** 1,394명과 7,000여 명으로 다르다. 1,394위는 포항 충혼탑에 모신 수인지 포항지구 전사자 수인지도 설명이 갈린다.
+- **이우근의 편지 날짜와 학교:** 날짜는 8월 10일과 11일로 다르고, 학교는 매일신문 한 곳에만 있다. 편지가 나온 곳도 '주머니'와 '수첩'으로 표현이 갈린다. 편지 원문은 화면에 길게 옮기지 않는다.
+- **장사상륙작전의 평균 나이 17세:** 다른 기록은 18\~19세가 많았다고 한다. ‘772명 전원이 학도병’도 맞지 않는다. [경북매일 2022-04-19](https://kbmaeil.com/article/202204190332879)는 약 80%가 학생이었다고 적었다. 행방불명자 수도 갈린다.
+- **재일학도의용군:** 642명과 641명, 전사·실종자 수도 자료마다 다르다.
+- **경북 학적부로 찾은 학도병:** 2026년 9월 발표는 1,766명인데 [12월 도록 기사](https://kbmaeil.com/article/20261215500316)는 1,746명이다.
+- **유해가 가족에게 돌아간 두 학도병(2023):** 국방부 보도자료 한 곳만 열었다. 유족이 있는 실명이라 권하지 않는다.
+- **표현:** 게임 용어, 체력 막대, 점수, 영웅담식 과장, 사살 수, 전투 장면의 상세 묘사, 정치 논평.
+
+### 첫 2초 문장
+
+1. “1950년 8월, 학생 71명은 왜 총을 들고 학교를 지켜야 했을까요?”
+2. "현충원의 48위, 왜 이름 없는 학도병으로 남았을까요?"
+3. “1951년 3월 군복을 벗은 학생들은 어디로 돌아갔을까요?”
+
+### 핵심 장면
+
+1. **빈 교실:** 햇빛이 드는 1950년 여름 교실. 책상 위 모자와 책만 남아 있고, 창밖으로 학생들의 뒷모습이 멀어진다.
+2. **부치지 못한 편지:** 접힌 종이와 몽당연필. 글 내용은 보여 주지 않고 '어머니께'라는 느낌만 남긴다.
+3. **현충원의 저녁:** 무명용사탑 앞에 국화 한 송이. 48개의 작은 빛이 하나씩 켜지고 자막 없이 잠시 머문다.
+
+**겹침:** MD93(낙동강 방어선)의 55일, 국토 10%, 다부동·왜관 지도는 반복하지 않는다. 장사상륙작전 컷에서 MD05(인천상륙작전) 설명도 다시 하지 않는다.
