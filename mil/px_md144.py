@@ -40,13 +40,14 @@ def texture(a, hz, t):
 def lay(n, i, t, bg=None):
     q = K0(n, i); hz = int(A(q)["hz"][1]) if "hz" in A(q) else None; im = (bg if bg is not None else backdrop(330 if hz is None else hz)).copy(); s = PP.seq(D, q, None, None if hz is None else max(-600, min(560, hz))); s = Image.fromarray(texture(np.array(s), hz, t)); im.paste(s, (0, 0), s); return im, A(q), np.asarray(s)[..., 3] > 0
 def air(im, t, n=22): return L.dust(im, t, n, 5, 200, 600, -18, (K[5], CREAM[1], WHT[2]))
-def plume(im, p, w, ln, t, ang=90.0, heat=1.0, seed=1, flare=.25, clip=None):
+def plume(im, p, w, ln, t, ang=90.0, heat=1.0, seed=1, flare=.25, clip=None, floor=None):
     """노즐에서 뿜는 불기둥: p에서 ang 방향(90=아래)으로 ln만큼, 폭 w. 결이 끝쪽으로 흐른다"""
     if ln < 4 or heat <= 0: return im
     c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang)); n = max(3, int(ln / (w * .55))); B = []
     for k in range(n + 1): u = k / n; r = w * (.50 + flare * u) * (1 - .55 * u ** 3) * (1 + .06 * math.sin(t * 40 + k * 2)); B.append((p[0] + c * (ln * u + w * .85), p[1] + s * (ln * u + w * .85), max(r, w) * 1.55, r, ang))
     o = L.fire(im, B, seed, 13, t=-t * 4.5 * (1 if s > 0 else -1), heat=heat, rag=.55)
     if ang == 90: q = np.array(o); y = max(0, int(p[1] if clip is None else clip)); q[:y] = np.asarray(im)[:y]; o = Image.fromarray(q)       # 노즐 위로는 불이 번지지 않는다
+    if floor is not None and floor < H: q = np.array(o); y = max(0, int(floor)); q[y:] = np.asarray(im)[y:]; o = Image.fromarray(q)       # 불 끝은 늘 바닥 불 높이에서 끝난다
     return o
 def puffs(im, P, t, dens=1.0, cols=WHT, seed=2): return L.smoke(im, P, seed, cols, dens, 15, t)
 def vapor(im, a, t, k=1.0):
@@ -64,9 +65,9 @@ def s1(t):
     P = []                                                                                        # 화염 구덩이에서 양옆으로 밀려나는 흰 연기
     for j in range(22): s = (-1, 1)[j % 2]; q = ((j * 7) % 22) / 22; x = 180 + s * (24 + (60 + 170 * q) * out_cubic(seg(t, -.15, 1.3))); r = (16 + 40 * out_cubic(seg(t, -.1, 1.5 + q * .4))) * (.7 + .5 * q); P.append((x, g + 8 - r * .35 - 36 * q * u2 + 8 * math.sin(j + t * 3), r))
     im = puffs(im, P[:12], t * 2.2, 1.0, seed=4)
-    for k, n in enumerate(("n2", "n3", "n0", "n1")): im = plume(im, a[n], 34, (g + 22 - y0) * u + 10, t, 90, 1, k + 1, .35)
+    for k, n in enumerate(("n2", "n3", "n0", "n1")): im = plume(im, a[n], 34, (g + 22 - y0) * u + 10, t, 90, 1, k + 1, .35, floor=g + 6)
     w = 40 + 120 * out_cubic(seg(t, -.05, .9)); im = L.fire(im, [(180, g + 4, w, 34, 0), (180 - w * .55, g + 10, w * .7, 27, 0), (180 + w * .55, g + 10, w * .7, 27, 0)], 7, 15, t=t * 2.4)
-    im = puffs(im, [(x, y + 26, r) for x, y, r in P[12:]], t * 2.2, 1.0, seed=5); im = L.light_splash(im, mk, 180, y0 - 6, 74, k=.55)
+    im = puffs(im, [(x, y + 26, r) for x, y, r in P[12:]] + [(180 + (j - 4) * (9 + 15 * u2) + 5 * math.sin(j * 2 + t * 4), g + 40 + 4 * math.sin(j * 1.7 + t * 5), 13 + 9 * u2 + 3 * (j % 3)) for j in range(9)], t * 2.2, 1.0, seed=5); im = L.light_splash(im, mk, 180, y0 - 6, 74, k=.55)
     im = vapor(im, a, t + 7, 1 - .8 * seg(t, .5, 1.6))
     if t < .5: im = L.streaks(im, 180, y0 + 24, 90, 300, 26, 40 + 170 * t, 90 + 320 * t, 6, (CREAM[2], K[5]))
     return L.debris(im, t + .06, 34, 180, g, 5, (110, 330), (-172, -8), 230, 1.5, (K[4], K[5], CREAM[2], WHT[1]))
