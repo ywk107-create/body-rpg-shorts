@@ -30,13 +30,13 @@ def air(im, t): return L.dust(im, t, 26, 5, 250, 600, -20, (K[5], CREAM[1], E[2]
 def s1(t): return air(lay("a", int(t * 12) % 16), t)
 def s2(t): return air(lay("b"), t)
 # ---------------- 글자(고정층): f(h, t) ----------------
-def card(h, t, t0, small, large, c=INK):
-    k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
 def o1(h, t):
-    card(h, t, -1, "첫 간판 12자까지", "숫자나 질문?", L.RED)                                             # 첫 간판은 0초부터 다 보이게 t0=-1
+    card(h, t, 1, -1, "첫 간판 12자까지", "숫자나 질문?", L.RED)                                             # 첫 간판은 0초부터 다 보이게 t0=-1
     if t > 1.0: tag(h, ep.at(t, *A(K0("a", int(t * 12) % 16))["can"]), (40, 214), "수통")                 # ep.at = 그림 좌표 → 카메라 움직인 뒤 화면 좌표
 def o2(h, t):
-    card(h, t, 3.1, "원리 한 줄", "대비 숫자", GOLD[0])
+    card(h, t, 2, 3.1, "원리 한 줄", "대비 숫자", GOLD[0])
     if t > 3.8: tag(h, ep.at(t, *A("b")["cap"]), (226, 214), "뚜껑")
 ep.scenes = [(0, s1, lambda t: (182, 330, z(t, 0, 3, 1.10, 1.02)), o1), (3, s2, lambda t: (182, 335, z(t, 3, T, 1.0, 1.08)), o2)]   # (시작초, 그림, 카메라(가운데 x, y, 배율≥1), 글자)
 ep.shakes = [(3.05, 3)]                                                                               # (초, 흔들 장 수 1~3)

@@ -183,35 +183,37 @@ def s_h(n=36):
             g.show(q <= k); out = 0 if q < k or f > .55 else .16; g.set(T3(out, 0, 0))
         r = rows[min(k, len(rows) - 1)]; c = tip(r); away = .10 + .42 * (1 - f / .55) if f < .55 else .02 + .30 * (f - .55) / .45; hm.set(T3(c.x + away, c.y, c.z) @ E(0, 24 * (away - .02) * 1.6, 0) if k < len(rows) else T3(9, 0, 0)); return dict(a=dict(hit=c))
     return dict(cam=CH, n=n, anim=an, sun=(.55, .62, .50), a={})
-CU = ((.35, -6.4, .95), (.35, 0, .80), 62)
-def slope(x): return np.asarray(x) * .30
+CU = ((-4.05, -5.75, 1.00), (.03, 0, .84), 62)
+def slope(x): return np.asarray(x) * .12
 def s_u(n=30):
-    """진흙 비탈을 딛고 올라간다"""
-    X, Y = np.linspace(-7, 7, 220), np.linspace(-6, 9, 200); gx, gy = np.meshgrid(X, Y, indexing="ij"); Z = slope(gx) + (S.noise2(gx * 1.3 + 30, gy * 1.3 + 30, 3) - .5) * .16 + (S.noise2(gx * 5 + 30, gy * 5 + 30, 5) - .5) * .06 + np.clip(gy - 1, 0, 9) * .10; i = np.arange(220 * 200).reshape(220, 200); f = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
+    """한 걸음: 앞발이 내려와 땅을 딛고, 뒤로 떨어진 발은 뒤꿈치부터 들리며 밑창의 쇠 징을 보인다(두 발이 겹치지 않는 구간만)"""
+    X, Y = np.linspace(-7, 7, 260), np.linspace(-6, 9, 240); gx, gy = np.meshgrid(X, Y, indexing="ij"); far = np.clip((np.abs(gy) - .45) / .6, .12, 1); Z = slope(gx) + ((S.noise2(gx * 1.3 + 30, gy * 1.3 + 30, 3) - .5) * .16 + (S.noise2(gx * 5 + 30, gy * 5 + 30, 5) - .5) * .06) * far + np.clip(gy - 1, 0, 9) * .10; i = np.arange(260 * 240).reshape(260, 240); f = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
     mesh("gr", np.stack([gx, gy, Z], -1).reshape(-1, 3).tolist(), f.tolist(), "soil", True); rn = random.Random(3)
     for k in range(16): x, y = rn.uniform(-2.6, 3), rn.choice((rn.uniform(-1.6, -.9), rn.uniform(.9, 3.5))); S.rock(x, y, rn.uniform(.06, .17), 40 + k, float(slope(x)) + max(0, y - 1) * .1)
-    for k in range(40):
-        x, y = rn.uniform(-3, 3.4), rn.choice((rn.uniform(-1.9, -.8), rn.uniform(.8, 4))); z = float(slope(x)) + max(0, y - 1) * .1; [rod(f"g{k}{q}", (x + rn.uniform(-.04, .04), y, z), (x + rn.uniform(-.10, .10), y, z + rn.uniform(.10, .24)), .012, "uni", .002, 4) for q in range(5)]
-    [rod(f"wp{k}", (-3 + k * 1.5, 3.6, -1), (-3 + k * 1.5, 3.6, 1.7 + .45 * k), .05, "wood") for k in range(6)]; [rod(f"wr{k}{z}", (-3 + k * 1.5, 3.6, .95 + .45 * k + z), (-1.5 + k * 1.5, 3.6, 1.40 + .45 * k + z), .014, "steel") for k in range(5) for z in (0, .32, .62)]
-    L_ = []
+    for k in range(44):
+        x, y = rn.uniform(-3, 4.4), rn.choice((rn.uniform(-1.9, -.8), rn.uniform(.8, 4))); z = float(slope(x)) + max(0, y - 1) * .1; [rod(f"g{k}{q}", (x + rn.uniform(-.04, .04), y, z), (x + rn.uniform(-.10, .10), y, z + rn.uniform(.10, .24)), .012, "uni", .002, 4) for q in range(5)]
+    [rod(f"wp{k}", (-3 + k * 1.5, 3.6, -1), (-3 + k * 1.5, 3.6, 1.6 + .18 * k), .05, "wood") for k in range(8)]; [rod(f"wr{k}{z}", (-3 + k * 1.5, 3.6, .85 + .18 * k + z), (-1.5 + k * 1.5, 3.6, 1.03 + .18 * k + z), .014, "steel") for k in range(7) for z in (0, .32, .62)]
+    sc = .80; sl = math.degrees(math.atan(.12)); L_ = []; dep = WW1["th"] + .018
     for j, lr in enumerate((1, -1)):
-        with Grp() as g: boot(f"b{j}", I4, WW1, lr, detail=True)
+        with Grp() as g:
+            boot(f"b{j}", I4, {**WW1, "nails": 0}, lr, detail=True); B = Lo(I4)
+            for q, (x, y) in enumerate(nails(lr)): z = -WW1["th"] - (WW1["heel"] if x < -.165 else 0); B.rod(f"n{j}{q}", (x, y, z + .01), (x, y, z - .020), .027, "steel", .019, 10)      # 멀리서도 보이게 조금 큰 징
         L_.append(g)
-    st = .92; sl = math.degrees(math.atan(.30))
-    def foot(u, j):                                                                                      # u=걸음 시간, 발마다 반 걸음 차이
-        u = u + j * .5; k = math.floor(u); f = u - k; e = ease((f - .5) / .5); x = -.72 + (k + e) * st - j * .46 + .05; lift = .30 * math.sin(math.pi * max(0, min(1, (f - .5) / .5))); pitch = -sl + (26 * math.sin(math.pi * min(1, max(0, (f - .38) / .3))) - 16 * math.sin(math.pi * min(1, max(0, (f - .72) / .28))) if f > .38 else 0); return x, lift, pitch
+    def foot(t, j):                                                                                      # → 발볼이 닿는 x, 들린 높이, 숙임(+ = 뒤꿈치 들림)
+        if j == 0: e = ease(min(1, t / .5)); return .34 + .36 * e, .24 * (1 - e) ** 1.3, 4 - 24 * (1 - e)
+        e = ease(max(0, min(1, (t - .10) / .90))); q = ease(max(0, min(1, (t - .80) / 1.0))); return -.52 + .06 * q, .30 * q, 4 + 56 * e + 22 * q
     def build(p, i):
-        t = i / 12 * .75
-        for j, s in enumerate((1, -1)):
-            x, lf, pt = foot(t, j); y = s * .20 + .05; o = V((x, y, float(slope(x)) + lf + .10)); M = Matrix.Translation(o) @ E(0, pt, 0) @ SC_(.92); L_[j].set(M); a = M @ V((-.19, 0, .56)); hipx = -.37 + t * st + .30; kn = V((max(a.x + .10, min(a.x + .52, (a.x + hipx) / 2 + .26)), y * .9, a.z + .95)); d = (kn - a)
-            for r in range(9): q0, q1 = a + d * (r / 9), a + d * ((r + 1.25) / 9); rod(f"pt{j}{r}", q0, q1, .158 + .012 * r, "khaki", .170 + .012 * r, 20)
-            kp = a + d * 1.1; hp = V((hipx, y * .8, kp.z + 1.3)); nets(f"th{j}", lambda p, A_=np.array(tuple(kp - d * .12)), B_=np.array(tuple(hp)): cone(p, A_, B_, .29, .36) - .035 * vn(p / .16), np.minimum(np.array(tuple(kp)), np.array(tuple(hp))) - .5, np.maximum(np.array(tuple(kp)), np.array(tuple(hp))) + .5, "khaki", .035)
-        return dict(f0=L_[0].o[0][0].matrix_world.translation, f1=L_[1].o[0][0].matrix_world.translation)
+        t = i / 16; hipx = -.02 + .20 * t / 1.8
+        for j, y in enumerate((.20, -.20)):
+            x, lf, pt = foot(t, j); M = Matrix.Translation(V((x, y, float(slope(x)) + lf + .004))) @ E(0, pt - sl, 0) @ Matrix.Translation(V((-.24 * sc, 0, dep * sc))) @ SC_(sc); L_[j].set(M); a = M @ V((-.19, 0, .56)); th = math.radians(8 + .62 * max(0, pt)); d = V((math.sin(th), 0, math.cos(th))) * .86
+            for r in range(9): q0, q1 = a + d * (r / 9), a + d * ((r + 1.25) / 9); rod(f"pt{j}{r}", q0, q1, .138 + .010 * r, "khaki", .148 + .010 * r, 20)
+            kp = a + d * 1.08; hp = V((hipx, y * .9, 2.75)); A_, B_ = np.array(tuple(kp - d * .10)), np.array(tuple(hp)); nets(f"th{j}", lambda p, A_=A_, B_=B_: cone(p, A_, B_, .25, .33) - .035 * vn(p / .16), np.minimum(A_, B_) - .45, np.maximum(A_, B_) + .45, "khaki", .035)
+        g = lambda j: V((foot(t, j)[0], (.20, -.20)[j], float(slope(foot(t, j)[0])))); return dict(f0=g(0), f1=g(1))
     return loop(n, build, CU, a=dict(hz=HZ(CU)))
 def dish(M, U, c="uni2"):
     """접시 모양 철모"""
     P = [(.0, .30), (.10, .292), (.18, .262), (.235, .205), (.262, .140), (.275, .105), (.40, .085), (.405, .072), (.27, .088)]; n = 40; vs = [M @ (V((r * math.cos(a), r * math.sin(a), z)) * U) for r, z in P for a in [2 * math.pi * j / n for j in range(n)]]; mesh("dsh", vs, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(P) - 1) for j in range(n)], c, True)
-CT = ((6.3, -.2, 1.55), (0, 0, 1.12), 64)
+CT = ((7.15, -.2, 1.76), (0, 0, 1.12), 64)
 def sbag(name, M, seed): return nets(name, lambda p: rbox(p, M, (.17, .33, .105), .085) - .020 * vn(p / .10 + seed) - .006 * vn(p / .022 + seed), M.translation - V((.5, .5, .3)), M.translation + V((.5, .5, .3)), "bag" if seed % 3 else "khaki", .022)
 def s_tr(n=48):
     """물이 고인 참호에 앉아 젖은 군화를 감싸 쥔다(맨발은 보이지 않는다)"""
@@ -222,9 +224,9 @@ def s_tr(n=48):
     bx("st", T3(-.30, 0, .22), (.38, 3, .24), "wood", .02); [bx(f"stp{i}", T3(-.28, -2.6 + i * .52, .475), (.40, .25, .022), "khaki", .008) for i in range(11)]; [bx(f"db{i}", T3(1.2, -2.6 + i * .30, -.06), (1.5, .13, .02), "wood", .008) for i in range(18)]
     rod("mug", (-.15, .78, .50), (-.15, .78, .64), .075, "steel", .078, 16); rod("shl", (-.55, -.95, .5), (-.62, -1.05, 1.7), .030, "khaki"); bx("shh", T3(-.625, -1.06, 1.86) @ E(6, -4, 0), (.022, .13, .19), "steel", .02)
     nx, ny = 110, 130; X, Y = np.linspace(.02, 4.6, nx), np.linspace(-3, 3, ny); gx, gy = np.meshgrid(X, Y, indexing="ij"); ix = np.arange(nx * ny).reshape(nx, ny); F_ = np.stack([ix[:-1, :-1], ix[1:, :-1], ix[1:, 1:], ix[:-1, 1:]], -1).reshape(-1, 4).tolist()
-    b = [grpboot(f"b{i}", WW1, lr) for i, lr in enumerate((1, -1))]
+    b = [grpboot(f"b{i}", WW1, lr) for i, lr in enumerate((1, -1))]; WZ = (.265, .375)                    # 물 높이: 밑창 → 발목
     def build(p, i):
-        z0 = .02 + .17 * min(1, i / 30); ph = 2 * math.pi * p; Z = z0 + .012 * np.sin(gx * 7 + ph * 2 + 2 * S.noise2(gx * 1.5 + 20, gy * 1.5 + 20, 4)) + .010 * np.sin(gy * 9 - ph * 2 + gx * 3); mesh("wat", np.stack([gx, gy, Z], -1).reshape(-1, 3).tolist(), F_, "water", True); sh = 1.1 * math.sin(i * 2.1)
+        z0 = WZ[0] + (WZ[1] - WZ[0]) * ease(min(1, i / 34)); ph = 2 * math.pi * p; Z = z0 + .012 * np.sin(gx * 7 + ph * 2 + 2 * S.noise2(gx * 1.5 + 20, gy * 1.5 + 20, 4)) + .010 * np.sin(gy * 9 - ph * 2 + gx * 3); mesh("wat", np.stack([gx, gy, Z], -1).reshape(-1, 3).tolist(), F_, "water", True); sh = 1.1 * math.sin(i * 2.1)
         q = person("s", pose(pel=(0, 0, .62), hip=(12, 0, 0), chest=(16, sh, 0), head=(6 + sh, 0, -6), fl=(.52, .20, .16), fr=(.52, -.20, .16), hl=(.52, .20, .60), hr=(.52, -.20, .60), kl=(.4, .5, 1), kr=(.4, -.5, 1)), dict(top="khaki", bot="khaki", boot="wood", hat="hair", hair="wood", cargo=False, anchor="pel"), ("belt",), T3(-.28, 0, .02), cut=("boot0", "boot1")); dish(q["Mh"] @ E(0, -5, 0), q["U"])
         for j, s in enumerate((1, -1)): a = q["ankL" if s > 0 else "ankR"]; b[j].set(Matrix.Translation(a + V((.10, 0, -.17))) @ E(0, -8, s * 10) @ SC_(.56))
         return dict(wl=V((.9, .8, z0)), ft=q["ankL"], dr=q["head"] + V((0, .3, .3)))

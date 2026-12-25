@@ -71,25 +71,25 @@ ep.scenes = [(0, s1, lambda t: (160, 330, z(t, 0, 4, 1.12, 1.03))), (4, s2, lamb
 ep.shakes = [(12.7, 3), (28.4, 3), (29.2, 3)]
 
 # ---------------- 글자(고정층) ----------------
-def card(h, t, t0, small, large, c=INK):
-    k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
 def stampbox(h, t, t0, x, y, s):
     if t < t0: return
     g = int(round(9 * (1 - out_cubic(seg(t, t0, t0 + .16))))); w = int(FB22.getlength(s)) // 2 + 9; d = ImageDraw.Draw(h); d.rectangle([x - w - g, y - 18 - g, x + w + g, y + 18 + g], fill=CREAM[2], outline=INK); d.rectangle([x - w - g + 2, y - 16 - g, x + w + g - 2, y + 16 + g], outline=L.RED, width=3); px.text(d, (x, y - 10), s, L.RED, FB22, "mt")
-def o1(h, t): card(h, t, -1, "1745년 명령서", "모자 벗지 마라?", L.RED); t > 2.0 and tag(h, ep.at(t, 270, 290), (214, 214), "명령서")
-def o2(h, t): card(h, t, 4.1, "그 전의 예의", "모자 벗기", GOLD[0]); t > 6.2 and tag(h, ep.at(t, *(lambda q: (330, 330))(0)), (268, 214), "장교")
-def o3(h, t): card(h, t, 8.1, "크고 복잡한 모자", "벗기도 불편", L.RED); t > 10.0 and tag(h, ep.at(t, 124, 470), (28, 300), "풀린 장식")
-def o4n(h, t): card(h, t, 12.05, "1745년 명령서", "모자는 그대로", L.RED)
-def o4(h, t): card(h, t, 13.5, "영국 근위연대", "손만 올리기", GOLD[0])
-def o5(h, t): card(h, t, 16.1, "그럼 경례는", "여기서 시작?", GOLD[0])
-def o6(h, t): card(h, t, 19.6, "설 1 : 기사", "투구 가리개 올리기", GOLD[0]); t > 22.4 and tag(h, ep.at(t, 200, 246), (232, 206), "투구 가리개")
-def o7(h, t): card(h, t, 23.6, "설 2 : 로마", "빈 오른손 들기", GOLD[0]); t > 26.2 and tag(h, ep.at(t, 124, 338), (62, 232), "빈손")
+def o1(h, t): card(h, t, 1, -1, "1745년 명령서", "모자 벗지 마라?", L.RED); t > 2.0 and tag(h, ep.at(t, 270, 290), (214, 214), "명령서")
+def o2(h, t): card(h, t, 2, 4.1, "그 전의 예의", "모자 벗기", GOLD[0]); t > 6.2 and tag(h, ep.at(t, *(lambda q: (330, 330))(0)), (268, 214), "장교")
+def o3(h, t): card(h, t, 3, 8.1, "크고 복잡한 모자", "벗기도 불편", L.RED); t > 10.0 and tag(h, ep.at(t, 124, 470), (28, 300), "풀린 장식")
+def o4n(h, t): card(h, t, 4, 12.05, "1745년 명령서", "모자는 그대로", L.RED)
+def o4(h, t): card(h, t, 5, 13.5, "영국 근위연대", "손만 올리기", GOLD[0])
+def o5(h, t): card(h, t, 6, 16.1, "그럼 경례는", "여기서 시작?", GOLD[0])
+def o6(h, t): card(h, t, 7, 19.6, "설 1 : 기사", "투구 가리개 올리기", GOLD[0]); t > 22.4 and tag(h, ep.at(t, 200, 246), (232, 206), "투구 가리개")
+def o7(h, t): card(h, t, 8, 23.6, "설 2 : 로마", "빈 오른손 들기", GOLD[0]); t > 26.2 and tag(h, ep.at(t, 124, 338), (62, 232), "빈손")
 def o8(h, t):
-    card(h, t, 27.6, "두 가지 설", "증거는 있을까?" if t < 28.4 else "증거가 부족", L.RED)
+    card(h, t, 9, 27.6, "두 가지 설", "증거는 있을까?" if t < 28.4 else "증거가 부족", L.RED)
     c = A("p"); mx = lambda s: ep.at(t, (c[s + "tl"][0] + c[s + "br"][0]) / 2, c[s + "br"][1] - 26); a, b = mx("l"), mx("r"); stampbox(h, t, 28.4, int(a[0]), int(a[1]), "거의 없음"[:5]); stampbox(h, t, 29.2, min(250, int(b[0])), int(b[1]), "없음")
-def o9(h, t): card(h, t, 31.7, "경례의 정확한 시작", "밝혀지지 않았다", L.RED)
+def o9(h, t): card(h, t, 10, 31.7, "경례의 정확한 시작", "밝혀지지 않았다", L.RED)
 def o10(h, t):
-    card(h, t, 35.6, "지금 우리 군 기본은", "거수경례", GOLD[0])
+    card(h, t, 11, 35.6, "지금 우리 군 기본은", "거수경례", GOLD[0])
     if t > 36.5: tag(h, ep.at(t, 112, 300), (28, 214), "우리 군")
     if t > 38.1: tag(h, ep.at(t, 262, 300), (246, 214), "1745년")
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o3, o4n, o4, o5, o6, o6, o7, o8, o9, o10))]

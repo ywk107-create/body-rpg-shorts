@@ -58,7 +58,7 @@ def s2h(t):
     return air(im, t)
 def s2u(t):
     i = fr(t, 6.3, 30, 16); im = lay("u", i); a = A(K0("u", i)); 
-    for j, u0 in enumerate((6.8, 7.3, 7.8)): im = L.debris(im, t - u0, 12, a["f0" if j % 2 else "f1"][0] - 10, a["f0" if j % 2 else "f1"][1] + 6, 5 + j, (30, 90), (-160, -40), 190, .8, (E[0], E[1], E[2]))
+    for j, u0 in enumerate((6.75, 7.3)): im = L.debris(im, t - u0, 12, a[f"f{j}"][0], a[f"f{j}"][1], 5 + j, (30, 90), (-160, -40), 190, .8, (E[0], E[1], E[2]))
     return air(im, t)
 def s3(t): return L.dust(wet(lay("tr", fr(t, 8, 48)), t, ((64, 88, 92), (98, 122, 112), (178, 190, 160)), 300, .6), t, 16, 9, 230, 420, -10, (K[5], CREAM[1], K[4]))
 def s4(t):
@@ -96,33 +96,33 @@ def s9e(t):
     if v <= 0: return air(a, t)
     b = lay("eo"); e = -40 + (W + 80) * in_out(v); aa, bb = np.asarray(a.convert("RGB")), np.asarray(b.convert("RGB")); X = XS + BT * 30; o = np.where((X < e)[..., None], bb, aa); df = (aa != bb).any(-1); o[df & (np.abs(X - e) < 5)] = CREAM[2]; return air(Image.fromarray(o.astype(np.uint8)), t)
 
-ep.scenes = [(0, s1, lambda t: (182, 335, z(t, 0, 4, 1.10, 1.02))), (4, s2h, lambda t: (180, 270, z(t, 4, 6.3, 1.06, 1.13))), (6.3, s2u, lambda t: (182, 340, z(t, 6.3, 8, 1.12, 1.03))), (8, s3, lambda t: (182, 376, z(t, 8, 12, 1.14, 1.22))),
+ep.scenes = [(0, s1, lambda t: (182, 335, z(t, 0, 4, 1.10, 1.02))), (4, s2h, lambda t: (180, 270, z(t, 4, 6.3, 1.06, 1.13))), (6.3, s2u, lambda t: (176, 335, z(t, 6.3, 8, 1.0, 1.05))), (8, s3, lambda t: (182, 316, z(t, 8, 12, 1.0, 1.05))),
     (12, s4, lambda t: (lambda q: (182 + (A("j")["d0"][0] - 182) * q * .8, 335 + (A("j")["d0"][1] - 335) * q * .5, 1.0 + .03 * seg(t, 12, 13) + .55 * q + .04 * seg(t, 14, 16)))(in_out(seg(t, 13.0, 14.0)))), (16, s5, lambda t: (182, 345 - 42 * in_out(seg(t, 16.8, 17.6)), z(t, 16, 19, 1.12, 1.07))), (19, s5c, lambda t: (182, 335, z(t, 19, 20.5, 1.0, 1.07))),
     (20.5, s6, lambda t: (182, 350, z(t, 20.5, 24.5, 1.02, 1.10) + .10 * in_out(seg(t, 21.9, 22.8)))), (24.5, s7, lambda t: (182, 340, z(t, 24.5, 26.9, 1.08, 1.02))), (26.9, s7n, lambda t: (182, 335, z(t, 26.9, 28.5, 1.07, 1.0))), (28.5, s8, lambda t: (180, 335, z(t, 28.5, 30.7, 1.08, 1.01))), (30.7, s8k, lambda t: (182, 340, z(t, 30.7, 32.5, 1.0, 1.07))),
     (32.5, s9, lambda t: (182, 340, z(t, 32.5, 35.1, 1.10, 1.02))), (35.1, s9e, lambda t: (182, 335, 1.0 + .04 * seg(t, 35.1, T)))]
 ep.shakes = [(16.4, 3), (21.3, 3), (34.2, 3)] + [(4 + (k + .56) * 3.4 / 15, 1) for k in range(9)]
 
 # ---------------- 글자(고정층) ----------------
-def card(h, t, t0, small, large, c=INK):
-    k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
+def card(h, t, no, t0, small, large, c=INK):
+    px._NUM["34,326"] = no; k = pop(t, t0); d = px.sign(h, [34, 104 + k, 326, 188 + k], None); px.text(d, (190, 114 + k), small, INK, FB22, "mt"); px.text(d, (180, 150 + k), large, c, FB22, "mt")
 AK = lambda t, n, k: ep.at(t, *A(n)[k])
-def o1(h, t): card(h, t, -1, "1816년 미군 군화", "왼쪽=오른쪽?", L.RED)
-def o2(h, t): card(h, t, 4.1, "1차 대전 군화", "쇠 징", GOLD[0])
-def o3(h, t): card(h, t, 8.1, "젖은 발이 병으로", "참호족", L.RED); t > 9.6 and tag(h, ep.at(t, *A("tr030")["wl"]), (218, 300), "고인 물")
-def o4(h, t): card(h, t, 12.1, "정글 군화에", "일부러 구멍?", L.RED)
-def o5(h, t): card(h, t, 16.1, "막기보다", "물 빼기", GOLD[0])
-def o5c(h, t): card(h, t, 15, "막기보다", "물 빼기", GOLD[0]); tag(h, AK(t, K0("wc", 25), "g0"), (30, 214), "물 빠지는 구멍")
+def o1(h, t): card(h, t, 1, -1, "1816년 미군 군화", "왼쪽=오른쪽?", L.RED)
+def o2(h, t): card(h, t, 2, 4.1, "1차 대전 군화", "쇠 징", GOLD[0])
+def o3(h, t): card(h, t, 3, 8.1, "젖은 발이 병으로", "참호족", L.RED); t > 9.6 and tag(h, ep.at(t, *A(K0("tr", fr(t, 8, 48)))["wl"]), (238, 352), "고인 물")
+def o4(h, t): card(h, t, 4, 12.1, "정글 군화에", "일부러 구멍?", L.RED)
+def o5(h, t): card(h, t, 5, 16.1, "막기보다", "물 빼기", GOLD[0])
+def o5c(h, t): card(h, t, 5, 15, "막기보다", "물 빼기", GOLD[0]); tag(h, AK(t, K0("wc", 25), "g0"), (30, 214), "물 빠지는 구멍")
 def o6(h, t):
-    card(h, t, 20.6, "베트남전", "강철판", GOLD[0])
+    card(h, t, 6, 20.6, "베트남전", "강철판", GOLD[0])
     if t > 21.6: a = A(K0("p", 29)); tag(h, ep.at(t, *a["pl"]), (22, 340), "강철판"); tag(h, ep.at(t, a["tip"][0], a["tip"][1] + 30), (238, 440), "말뚝")
 def o7(h, t):
-    card(h, t, 24.6, "2017년 미군", "강철판 → 천", GOLD[0]); 
+    card(h, t, 7, 24.6, "2017년 미군", "강철판 → 천", GOLD[0]); 
     if t < 26.9: tag(h, ep.at(t, *A(K0("fx", 29))["pl"]), (22, 340), "강철판" if t < 25.3 else "천 층") if t < 25.1 or t > 26.1 else None
-def o8(h, t): card(h, t, 28.6, "2009년 10월 우리 군", "새 전투화 3종", GOLD[0])
+def o8(h, t): card(h, t, 8, 28.6, "2009년 10월 우리 군", "새 전투화 3종", GOLD[0])
 def o9(h, t):
-    card(h, t, 32.6, "꿰매지 않고", "접착식", GOLD[0]); 33.3 < t < 34.9 and tag(h, ep.at(t, *A("gl012")["gl"]), (206, 376), "접착제")
+    card(h, t, 9, 32.6, "꿰매지 않고", "접착식", GOLD[0]); 33.3 < t < 34.9 and tag(h, ep.at(t, *A("gl012")["gl"]), (206, 376), "접착제")
 ep.scenes = [(*q, o) for q, o in zip(ep.scenes, (o1, o2, o2, o3, o4, o5, o5c, o6, o7, o7, o8, o8, o9, o9))]
-SFX = [(0, "whoosh_rise"), (.3, "pop_low"), (1.0, "whoosh_soft"), (2.3, "whoosh_soft"), (3.0, "blip_soft"), (4.0, "whoosh_soft")] + [(round(4 + (k + .55) * 3.4 / 15, 2), "clank") for k in range(10)] + [(6.3, "whoosh_soft"), (6.8, "hit_crunch"), (7.3, "tick"), (7.8, "hit_crunch"), (8.0, "whoosh_soft"), (8.3, "pop_low"), (9.6, "blip_soft"), (10.4, "buzz_down"), (11.3, "tick"),
+SFX = [(0, "whoosh_rise"), (.3, "pop_low"), (1.0, "whoosh_soft"), (2.3, "whoosh_soft"), (3.0, "blip_soft"), (4.0, "whoosh_soft")] + [(round(4 + (k + .55) * 3.4 / 15, 2), "clank") for k in range(10)] + [(6.3, "whoosh_soft"), (6.8, "hit_crunch"), (7.3, "tick"), (7.8, "clank"), (8.0, "whoosh_soft"), (8.3, "pop_low"), (9.6, "blip_soft"), (10.4, "buzz_down"), (11.3, "tick"),
        (12.0, "whoosh_soft"), (12.4, "pop_low"), (13.1, "whoosh_rise"), (13.9, "zap"), (15.0, "blip_soft"), (16.0, "whoosh_soft"), (16.4, "hit_crunch"), (17.0, "whoosh_rise"), (17.6, "coin_get"), (18.4, "whoosh_soft"), (19.0, "whoosh_soft"), (19.5, "blip"), (20.0, "blip_soft"), (20.5, "whoosh_soft"), (21.3, "clank"), (21.34, "hit_crunch"), (21.9, "whoosh_rise"), (23.0, "coin_get"), (23.8, "tick"),
        (24.5, "whoosh_soft"), (24.8, "clank"), (25.5, "whoosh_rise"), (26.3, "pop_low"), (26.9, "whoosh_soft"), (27.4, "coin_get"), (28.5, "whoosh_soft"), (28.7, "pop_low"), (29.0, "pop_low"), (29.3, "pop_low"), (29.8, "coin_get"), (30.7, "whoosh_soft"), (31.2, "tick"), (31.9, "tick"), (32.5, "whoosh_soft"), (32.9, "whoosh_rise"), (33.6, "blip"), (34.2, "hit_crunch"), (35.1, "coin_get"), (35.5, "whoosh_rise"), (36.1, "blip")]
 def frame(t):
