@@ -13,10 +13,10 @@ L = PP.setup(); K, E, S = L.K, L.E, L.S; px.SAFE = True
 D, T = "out/px3_md96", 38.6
 ep = Ep("MD96", T, D, 24)
 B, C, C2, F, A2, V_, R2, BU, CO, A3 = 4.2, 8.2, 11.8, 15.2, 18.8, 22.0, 25.4, 28.4, 32.0, 35.0
-N = dict(hold=56, mix=48, rust=120, fine=44, film=44, burn=44, cool=24)
+N = dict(shake=24, hold=56, mix=48, rust=120, fine=44, film=44, burn=44, cool=24)
 def kw(n, i):
     hz = None if n in ("rust", "burn", "cool") else int(G.anc(D, n, i)["hz"][1])
-    return dict(hold=dict(lamp=(205, 330, 215, 330), hz=hz), mix=dict(lamp=(200, 380, 260, 215), hz=hz), rust=dict(lamp=(190, 330, 250, 330)), fine=dict(lamp=(200, 370, 270, 175), hz=hz), film=dict(lamp=(195, 370, 190, 260), hz=hz), burn=dict(lamp=(200, 340, 300, 290), hz=60), cool=dict(lamp=(180, 330, 300, 330), hz=60))[n]
+    return dict(shake=dict(lamp=(180, 330, 250, 330), hz=hz), hold=dict(lamp=(205, 330, 215, 330), hz=hz), mix=dict(lamp=(200, 380, 260, 215), hz=hz), rust=dict(lamp=(190, 330, 250, 330)), fine=dict(lamp=(200, 370, 270, 175), hz=hz), film=dict(lamp=(195, 370, 190, 260), hz=hz), burn=dict(lamp=(200, 340, 300, 290), hz=60), cool=dict(lamp=(180, 330, 300, 330), hz=60))[n]
 def lay(n, i): i = int(clamp(i, 0, N[n] - 1)); return G.lay(D, n, i, **kw(n, i))
 def sky(n, i, t): hz = int(G.anc(D, n, i)["hz"][1]); im = L.night_sky(clamp(hz, 60, 600), 3, t * 5, (302, 96, 13) if n == "film" else None, 80, t); return L.ridge(im, clamp(hz, 60, 600), 46, 5, (K[0], K[1], (52, 60, 82)), trees=0)
 def snowy(n, i, t, k=80): im = sky(n, i, t).copy(); PP.snowfall(im, t, k, 5, 0, -16); q = lay(n, i); im.paste(q, (0, 0), q); return im
@@ -27,7 +27,9 @@ def hold(t, t0, shake):
     if u >= shake - .4: im = G.breath(im, t, a["mouth"][0] - 4, a["mouth"][1] + 6, dx=-15, dy=-6, t0=t0 + shake - .4)
     return PP.snowfall(im, t, 50, 3, 14, -26)
 def s_a(t): return hold(t, 0, 2.0)
-def s_a2(t): return hold(t, A2, 9)
+def s_a2(t):
+    """손·핫팩 확대(얼굴은 화면 밖): 흔들수록 온기가 번진다"""
+    i = int((t - A2) * 12) % 24; im = snowy("shake", i, t, 60); x, y = G.anc(D, "shake", i)["pack"][:2]; im = G.heat(im, t, x, y, 130, .5 * clamp((t - A2 - .8) / 1.8), np.asarray(lay("shake", i))[..., 3] > 0); return PP.snowfall(im, t, 46, 3, 14, -26)
 def s_a3(t): return hold(t, A3, 0)
 def s_b(t): i = int((t - B) * 12); i = min(i, 47); im = snowy("mix", i, t); return PP.snowfall(im, t, 40, 3, 6, -22)
 def s_rust(t, i):
@@ -61,7 +63,7 @@ def ov_c(h, t):
     else: card(h, t, C2, "녹스는 속도를 올리는", "소금 + 숯가루"); tag(h, at(t, "rust", i, "salt"), (236, 236), "소금"); t > C2 + .6 and tag(h, at(t, "rust", i, "carb"), (28, 236), "숯가루")
 def ov_f(h, t):
     card(h, t, F, "같은 양이라면(개념도)", "덩어리 → 고운 가루"); i = (t - F) * 12; tag(h, at(t, "fine", i, "l"), (40, 212), "덩어리"); t > F + .5 and tag(h, at(t, "fine", i, "r"), (222, 212), "고운 가루")
-def ov_a2(h, t): card(h, t, A2, "다들 하던 그 동작", "흔들흔들"); t > A2 + .8 and chip(h, (118, 462), "공기가 더 닿게")
+def ov_a2(h, t): card(h, t, A2, "다들 하던 그 동작", "흔들흔들"); t > A2 + .8 and chip(h, (118, 468), "공기가 더 닿게")
 def ov_v(h, t): card(h, t, V_, "뜯기 전", "산소 차단"); i = (t - V_) * 12; t > V_ + .4 and tag(h, at(t, "film", i, "film"), (230, 452), "겉비닐"); t > V_ + 1 and tag(h, at(t, "film", i, "pack"), (30, 452), "속 핫팩")
 def ov_r(h, t): card(h, t, R2, "쇳가루가 다 녹슬면", "반응 끝, 식는다"); t > R2 + 1 and chip(h, (60, 456), "제품마다 다름, 보통 수 시간")
 def ov_bu(h, t): y = card(h, t, BU, "피부에 오래 닿으면", None, (50, 104, 310, 188)); num(h, y, 160, "40~45", "도"); t > BU + 1.8 and tag(h, at(t, "burn", (t - BU) * 12, "red"), (150, 446), "저온화상")
@@ -69,7 +71,7 @@ def ov_co(h, t): y = card(h, t, CO, "흐르는 물에", None, (50, 104, 310, 188
 def ov_e(h, t): card(h, t, A3, "근무 때 핫팩 명당은?", "주머니·발·허리")
 z = lambda a, b, z0, z1, cx=180, cy=330: (lambda t: (cx, cy, z0 + (z1 - z0) * in_out(seg(t, a, b))))
 ep.scenes = [(0, s_a, z(0, B, 1.0, 1.04, 190, 330), ov_a), (B, s_b, z(B, C, 1.12, 1.0, 180, 380), ov_b), (C, s_c, lambda t: (180, 330, 1.45 - .45 * out_cubic(seg(t, C, C + 1.2)) + .10 * in_out(seg(t, C2, F))), ov_c),
-    (F, s_f, z(F, A2, 1.0, 1.05, 180, 370), ov_f), (A2, s_a2, z(A2, V_, 1.52, 1.68, 195, 470), ov_a2), (V_, s_v, z(V_, R2, 1.0, 1.07, 190, 370), ov_v), (R2, s_r2, z(R2, BU, 1.12, 1.0), ov_r), (BU, s_bu, z(BU, CO, 1.0, 1.08, 170, 360), ov_bu), (CO, s_co, z(CO, A3, 1.06, 1.0, 170, 330), ov_co), (A3, s_a3, z(A3, T, 1.04, 1.0, 190, 330), ov_e)]
+    (F, s_f, z(F, A2, 1.0, 1.05, 180, 370), ov_f), (A2, s_a2, z(A2, V_, 1.0, 1.03, 180, 340), ov_a2), (V_, s_v, z(V_, R2, 1.0, 1.07, 190, 370), ov_v), (R2, s_r2, z(R2, BU, 1.12, 1.0), ov_r), (BU, s_bu, z(BU, CO, 1.0, 1.08, 170, 360), ov_bu), (CO, s_co, z(CO, A3, 1.06, 1.0, 170, 330), ov_co), (A3, s_a3, z(A3, T, 1.04, 1.0, 190, 330), ov_e)]
 SFX = [(round(.05 + i * .25, 2), "tick") for i in range(8)] + [(0.0, "whoosh_soft"), (1.0, "whoosh_soft"), (2.0, "pop_low"), (3.2, "blip"), (B, "whoosh_rise"), (B + .5, "pop_low"), (B + 1.1, "pop_low"), (B + 1.7, "pop_low"), (B + 2.3, "pop_low"), (C, "whoosh_rise"), (C + .5, "blip"), (C2, "pop_low"), (C2 + .6, "blip"), (F, "whoosh_soft"), (F + .5, "blip"), (A2, "whoosh_rise"), (A2 + .8, "pop_low"), (V_, "whoosh_soft"), (V_ + .4, "blip"), (V_ + 1, "blip"), (R2, "whoosh_soft"), (R2 + 1, "pop_low"), (BU, "whoosh_soft"), (BU + 1.8, "lock_beep"), (CO, "whoosh_soft"), (A3, "pop_low"), (A3 + 1.6, "coin_get")] + \
       [(round(B + .4 + i * .17, 2), "tick") for i in range(18)] + [(round(C + 1 + i * .5, 2), "blip") for i in range(11)] + [(round(F + .7 + i * .22, 2), "tick") for i in range(12)] + [(round(A2 + .1 + i * .25, 2), "tick") for i in range(12)] + [(round(V_ + .6 + i * .45, 2), "tick") for i in range(6)] + [(round(CO + i * .12, 2), "tick") for i in range(10)]
 frame = ep.frame

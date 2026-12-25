@@ -37,6 +37,17 @@ def s_hold():
         return dict(a=dict(pack=M.translation, mouth=E(0, 0, -68) @ V((.17, 0, 1.52)), lamp=V((.24, 2, 2.30)), hz=V((0, 90000, 1.30))))
     return loop(56, b, ((.42, -2.05, 1.54), (.07, 0, 1.525), 47), amb=.15)
 
+def s_shake():
+    """손·핫팩만 크게: 얼굴은 화면 위 바깥(24장 반복)"""
+    ground(gh, (-24, 24), (-4, 60), "snow", 260, 240); hut()
+    for i, (x, y, h) in enumerate(((3.4, 5.5, 4.4), (5.2, 8, 5.2), (2.6, 9.5, 4.8))): pine(x, y, 0, h, 700 + i, "grass", True)
+    def b(f, i):
+        s, c = math.sin(2 * math.pi * i / 6), math.cos(2 * math.pi * i / 6); z, x, rz = 1.128 + .032 * s, .33, 14 * c
+        k = pose(pel=(0, 0, .93), chest=(4, 0, 0), head=(9, 0, 0), hl=(x - .015, .100, z - .075), hr=(x - .015, -.100, z - .075), el=(-.4, .9, -1), er=(-.4, -.9, -1), gl=(.22, -.42, 1), gr=(.22, .42, 1), pl=(-.35, 1, 0), pr=(-.35, -1, 0), grip=.34)
+        person("s", k, GUARD, ("scarf", "belt"), M=T3(0, 0, 0) @ E(0, 0, -68), res=.0065, puff=.12); M = T3(0, 0, 0) @ E(0, 0, -68) @ T3(x + .035, 0, z + .035) @ E(0, 6, 0) @ E(0, 0, 90) @ E(0, rz * .5, 0); pack("pk", M, sag=.012)
+        return dict(a=dict(pack=M.translation, hz=V((0, 90000, 1.30))))
+    return loop(24, b, ((.36, -1.68, 1.27), (.137, -.34, 1.18), 88), amb=.15)
+
 # ---------------- 확대: 가루 ----------------
 def grain(nm, c, r, seed, mt, res=None):
     c = np.array(c, float)
@@ -189,5 +200,5 @@ def s_cool():
         for k in range(16): t = (i / 24 + rn.random()) % 1; a = rn.uniform(0, 6.28); r = rn.uniform(.05, .13); ball_(f"d{k}", (r * t * 1.6 * math.cos(a), .083 + r * t * math.sin(a), .075 + .10 * t - .30 * t * t), .0055, "salt")
         s = math.sin(2 * math.pi * f); return dict(cam=((.10 + .02 * s, -.98, .50), (.035, .08, .035), 41), a=dict(red=M @ V((-.10, -.02, .05)), hz=V((0, 90000, .5))))
     return dict(cam=((.10, -.98, .50), (.035, .08, .035), 41), n=24, anim=_wrap(b, 24))
-SHOTS = dict(hold=s_hold, rust=s_rust, mix=s_mix, fine=s_fine, film=s_film, burn=s_burn, cool=s_cool)
+SHOTS = dict(hold=s_hold, shake=s_shake, rust=s_rust, mix=s_mix, fine=s_fine, film=s_film, burn=s_burn, cool=s_cool)
 if __name__ == "__main__": main(SHOTS)
