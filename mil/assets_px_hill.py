@@ -81,8 +81,17 @@ def s_fib():
     return loop(32, b, ((2.5, -3.3, 1.05), (.06, 0, .10), 42))
 TW = 91
 def cell(name, c, r, ph, seed):
-    """고치는 세포(개략): 울퉁불퉁한 공 + 속이 비치는 핵"""
-    nets(name, lambda p: np.linalg.norm(p - np.array(c), axis=-1) - r * (.88 + .16 * vn((p - np.array(c)) / (r * .55) + seed * 3 + ph) + .13 * vn((p - np.array(c)) / (r * .22) + seed)), [v - r * 1.4 for v in c], [v + r * 1.4 for v in c], "cream", .013); nets(name + "n", lambda p: np.linalg.norm((p - np.array([c[0] + r * .2, c[1] - r * .75, c[2] + r * .15])) / np.array([1.2, .7, .9]), axis=-1) - r * .42, [v - r * 1.4 for v in c], [v + r * 1.4 for v in c], "blue", .013)
+    """고치는 세포(개략): 옆으로 늘어난 말랑한 몸 + 짧은 돌기 + 속에 이어진 세 덩이 핵(눈알처럼 보이지 않게 둥근 공·점 하나는 피한다)"""
+    rn = random.Random(seed * 7 + 1); c = np.array(c, float); tilt = rn.uniform(0, 3.14); w = .10 * math.sin(ph + seed)
+    ax = np.array([math.cos(tilt), 0, math.sin(tilt)]); up = np.array([-math.sin(tilt), 0, math.cos(tilt)]); L_ = []
+    for a, b, q in ((-.62, .10, .60), (.05, -.14 + w, .74), (.66, .16 - w, .56), (.20, .52 + w, .46)): L_.append((c + ax * a * r + up * b * r, q * r))
+    tip = []
+    for k in range(9): a = 6.2832 * (k + .3 * rn.random()) / 9 + ph * .12; e = c + (ax * math.cos(a) * 1.30 + up * math.sin(a) * 1.02) * r * (1 + .10 * math.sin(ph * 1.7 + k * 2)) + np.array([0, -.22 * r * (k % 2), 0]); tip.append((c + (e - c) * .45, e))
+    def body(p):
+        d = np.stack([np.linalg.norm(p - m, axis=-1) - q for m, q in L_] + [cone(p, V(a_), V(b_), r * .24, r * .11) for a_, b_ in tip]); h = r * .16; return -h * np.log(np.exp(-d / h).sum(0)) + r * .07 * (vn((p - c) / (r * .30) + seed) - .5)
+    lo, hi = [v - r * 1.8 for v in c], [v + r * 1.8 for v in c]; nets(name, body, lo, hi, "teal", .012)
+    N = [c + ax * a * r + up * b * r + np.array([0, y * r, 0]) for a, b, y in ((-.46, .10, -.60), (.02, -.14, -.74), (.48, .14, -.58))]
+    nets(name + "n", lambda p: np.minimum(np.min([np.linalg.norm(p - n, axis=-1) - r * q for n, q in zip(N, (.27, .24, .26))], axis=0), np.min([cone(p, V(a_), V(b_), r * .17, r * .17) for a_, b_ in zip(N, N[1:])], axis=0)), lo, hi, "canopy", .012)
 def s_tear():
     """0~20장 늘어남 → 20~44장 작은 손상이 벌어짐 → 44~91장 고치는 세포가 모여들고 상처가 붉어짐"""
     F = [(-.0, .34, "muscle"), (-.06, -.02, "muscle2"), (.0, -.38, "muscle"), (.36, .16, "muscle2"), (.36, -.20, "muscle")]; C = {0: [(-.35, -2.75, .85)], 1: [(.18, 3.05, 1.0), (-.62, -2.9, .6)], 2: [(.05, 2.7, .8)]}

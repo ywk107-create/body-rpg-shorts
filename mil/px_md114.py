@@ -42,8 +42,9 @@ def scene_b(t):
     return L.dust(im, t, 30, 8, 180, 600, -12, (S[1], CREAM[1], K[4]))
 
 # ---------------- 근섬유 손상과 회복 (13.4~20.8초) ----------------
+CELLC = {(18, 46, 48): (58, 112, 98), (42, 98, 92): (112, 164, 130), (122, 172, 144): (188, 214, 164), (44, 52, 34): (46, 94, 84), (100, 110, 58): (78, 130, 106), (182, 172, 98): (104, 154, 122)}   # 고치는 세포: 옅은 연두빛 몸, 핵은 한 톤만 진하게
 def scene_d(t):
-    i = int(clamp((t - D0) * 12, 0, 90)); im = PP.tissue(t, 9); im = over(im, PP.seq(D, "tear", i)); a = np.asarray(PP.seq(D, "tear", i))[..., 3] > 0; hot = seg(t, E0, E0 + 2.0); cx, cy = anc(f"tear{i:03d}")["cut"]
+    i = int(clamp((t - D0) * 12, 0, 90)); im = PP.tissue(t, 9); im = PP.grade(over(im, PP.seq(D, "tear", i)), CELLC); q = np.asarray(PP.seq(D, "tear", i)); a = (q[..., 3] > 0) & ~np.any([(q[..., :3] == c).all(-1) for c in CELLC], axis=0); hot = seg(t, E0, E0 + 2.0); cx, cy = anc(f"tear{i:03d}")["cut"]
     for k, (dx, dy, r) in enumerate(((0, 0, 92), (-112, -78, 70), (-16, 88, 66))): im = L.light_splash(im, a, cx + dx, cy + dy, r * (1 + .10 * math.sin(t * 5 + k)), L.RED, K[4], (.16 + .62 * hot) * seg(t, 15, 16))
     if D0 + 1.6 < t < E0: im = L.debris(im, (t - D0 - 1.6) % .9, 10, cx, cy, 3 + int((t - D0) / .9), (20, 70), (-200, 20), 60, .9, ((250, 238, 204), (212, 92, 70)))
     return L.dust(im, t * 1.4, 34, 8, 130, 560, -16, (S[1], CREAM[1], K[4]))
