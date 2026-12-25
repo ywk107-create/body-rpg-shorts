@@ -26,8 +26,8 @@ def recoil(t):
     a = min(1, t / .06) * math.exp(-max(0, t - .06) * 5.5); b = min(1, t / .12) * math.exp(-max(0, t - .12) * 4); return .055 * a, 2.6 * b, .030 * b
 def shooter(t, y=0.0, nm="s", gap=0.0, res=.0105, br=0.0, wear=None, k=1.0, detail=True):
     """엎드려쏴. t=발사 뒤 초, gap=개머리판과 어깨 사이 틈(m), k=반동 크기"""
-    dx, up, db = [q * k for q in recoil(t)]; Rf = T3(-.215 - dx + gap, y - .105, .335 + br * .4) @ E(0, -up); W_ = lambda *v: V(v); M = T3(-1.0 - db, y + .06, .125) @ E(0, 0, -9) @ E(0, 90, 0); inv = M.inverted(); loc_ = lambda v: tuple(inv @ v); d_ = lambda v: tuple(inv.to_3x3() @ V(v)); rr = Rf.to_3x3()
-    q = person(nm, pose(pel=(0, 0, 0), hip=(-3, 0, 0), chest=(-24 - br * 60, 0, 4), head=(-52, 10, 0), hl=loc_(Rf @ V((.20, .035, .0))), hr=loc_(Rf @ V((-.105, -.012, -.035))), gl=d_(rr @ V((1, -.10, .12))), pl=d_(rr @ V((0, .25, -1))), gr=d_(rr @ V((1, .02, .15))), pr=d_(rr @ V((0, -1, -.1))), el=d_((.1, .5, -1)), er=d_((-.1, -.75, -1)), grip=(.62, .85), thumb=(1, 1), fl=(-.02, .34, -.83), fr=(-.02, -.30, -.83), kl=(1, .3, 0), kr=(1, -.3, 0), tl=(62, 42), tr=(62, 42)), {**dict(hat="helm", hatc="helm", hand="skin", hem=.05), **(wear or {})}, ("vest", "belt") if detail else ("belt",), M=M, res=res, wind=0)
+    dx, up, db = [q * k for q in recoil(t)]; Rf = T3(-.215 - dx + gap, y - .105, .335 + br * .4) @ E(0, -up); W_ = lambda *v: V(v); M = T3(-.66 - db, y + .22, .20) @ E(0, 0, -9) @ E(0, 90, 0); inv = M.inverted(); loc_ = lambda v: tuple(inv @ v); d_ = lambda v: tuple(inv.to_3x3() @ V(v)); rr = Rf.to_3x3()
+    q = person(nm, pose(pel=(0, 0, 0), hip=(-3, 0, 0), chest=(-24 - br * 60, 0, 4), head=(-52, 10, 0), hl=loc_(Rf @ V((.16, .035, -.02))), hr=loc_(Rf @ V((-.085, .0, -.05))), gl=d_(rr @ V((1, -.10, .12))), pl=d_(rr @ V((0, .25, -1))), gr=d_(rr @ V((1, .02, .15))), pr=d_(rr @ V((0, -1, -.1))), el=d_((.1, .5, -1)), er=d_((-.1, -.75, -1)), grip=(.62, .85), thumb=(1, 1), fl=(-.02, .34, -.83), fr=(-.02, -.30, -.83), kl=(1, .3, 0), kr=(1, -.3, 0), tl=(62, 42), tr=(62, 42)), {**dict(hat="helm", hatc="helm", hand="skin", hem=.05, reach=1), **(wear or {})}, ("vest", "belt") if detail else ("belt",), M=M, res=res, wind=0)
     rifle(Rf, nm + "r"); return q, Rf
 ANC = lambda Rf: dict(muz=Rf @ V((.70, 0, .055)), butt=Rf @ V((-.33, 0, .005)), ej=Rf @ V((.06, -.03, .05)), mid=Rf @ V((.1, 0, .03)))
 def s_prone():
@@ -41,8 +41,8 @@ def s_close():
 def s_shd():
     """0~33장: 틈이 있어 총만 튀어 어깨를 때림 → 34~67장: 꽉 붙여 총과 몸이 함께 조금 밀림"""
     rng(False)
-    def b(f, i): loose = i < 34; j = i if loose else i - 34; t = (j - 9) / 30; g = .065 if loose else 0; dx = recoil(t)[0] * 1.6; q, Rf = shooter(t, gap=g, k=1.9 if loose else .75, res=.009); return dict(a=dict(**ANC(Rf), sh=q["shoR"], hz=V((0, 90000, .7))))
-    return loop(68, b, ((-.40, -1.95, .74), (-.42, 0, .42), 47))
+    def b(f, i): loose = i < 34; j = i if loose else i - 34; t = (j - 9) / 30; g = .10 if loose else 0; dx = recoil(t)[0] * 1.6; q, Rf = shooter(t, gap=g, k=1.9 if loose else .75, res=.009); return dict(a=dict(**ANC(Rf), sh=q["shoR"], hz=V((0, 90000, .7))))
+    return loop(68, b, ((-.36, -1.95, .80), (-.38, 0, .50), 31))
 def halfpipe(name, x0, x1, r0, r1, c, cf="sec", n=22, r0b=None):
     """y>0 쪽만 남긴 통(앞이 잘려 속이 보임). cf=잘린 면 재질. r0=0이면 속이 찬 봉"""
     vs, fs, mt = [], [], []; r0b = r0 if r0b is None else r0b
