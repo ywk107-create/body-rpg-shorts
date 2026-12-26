@@ -1,6 +1,6 @@
 """MD147 접경지역 네 고장 3D(모두 개략 풍경, 군 시설·부대 표시 없음): 자작나무 숲, 용암대지와 협곡(육각 돌기둥), 그릇 모양 분지, 돼지와 뱀 전설, 언 강 낚시, 나무 심기. 지도는 assets_px_map.
 샷: fw(숲을 뚫고 달리다 솟구침 52) ch(용암 → 식음 → 협곡 60) yp(분지가 그릇이 됨 52) pg(튜브 낀 여행자와 돼지 52) ic(언 강 52) ij(병든 소나무 → 심기 → 자람 → 하늘로 106)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_four.py 샷,샷 out/MD147/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_four.py 샷,샷 px3/MD147 [장번호]"""
 from assets_px_gen import *
 from mathutils import Vector, Matrix
 import assets_px_fish as FI

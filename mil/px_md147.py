@@ -1,4 +1,4 @@
-"""MD147 접경지역 네 고장(최전방 지도, 픽셀 v3, 32.55초, 맑은 낮 톤). 3D = mil/assets_px_four.py(지도 14단계 mz* 포함) → out/MD147/px3. 부대·시설 표시 없음, 지도는 실제 해안선 + 휴전선 좌표(georgique/world-geojson), 38선은 위도 38.0.
+"""MD147 접경지역 네 고장(최전방 지도, 픽셀 v3, 32.55초, 맑은 낮 톤). 3D = mil/assets_px_four.py(지도 14단계 mz* 포함) → px3/MD147. 부대·시설 표시 없음, 지도는 실제 해안선 + 휴전선 좌표(georgique/world-geojson), 38선은 위도 38.0.
 흐름: 지도에 38선·휴전선 → 접경으로 빨려듦 → 네 고장이 켜짐 → 하얀 숲은 누가? → 철원 용암 → 양구 그릇 → 해안면 이름은 돼지 해 → 화천 언 강 → 답: 인제, 사람이 심은 자작나무 → 나무 위로 솟아올라 다시 지도"""
 import math, os, random, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_gen_mat as GMT, assets_px_map as MP; GMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 32.55; BGM = "horizon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 32.55; BGM = "horizon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.8, 7.6, 11.1, 15.1, 18.55, 22.0, 25.5, 29.4; F = 15
 @lru_cache(None)
