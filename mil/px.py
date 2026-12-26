@@ -277,7 +277,7 @@ def shake(out, t, shakes, fps=30):
     for st, n in shakes:
         k = int((t - st) * fps)
         if 0 <= k < n:
-            dx, dy = ((3, -2), (-2, 2), (1, -1))[k]; o = Image.fromarray(np.roll(np.roll(np.asarray(out), dy * S, 0), dx * S, 1)); o.info.update(out.info); return o
+            dx, dy = ((3, -2), (-2, 2), (1, -1))[k]; a = np.asarray(out); a = a[np.clip(np.arange(a.shape[0]) - dy * S, 0, a.shape[0] - 1)][:, np.clip(np.arange(a.shape[1]) - dx * S, 0, a.shape[1] - 1)]; o = Image.fromarray(a); o.info.update(out.info); return o  # 가장자리는 끝줄을 늘려 채움(np.roll은 반대편이 비침)
     return out
 
 # ---- 앱 화면 안전 영역 (사용자 지시 2026-12-24): 릴스·쇼츠의 위 메뉴, 오른쪽 버튼 줄, 아래 제목·설명 칸에 글자가 가리지 않게 ----
