@@ -1,4 +1,5 @@
 out/
+/px3/
 __pycache__/
 *.wav
 *.tmp.mp4
