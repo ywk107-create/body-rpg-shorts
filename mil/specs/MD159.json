@@ -1,0 +1,128 @@
+{
+ "id": "MD159",
+ "series": "원리 과학",
+ "sub": "궤도",
+ "title": "인공위성은 지금도 떨어지는 중?",
+ "format": "픽셀 v3",
+ "script": "mil/px_md159.py",
+ "dur": 36.0,
+ "thumb": {
+  "lines": [
+   "위성은",
+   "떨어지는 중?"
+  ],
+  "hl": "떨어지는 중?",
+  "t": 0.55
+ },
+ "beats": [
+  {
+   "scene": "px_v3",
+   "t": [
+    0,
+    3.5
+   ],
+   "caption": "인공위성은 지금도 떨어지는 중?",
+   "hl": "떨어지는 중"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    3.5,
+    8
+   ],
+   "caption": "우주엔 중력이 없어서 떠 있는 걸까?",
+   "hl": "중력이 없어서"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    8,
+    12
+   ],
+   "caption": "우주정거장 높이도 중력이 약 90%다",
+   "hl": "약 90%"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    12,
+    16.5
+   ],
+   "caption": "그런데 위성은 왜 안 떨어질까?",
+   "hl": "왜"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    16.5,
+    21
+   ],
+   "caption": "사실은 계속 지구로 떨어지고 있다",
+   "hl": "계속"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    21,
+    25.5
+   ],
+   "caption": "옆으로 세게 던질수록 더 멀리 떨어진다",
+   "hl": "더 멀리"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    25.5,
+    29.5
+   ],
+   "caption": "충분히 빠르면 땅도 그만큼 휘어 간다",
+   "hl": "휘어 간다"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    29.5,
+    33
+   ],
+   "caption": "우주정거장은 시속 약 2만 8천 km",
+   "hl": "약 2만 8천 km"
+  },
+  {
+   "scene": "px_v3",
+   "t": [
+    33,
+    36
+   ],
+   "caption": "그래서 우주정거장은 하루 약 16바퀴",
+   "hl": "약 16바퀴"
+  }
+ ],
+ "sources": [
+  "NASA 미세중력 설명(2026-11-18 갱신) https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/ (우주정거장 높이의 중력은 땅의 약 90%, 떨어지는 곡선이 지구의 휘어짐과 맞는다)",
+  "NASA Space Place 궤도 설명(2023-09-29) https://spaceplace.nasa.gov/orbits/en (늘 떨어지지만 옆으로 충분히 빨라 땅에 닿지 않는다)",
+  "NASA Basics of Space Flight 3-4 https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4 (높은 산 위 대포: 빠를수록 멀리, 끝내 지구를 한 바퀴)",
+  "스미스소니언 https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-how-does-satellite-stay-180954165/ (지구가 휘어 멀어지는 만큼 떨어진다)",
+  "NASA 우주정거장 제원(2023-05) https://www.nasa.gov/wp-content/uploads/2023/06/lg-2023-05-010-jsc-iss-litho-updates.pdf (시속 17,500마일 = 약 28,160km)",
+  "ESA 우주정거장 위치 https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Where_is_the_International_Space_Station (시속 28,800km, 92분에 한 바퀴)",
+  "NASA 우주정거장 사실과 숫자(2024-07-16 갱신) https://www.nasa.gov/international-space-station/space-station-facts-and-figures/ (24시간에 16바퀴, 전체 길이 109m, 태양전지판 8장)",
+  "뉴시스(2023-12-02) https://www.newsis.com/view/NISX20231202_0002543561 (우리 군 첫 정찰위성 발사, 업로드 글의 날짜만 사용)"
+ ],
+ "verified": "2026-12-26 NASA 네 쪽·스미스소니언·ESA·뉴시스를 원문으로 열어 확인. 시속은 NASA 제원표 17,500마일(대본 조사 때 저장본으로 확인, 약 28,160km)과 이번에 연 ESA 28,800km를 '약 2만 8천 km'로 묶음. 중력 약 90%·속도·16바퀴는 자막마다 주어를 우주정거장으로 적음. 위성은 흔한 모양이며 정찰위성의 높이·성능·운용은 넣지 않음. 우주정거장 모양은 NASA 사진(iss-7)과 비교",
+ "note": "지구의 땅은 실제 해안선 데이터가 있는 동아시아만 그리고 나머지는 구름으로 덮었다. 위성·산·사람의 크기와 높이, 거리는 알아보기 쉽게 과장했고 저울을 올린 탑은 상상이다. 위성은 흔한 모양으로 그렸으며 특정 위성이 아니다. 중력 약 90%·시속 약 2만 8천 km·하루 약 16바퀴는 모두 우주정거장 기준이다",
+ "tags": [
+  "#밀리도트",
+  "#인공위성",
+  "#우주정거장",
+  "#궤도",
+  "#중력",
+  "#과학원리",
+  "#픽셀아트",
+  "#shorts"
+ ],
+ "post": {
+  "yt_title": "인공위성은 지금도 떨어지는 중? #shorts",
+  "body": "우주에는 중력이 없어서 떠 있는 걸까요? 우주정거장 높이에서도 중력은 땅의 약 90%예요.\n\n그런데도 땅에 닿지 않는 건 옆으로 아주 빠르게 움직이기 때문입니다. 떨어지는 만큼 둥근 땅도 휘어 있어서 계속 빗나가요. 우주정거장은 시속 약 2만 8천 km로 하루 약 16바퀴를 돕니다.\n\n※ 위성·산·사람의 크기와 거리는 과장했고, 저울을 올린 탑은 상상이에요. 지구의 땅은 동아시아만 그리고 나머지는 구름으로 덮었습니다.\n\n하늘과 우주 원리는 채널에 더 있어요.",
+  "insta": "우주정거장 높이에서도 중력은 땅의 약 90%예요. 떠 있는 게 아니라 계속 떨어지는 중입니다. 옆으로 아주 빠르게 움직이니까, 떨어지는 만큼 둥근 땅도 휘어 있어서 닿지 못해요. 2023년 12월 2일 발사된 우리 군 첫 정찰위성도 같은 원리로 돕니다. (크기·거리는 과장, 탑은 상상)\n\n하늘과 우주 원리는 프로필에 더 있어요 👉 @mili__dot",
+  "question": "💬 우주엔 중력이 없다고 알고 계셨나요?"
+ }
+}
