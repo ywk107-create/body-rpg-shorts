@@ -1,6 +1,6 @@
 """MD98 소닉붐 3D(모두 공개 사진 수준 개략): 노을 하늘의 초음속기·벨 X-1·X-59(긴 코), 위에서 비스듬히 본 들판 마을(3D 지형), 마당에서 놀라는 사람, 차 문 닫기.
 샷: jet(12장 흔들림) x1(12) x59(12) x59n(코 확대) mini(작은 기체) land(마을 지형) yard(사람 16장) door(차 문 16장)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_boom.py 샷 out/MD98/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_boom.py 샷 px3/MD98 [장번호]"""
 from assets_px_tank3 import *
 import assets_px_tank3 as TK3
 def ax(P, nm, c, par, seg=26, sy=1.0, sz=1.0):

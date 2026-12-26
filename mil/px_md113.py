@@ -1,5 +1,5 @@
 """MD113 장사정포요격체계 LAMD (방어망 시뮬레이션, 픽셀 v3 재제작, 34초) → out/MD113/MD113.mp4 + contact.png
-사용: python mil/px_md113.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_shield.py → out/MD120/px3 을 같이 씀)
+사용: python mil/px_md113.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_shield.py → px3/MD120 을 같이 씀)
 흐름: 비 갠 밤 광장(젖은 바닥에 비친 도시), 쏟아지는 포탄 떼를 요격미사일이 공중에서 막음 → 발사 차량이 발사관을 세움(8단계) → 레이더 차량(판이 도는 8단계)이 여럿을 한꺼번에
 → 발사 → 도시 위 하늘의 요격 불꽃 → 수도권의 중요시설 → 시험실의 시제품(국내 연구개발) → 달력 2031 → 2029 → 더 많은 표적을 동시에(목표) → 첫 광장 + 질문.
 사실: 방위사업청 보도자료(2025-01-20)·헤럴드경제·코리아타임스/연합·자유아시아방송·코리아중앙데일리(2026-04) 중 2곳 이상.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD120/px3"; ep = Ep("MD113", 34.0, D); A = ep.anc
+D = "px3/MD120"; ep = Ep("MD113", 34.0, D); A = ep.anc
 def nite(im, n, dx=0, dy=0, **k): s = ep.spr(n, night=True, **k)[0]; im.paste(s, (int(round(dx)), int(round(dy))), s); return im
 def windows(im, n, t):
     m = ep.spr(n)[2] == "lamp"; c = ((XS // 3) * 7 + (YS // 4) * 13) % 97; im = put(im, K[5], m); im = put(im, CREAM[2], m & (c % 3 == 0)); return put(im, K[2], m & (c == int(t * 1.7) * 11 % 97))

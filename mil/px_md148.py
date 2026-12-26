@@ -1,4 +1,4 @@
-"""MD148 후퇴익(원리 과학, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_sweep.py → out/MD148/px3. 시험기는 특정 기종이 아니고 F-86·F-14는 공개 사진 기준 개략, 국기·글자 없음.
+"""MD148 후퇴익(원리 과학, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_sweep.py → px3/MD148. 시험기는 특정 기종이 아니고 F-86·F-14는 공개 사진 기준 개략, 국기·글자 없음.
 흐름: 바다 위 곧은 날개에 공기가 쌓이다 날개가 착 젖혀짐 → 날개 앞에서 눌리는 공기 → 바람 화살표가 둘로 → 젖히면 직각 화살표가 줄어듦 → 설계도를 지우고 다시 그림 → 첫 비행 → 착륙하다 가라앉음 → 느릴 때 견주기 → 날개를 움직이는 F-14가 다시 활짝 펴며 첫 장면으로"""
 import math, os, random, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_gen_mat as GMT; GMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "recon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "recon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.0, 12.5, 16.5, 20.5, 24.5, 27.5, 31.5; F = 15
 @lru_cache(None)

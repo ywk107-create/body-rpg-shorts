@@ -1,7 +1,7 @@
 """MD148 후퇴익 3D: 날개 각도를 바꿀 수 있는 시험기(특정 기종 아님, 표식 없음), F-86(assets_px_gen.sabre), F-14(공개 사진 기준 개략, 표식 없음), 공기 알갱이.
 샷: a(바다 위 시험기: 알갱이가 쌓이다 날개가 착 젖혀짐 60) o(흘러가는 바다·섬 128) b(날개 앞에서 눌리는 공기 60) c(바람 화살표가 둘로 갈라짐 68) d(각도판 위에서 날개가 젖혀짐 60)
     e(설계실: 곧은 날개를 지우고 다시 그림 62) f(마른 호수에서 이륙 60) g(활주로로 내려오며 가라앉음 45) k(곧은 날개·젖힌 날개 견주기 62) h(F-14 날개 폈다 접었다 68)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_sweep.py 샷,샷 out/MD148/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_sweep.py 샷,샷 px3/MD148 [장번호]"""
 from assets_px_gen import *
 from assets_px_lib import Proto
 TAN = lambda a: math.tan(R(a))

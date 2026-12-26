@@ -1,5 +1,5 @@
 """MD138 전투화 3D: 군화 부품(1816 좌우 같은 신·1차 대전 징 박은 신·정글화·새 정글화·우리 군 검은 전투화)과 장면.
-비율은 planning/visual_refs.md 12번(길이 1 기준 높이 .70~.83, 폭 .35). 상표·크기 도장은 비워 둔다. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_boots.py <샷,…> out/MD138/px3 [장 번호,…]
+비율은 planning/visual_refs.md 12번(길이 1 기준 높이 .70~.83, 폭 .35). 상표·크기 도장은 비워 둔다. 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_boots.py <샷,…> px3/MD138 [장 번호,…]
 다른 편에서 쓸 부품: boot(name, M, STYLE, lr, cut=…)  길이 1이 기준이니 행렬로 키운다. 앞 +X, 바닥 z=0, lr=1 왼발·-1 오른발·0 좌우 같음"""
 from assets_px_people import *
 from assets_px_salute import arm, palm, HID, wear, bodyf, skirt, surf, merged, blocks, tufts, tree, lerp, stand, DOWN, KS

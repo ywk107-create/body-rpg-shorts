@@ -1,6 +1,6 @@
 """화풍 v3 바다 3D 장면(MD105 홍상어) — 구축함·홍상어·낙하산·잠수함을 '같은 노을 해'로 비춘다(모형 함수는 assets_sea·assets_px_shark 그대로).
 물 자리는 z=0 흙(soil) 판으로 두고, 그림 쪽(px_look.ocean)이 물결로 바꿔 칠한다(판에 진 그림자 = 물 위 그림자). 형상은 공개 사진 수준 단순화, 내부 배치는 개념.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_sea.py <샷,…> out/MD105/px3
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_sea.py <샷,…> px3/MD105
 샷: ship(전경 3/4) deck(발사대 가까이) up(세로 홍상어) ups(작게) fly(비행 3/4) side(옆) in0~2(껍질 벗긴 속, 가로 타일) sh0·sh1·sh2a·sh2b(앞·가운데·뒤 껍질) frt(어뢰+낙하산 통) mot(로켓부)
      para0~4(낙하산 펼침) can(빈 낙하산) torp(물속 어뢰) sub(잠수함) subs(작게)"""
 import sys, os, math, random

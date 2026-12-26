@@ -1,6 +1,6 @@
 """MD144 고체·액체 로켓 3D(우주 로켓만, 개략 모양·원리 설명용 단면, 실제 내부 구조 아님). 비율·색은 planning/visual_refs.md 3번(누리호 3.5m 하양·초록 탑·노즐 4개 / 나로호 2단·파란 기립 장치).
 샷: a(누리호 점화·상승 30) b(탱크 속 액체산소 22) c(두 액체가 엔진에서 만남 48) d(로켓 단면이 열림 48) e(두 가루를 섞는 통 22) f(통 속에 부어 굳힘 30) g(밸브로 끄고 켜기 54) h(고체 덩어리가 타 없어짐 50) i(나로호 그림자: 두 칸이 번갈아 42) j(1단 분리 → 2단 고체 점화 54) k(하늘에서 다음 발사대로 48)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_kslv.py 샷,샷 out/MD144/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_kslv.py 샷,샷 px3/MD144 [장번호]"""
 from assets_px_people import *
 import assets_px_land as LD
 from assets_px_ramen import tube, lathe, pond, Grp

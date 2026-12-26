@@ -1,4 +1,4 @@
-"""MD144 고체 vs 액체 로켓(원리 과학, 픽셀 v3, 36.5초, 맑은 낮: 무기가 아닌 우주 로켓). 3D = mil/assets_px_kslv.py → out/MD144/px3. 색 약속: 산화제 파랑 / 연료 노랑. 사용법은 mil/V3_GUIDE.md
+"""MD144 고체 vs 액체 로켓(원리 과학, 픽셀 v3, 36.5초, 맑은 낮: 무기가 아닌 우주 로켓). 3D = mil/assets_px_kslv.py → px3/MD144. 색 약속: 산화제 파랑 / 연료 노랑. 사용법은 mil/V3_GUIDE.md
 흐름: 누리호 점화 → 벽을 뚫고 영하 183도의 파란 액체 → 정체는 액체산소 + '나로호도 같을까?'를 먼저 연다 → 탱크 2개 / 섞어 굳힌 한 덩어리 → '불을 끌 수 있는 쪽은?' → 껐다 켜기 / 끝까지 타기 → 나로호는? → 둘 다! 직후 팔로우 칩 → 다음 발사대(첫 장면)"""
 import math, os, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_sci_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.5; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.5; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T1B, T2, T3, T4, T4B, T5, T6, T7, T8, T9 = 2.3, 4.0, 8.0, 12.0, 13.75, 16.0, 20.5, 24.5, 28.0, 32.5
 WHT = ((168, 200, 222), (214, 230, 236), (250, 250, 242)); SPC = ((14, 22, 58), (22, 44, 104), (38, 84, 158), (84, 150, 206), (170, 214, 234), (240, 246, 238)); px_tone.KEEP.update(SPC)

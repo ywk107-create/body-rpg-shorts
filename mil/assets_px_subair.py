@@ -1,7 +1,7 @@
 """MD145 잠수함 안의 공기 3D(미국 공개 자료의 원리만 그린 개략 그림. 실제 배치·장치 모양 아님, 국기·함명·표식 없음).
 색 약속: 산소 파랑(lox) / 수소 노랑(ker) / 이산화탄소 회색(co2) / 바닷물 청록(water) / 맑은 물 ice / 붙잡는 액체 초록(amine)
 샷: a(바닷물이 쏟아지고 파란 알갱이 20) b(깊은 바다의 잠수함 단면으로 빠짐 28) c(승조원이 들이쉼 16) d(바닷물→맑은 물→전기로 쪼갬 54) e(산소는 안, 수소는 바다 48) f(내쉰 숨이 쌓임 48) g(액체가 붙잡음 54) h(데우면 떨어져 바다로 48) i(손전등과 원통 42) j(산소 양초 48) k(맑아진 방 22)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_subair.py 샷,샷 out/MD145/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_subair.py 샷,샷 px3/MD145 [장번호]"""
 from assets_px_kslv import *
 
 O2, H2, CO = "lox", "ker", "co2"; SUNR = (.62, -1, .85)

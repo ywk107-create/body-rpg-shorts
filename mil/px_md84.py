@@ -1,5 +1,5 @@
 """MD84 오두산통일전망대 (픽셀 v3, 32초, 밝은 톤) → out/MD84/MD84.mp4 + contact.png
-사용: python mil/px_md84.py [--preview 초 초 …]   (3D = mil/assets_px_odu.py → out/MD84/px3)
+사용: python mil/px_md84.py [--preview 초 초 …]   (3D = mil/assets_px_odu.py → px3/MD84)
 흐름: 전망 마당에서 강 건너를 보는 가족(약 2km) → 실제 지형 위로 두 강이 만나는 곳 → 해발 118m 전망대 → 망원경 렌즈 속으로 → 개풍군 들판과 송악산 → 앞마당(2024년부터 무료) → 첫 장면으로 이어짐
 사실·출처는 mil/specs/MD84.json. 건물·마을은 개략, 군 시설·경계 시설은 그리지 않음. 글자는 모두 고정층."""
 import math, os, sys
@@ -12,7 +12,7 @@ import px_tone; px_tone.day()                                                   
 import px_ppl as PP, px_kit3 as K3, assets_px_odu as G
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, seg, in_out, in_cubic, out_cubic, out_back, clamp
 L = PP.setup(); px.SAFE = True; XS, YS, BT, K, S = L.XS, L.YS, L.BT, L.K, L.S
-T, D = 32.0, "out/MD84/px3"; ep = K3.Ep("MD84", T, D, 26); pop = K3.pop
+T, D = 32.0, "px3/MD84"; ep = K3.Ep("MD84", T, D, 26); pop = K3.pop
 B0, C0, D0, E0, F0, G0, H0 = 4.4, 8.7, 12.8, 15.7, 19.3, 22.6, 27.4
 @lru_cache(24)
 def lay(n, gr=.05, bands=(.38, .74)):

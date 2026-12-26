@@ -1,6 +1,6 @@
 """MD146 전투기 세대 3D: F-86(공개 치수 11.4 x 11.3 x 4.5 m, 표식 없음)과 특정 기종이 아닌 세대별 개략 전투기 5대, 1~5번 칸(원판 + 입체 숫자), 팝업북 두 권.
 샷: a(1→2번 칸으로 튕김 60장) i(머뭇거리다 1→2, 첫 장면으로 60) b(프로펠러기를 앞지르는 제트기 60) c(옆모습 12) d(조종석 48) e(전기 신호 배선 60) f0·f1(정면 12·12) sc(레이더 화면 1) g(다섯 칸 52) h(팝업북 54)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_gen.py 샷,샷 out/MD146/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_gen.py 샷,샷 px3/MD146 [장번호]"""
 from assets_px_notch import *
 import assets_px_land as LD
 from px_gen_mat import GM

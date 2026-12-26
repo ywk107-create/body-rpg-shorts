@@ -1,4 +1,4 @@
-"""MD155 전차 잠수도하(병기 해부, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_ford.py → out/MD155/px3. 부대 표지·장소 없음, 스노클 굵기·차내·공기 길은 개략.
+"""MD155 전차 잠수도하(병기 해부, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_ford.py → px3/MD155. 부대 표지·장소 없음, 스노클 굵기·차내·공기 길은 개략.
 흐름: 강둑을 달려 풍덩 → 강바닥을 달리는 K2와 4.1m 눈금 → 뜨는 장갑차 밑으로 → 포탑까지 잠김 → 숨 참는 승무원 "?" → 수면 위 굵은 통에서 고개 쏙 → 단면: 공기가 통을 타고 사람과 엔진까지 → 포구 앞 물고기 → 수룡에 실린 전차, 다음 전차가 풍덩(첫 장면)
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_fd_mat as FMT; FMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "ocean"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "ocean"
 ep = Ep(ID, T, D, colors=60); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; TJ = T - 1.6; F = 15
 @lru_cache(None)

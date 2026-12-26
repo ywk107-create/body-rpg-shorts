@@ -1,4 +1,4 @@
-"""MD149 무기 이름 유래(비교·랭킹, 픽셀 v3, 36.5초, 맑은 낮 톤). 3D = mil/assets_px_names.py → out/MD149/px3. 장비는 공개 사진 기준 개략, 표식·글자 없음.
+"""MD149 무기 이름 유래(비교·랭킹, 픽셀 v3, 36.5초, 맑은 낮 톤). 3D = mil/assets_px_names.py → px3/MD149. 장비는 공개 사진 기준 개략, 표식·글자 없음.
 흐름: 공모함 문이 터지며 엽서가 병사를 파묻음 → 어둠 속 두 눈이 검은 표범, 그 뒤로 K2 → 로켓 줄기가 숲이 됨(천무) → 화살이 햇살을 두르고 날아감(현궁) → 하늘을 겨누는 활 두 개(천궁·신궁) → K9 한 발에 산이 울림(천둥) → 금빛 엽서를 뒤집으려다 바람에 놓침 → 독수리와 100이 부딪쳐 헬기가 됨(수리온) → 헬기 바람에 엽서가 공모함으로 → 첫 장면"""
 import math, os, random, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_names_mat as NMT; NMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.5; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.5; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.0, 12.5, 16.5, 20.5, 24.5, 28.0, 32.5; F = 15; TM = T4 + 1.7
 @lru_cache(None)

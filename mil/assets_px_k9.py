@@ -1,6 +1,6 @@
 """MD81 군견 후각 3D: 털 결이 살아 있는 개(특정 부대·견종 아님, 표식 없음) + 코 안 단면(개략).
 머리 자리표: 앞=+X, 왼쪽=+Y, 두개골 중심이 원점. 털은 표면에서 뽑은 납작한 털끝 수천 개(fur)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_k9.py 샷,샷 out/MD81/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_k9.py 샷,샷 px3/MD81 [장번호]"""
 from assets_px_subair import *
 from px_k9_mat import KM
 from px_gen_mat import GM

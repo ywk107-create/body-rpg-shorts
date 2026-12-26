@@ -1,7 +1,7 @@
 """MD143 드론이 제자리에 떠 있는 원리 3D(상표 없는 카메라 드론·개략): 프로펠러 도는 방향, 몸통이 도는 힘, 바람, 기울기 센서, 공기 압력, 위성·아래 카메라.
 샷: a(팽이처럼 돌며 균형을 잃음 27) b(위에서: 2개씩 반대 24) c(모두 한쪽 → 몸통이 반대로 46) d(2개를 뒤집자 화살표가 부딪혀 사라지고 멈춤 48) e(대각선 짝 38) f(바람에 밀림 43) g(기울기 센서 54) h(공기 압력으로 높이 46) i(위성+카메라로 자리 50) j(드는 힘=중력, 첫 장면 자리로 50)
 색: 주황 = 위에서 볼 때 시계 반대 방향, 파랑 = 시계 방향. 같은 색끼리 대각선. 몸통은 프로펠러와 반대로 돈다
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_quad.py 샷,샷 out/MD143/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_quad.py 샷,샷 px3/MD143 [장번호]"""
 from assets_px_people import *
 import assets_px_land as LD
 from assets_px_ramen import Grp, tube, lathe, ball

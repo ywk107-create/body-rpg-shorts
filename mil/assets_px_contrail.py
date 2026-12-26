@@ -1,5 +1,5 @@
 """MD112 비행운 3D: 특정 기종이 아닌 쌍발 여객기(개략)·엔진 단면·그을음에 자라는 얼음 결정·입김 부는 사람(겨울 들판).
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_contrail.py <샷,…> out/MD112/px3   (jet0~3 앞 3/4, top0~1 아래에서 본 작은 비행기, eng, ice00~29, icf0~5, man0~5, hill)"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_contrail.py <샷,…> px3/MD112   (jet0~3 앞 3/4, top0~1 아래에서 본 작은 비행기, eng, ice00~29, icf0~5, man0~5, hill)"""
 from assets_px_lib import *
 import assets_px_people as PL
 

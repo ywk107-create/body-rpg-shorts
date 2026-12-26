@@ -1,5 +1,5 @@
 """MD116 제설제 3D: 눈 오는 새벽 막사 앞에서 뿌리는 병사(cast)·눈 결정과 알갱이(flake)·얼음 격자(lat)·염화칼슘 알갱이(grain)·온도계(therm)·미리 뿌린 길(pre)·녹스는 쇠(rust)·넉가래(push). 막사는 특정 부대가 아닌 개략.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_snow.py <샷> out/MD116/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_snow.py <샷> px3/MD116 [장 번호,…]"""
 from assets_px_land import *
 from assets_px_doll import reach
 WINTER = dict(top="uni", bot="uni2", hat="beanie", hatc="uni2", hand="glove", hem=.12)

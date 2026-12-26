@@ -1,6 +1,6 @@
 """MD91 포 안정장치 3D: 울퉁불퉁한 들판(12m마다 되풀이 → 24장이 끝없이 이어짐)을 달리는 전차, 닭, 자이로, 차내 구동장치, 1941년 전차(개략).
 샷: run(앞 3/4) lock(옆, 포 고정) stab(옆, 포 안정) top(위, 포탑 반대로) hen(닭) gyro(자이로) mech(차내 단면) old(1941년) — 모두 24장 되풀이(12fps = 2초, 초속 6m)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_field.py 샷 out/MD91/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_field.py 샷 px3/MD91 [장번호]"""
 import assets_px_tank3 as TK3
 from assets_px_tank3 import *
 PER, N = 12.0, 24

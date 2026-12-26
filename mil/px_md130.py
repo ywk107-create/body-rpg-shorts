@@ -1,5 +1,5 @@
 """MD130 총은 왜 뒤로 튈까 (원리 과학, 픽셀 v3, 34초) → out/MD130/MD130.mp4 + contact.png
-사용: python mil/px_md130.py [--preview 초 초 …]   (3D 층은 mil/assets_px_range.py → out/MD130/px3)
+사용: python mil/px_md130.py [--preview 초 초 …]   (3D 층은 mil/assets_px_range.py → px3/MD130)
 흐름: 노을 사격장 엎드려쏴 → 느린 재생(총알은 앞, 총은 뒤) → 총 안 단면: 가스가 양쪽을 밂 → 저울: 총알 1발 vs 소총, 800발 넘게 쌓아야 수평
 → 줄에 매단 총이 초속 약 1m로 밀림 → 총구 가스 → 어깨: 틈이 있으면 때리고, 붙이면 함께 밀림 → 다시 사격(첫 장면으로 이어짐)
 사실·출처는 mil/specs/MD130.json(초속 약 1m = 0.004kg×920m/s÷3.3kg, 총알만 계산). 총·사수는 개략. 글자는 모두 px.overlay 고정층."""
@@ -12,7 +12,7 @@ import px, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, clamp, overlay
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD130", "out/MD130/px3"
+FPS, T, OUT, D = 30, 34.0, "out/MD130", "px3/MD130"
 B0, C0, D0, E0, F0, G0, H0, I0 = 2.8, 5.6, 8.4, 16.8, 19.6, 22.4, 28.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

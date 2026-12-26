@@ -1,5 +1,5 @@
 """MD106 방공식별구역(KADIZ) (화풍 v3, 34초) → out/MD106/MD106.mp4 + contact.png
-사용: python mil/px_md106.py [--still 초…|--preview 초…]   (3D: mil/assets_px_liner.py·assets_px_map.py → out/MD106/px3: big0~4·sml·kr·jeju·south)
+사용: python mil/px_md106.py [--still 초…|--preview 초…]   (3D: mil/assets_px_liner.py·assets_px_map.py → px3/MD106: big0~4·sml·kr·jeju·south)
 흐름: 노을 구름 위 여객기가 빛의 선으로 다가감 → 제주 하늘을 비스듬히 본 입체 지도(영공·방공식별구역 두 겹) → 한반도 전체 지도에 1951년 선 → 2013년 남쪽으로 넓어짐 → 다시 여객기.
 선 위치·영공 범위는 개략. 글자는 모두 고정층."""
 import math, os, sys
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T = "out/MD106/px3", 34.0; ep = K3.Ep("MD106", T, D); M = lru_cache(None)(lambda n: MP.View(D, n))
+D, T = "px3/MD106", 34.0; ep = K3.Ep("MD106", T, D); M = lru_cache(None)(lambda n: MP.View(D, n))
 D1951, DANN, DEFF, SCAN, OK_ = 12.4, 19.4, 26.6, 8.0, 9.4
 OLD = [(121.6, 32.4), (123.5, 32.5), (125.5, 32.5), (126.0, 33.0), (127.3, 33.0), (128.6, 33.8), (130.5, 34.9), (132.4, 36.0)]     # 개략: 1951년 남쪽 선
 NEW = [(121.6, 30.2), (123.5, 30.2), (125.3, 30.2), (127.5, 31.8), (129.2, 33.0), (130.5, 33.6), (132.4, 34.9)]                   # 개략: 2013년 남쪽 선

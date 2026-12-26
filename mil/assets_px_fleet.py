@@ -1,6 +1,6 @@
 """MD72 군함 이름 3D: 항구에 나란히 묶인 배들(port)·구축함(ddg)·잠수함(sub)·군수지원함과 호수 산(aoe)·상륙함과 산봉우리(lst)·대형수송함과 바위섬(lph). 각 66장, 카메라가 천천히 돈다.
 배는 공개된 겉모습을 크게 단순화한 개략(특정 함정 아님). 함번·깃발·마크·글자는 넣지 않는다. 1단위 = 약 10m. 물 자리는 soil 판 → 그림 쪽에서 물결로 바꾼다.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_fleet.py <샷> out/MD72/px3 [장 번호,…]     anchors: wl00~wl11 = 카메라 쪽 물 닿는 선"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_fleet.py <샷> px3/MD72 [장 번호,…]     anchors: wl00~wl11 = 카메라 쪽 물 닿는 선"""
 from assets_px_land import *
 import assets_sea as SE
 from assets_bpy import box, cyl, empty

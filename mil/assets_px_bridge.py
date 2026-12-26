@@ -1,6 +1,6 @@
 """MD153 1831년 브로턴 쇠사슬 다리 3D(남은 사진이 없어 기록의 치수·설명만 따른 개략: 길이 약 44m, 폭 5.5m, 쇠사슬·쇠기둥). 1단위 = 1m. 병사는 캐릭터형, 부대 표지 없음.
 샷: a(첫 장면: 한쪽이 내려앉음 53) b(되감겨 다시 선 다리 60) c(발맞춘 행진 앞모습 60) d(뒤에서 본 출렁임 60) e(물음표 60) f(그네 60) g(옆에서 본 공진 68) h(볼트 60) i(발 깨기 → 다시 맞음 60)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_bridge.py 샷,샷 out/MD153/px3 [장 번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_bridge.py 샷,샷 px3/MD153 [장 번호]"""
 from assets_px_stand import *
 HX, HW, WZ, NC = 22.0, 2.75, -5.0, 18                  # 반 길이, 반 폭, 물 높이, 걸음 한 바퀴 장 수(1.2초, 0.6초마다 '척')
 HZ = lambda cam: (lambda a, b: V((a.x + (b.x - a.x) * 9000, a.y + (b.y - a.y) * 9000, WZ)))(V(cam[0]), V(cam[1]))

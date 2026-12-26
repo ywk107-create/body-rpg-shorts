@@ -2,7 +2,7 @@
 흘러가는 산골짜기, 레이더 신호판(가운데 산맥=땅 메아리, 금빛 봉우리=전투기 신호, 산맥을 도려낸 홈=노치), 하늘을 올려다보는 지상 레이더.
 샷: hj(기울며 도는 기체 55) ht(산골짜기 104: 54가 0초) tj(위에서 본 선회 31) tw(직각 근처 흔들림 25) tt(위에서 본 땅 139) ek(레이더 쪽 기체 위에서 12)
     lt(비스듬한 땅 54) lj(내려다보는 기체 12) ls(낮게 나는 기체 12) sg(신호판: 산맥이 내려앉음 15 → 봉우리가 홈으로 24) up(지상 레이더 16) uj(아래서 본 기체 12)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_notch.py 샷,샷 out/MD139/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_notch.py 샷,샷 px3/MD139 [장번호]"""
 from assets_px_boom import *
 import assets_px_tank3 as TK3
 SN = (1.0, -.50, .60)

@@ -1,5 +1,5 @@
 """MD105 대잠어뢰 홍상어 (병기 해부, 픽셀 v3 재제작, 35초) → out/MD105/MD105.mp4 + contact.png
-사용: python mil/px_md105.py [--preview 초 …]   (3D 층은 mil/assets_px_sea.py → out/MD105/px3)
+사용: python mil/px_md105.py [--preview 초 …]   (3D 층은 mil/assets_px_sea.py → px3/MD105)
 흐름: 노을 바다의 구축함에서 수직 발사(사거리 약 20km) → 갑판 가까이, 발사관에서 솟는 슬로 모션 → 물 위·물속을 함께 보는 그림(잠수함이 숨은 바다)
 → 비행 → 몸통으로 줌인, 껍질이 차례로 떨어지며 어뢰·낙하산·로켓 → 목표 바다 위에서 분리 → 낙하산 → 입수 물기둥 → 낙하산을 떼고 물속으로
 → 잠수함 추적 → 하늘 한 번, 바다 한 번 → 처음 구축함(9년) + 질문, 다시 발사로 이어짐. 글자는 모두 px.overlay 고정층.
@@ -13,7 +13,7 @@ import px, px_look as L
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, brackets, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 from px_look import K, E, S, Q, XS, YS, BT, put, title
 px.SAFE = True
-FPS, T, OUT, D = 30, 35.0, "out/MD105", "out/MD105/px3"
+FPS, T, OUT, D = 30, 35.0, "out/MD105", "px3/MD105"
 DK, SP, FL, CU, SE, UW, CH, ZZ, EN = 2.6, 5.0, 8.0, 11.0, 17.0, 23.0, 25.6, 28.4, 30.0      # 갑판 / 물 위아래 / 비행 / 단면 / 분리 / 물속 / 추적 / 정리 / 끝
 SEP, OPEN, SPL = 18.0, 19.1, 21.6
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))

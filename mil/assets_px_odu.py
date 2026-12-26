@@ -1,6 +1,6 @@
 """MD84 오두산통일전망대 3D: 실제 지형(mil/data/odusan.npz = 공개 표고 + OpenStreetMap 강) 위를 나는 카메라(air) · 전망 마당에서 강 건너를 보는 캐릭터 가족(terr) · 망원경을 들여다보는 아이(tel)
 · 망원경 속 강 건너 들판과 마을(vill)·멀리 송악산(song) · 전망대 앞마당(plaza). 건물·마을은 개략(실제 배치 아님), 군 시설·경계 시설·깃발·표식은 그리지 않는다.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_odu.py <샷> out/MD84/px3 [장 번호,…]     편에서: import assets_px_odu as G → G.Air(폴더, i).world(t)"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_odu.py <샷> px3/MD84 [장 번호,…]     편에서: import assets_px_odu as G → G.Air(폴더, i).world(t)"""
 import sys, os, json, math
 from functools import lru_cache
 import numpy as np

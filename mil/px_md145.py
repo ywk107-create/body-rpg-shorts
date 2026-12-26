@@ -1,4 +1,4 @@
-"""MD145 잠수함 안의 공기(원리 과학, 픽셀 v3, 36초, 맑은 낮 톤의 배 안 + 깊은 바다). 3D = mil/assets_px_subair.py → out/MD145/px3. 미국 공개 자료의 원리만 그린 개략 그림(국기·함명 없음). 사용법은 mil/V3_GUIDE.md
+"""MD145 잠수함 안의 공기(원리 과학, 픽셀 v3, 36초, 맑은 낮 톤의 배 안 + 깊은 바다). 3D = mil/assets_px_subair.py → px3/MD145. 미국 공개 자료의 원리만 그린 개략 그림(국기·함명 없음). 사용법은 mil/V3_GUIDE.md
 색 약속: 산소 파랑 / 수소 노랑 / 이산화탄소 회색 / 붙잡는 액체 초록
 흐름: 바닷물+전기 → 파란 알갱이 → 깊은 바다의 단면 → 물 쪼개기 → 산소는 안·수소는 바다 + '산소만 채우면 끝일까?' → 회색이 쌓임 → 액체로 붙잡고 데워 내보냄 + '비상일 땐?' → 어둠 속 원통 → 산소 양초 직후 팔로우 칩 → 맑은 방 → 첫 단면"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_sci_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "ocean"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "ocean"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T1B, T1C, T2, T3, T4, T5, T6, T7, T8, T9, T9B = 1.5, 2.8, 4.0, 8.5, 12.5, 16.5, 21.0, 25.0, 28.5, 32.5, 34.1
 DEEP = ((10, 30, 66), (16, 52, 100), (24, 84, 142), (46, 128, 182), (112, 190, 214), (196, 236, 236)); DARK = ((9, 13, 34), (15, 23, 52), (24, 38, 76), (38, 58, 104), (62, 88, 138), (98, 130, 176)); BOLT = ((52, 96, 214), (126, 214, 250), (255, 255, 246)); px_tone.KEEP.update(DEEP + DARK + BOLT)

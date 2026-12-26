@@ -1,5 +1,5 @@
 """MD108 나침반 편각 3D: 산꼭대기 바위 위 지도와 나침반(comp)·자석 바늘과 자기장(field)·지구 자기장(pole: 지구 전체 → 북극 위로)·자기장 지구본(wmm)·9도 어긋난 길을 걷는 병사(off)·지도 여백 편각 그림(marg)·8도→9도(yr). 지도 등고선은 가상의 산.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_compass.py <샷> out/MD108/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_compass.py <샷> px3/MD108 [장 번호,…]"""
 from assets_px_room import *
 def tube(nm, pts, r, c, v=6):
     """이어진 관 하나(메시 1개)"""

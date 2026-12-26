@@ -1,5 +1,5 @@
 """MD92 피스아이 (병기 해부, 픽셀 v3 재제작, 36초) → out/MD92/MD92.mp4 + contact.png
-사용: python mil/px_md92.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_awacs.py → out/MD92/px3)
+사용: python mil/px_md92.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_awacs.py → px3/MD92)
 흐름: 노을 구름 위 '등에 판을 얹은 여객기?' → 737에 판이 내려앉음 → 둥근 땅: 지상 레이더는 지평선 아래를 못 봄 → 하늘에서 보면 드러남 → MESA 판 → 옛 접시(회전)
 → 옆면 두 판·탑햇 앞뒤 → 360도 → 2006 계약·2011 1호기 → 2012년 4대 → 이름 → 질문(첫 장면으로).
 탐지 거리·초계 위치·가동 대수는 다루지 않음. 곡률·전파는 개략 그림, 사실은 대본 verified 그대로."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_tank_mat as TK
 px.SAFE = True; TK.setup()
-D = "out/MD92/px3"; ep = Ep("MD92", 36.0, D, colors=30); A = ep.anc
+D = "px3/MD92"; ep = Ep("MD92", 36.0, D, colors=30); A = ep.anc
 z = lambda t, a, b, z0, z1: z0 + (z1 - z0) * in_out(seg(t, a, b)); GRN = (120, 206, 150)
 @lru_cache(200)
 def lay(n):

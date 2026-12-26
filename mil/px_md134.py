@@ -1,5 +1,5 @@
 """MD134 K2 자동장전장치 (병기 해부, 픽셀 v3, 31.2초) → out/MD134/MD134.mp4 + contact.png
-사용: python mil/px_md134.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_loader.py → out/MD134/px3)
+사용: python mil/px_md134.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_loader.py → px3/MD134)
 흐름: 노을 사격장에서 발사 → 포탑 지붕이 들리며 속이 보임 → 뒤쪽 포탄 칸으로 줌인 → ① 바코드 판독 → ② 2단 벨트가 돌아 가운데로 → ③ 밀대가 약실로 밀어 넣음 → 닫힘
 → 달리면서 장전 → 3명 → 전체 과정 한 번에 → 다시 발사(첫 장면으로 이어짐). 포탑 내부는 단순화한 그림, 발수·시간은 넣지 않는다."""
 import math, os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_tank_mat as TK
 px.SAFE = True; TK.setup()
-D = "out/MD134/px3"; ep = Ep("MD134", 31.2, D, colors=40); A = ep.anc
+D = "px3/MD134"; ep = Ep("MD134", 31.2, D, colors=40); A = ep.anc
 T1, T2, T3_, T4, T5, T6, T7, T8, END = 2.9, 7.8, 14.1, 19.1, 22.1, 24.7, 28.2, 28.2, 31.2
 F1, F2 = 1.0, 29.0
 @lru_cache(320)

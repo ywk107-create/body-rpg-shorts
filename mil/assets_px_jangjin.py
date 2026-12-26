@@ -1,6 +1,6 @@
 """MD102 장진호(1950 겨울) 3D: 눈보라 치는 고원의 긴 행렬, 끊긴 고갯길 다리와 조립교. 특정 부대 표시·실제 위치 없음, 지형·장비는 개략. 공용 부품은 assets_px_1950.
 march(산허리 길의 긴 행렬, 연속)·gap(끊긴 다리)·plane(쌍동체 수송기)·load(낙하산에 매달린 조립교 조각)·asm(조립교를 놓는 공병)·cross(차량이 건너는 다리, 연속)·down(평지로 내려온 행렬, 연속)·sea(항구 앞 바다)·look(고원에 선 병사들)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_jangjin.py <샷,…> out/MD102/px3"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_jangjin.py <샷,…> px3/MD102"""
 from assets_px_1950 import *
 PK = dict(top="blanket", bot="uni2", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.16); PK2 = dict(top="uni2", bot="uni", boot="boot", hat="helm", hatc="helm", hand="glove", hem=.16); PK3 = dict(top="khaki", bot="uni2", boot="boot", hat="beanie", nape=-.19, hatc="uni2", hand="glove", hem=.16); GEAR = (("pack", "belt", "scarf"), ("belt", "scarf"), ("pack", "scarf"))
 def truck(cover=True):

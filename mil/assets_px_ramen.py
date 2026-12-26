@@ -1,6 +1,6 @@
 """MD142 뽀글이 3D(상표 없는 가상의 봉지·개략 설비·원리 설명용 단면): 그릇에 떨어지는 면, 생활관 책상과 봉지, 찜통 컨베이어, 기름 튀김, 면 속 단면(구멍·물), 변형되는 봉지, 냄비.
 샷: a(면 덩어리가 물에 풍덩 46) b(생활관 책상에 봉지 46) c(찜통 컨베이어 48) d(기름에 담김 24) e(면 속: 물이 빠져 구멍 30) f(면 속: 물이 스며 통통 54) g(주전자가 다가오다 멈춤 38) h(봉지가 휘고 넘어져 물이 번짐 54) i(냄비에 풍덩 50) j(한 젓가락 → 냄비 속으로 58)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ramen.py 샷,샷 out/MD142/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ramen.py 샷,샷 px3/MD142 [장번호]"""
 from assets_px_people import *
 import assets_px_room as RM, assets_px_land as LD
 from px_tank_mat import TM

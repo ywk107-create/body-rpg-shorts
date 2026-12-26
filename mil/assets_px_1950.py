@@ -1,6 +1,6 @@
 """6·25 전쟁 기록 편(그룹 B) 공용 3D: 산·강·다리·초가마을 지형과 먼 병사 행렬. 특정 부대 표시·실제 배치 없음, 지형은 개략.
 MD122 춘천: riv(새벽 소양강 다리)·ridge(강을 내려다보는 병사)·art(105mm 곡사포)·bank(강가 물기둥 배경)·col(물러나는 행렬)·pas(고갯길 막기)·val(분지 넓게)·mem(강가 추모돌)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_1950.py <샷,…> out/MD122/px3"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_1950.py <샷,…> px3/MD122"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from assets_px_land import *

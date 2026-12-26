@@ -1,7 +1,7 @@
 """MD155 전차 잠수도하 3D: K2(assets_px_lineage.k2) + 굵은 스노클 통, 강둑·강바닥, 물에 뜨는 장갑차(개략), 수룡(공개 사진 기준 개략), 잘라 본 차내. 앞 = +X, 단위 m, 수면 z = 0, 강바닥 z = -4.1.
 스노클·차내·공기 길은 공개 사진과 제조사 설명(엔진에 공기를 공급)으로 그린 개략도. 부대 표지·번호 없음.
 샷: a(강둑→풍덩 53) j(다음 전차가 내려옴 24) b(강바닥을 달림 60) c(뜨는 장갑차 밑으로 60) d(포탑까지 잠김 60) f(수면 위 통 60) g(단면: 공기 길 68, 앞이 왼쪽 → 2D에서 좌우를 뒤집는다) h(포구와 물고기 60) i(물에 뜨는 다리 장비에 실림 36) k(숨 참는 승무원 60, g처럼 뒤집는다)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ford.py 샷,샷 out/MD155/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ford.py 샷,샷 px3/MD155 [장번호]"""
 from assets_px_lineage import *
 from assets_px_gen import J, mv, grp
 from assets_px_kslv import dots

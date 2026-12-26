@@ -1,5 +1,5 @@
 """MD103 DMZ 생태계 (최전방 지도, 픽셀 v3 재제작, 34초) → out/MD103/MD103.mp4 + contact.png
-사용: python mil/px_md103.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_dmz.py → out/MD103/px3)
+사용: python mil/px_md103.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_dmz.py → px3/MD103)
 흐름: 안개 낀 새벽 습지를 걷는 두루미(걷기 12단계)와 수달 → 내려다본 산·강(1,557㎢) → 날아가는 두루미 다섯 중 하나(약 20%, 날갯짓 12단계)
 → 숲의 반달가슴곰(91종) → 벼랑의 산양(Ⅰ급 16종) → 셋을 차례로 → 개울을 잘라 본 물속(흰수마자·수달) → 연잎 위 수원청개구리
 → 두루미·사향노루(여기서만 확인) → 떼 지어 나는 두루미(약 41%) → 첫 습지로.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD103/px3"; ep = Ep("MD103", 34.0, D); A = ep.anc
+D = "px3/MD103"; ep = Ep("MD103", 34.0, D); A = ep.anc
 def mist(im, y0, h, t, dens=.6, cols=(K[2], S[1], S[2]), sp=9, seed=4, mask=None):
     """옆으로 흐르는 안개 띠"""
     f = L.flow(t * sp, 46, 13, seed); g = L.flow(-t * sp * .6, 90, 20, seed + 3); b = np.exp(-((YS - y0) / h) ** 2) * dens; v = b * (.25 + 1.3 * (f * .6 + g * .4)); m = v > BT * .9 + .10

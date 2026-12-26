@@ -1,5 +1,5 @@
 """MD85 지진 대피 순서 (픽셀 v3, 33초, 밝은 톤) → out/MD85/MD85.mp4 + contact.png
-사용: python mil/px_md85.py [--preview 초 초 …]   (3D = mil/assets_px_quake.py → out/MD85/px3)
+사용: python mil/px_md85.py [--preview 초 초 …]   (3D = mil/assets_px_quake.py → px3/MD85)
 흐름: 흔들리는 교실, 밖으로 뛸까? → 책상 밑에서 머리 감싸기 → 멈출 때까지 → 가스·전깃불 끄기 → 문 열기 → 계단 → 넓은 운동장 → 멈춘 교실(첫 장면으로 이어짐)
 행동 순서·문구는 기상청 지진 대피요령(mil/specs/MD85.json). 흔들림은 그림에만 주고 글자는 고정층."""
 import math, os, sys
@@ -13,7 +13,7 @@ import px_ppl as PP, px_kit3 as K3
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, seg, in_out, out_cubic, out_back, clamp
 L = PP.setup(); px.SAFE = True; XS, YS, BT = L.XS, L.YS, L.BT
 for _k, (_a, _r) in dict(teal2=((.24, .46, .44), ((34, 50, 54), (74, 104, 98), (134, 164, 146)))).items(): L.MATC[_k] = _a; L.RAMP[_k] = _r
-T, D = 33.0, "out/MD85/px3"; ep = K3.Ep("MD85", T, D, 26); pop = K3.pop
+T, D = 33.0, "px3/MD85"; ep = K3.Ep("MD85", T, D, 26); pop = K3.pop
 A2, B0, B2, C0, C2, D0, E0, F0, G0 = 3.4, 6.0, 8.8, 11.2, 13.4, 15.7, 18.3, 22.0, 28.4
 RED3 = PP.PM["red"][1]
 back = lru_cache(16)(lambda hz, drift: L.sky(hz, 3, drift=drift))

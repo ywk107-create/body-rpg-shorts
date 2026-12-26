@@ -1,7 +1,7 @@
 """MD134 K2 자동장전장치 3D(개략): 지붕과 앞쪽 벽을 떼어 낸 포탑. 뒤쪽 포탄 칸의 위아래 2단 벨트 → 가운데 장전 자리 → 포 뒤(약실도 잘라 보임).
 포탄 수·크기·간격, 밀대 모양은 설명용으로 단순화한 그림(실제 도면 아님).
 샷: fire(사격 12장) lift(지붕이 들림 16장) belt(벨트 회전 76장) ram(밀어 넣기 60장) cyc(전체 과정 40장) mov(달리며 장전 36장) trio(해치 3개 24장, 사람 없음)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_loader.py 샷,샷 out/MD134/px3 [장번호,…]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_loader.py 샷,샷 px3/MD134 [장번호,…]"""
 import assets_px_field as FD
 from assets_px_field import *
 AX, LO, X0, HW, RR = .60, .24, -2.57, 1.02, .18              # 위 단 높이(=포 축)·아래 단·포탄 칸 중심 x·직선 반폭·끝 반원 반지름 (포탑 기준)

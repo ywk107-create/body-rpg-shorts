@@ -1,5 +1,5 @@
 """MD129 훈련기에 무기를 4.5톤? T-50에서 태어난 경공격기 FA-50 (병기 해부, 픽셀 v3 재제작, 34초) → out/MD129/MD129.mp4 + contact.png
-사용: python mil/px_md129.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_fa50_v3.py → out/MD129/px3)
+사용: python mil/px_md129.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_fa50_v3.py → px3/MD129)
 흐름: 노을 구름 위를 나는 무장한 FA-50(기울기 5단계) → 등불 켜진 새벽 활주로의 기체(뼈대 = T-50) → 활주로에서 떠오름(2002.8 첫 비행)
 → 정비고: 장비를 하나씩 비춤 → 기수 단면(덮개를 걷고 안테나가 고개를 돌림, 12단계) → 기관포·경보수신기 → 야간투시·데이터링크
 → 수레의 JDAM이 날개 아래로 철컥 → 무장 게이지 약 4.5t → 새벽 활주로 연표(2011·2013·2014) → 하늘에 나란히 T-50 / FA-50 + 질문.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD129/px3"; ep = Ep("MD129", 34.0, D); A = ep.anc
+D = "px3/MD129"; ep = Ep("MD129", 34.0, D); A = ep.anc
 @lru_cache(None)
 def sky_(hz, seed): return L.sky(hz, seed).copy()
 def flame(im, x, y, t, k=1.0, ang=180.0):

@@ -1,4 +1,4 @@
-"""MD142 군용 라면 뽀글이의 과학(군대 공감 원리, 픽셀 v3, 37초, 맑은 낮). 3D = mil/assets_px_ramen.py → out/MD142/px3. 사용법은 mil/V3_GUIDE.md
+"""MD142 군용 라면 뽀글이의 과학(군대 공감 원리, 픽셀 v3, 37초, 맑은 낮). 3D = mil/assets_px_ramen.py → px3/MD142. 사용법은 mil/V3_GUIDE.md
 흐름: 딱딱한 면이 물에 풍덩(왜 익지?) → 뽀글이 + '봉지에 바로 부어도 될까?'를 먼저 연다 → 이미 익은 면 + '왜 딱딱할까?' → 기름에서 물이 빠져 구멍 → 구멍으로 물이 스며 통통 → 봉지에 주전자가 다가오다 멈춤 → 봉지가 휘고 쏟아짐 → 답: 끓이는 그릇(팔로우 칩) → 한 젓가락, 냄비 속으로(첫 장면)"""
 import math, os, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_tank_mat as TK; TK.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 37.0; BGM = "lab"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.0; BGM = "lab"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T4B, T5, T6, T7, T8, T9 = 3.8, 7.6, 11.5, 13.4, 16.1, 20.5, 23.6, 28.0, 32.2
 @lru_cache(None)

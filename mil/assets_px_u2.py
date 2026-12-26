@@ -1,6 +1,6 @@
 """MD157 U-2 정찰기와 추격차 3D(공개 제원 날개폭 약 31m·길이 19.2m·높이 약 5m, 공개 사진 기준 개략. 1인승, 부대 표지·꼬리 글자·숫자 없음). 앞 = +X, 왼쪽 = +Y, 단위 m, 땅 z = 0, 원점 = 앞바퀴가 땅에 닿는 자리.
 바퀴: 몸통 밑 앞(큰 한 쌍)·뒤(작은 한 쌍)뿐. 보조바퀴(포고)는 이륙 전에만 날개 중간에 하나씩.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_u2.py 샷,샷 out/MD157/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_u2.py 샷,샷 px3/MD157 [장번호]"""
 from assets_px_people import *
 import assets_px_land as LD, assets_px_doll as DD
 from px_u2_mat import NM

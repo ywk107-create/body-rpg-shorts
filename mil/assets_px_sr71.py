@@ -1,6 +1,6 @@
 """MD154 SR-71 정찰기 3D(공개 제원 길이 32.7m·폭 16.9m·사진 기준 개략, 부대 표지·번호 없음). 앞 = +X, 단위 m, 땅 z = GZ.
 겉모습 핵심: 코끝부터 이어진 납작한 옆날(차인), 앞뒤 두 자리 덮개, 엔진 앞 뾰족한 원뿔, 안쪽으로 기운 수직꼬리 2개, 노즐보다 뒤로 나온 꼬리 끝.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_sr71.py 샷,샷 out/MD154/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_sr71.py 샷,샷 px3/MD154 [장번호]"""
 from assets_px_gen import *
 from assets_px_kslv import dots
 from px_sr_mat import NM as SRM

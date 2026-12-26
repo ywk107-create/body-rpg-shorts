@@ -1,4 +1,4 @@
-"""MD140 항공모함 캐터펄트와 착함 갈고리(원리 과학, 픽셀 v3, 37초, 노을). 3D = mil/assets_px_carrier.py → out/MD140/px3. 사용법은 mil/V3_GUIDE.md
+"""MD140 항공모함 캐터펄트와 착함 갈고리(원리 과학, 픽셀 v3, 37초, 노을). 3D = mil/assets_px_carrier.py → px3/MD140. 사용법은 mil/V3_GUIDE.md
 흐름: 갑판 끝 발진 → 갑판 아래 증기 단면 → 활주 → 바퀴가 닿음·조종석 → 갈고리 → 줄 4개 → V자로 멈춤 → 줄을 놓치면 다시 이륙 → 캐터펄트로 돌아와 첫 장면"""
 import math, os, sys
 import numpy as np
@@ -7,7 +7,7 @@ import px
 from px_kit3 import *
 import px_ppl as PP, px_tank_mat as TK; TK.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 37.0; BGM = "recon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.0; BGM = "recon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T4B, T5, T6, T7, T8, T9 = 4.0, 8.5, 12.5, 14.2, 16.5, 21.0, 25.0, 29.0, 33.5
 @lru_cache(None)

@@ -1,6 +1,6 @@
 """MD92 피스아이 3D(공개 사진 수준 개략, 국적 표시·부대 마크 없음): 737 바탕 기체 + 등 위 MESA 판(탑햇), 옛 접시형 조기경보기, 둥근 땅 위 레이더, 주기장.
 샷: e7(12장 흔들림) add(판이 내려앉음 16) mesa(판 확대 12) top(위에서 12) front(앞에서 12) dish(접시 회전 24) curv(둥근 땅·레이더 회전 24) tgt·e7s(작은 기체) ramp(주기장 4대)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_awacs.py 샷 out/MD92/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_awacs.py 샷 px3/MD92 [장번호]"""
 from assets_px_boom import *
 import assets_px_tank3 as TK3
 def rect(nm, x0, x1, y, z, h, c, par, th=.03): return box(nm, ((x0 + x1) / 2, y, z), (abs(x1 - x0), th, h), c, par, bevel=0)

@@ -1,6 +1,6 @@
 """MD135 레이저 유도폭탄 3D(개략, 특정 무기 아님): 앞머리에 빛 감지기 유리 + 작은 조종 날개 4개 + 뒷날개 4개가 달린 폭탄,
 훈련장 표적판, 삼각대 위 레이저 지시기, 감지기 정면(4칸). 실제 구조·치수 아님. 표식 없음. 앞이 +X, 1단위=1m.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_lgb.py 샷,샷 out/MD135/px3"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_lgb.py 샷,샷 px3/MD135"""
 from assets_px_lib import *
 SUNV = (.55, -.60, .48)
 def bombshape():

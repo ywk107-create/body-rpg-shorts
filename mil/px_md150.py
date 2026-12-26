@@ -1,4 +1,4 @@
-"""MD150 우리 전차 계보(비교·랭킹, 픽셀 v3, 37초, 맑은 낮 톤 + 첫 장면만 밤). 3D = mil/assets_px_lineage.py → out/MD150/px3. 전차는 공개 사진·치수 기준 개략, 표식 없음.
+"""MD150 우리 전차 계보(비교·랭킹, 픽셀 v3, 37초, 맑은 낮 톤 + 첫 장면만 밤). 3D = mil/assets_px_lineage.py → px3/MD150. 전차는 공개 사진·치수 기준 개략, 표식 없음.
 흐름: 어둠 속 세 포구가 차례로 번쩍(90·105·120) → 배에서 M48이 내려옴 → 정비 공장에서 105mm로 → 두 사람이 부탁하고 그린 도면이 K1이 됨 → 88이 쿵, 포구에 대 보다 튕김 → 19가 달려와 1988 → 105를 빼고 120 → K2가 조립되어 나섬 → 다섯 대 앞을 지나 K2 포구 속 어둠 → 첫 장면
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_names_mat as NMT; NMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 37.0; BGM = "hangar"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.0; BGM = "hangar"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.0, 12.5, 17.0, 21.0, 25.0, 29.0, 33.0; F = 15; TF = (.10, .70, 1.30); TS = 2.85; TC = T3 + 1.75; TG = T7 + 1.5
 @lru_cache(None)

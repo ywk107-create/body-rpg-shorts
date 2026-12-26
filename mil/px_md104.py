@@ -1,5 +1,5 @@
 """MD104 병사 휴대폰은 언제부터 됐을까 (픽셀 v3, 33초) → out/MD104/MD104.mp4 + contact.png
-사용: python mil/px_md104.py [--preview 초 초 …]   (3D 층은 mil/assets_px_phone.py → out/MD104/px3)
+사용: python mil/px_md104.py [--preview 초 초 …]   (3D 층은 mil/assets_px_phone.py → px3/MD104)
 흐름: 17:59가 18:00으로 넘어가며 폰이 켜짐 → 저녁 생활관에서 폰 보는 병사 → 달력 2019.4 → 2020.7.1 → 일과 마치고 돌아오는 병사들 → 24시간 문자판(평일 3시간·휴일)
 → 폰 뒷면 카메라로 줌 → 카메라 단면(보안 앱이 촬영 차단) → 주말의 훈련병 → 다시 생활관
 사실·출처는 mil/specs/MD104.json. 휴대폰·생활관은 개략 그림. 글자는 모두 px.overlay 고정층."""
@@ -13,7 +13,7 @@ from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader,
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 L = PP.setup(); K, E, O, S, XS, YS, BT = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT
 px.SAFE = True
-FPS, T, OUT, D = 30, 33.0, "out/MD104", "out/MD104/px3"
+FPS, T, OUT, D = 30, 33.0, "out/MD104", "px3/MD104"
 B0, C0, C1, D0, E0, E1, F0, F1, G0, H0, I0 = 2.4, 6.2, 8.4, 11.0, 13.0, 15.8, 19.6, 22.4, 26.0, 28.6, 30.8
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

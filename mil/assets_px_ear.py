@@ -1,6 +1,6 @@
 """MD83 사격장 귀마개 3D: 귀 단면(개략)·소리 탑·달팽이관 속·위에서 본 사수·시계·폼 귀마개. 부대·표식 없음, 총은 특정 모델 아님.
 색 약속: 소리 = 주황(hot) / 귀마개 = 연두(wax) / 다친 곳 = 회보라(hairx)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ear.py 샷,샷 out/MD83/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ear.py 샷,샷 px3/MD83 [장번호]"""
 from assets_px_k9 import *
 import assets_px_doll as DL
 SD = "hot"

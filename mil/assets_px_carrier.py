@@ -1,6 +1,6 @@
 """MD140 항공모함 캐터펄트·착함 갈고리 3D(모두 원리 설명용 개략, 함명·번호·부대 표식 없음). 전투기는 MD139 모형(assets_px_notch.fighter)에 바퀴·갈고리를 더한 것.
 샷: z(캐터펄트로 굴러와 섬 42) a(대기→발진 48) b(갑판 아래 단면 54) c(옆에서 따라가는 활주 48) d(바퀴가 닿음 22) p(조종석 30) e(갈고리 확대 54) f(줄 네 개 48) g(V자로 늘어나 멈춤 48) h(줄을 놓치고 다시 뜸 54)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_carrier.py 샷,샷 out/MD140/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_carrier.py 샷,샷 px3/MD140 [장번호]"""
 from assets_px_notch import *
 HZ = lambda cam: (lambda a, b: V((a.x + (b.x - a.x) * 9000, a.y + (b.y - a.y) * 9000, a.z)))(V(cam[0]), V(cam[1]))
 DZ, GX = 2.42, 6.0                                      # 기체 기준점의 갑판 위 높이, 앞바퀴 x

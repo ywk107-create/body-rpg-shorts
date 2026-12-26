@@ -1,5 +1,5 @@
 """실내 공용 부품 + MD125 군대 24시 3D: 새벽 생활관(wake)·낮밤 두 바퀴 도는 12시간 시계 → 24시간 문자판(dial)·넘어가는 플립 시계(flip)·옛 군함(ship)·시간대 지구본(globe). 생활관·군함은 특정 부대·함정이 아닌 개략.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_room.py <샷> out/MD125/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_room.py <샷> px3/MD125 [장 번호,…]"""
 from assets_px_land import *
 NOCAP = dict(hat="hair")
 def txt(s, M, size, c, th=.012, name=None):

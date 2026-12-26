@@ -1,6 +1,6 @@
 """MD156 위장크림 3D: 캐릭터 머리(코·광대·턱이 살짝 나온 전용 얼굴, 칠한 자리를 면마다 바꾼다), 양쪽 색이 다른 스틱, 덤불, 세면장 거울.
 칠하는 자리(미군 교육 자료): 이마·코·광대·턱 = 진한 색 / 눈 주위·턱 밑 = 연한 색. 스틱 크기·얼굴 비율은 개략, 상표·부대 표지 없음.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_cream.py 샷,샷 out/MD156/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_cream.py 샷,샷 px3/MD156 [장번호]"""
 from assets_px_people import *
 import assets_px_land as LD, assets_px_doll as DD
 from px_cream_mat import NM

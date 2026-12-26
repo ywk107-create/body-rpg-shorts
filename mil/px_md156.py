@@ -1,4 +1,4 @@
-"""MD156 위장크림 바르는 법(군대 공감 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_cream.py → out/MD156/px3. 스틱 크기·얼굴은 개략, 상표·부대 표지 없음.
+"""MD156 위장크림 바르는 법(군대 공감 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_cream.py → px3/MD156. 스틱 크기·얼굴은 개략, 상표·부대 표지 없음.
 흐름: 스틱이 날아와 손에 착 → 눈 주위에 연한 색 → 뚜껑이 양쪽으로 열려 두 색 → 이마·코·광대·턱 진하게 → 눈 주위·턱 밑 연하게 "왜?" → 맨얼굴이 번쩍 → 위에서 비친 빛에 튀어나온 곳만 밝다 → 반만 칠해 비교, 다 칠하면 납작 → 덤불 속 전/후 → 거울, 스틱이 다시 날아온다(첫 장면)
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_cream_mat as CM; CM.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "march"
 ep = Ep(ID, T, D, colors=60); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 8.0, 12.0, 16.5, 21.0, 25.5, 29.5, 33.0; TJ = T - 1.0; F = 15
 @lru_cache(None)

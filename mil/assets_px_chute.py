@@ -1,5 +1,5 @@
 """MD118 낙하산 3D: 엎드린 강하병(펄럭임 반복)·펴지는 낙하산(68장)·매달린 강하병·들판. 특정 장비가 아닌 개략 형상, 표식 없음.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_chute.py <dive|dside|open|drop|wide|far|field> out/MD118/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_chute.py <dive|dside|open|drop|wide|far|field> px3/MD118 [장 번호,…]"""
 from assets_px_people import *
 import assets_px_people as Q
 JUMP = dict(hat="jump", hatc="helm", hand="glove", bot="uni", top="uni", hem=.05); GEAR = ("harness", "chute", "belt", "reserve", "goggle"); PRONE = T3(-.95, 0, 0) @ E(0, 90, 0)

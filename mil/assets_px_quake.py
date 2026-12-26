@@ -1,6 +1,6 @@
 """MD85 지진 대피 3D: 흔들리는 교실(cls 0~79장: 등·책이 흔들리고 물건이 떨어짐, calm 24장 반복: 멈춘 교실)·책상 밑에서 머리 감싸기(under 60장, 뒤로 갈수록 잦아듦)·가스 잠그기(gas)·전깃불 끄기(light)·문 열기(door)·계단 내려가기(stair)·운동장으로 걷기(field).
 사람은 캐릭터형, 다치거나 겁에 질린 묘사 없음. 교실·부엌·건물은 개략(특정 장소 아님).
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_quake.py <샷> out/MD85/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_quake.py <샷> px3/MD85 [장 번호,…]"""
 from assets_px_room import *
 import assets_px_exting as XT, assets_px_dsd as DS
 KID = [dict(top="mustard", bot="denim", boot="red", hat="hair", cargo=False, cuff=.95, size=.72), dict(top="teal", bot="khaki", boot="boot", hat="hair", hair="wood", cargo=False, cuff=.95, size=.70), dict(top="red", bot="denim", boot="teal", hat="hair", cargo=False, cuff=.95, size=.74), dict(top="blue", bot="khaki", boot="boot", hat="hair", hair="wood", cargo=False, cuff=.95, size=.71)]

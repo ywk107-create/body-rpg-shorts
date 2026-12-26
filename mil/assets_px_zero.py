@@ -1,5 +1,5 @@
 """MD133 영점사격 3D: 맑은 낮 사격장(흙 사선·번호 말뚝·표적대·흙둑·나무), 캐릭터형 사수 엎드려쏴, 표적지 가까이, 소총 조준구 가까이.
-총·사격장은 개략 그림(특정 부대 시설 아님). 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_zero.py <샷,…> out/MD133/px3"""
+총·사격장은 개략 그림(특정 부대 시설 아님). 사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_zero.py <샷,…> px3/MD133"""
 from assets_px_people import *
 from assets_px_rifle import k2
 

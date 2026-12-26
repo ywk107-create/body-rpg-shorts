@@ -1,4 +1,4 @@
-"""MD157 U-2 정찰기와 추격차(병기 해부, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_u2.py → out/MD157/px3. 부대 표지·꼬리 글자·차 회사 로고 없음, 비율은 공개 제원·공개 사진 기준 개략.
+"""MD157 U-2 정찰기와 추격차(병기 해부, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_u2.py → px3/MD157. 부대 표지·꼬리 글자·차 회사 로고 없음, 비율은 공개 제원·공개 사진 기준 개략.
 흐름: 날개 긴 비행기가 머리 위로 내려오고 차가 튀어 나가 따라붙는다 → 구름 위 짙은 하늘 → 여압복 헬멧 철컥 → 이륙, 보조바퀴 툭 → 밑에서 보니 날개 밑엔 바퀴가 없다 → 자전거와 겹치는 앞뒤 바퀴 → 추격차 운전석의 다른 U-2 조종사 → 3m, 2m, 1m, 착! → 속도계, 다음 비행기(첫 장면)
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_u2_mat as CM; CM.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "horizon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "horizon"
 ep = Ep(ID, T, D, colors=60); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 8.0, 12.0, 16.5, 21.0, 25.5, 29.5, 33.0; TJ = T - .6; F = 15
 @lru_cache(None)

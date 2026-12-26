@@ -1,5 +1,5 @@
 """MD123 함정 3D(화풍 v3, 흐린 새벽) — 고속정·초계함·상대 경비정의 개략 형상(함번·깃발·부대 표시 없음, 실제 제원 아님) + 갑판의 수병 뒷모습. 1단위=1m, 물은 z=0 흙 판.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_wship.py <pk,duo,pa,pb,gun,en,watch,buoy> out/MD123/px3"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_wship.py <pk,duo,pa,pb,gun,en,watch,buoy> px3/MD123"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from assets_px_lib import *

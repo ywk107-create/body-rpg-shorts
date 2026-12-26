@@ -1,5 +1,5 @@
 """MD123 1999.6.15 제1연평해전 (화풍 v3, 35초, 그날의 기록 = 차분한 추모 톤) → out/MD123/MD123.mp4 + contact.png
-사용: python mil/px_md123.py [--still 초…|--preview 초…]   (3D: mil/assets_px_wship.py → out/MD123/px3, 지도: assets_px_map.py inc → out/MD119/px3)
+사용: python mil/px_md123.py [--still 초…|--preview 초…]   (3D: mil/assets_px_wship.py → px3/MD123, 지도: assets_px_map.py inc → px3/MD119)
 흐름: 흐린 새벽 바다의 고속정 → 실제 해안선 지도(연평도, 9일째) → 고속정·초계함 → 밀어내기 → 먼저 쏜 상대 → 대응 사격 → 14분 뒤 연기 걷히는 바다·결과 → 빈 바다의 부표 → 동트는 갑판의 수병들.
 배치·항로·실제 북방한계선 좌표는 그리지 않는다. 폭발 과장 없음, 글자는 고정층(크림·회색)."""
 import os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T, HITT, FIRE = "out/MD123/px3", 35.0, 12.4, 14.7; ep = K3.Ep("MD123", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View("out/MD119/px3", n)); YP = (125.70, 37.665)
+D, T, HITT, FIRE = "px3/MD123", 35.0, 12.4, 14.7; ep = K3.Ep("MD123", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View("px3/MD119", n)); YP = (125.70, 37.665)
 # 흐린 새벽: 노을 주황을 회색·옅은 살구로 낮춘다
 DAWN = {K[2]: (62, 70, 80), K[3]: (92, 98, 106), K[4]: (150, 146, 142), K[5]: (214, 200, 174), E[1]: (62, 66, 74), GOLD[1]: (186, 176, 156), L.RED: (142, 66, 54)}
 def dawn(im, k=None):

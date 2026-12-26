@@ -1,6 +1,6 @@
 """화풍 v3 하늘 3D 장면(MD101 극초음속) — X-43A(assets_px_hyper 모형 그대로)·부스터·B-52·코끝 단면·전파 접시를 '같은 노을 해'로 비춘다.
 출력 형식·해·재질 이름은 assets_px_scene.py와 같다(_lit·_alb·_oid·_anchors.json). 형상은 공개 사진 수준 단순화, 내부 구조 아님.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_sky.py <샷,샷,…> out/MD101/px3
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_sky.py <샷,샷,…> px3/MD101
 샷: open0~4(앞 3/4, 기울기 5단계) side(옆) nose(코끝 단면) dish(전파 접시 언덕) b52 stk(부스터+시험기, 멀리) stkc(가까이) bstc(부스터만) hxc(시험기만, stkc와 같은 자리) hxd(접시 장면용, 조금 크게)"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(__file__))

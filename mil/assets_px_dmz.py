@@ -1,5 +1,5 @@
 """MD103 DMZ 생태계 3D: 새벽 습지·두루미(걷기·날갯짓 단계)·산양·반달가슴곰·사향노루·수달·물속 단면(흰수마자·수원청개구리). 특정 장소·초소 위치가 아닌 개략 풍경.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_dmz.py <샷,…> out/MD103/px3"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_dmz.py <샷,…> px3/MD103"""
 from assets_px_lib import *
 def limb(name, pts, rs, c, par=None, seg=10):
     """점들을 잇는 굵기가 변하는 다리·목(공을 촘촘히 이어 붙임)"""

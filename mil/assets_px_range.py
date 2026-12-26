@@ -1,5 +1,5 @@
 """MD130 총의 반동 3D: 노을 사격장의 엎드려쏴 병사(prone)·느린 재생(close)·총 단면(cut)·저울(bal)·줄에 매단 총(hang)·어깨(shd)·총구(muz). 총·사수·사격장은 개략(특정 모델 치수·표식 아님).
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_range.py <샷> out/MD130/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_range.py <샷> px3/MD130 [장 번호,…]"""
 from assets_px_land import *
 def gy(x, y): x, y = np.asarray(x, float), np.asarray(y, float); e = np.clip((np.hypot(x * .6, y) - 1.0) / 2, 0, 1); return (fb(x * .7, y * .7, 4) - .5) * .30 * e + (fb(x * 4, y * 4, 8, 2) - .5) * .035 * np.exp(-(y / 8) ** 2) + (2.0 + 1.5 * (fb(x * .35, y * .35, 6) - .5)) * np.exp(-((y - 16 - 1.6 * (fb(x * .3, y * 0, 9) - .5)) / 3.6) ** 2)
 def rng(second=True, seed=2):

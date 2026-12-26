@@ -1,5 +1,5 @@
 """MD72 군함 이름 규칙 (픽셀 v3, 33초, 밝은 톤) → out/MD72/MD72.mp4 + contact.png
-사용: python mil/px_md72.py [--preview 초 초 …]   (3D = mil/assets_px_fleet.py → out/MD72/px3)
+사용: python mil/px_md72.py [--preview 초 초 …]   (3D = mil/assets_px_fleet.py → px3/MD72)
 흐름: 항구에 나란히 묶인 배 다섯 척 → 구축함=인물 → 잠수함=인물 → 군수지원함=호수 → 상륙함=산봉우리 → 대형수송함=섬 → 다시 항구(첫 장면으로 이어짐)
 사실·출처는 mil/specs/MD72.json. 배는 개략, 함번·깃발·마크 없음. 글자는 모두 고정층."""
 import math, os, sys
@@ -13,7 +13,7 @@ import px_ppl as PP, px_kit3 as K3
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, seg, in_out, out_cubic, out_back, clamp
 L = PP.setup(); px.SAFE = True; XS, YS, BT = L.XS, L.YS, L.BT
 L.MATC.update(hull=(.46, .52, .60), side=(.40, .52, .66), subm=(.16, .20, .26)); SD = ((56, 70, 86), (112, 130, 144), (160, 178, 188)); L.RAMP.update(hull=((56, 70, 86), (112, 130, 144), (196, 208, 210)), side=SD, subm=((20, 28, 38), (48, 62, 76), (108, 126, 138)))
-T, D, N = 33.0, "out/MD72/px3", 66; ep = K3.Ep("MD72", T, D, 28); pop = K3.pop
+T, D, N = 33.0, "px3/MD72", 66; ep = K3.Ep("MD72", T, D, 28); pop = K3.pop
 B0, C0, D0, E0, F0, G0 = 4.8, 9.6, 14.0, 18.6, 23.2, 27.8
 back = lru_cache(16)(lambda hz, drift: L.sky(hz, 3, drift=drift))
 @lru_cache(12)

@@ -1,6 +1,6 @@
 """MD141 행군 배낭 3D(부대 표시 없음, 몸·뼈·압력계는 원리 설명용 개략): 틀 없는 배낭·틀과 넓은 허리벨트가 있는 배낭을 멘 캐릭터, 어깨 압력계, 무게 화살표, 골반뼈.
 샷: a(배낭이 떨어져 어깨에 얹힘 48) b(틀 없는 배낭이 처짐 48) c(틀이 펴지고 벨트가 감김 48) d(행군하며 화살표가 갈 곳을 찾음 44) e(무게가 골반→다리→땅 54) x(e와 같은 자리 뼈·화살표) f(어깨와 골반을 같은 힘으로 누름 48) g(벨트가 흘러내렸다 골반뼈 위에 걸림 70) y(g의 골반뼈) i(끈을 당겼다가 벨트를 풂 66)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ruck.py 샷,샷 out/MD141/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_ruck.py 샷,샷 px3/MD141 [장번호]"""
 from assets_px_people import *
 import assets_px_land as LD
 from px_tank_mat import TM

@@ -1,7 +1,7 @@
 """MD149 무기 이름 유래 3D: 엽서가 쏟아지는 공모함, 검은 표범, 하늘 숲, 활, 독수리. 장비(K2·K9·천무·수리온)는 기존 부품을 v3 색으로 다시 칠해 쓴다(공개 사진 기준 개략, 표식 없음).
 샷: a(공모함 문이 터지며 엽서가 와르르 60) b(어둠 속 두 눈 → 검은 표범 → K2 60) c(로켓 줄기가 숲이 됨 68) d(활시위 당겼다 놓기 26) m(화살이 빛이 되어 날아감 34) s(하늘을 겨누는 두 활 60)
     f(K9 발사에 산이 울림 60) g(금빛 엽서를 뒤집으려다 52) h(독수리 + 100 → 헬기 68) i(헬기 바람에 엽서가 공모함으로 60)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_names.py 샷,샷 out/MD149/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_names.py 샷,샷 px3/MD149 [장번호]"""
 from assets_px_gen import *
 from assets_px_lib import Proto, prism
 from assets_px_k9 import cone, smin, nets, paint

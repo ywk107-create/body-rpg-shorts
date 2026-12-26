@@ -1,4 +1,4 @@
-"""MD154 SR-71은 왜 땅에서 기름이 샐까(병기 해부, 픽셀 v3, 36초, 노을 톤). 3D = mil/assets_px_sr71.py → out/MD154/px3. 부대 표지·번호 없음, 이음매 단면·기름방울 크기는 개략.
+"""MD154 SR-71은 왜 땅에서 기름이 샐까(병기 해부, 픽셀 v3, 36초, 노을 톤). 3D = mil/assets_px_sr71.py → px3/MD154. 부대 표지·번호 없음, 이음매 단면·기름방울 크기는 개략.
 흐름: 방울이 첨벙 → 마하 3+ 순항 → 양동이 든 정비사 "왜?" → 설계도에 '정상' 도장 쾅 → 코끝부터 달아오름 → 뜨거운 판이 쭈욱 → 단면: 데워진 판이 늘어나 틈이 꽉 → 급유하러 속도를 줄이니 식어서 또 샘 → 착륙해 식고 다시 방울, 첫 장면
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -8,7 +8,7 @@ import px
 from px_kit3 import *
 import px_ppl as PP, px_sr_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "recon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "recon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; TJ = T - 1.6; F = 15
 @lru_cache(None)

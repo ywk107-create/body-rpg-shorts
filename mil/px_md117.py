@@ -1,5 +1,5 @@
 """MD117 1953 정전협정 (화풍 v3, 35초, 그날의 기록 = 차분한 추모 톤) → out/MD117/MD117.mp4 + contact.png
-사용: python mil/px_md117.py [--still 초…|--preview 초…]   (3D: mil/assets_px_truce.py + assets_px_map.py pm → out/MD117/px3)
+사용: python mil/px_md117.py [--still 초…|--preview 초…]   (3D: mil/assets_px_truce.py + assets_px_map.py pm → px3/MD117)
 흐름: 등불 켜진 회담장(2년 17일) → 실제 해안선 지도의 개성 → 판문점으로 → 들판의 천막과 목조 건물 → 마주 앉은 회담장(159차례) → 등불 아래 서류 → 갈림길에 선 사람들 → 세 권의 협정문 → 서명하는 손 → 포성이 번쩍이는 밤 능선(12시간) → 밤 10시 조용해진 능선 → 여름 들판의 철조망 → 해 뜨는 능선.
 실존 인물·국기·부대 표시 없음. 폭발 과장 없음, 글자는 고정층."""
 import os, sys
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import px; px.SAFE = True
 import assets_px_map as MP
 from px_kitb import *
-D, T, HIT = "out/MD117/px3", 35.0, 26.6; ep = K3.Ep("MD117", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View(D, n)); FOG = (150, 146, 142); KS, PM_, SE = (126.555, 37.97), (126.677, 37.956), (126.98, 37.57)
+D, T, HIT = "px3/MD117", 35.0, 26.6; ep = K3.Ep("MD117", T, D, 20); A = ep.anc; M = lru_cache(None)(lambda n: MP.View(D, n)); FOG = (150, 146, 142); KS, PM_, SE = (126.555, 37.97), (126.677, 37.956), (126.98, 37.57)
 @lru_cache(None)
 def inside(n):
     q, mk, cls, lit = ep.spr(n, grime=.10); im = Image.new("RGB", (W, H), (26, 24, 30)); im.paste(q, (0, 0), q); return im

@@ -6,9 +6,9 @@
 
 1. 자리 맡기: topics.csv 자기 줄을 'MDnn 제작 중'으로(9절) → 커밋·push
 2. 대본: `planning/scripts_24.md`에서 자기 구간만, 근거는 `planning/sources_24.md`, 겉모습은 `planning/visual_refs.md`에서 grep
-3. 복사: `mil/px_template.py`→`mil/px_mdNN.py`, `mil/assets_px_template.py`→`mil/assets_px_<주제>.py`(이름이 이미 있는지 확인), `mil/specs/TEMPLATE.json`→`mil/specs/MDNN.json`(id·script·dur도 바꾼다). 편 번호와 3D 폴더 `out/MDNN/px3`은 파일 이름에서 저절로 정해진다
+3. 복사: `mil/px_template.py`→`mil/px_mdNN.py`, `mil/assets_px_template.py`→`mil/assets_px_<주제>.py`(이름이 이미 있는지 확인), `mil/specs/TEMPLATE.json`→`mil/specs/MDNN.json`(id·script·dur도 바꾼다). 편 번호와 3D 폴더 `px3/MDNN`은 파일 이름에서 저절로 정해진다
 4. 3D 시험: 샷마다 1~3장만
-   `MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_<주제>.py a,b out/MDNN/px3 0,12`
+   `MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_<주제>.py a,b px3/MDNN 0,12`
 5. **정지 그림 관문**: 핵심 장면 4장을 한 장으로 뽑는다
    `python -X utf8 mil/px_mdNN.py --look 0.5 6 14 25` → `out/MDNN/look.png`(안 뽑은 장은 가장 가까운 장으로 대신 보여 준다)
    아래 점검표를 **모두** 통과해야 6으로 간다. 하나라도 걸리면 그 샷만 고쳐 4부터
@@ -105,7 +105,7 @@
 - 효과음 `SFX=[(초,이름)]`: whoosh_soft whoosh_rise pop_low pop_8bit blip blip_soft tick clank hit_crunch boom zap coin_get buzz_down launch_roar lock_beep radar_ping alarm_2tone jingle_up fanfare_short. 장면 전환마다 whoosh_soft, 1초에 하나 안팎, 그림 동작에 맞춘다
 
 ## 7. 다시 쓸 수 있는 3D 부품
-먼저 `grep -n "^def " mil/assets_px_X.py`로 인자를 본다. `out/MDNN/px3`에 이미 렌더된 층이 있으면 그대로 읽어도 된다.
+먼저 `grep -n "^def " mil/assets_px_X.py`로 인자를 본다. `px3/MDNN`에 이미 렌더된 층이 있으면 그대로 읽어도 된다.
 - 사람·옷: salute(18세기 군복·기사·말·로마인·거수경례), chute(강하병·낙하산), hill(행군·근육), zero(엎드려쏴·표적), range(반동)
 - 신발·생활: boots(군화 5종·단면·정글·참호·상자), room(생활관·시계), phone, hotpack, exting, quake(교실), compass
 - 총·탄: rifle(3종), rounds(전차포탄), clay(크레모아), glass(방탄유리), lgb(유도폭탄)

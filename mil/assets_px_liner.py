@@ -1,5 +1,5 @@
 """MD106 여객기 3D(화풍 v3, 노을) — 쌍발 여객기 일반형(항공사 표시 없음). 1단위=1m, 앞이 +X.
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_liner.py <big0~4,far,sml> out/MD106/px3"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_liner.py <big0~4,far,sml> px3/MD106"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from assets_px_lib import *

@@ -1,7 +1,7 @@
 """MD151 심폐소생술 3D: 쓰러진 사람(등을 대고 누움, 머리 = -X, 가슴 누르는 자리 = 원점)과 무릎 꿇고 누르는 사람, 옆에서 자른 몸속(개략), 자동심장충격기, 승강장.
 자세 기준: 가슴 한가운데(가슴뼈 아래쪽 절반), 두 손 포갬, 팔꿈치 곧게, 어깨가 손 바로 위, 힘은 끝까지 풀되 손은 붙임. 충격 때는 모두 손을 뗀다
 샷: a(걷다 쓰러짐 40) xa(몸속: 심장이 멎음 36) b(반응→119→숨 68) c(누르기 바깥 30) xc(누르기 몸속 8장 되풀이) d(눌렀다 끝까지 풀기 30) e(심장이 다시 참 30) f(2분 교대 60) g(충격 뒤 바로 누르기 68) h(승강장 60)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_cpr.py 샷,샷 out/MD151/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_cpr.py 샷,샷 px3/MD151 [장번호]"""
 from assets_px_names import *
 from assets_px_people import vn, cone, ell, rbox, smin
 def loop(n, build, cam, _l=loop, **k):                                    # build가 돌려준 점을 장마다 앵커로

@@ -1,4 +1,4 @@
-"""MD143 드론은 어떻게 제자리에 떠 있을까(원리 과학, 픽셀 v3, 35.5초, 맑은 낮: 무기가 아닌 카메라 드론의 원리). 3D = mil/assets_px_quad.py → out/MD143/px3. 사용법은 mil/V3_GUIDE.md
+"""MD143 드론은 어떻게 제자리에 떠 있을까(원리 과학, 픽셀 v3, 35.5초, 맑은 낮: 무기가 아닌 카메라 드론의 원리). 3D = mil/assets_px_quad.py → px3/MD143. 사용법은 mil/V3_GUIDE.md
 흐름: 드론이 팽이처럼 돈다 → 4개 중 2개는 거꾸로? → 모두 한쪽이면 몸통이 돈다 + '바람까지 불면?'을 먼저 연다 → 답: 서로 지운다 → 대각선 짝, 바람이 흔들기 시작 → 제자리에서 밀려남 → 기울기 → 높이 → 자리를 하나씩 되찾음(할 일 표) → 되찾은 직후 팔로우 칩 → 드는 힘=중력 → 다시 돌기 시작(첫 장면)"""
 import math, os, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_tank_mat as TK; TK.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 35.5; BGM = "horizon"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 35.5; BGM = "horizon"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T1B, T3, T4, T5, T6, T7, T8, T9, T10 = 2.2, 4.2, 8.0, 12.0, 15.2, 18.8, 23.3, 27.1, 31.3
 @lru_cache(None)

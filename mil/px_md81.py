@@ -1,4 +1,4 @@
-"""MD81 군견 후각(원리 과학, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_k9.py → out/MD81/px3. 코 안은 개략 그림. 사용법은 mil/V3_GUIDE.md
+"""MD81 군견 후각(원리 과학, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_k9.py → px3/MD81. 코 안은 개략 그림. 사용법은 mil/V3_GUIDE.md
 색 약속: 냄새 노랑 / 숨 하늘색 / 냄새 세포 보라
 흐름: 킁킁 큰 코 + '40배면 끝?' → 구슬 1개 대 60개 → 머리가 갈라져 코 안 두 길 → 냄새 세포 숲 + '내쉬면 냄새도 나갈까?' → 숨만 나가고 냄새는 쌓임(답) 직후 프로필 칩 → 3~7번 킁킁 → 어느 콧구멍부터? → 뇌 5칸 대 33칸 → 냄새를 따라가 찾고 다시 코로"""
 import math, os, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()                          # 밝은 톤. 노을·밤
 from px_kit3 import *
 import px_ppl as PP, px_k9_mat as K9; K9.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "lab"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "lab"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 @lru_cache(None)
 def have(n, i):

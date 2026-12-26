@@ -1,7 +1,7 @@
 """MD152 세운 항공모함·N서울타워·남산 3D. 1단위 = 10m. 배 333m(33.285)·탑 236.7m(23.67)·꼭대기 해발 479.7m(산 24.3 + 탑 23.67)를 같은 눈금으로 만든다. z=0 = 바다 높이.
 모양은 공개 사진 기준 개략(함명·번호·깃발·부대 표식 없음). 산은 숲이 있는 언덕으로 단순하게.
 샷: a(배가 일어섬 53) b(줄자로 배 재기 60) c(타워 재기 60) d(나란히 60) e(꼭대기 비교 60) f(타워 발밑 60, 물 없음) g(남산이 솟음 68) h(눕고 축구장 60) i(산 위의 배 33) j(다시 바다로 27)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_stand.py 샷,샷 out/MD152/px3 [장 번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_stand.py 샷,샷 px3/MD152 [장 번호]"""
 from assets_px_people import *
 import assets_px_land as LD
 from px_stand_mat import NM

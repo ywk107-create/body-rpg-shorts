@@ -1,12 +1,12 @@
 """MD132 국지방공레이더 (병기 해부, 픽셀 v3, 33.6초) → out/MD132/MD132.mp4 + contact.png
-사용: python mil/px_md132.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_lrad.py → out/MD132/px3)
+사용: python mil/px_md132.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_lrad.py → px3/MD132)
 흐름: 노을 진지의 레이더 차량 + 낮게 오는 작은 드론 → 안테나 확대 → 산 옆모습(곧게 가는 전파와 그늘) → 차에 실려 온 레이더가 비춤
 → 안테나 확대 → 내려다본 판(거리·방향·높이, 작은 무인기, 방공 지휘망 전달) → 2011년 → 첫 장면. 산·전파·판은 원리 설명용 개략 그림."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD132/px3"; T = 33.6; ep = Ep("MD132", T, D); A = ep.anc
+D = "px3/MD132"; T = 33.6; ep = Ep("MD132", T, D); A = ep.anc
 z = lambda t, a, b, z0, z1, d=.8: z0 - (z0 - 1) * out_cubic(seg(t, a, a + d)) + (z1 - 1) * in_out(seg(t, a + d, b))
 
 @lru_cache(None)

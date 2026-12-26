@@ -1,4 +1,4 @@
-"""MD153 발을 맞췄는데 무너진 다리(군대 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_bridge.py → out/MD153/px3. 사진이 남지 않아 기록의 치수·설명만 따른 개략, 부대 표지·깃발 없음.
+"""MD153 발을 맞췄는데 무너진 다리(군대 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_bridge.py → px3/MD153. 사진이 남지 않아 기록의 치수·설명만 따른 개략, 부대 표지·깃발 없음.
 흐름: 척! 걸음에 한쪽 모서리가 내려앉음 → 되감겨 다시 선 다리 1831년 4월 → 정면 행진 척! 척! → 출렁임이 점점 커짐 → 물음표 → 그네를 박자 맞춰 밀기 → 공진 그래프 → 볼트가 똑 → 발 깨기로 잠잠 → 발이 다시 맞으며 첫 장면
 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_stand_mat as SMT; SMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 3.5, 7.5, 11.5, 15.5, 19.5, 23.5, 28.0, 32.0; F = 15
 @lru_cache(None)

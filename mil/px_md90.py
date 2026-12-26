@@ -1,5 +1,5 @@
 """MD90 전차포탄 3종 (비교·랭킹, 픽셀 v3 재제작, 36초) → out/MD90/MD90.mp4 + contact.png
-사용: python mil/px_md90.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_rounds.py → out/MD90/px3)
+사용: python mil/px_md90.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_rounds.py → px3/MD90)
 흐름: 노을 사격장의 K2 발사 → 창고 선반의 포탄 3발 → ① 받침이 벗겨지고 막대만 날아가 명중 → ② 폭약이 고깔을 눌러 금속 줄기 → ③ 납작하게 붙어 터져 안쪽 조각이 떨어짐
 → 철판 3장 비교 → 무엇을 쏘느냐(장갑·여러 표적·벙커) → 다시 K2(반복).
 사실은 대본 verified 그대로. 모두 개략 그림, 관통력 수치·순위·대응 장갑 없음."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 import px_rnd_mat as RM
 px.SAFE = True; RM.setup()
-D = "out/MD90/px3"; ep = Ep("MD90", 36.0, D, colors=40); A = ep.anc
+D = "px3/MD90"; ep = Ep("MD90", 36.0, D, colors=40); A = ep.anc
 TR, TS, TA, TH_, TQ, TT, TU, TK_ = 3.0, 6.2, 8.9, 12.2, 16.4, 20.6, 24.0, 30.2
 @lru_cache(300)
 def lay(n):

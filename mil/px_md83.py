@@ -1,4 +1,4 @@
-"""MD83 사격장 귀마개(군대 공감 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_ear.py → out/MD83/px3. 귀 안은 개략 그림. 사용법은 mil/V3_GUIDE.md
+"""MD83 사격장 귀마개(군대 공감 원리, 픽셀 v3, 36초, 맑은 낮 톤). 3D = mil/assets_px_ear.py → px3/MD83. 귀 안은 개략 그림. 사용법은 mil/V3_GUIDE.md
 색 약속: 소리 주황 / 귀마개 연두 / 다친 곳 회보라
 흐름: 총성이 귓속으로 → 소리 탑이 140 선을 넘음 → 달팽이관 속이 쓰러짐 → '두 귀 중 어느 쪽?' → 왼쪽 귀 + 66% 직후 프로필 칩 → 3dB마다 절반 시계 → '그냥 밀면 될까?' 말기 → 당기기·부풀기 → 손 덮어 확인 → 막힌 귀에서 다시 첫 장면"""
 import math, os, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()                          # 밝은 톤. 노을·밤
 from px_kit3 import *
 import px_ppl as PP, px_k9_mat as K9; K9.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 36.0; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 36.0; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 @lru_cache(None)
 def have(n, i):

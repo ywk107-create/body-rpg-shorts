@@ -1,5 +1,5 @@
 """MD121 방탄유리의 원리 (원리 과학, 픽셀 v3 재제작, 34초) → out/MD121/MD121.mp4 + contact.png
-사용: python mil/px_md121.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_glass.py → out/MD121/px3)
+사용: python mil/px_md121.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_glass.py → px3/MD121)
 흐름: 야외 시험장, 유리판에 총알이 박히며 거미줄 금 → 보통 유리 한 장은 그대로 뚫림(조각 14단계) → 겹이 떨어져 보이는 분해 그림이 붙음
 → 단면 슬로 모션(34단계): 앞 유리가 깨지고 총알이 눌림 → 힘이 겹을 따라 옆으로 → 뒤 플라스틱이 휨 → 파편이 막힘 → 금이 가도 서 있는 판
 → 두께 비교 → 여러 발에 번지는 금 → 두꺼운 창의 초소, 첫 장면으로.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD121/px3"; ep = Ep("MD121", 34.0, D); A = ep.anc
+D = "px3/MD121"; ep = Ep("MD121", 34.0, D); A = ep.anc
 GL = ((30, 62, 70), C3["glass"][1], C3["glass"][2]); QD = [A("range")[f"q{i}"] for i in range(4)]
 def uv(u, v): a, b, c, d = QD; x0, y0 = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u; x1, y1 = d[0] + (c[0] - d[0]) * u, d[1] + (c[1] - d[1]) * u; return x0 + (x1 - x0) * v, y0 + (y1 - y0) * v
 def web(d, u, v, r, seed, c=CREAM[2], c2=None, n=15, clip=True):

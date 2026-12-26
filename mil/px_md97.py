@@ -1,5 +1,5 @@
 """MD97 K2·에이브럼스·레오파르트2 비교 (비교·랭킹, 픽셀 v3 재제작, 36초) → out/MD97/MD97.mp4 + contact.png
-사용: python mil/px_md97.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_tank3.py → out/MD97/px3)
+사용: python mil/px_md97.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_tank3.py → px3/MD97)
 흐름: 노을 격납고 앞에 3대가 굴러와 섬 → 한 대씩 소개 → 정면 3대가 포를 올림(같은 점) → 에이브럼스 옆을 잘라 4명 세기 → 장전수가 손으로 장전
 → K2 단면 3명 → 자동장전 → 작업장에서 포신 나란히(구경 구슬 55개·44개) → 에이브럼스 뒤쪽 열기 → 디젤·가스터빈 엔진 → 무게 → 질문(첫 장면으로).
 사실·숫자는 대본 verified 그대로. 차내·엔진은 개략 그림, 성능 순위·방호·적재 발수는 넣지 않는다."""
@@ -9,7 +9,7 @@ from px_kit3 import *
 import px_tank_mat as TK, px_ppl as PP
 import px_tone; px_tone.day()                                                   # 밝은 톤(사용자 확정 2026-12-25)
 px.SAFE = True; TK.setup()
-D = "out/MD97/px3"; ep = Ep("MD97", 36.0, D, colors=56); A = ep.anc
+D = "px3/MD97"; ep = Ep("MD97", 36.0, D, colors=56); A = ep.anc
 AP = TK.TM["apron"][1]
 def apron(a, cls, s, hz, seed=9):
     """콘크리트 바닥 결: 원근에 맞춘 얼룩·기름때·물 고인 자리(하늘빛)"""

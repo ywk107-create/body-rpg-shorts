@@ -1,4 +1,4 @@
-"""MD141 행군 배낭은 왜 허리로 메라고 할까(군대 공감 원리, 픽셀 v3, 36.5초, 맑은 낮). 3D = mil/assets_px_ruck.py → out/MD141/px3. 사용법은 mil/V3_GUIDE.md
+"""MD141 행군 배낭은 왜 허리로 메라고 할까(군대 공감 원리, 픽셀 v3, 36.5초, 맑은 낮). 3D = mil/assets_px_ruck.py → px3/MD141. 사용법은 mil/V3_GUIDE.md
 흐름: 배낭이 떨어져 203 대 15 → 틀 없는 배낭 → 틀+허리벨트 → 행군하며 무게는 어디로?(벨트 자리 궁금증을 함께 연다) → 약 30%가 골반으로 → 골반이 잘 견딤 → 벨트가 미끄러지면 다시 어깨 → 답: 골반뼈 위 → 끈을 당겼다 벨트를 풀면 다시 어깨로(첫 장면)"""
 import math, os, sys
 import numpy as np
@@ -8,7 +8,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_tank_mat as TK; TK.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 34.3; BGM = "march"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 34.3; BGM = "march"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T7B, T8 = 3.6, 7.4, 11.3, 14.9, 19.3, 23.0, 26.3, 28.8
 @lru_cache(None)

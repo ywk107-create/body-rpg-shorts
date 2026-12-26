@@ -1,5 +1,5 @@
 """MD109 K2 vs M4 vs AK-74 (비교·랭킹, 픽셀 v3 재제작, 34초) → out/MD109/MD109.mp4 + contact.png
-사용: python mil/px_md109.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_rifle.py → out/MD109/px3)
+사용: python mil/px_md109.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_rifle.py → px3/MD109)
 흐름: 공구판에 걸린 소총 3정, 작업등이 차례로 비춤 → 작업대의 탄 세 발(5.56·5.56·5.45) → AK-74(1974년) → M4 가스 구멍으로 줌인
 → 단면: 가스가 관을 타고 노리쇠를 직접 민다 / 가스가 피스톤을, 피스톤이 노리쇠를 민다(끊기지 않는 슬로 모션) → AK-74도 피스톤
 → M16A1 → K2(국방과학연구소) → 공구판에서 한눈에 비교 → 질문.
@@ -8,7 +8,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD109/px3"; ep = Ep("MD109", 34.0, D); A = ep.anc
+D = "px3/MD109"; ep = Ep("MD109", 34.0, D); A = ep.anc
 NAME = ("K2", "M4", "AK-74")
 @lru_cache(None)
 def room(n, k=.5, dim=.0):

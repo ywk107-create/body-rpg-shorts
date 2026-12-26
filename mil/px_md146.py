@@ -1,4 +1,4 @@
-"""MD146 전투기 세대(비교·랭킹, 픽셀 v3, 35.5초, 맑은 낮 톤). 3D = mil/assets_px_gen.py → out/MD146/px3, 하늘 장면의 땅은 MD139의 산골짜기 층(out/MD139/px3 ht·lt)을 다시 쓴다. 특정 기종은 F-86 하나뿐이고 나머지는 개략, 국기·글자 없음.
+"""MD146 전투기 세대(비교·랭킹, 픽셀 v3, 35.5초, 맑은 낮 톤). 3D = mil/assets_px_gen.py → px3/MD146, 하늘 장면의 땅은 MD139의 산골짜기 층(px3/MD139 ht·lt)을 다시 쓴다. 특정 기종은 F-86 하나뿐이고 나머지는 개략, 국기·글자 없음.
 흐름: F-86이 1번 칸에 쿵 → 2번 칸으로 튕김 → 1 제트엔진 → 2 초음속 → 3 레이더·미사일 → 4 전기 신호 → 5 스텔스 → 다섯 칸이 찼는데 F-86만 사이에 → 팝업북 두 권(1:2) → 머뭇거리다 다시 두 칸을 오가며 첫 장면"""
 import math, os, random, sys
 import numpy as np
@@ -8,8 +8,8 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_gen_mat as GMT; GMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 35.5; BGM = "hangar"
-ep = Ep(ID, T, D, colors=56); A = ep.anc; D139 = "out/MD139/px3"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 35.5; BGM = "hangar"
+ep = Ep(ID, T, D, colors=56); A = ep.anc; D139 = "px3/MD139"
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 27.5, 31.5; F = 15
 SCR = ((8, 34, 34), (16, 62, 56), (40, 118, 92), (112, 206, 140), (216, 252, 190)); WAVE = ((46, 104, 178), (120, 196, 236), (250, 252, 246)); px_tone.KEEP.update(SCR + WAVE)
 @lru_cache(None)

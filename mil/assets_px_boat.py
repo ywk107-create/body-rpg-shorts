@@ -1,6 +1,6 @@
 """화풍 v3 고속정 3D 장면(MD100 검독수리) — 검독수리-B급·유도로켓(assets_px_navy 모형 그대로)·작은 표적 배·차량형 발사대(개념)를 '같은 노을 해'로 비춘다.
 물 자리는 z=0 흙(soil) 판 → 그림 쪽에서 px_look.ocean으로 바꿔 칠한다. 발사대 앞면은 칸 없는 덮개(발수 비공개). 형상은 공개 사진 수준 단순화.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_boat.py <샷,…> out/MD100/px3
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_boat.py <샷,…> px3/MD100
 샷: boat0~4(앞 3/4, 앞들림 5단계) side(옆) pod(발사대 가까이) rk·rks·rkp(로켓 크게·작게·발사대용 45도) tb0~2·tbs(작은 표적 배, 출렁임·멀리) trk0~6(차량형, 발사 상자 들림)"""
 import sys, os, math, random, json
 sys.path.insert(0, os.path.dirname(__file__))

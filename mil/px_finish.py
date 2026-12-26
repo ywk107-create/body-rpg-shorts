@@ -15,7 +15,7 @@ def slot():
         time.sleep(3)
 
 def tidy(q):
-    """올릴 파일 4개와 하위 폴더만 남기고 나머지 낱개 파일은 작업/으로"""
+    """올릴 파일 4개와 하위 폴더만 남기고 나머지 낱개 파일은 작업/으로. 3D 재료는 out 밖 px3/<ID>/"""
     od = f"out/{q}"; keep = {f"{q}.mp4", "thumb.png", "upload.txt", "contact.png"}
     for n in os.listdir(od):
         if n not in keep and os.path.isfile(f"{od}/{n}"):
@@ -33,6 +33,7 @@ def one(q, render):
     import px
     t0 = time.time(); od = f"out/{q}"; spec = f"mil/specs/{q}.json"
     if render:
+        os.makedirs(od, exist_ok=True)
         with open(f"{od}/finish.log", "w", encoding="utf-8") as log:
             for cmd in ([f"mil/px_{q.lower()}.py"], ["-c", f"import sys; sys.path.insert(0, 'mil'); import px; px.publish('{spec}')"], ["mil/px_thumb.py", q]):
                 if subprocess.run([sys.executable, "-X", "utf8", *cmd], stdout=log, stderr=log).returncode:

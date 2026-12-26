@@ -1,5 +1,5 @@
 """MD118 낙하산은 어떻게 속도를 줄일까 (원리 과학, 픽셀 v3, 34초) → out/MD118/MD118.mp4 + contact.png
-사용: python mil/px_md118.py [--preview 초 초 …]   (3D 층은 mil/assets_px_chute.py → out/MD118/px3)
+사용: python mil/px_md118.py [--preview 초 초 …]   (3D 층은 mil/assets_px_chute.py → px3/MD118)
 흐름: 노을 구름바다 위 엎드려 떨어지는 강하병 → 몸 옆에서 본 공기 흐름(빠를수록 배 밑이 눌려 밝아짐, 무게 = 저항이면 종단속도)
 → 천이 풀려 뻗고 꼭대기부터 부푸는 낙하산(68장 슬로 모션) → 하늘 가득 군 강하 낙하산, 더 넓은 덮개 → 다시 떨어지는 사람 + 속도 대비(첫 장면으로 이어짐)
 사실·출처는 mil/specs/MD118.json. 사람·낙하산은 특정 장비가 아닌 개략 그림. 글자는 모두 px.overlay 고정층."""
@@ -12,7 +12,7 @@ import px, px_ppl as PP
 from px import W, H, INK, CREAM, GOLD, FB11, FB22, text, big, sign, tag, leader, chip, seg, in_out, out_cubic, in_cubic, out_back, step, clamp, overlay
 L = PP.setup(); K, E, O, S, XS, YS, BT, title = L.K, L.E, L.O, L.S, L.XS, L.YS, L.BT, L.title
 px.SAFE = True
-FPS, T, OUT, D = 30, 34.0, "out/MD118", "out/MD118/px3"
+FPS, T, OUT, D = 30, 34.0, "out/MD118", "px3/MD118"
 B0, C0, D0, D1, E0 = 5.2, 16.4, 22.0, 25.0, 31.0
 anc = lru_cache(None)(lambda n: json.load(open(f"{D}/{n}_anchors.json")))
 def over(im, s, dx=0, dy=0): im.paste(s, (int(round(dx)), int(round(dy))), s); return im

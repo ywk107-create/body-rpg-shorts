@@ -1,5 +1,5 @@
 """MD120 한국형 3축 체계 (방어망 시뮬레이션, 픽셀 v3 재제작, 34초) → out/MD120/MD120.mp4 + contact.png
-사용: python mil/px_md120.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_shield.py → out/MD120/px3)
+사용: python mil/px_md120.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_shield.py → px3/MD120)
 흐름: 밤 도시 앞 돌 단에서 기둥 셋이 솟음(찾는 접시·막는 방패·되갚는 화살) → 1축: 밤 언덕의 발사 차량이 미사일을 세우는 징후(10단계) → 발사 전에 타격
 → 2축: 도시 위로 떨어지는 미사일을 공중에서 요격 → 3축: 하나를 쏘면 여럿이 돌아간다 → 기둥 셋으로 시간 순서 → 지붕 '억제'가 얹힘 → 질문.
 사실: 한국민족문화대백과·정책브리핑·YTN·서울신문·아주경제·CFR 중 2곳 이상. 장비 모양·지형은 개략 그림, 타격 대상·보유 무기·반응 시간·도입 연도는 넣지 않는다."""
@@ -7,7 +7,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD120/px3"; ep = Ep("MD120", 34.0, D); A = ep.anc
+D = "px3/MD120"; ep = Ep("MD120", 34.0, D); A = ep.anc
 def nite(im, n, dx=0, dy=0, **k): s = ep.spr(n, night=True, **k)[0]; im.paste(s, (int(round(dx)), int(round(dy))), s); return im
 def windows(im, n, t, cls=None):
     """불 켜진 창·가로등: 크림+금색, 몇 개는 깜박"""

@@ -1,5 +1,5 @@
 """MD112 비행운의 정체 (원리 과학, 픽셀 v3 재제작, 34초) → out/MD112/MD112.mp4 + contact.png
-사용: python mil/px_md112.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_contrail.py → out/MD112/px3)
+사용: python mil/px_md112.py [--still 초 … | --preview 초 …]   (3D 층은 mil/assets_px_contrail.py → px3/MD112)
 흐름: 노을 구름바다 위 여객기와 엔진 뒤로 자라는 하얀 줄(8~12km) → 엔진으로 줌인 = 단면: 배기 속 수증기·그을음 → 영하 40도
 → 그을음에 맺힌 물이 어는 확대 슬로 모션(3D 30단계) → 겨울 숲에서 입김 부는 사람 → 마른 하늘 / 습한 하늘 비교 → 눈 덮인 마을 위로 번지는 줄 → 첫 장면으로.
 사실은 대본 sources의 2곳 이상 일치한 것만. 여객기는 특정 기종이 아닌 개략 그림, 엔진 단면·분자·결정은 원리 그림."""
@@ -7,7 +7,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from px_kit3 import *
 px.SAFE = True
-D = "out/MD112/px3"; ep = Ep("MD112", 34.0, D); A = ep.anc; sky = lru_cache(None)(L.sky)
+D = "px3/MD112"; ep = Ep("MD112", 34.0, D); A = ep.anc; sky = lru_cache(None)(L.sky)
 WHT = (K[2], S[1], CREAM[1], CREAM[2]); ICE = (Q[1], Q[2], Q[3], CREAM[2])
 
 # ---------------- A) 구름바다 위 여객기 (0~5.2초, 끝 29.6~34초) ----------------

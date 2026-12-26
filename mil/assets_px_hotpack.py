@@ -1,5 +1,5 @@
 """MD96 핫팩 3D: 눈 오는 밤 초소의 병사(hold)·속 재료 네 무더기(mix)·쇳가루가 녹스는 확대(rust)·덩어리 대 고운 가루(fine)·겉비닐 단면(film)·팔에 댄 핫팩(burn)·흐르는 물(cool). 초소는 특정 부대가 아닌 개략.
-사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_hotpack.py <샷> out/MD96/px3 [장 번호,…]"""
+사용: MIL_GPU=OPTIX <bpy python> mil/assets_px_hotpack.py <샷> px3/MD96 [장 번호,…]"""
 from assets_px_land import *
 GUARD = dict(top="uni", bot="uni2", hat="helm", hatc="helm", hand="skin", hem=.12)
 def pack(nm, M, w=.060, h=.082, th=.016, c="cream", seed=0.0, sag=0.0, res=.0032):

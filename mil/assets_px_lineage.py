@@ -1,6 +1,6 @@
 """MD150 전차 계보 3D: M48A3K·M48A5K(둥근 포탑), K1·K1A1(각진 낮은 포탑), K2(assets_px_tank3). 공개 치수·사진 기준 개략, 표식 없음.
 샷: a(정면 세 대가 차례로 사격 60) b(배 앞문에서 M48이 내려옴 60) c(정비 공장: 90mm와 105mm 68) d(K1 앞마당 68) dp(K1을 부탁하고 그리는 두 사람 68) e(88이 쿵 60) f(1988 경기장 60) g(105 빼고 120 끼우기 60) h(K2 조립 60) i(다섯 대 앞을 지나감 60)
-사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_lineage.py 샷,샷 out/MD150/px3 [장번호]"""
+사용: MIL_GPU=OPTIX .venv-bpy/Scripts/python mil/assets_px_lineage.py 샷,샷 px3/MD150 [장번호]"""
 from assets_px_names import *
 import bmesh
 from assets_px_people import vn

@@ -1,4 +1,4 @@
-"""MD151 심폐소생술(군대 공감 원리, 픽셀 v3, 37.5초, 맑은 낮 톤). 3D = mil/assets_px_cpr.py → out/MD151/px3. 2025년 한국 심폐소생술 가이드라인(어른) 기준, 몸속은 개략.
+"""MD151 심폐소생술(군대 공감 원리, 픽셀 v3, 37.5초, 맑은 낮 톤). 3D = mil/assets_px_cpr.py → px3/MD151. 2025년 한국 심폐소생술 가이드라인(어른) 기준, 몸속은 개략.
 흐름: 걷던 사람이 털썩 → 가슴속으로 들어가 심장이 멎고 뇌로 가는 길이 어두워짐 → 반응 없음, 119, 숨 확인 → 누르기 → 힘 끝까지 풀기 → 심장이 다시 참 → 2분 교대 → 모두 손 떼고 충격, 바로 누르기 → 승강장 → 멈추면 다시 어두워짐 → 첫 장면
 생명이 걸린 내용: 자세·순서를 바꾸지 말 것. 119 장면과 충격 장면에는 궁금증·프로필 칩을 넣지 않는다. 사용은 mil/px_template.py와 같다"""
 import math, os, random, sys
@@ -9,7 +9,7 @@ import px_tone; px_tone.day()
 from px_kit3 import *
 import px_ppl as PP, px_names_mat as NMT; NMT.setup()
 px.SAFE = True
-ID = os.path.basename(__file__)[3:-3].upper(); D = f"out/{ID}/px3"; T = 37.5; BGM = "lab"
+ID = os.path.basename(__file__)[3:-3].upper(); D = f"px3/{ID}"; T = 37.5; BGM = "lab"
 ep = Ep(ID, T, D, colors=56); A = ep.anc
 T2, T3, T4, T5, T6, T7, T8, T9 = 4.0, 8.5, 13.0, 17.0, 21.5, 25.5, 30.0, 34.0; F = 15; TX = 1.95; TS = T7 + 1.6; T9S = 34 + 32 / 15
 @lru_cache(None)
