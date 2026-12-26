@@ -145,7 +145,7 @@ def o8(h, t):
     else: card(h, t, 9, T9 + .05, "모두 사람 손으로", "69만 그루", GOLD[0])
     if .15 < u < .75: tag(h, at("ij", i, t, "old"), (24, 222), "병든 소나무")
     if 1.75 < u < 2.5: tag(h, at("ij", i, t, "sap"), (24, 222), "어린 자작나무")
-    if 3.3 < u < 5.1: chip(h, t, T8 + 3.3, "더 신기한 지도는 프로필에")
+    if 2.1 < u < 3.85: chip(h, t, T8 + 2.1, "더 신기한 지도는 프로필에")
 ep.scenes = [(0, s1, lambda t: (176, 320, 1.0 + .02 * seg(t, 0, 1.7) * (1 - seg(t, 1.75, 2.9))), o1), (T2, s2, lambda t: (176, 330, z(t, T2, T3, 1.0, 1.05)), o2), (T3, s3, lambda t: (180, 330, 1.0), o3), (T4, s4, lambda t: (176, 330, 1.0), o4), (T5, s5, lambda t: (180, 330, 1.0), o5), (T6, s6, lambda t: (190, 340, z(t, T6, T7, 1.0, 1.06)), o6), (T7, s7, lambda t: (150, 330, z(t, T7, T8, 1.0, 1.10)), o7), (T8, s8, lambda t: (180, 330, 1.0), o8)]
 ep.shakes = [(.24, 3), (.80, 2), (1.1, 2), (2.95, 2)] + [(T2 + .45 + .62 * i, 1) for i in range(4)] + [(T4 + 1.95, 3), (T6 + 1.55, 2), (T7 + 1.75, 2), (T8 + .75, 2)]
 SFX = [(0, "whoosh_rise"), (.24, "clank"), (.32, "whoosh_soft")] + [(.74 + .11 * i, "tick") for i in range(4)] + [(1.05, "blip_soft"), (1.75, "whoosh_rise"), (2.95, "pop_low"), (3.35, "blip"), (T2, "whoosh_soft")] + [(T2 + .45 + .62 * i, "coin_get") for i in range(4)] + \
